@@ -6,6 +6,75 @@ To release a new version, add a section headed `## <version>` (the same text as 
 pull request that bumps `VERSION`. When it merges, `.github/workflows/release.yml` builds the packages
 and publishes a GitHub Release with that section as its notes.
 
+## 6.4.0 - 2026-11-28
+
+Inkline 6.4 is tidier and quicker to find your way around: clearer controls, every page fitting without scrolling, a list of keyboard shortcuts, and a window that opens faster again. Photo styles on Android are faster too.
+
+### What's new
+
+- **Clearer controls.** Options that can't be used now look greyed out, checkboxes are easier to see, and the page you're on in the left-hand rail is marked with a coloured bar. **Print…** is the one highlighted button.
+- **Page text on Create.** Title, Name line and **Easier to read** are now on the Create page (on Photo when you're working with a photo), under **Page text**. Each page keeps its options in sections that open one at a time, so every page fits without scrolling.
+- **Keyboard shortcuts.** **Help → Keyboard shortcuts** lists them all. **Ctrl+Shift+N** starts a new project (**More designs** moved to **Ctrl+Shift+M**).
+- **Design numbers.** The number behind each design is in **New design**'s tooltip and in **Edit → Copy design number** (also in the Menu on touch screens), instead of a line under the options.
+- **Smaller things.** One Complexity hint under its slider for every pattern; "Answer pages" means the same everywhere; colour by number is offered only for the patterns it works on; status messages clear after a few seconds; typing class names turns on the Name line; long pattern names in German break at sensible places.
+- **Battleships on a sideways page** uses the whole page: a large grid for your shots, with your own grid and the fleet beside it.
+- **Faster to open.** Each pattern's options are built the first time you choose it, so the window opens in about a third less time.
+- **Faster photos on Android.** The Android app now has the same built-in speed-up for photo styles as the desktop packages.
+- **Translation review site.** The pages for reviewing translations are now online at https://gshoe2006.github.io/inkline/, no software needed.
+
+### Fixed
+
+- The "rendering…" label had no background with **View → Use my desktop's style**.
+
+### Upgrading
+
+Nothing changes in what Inkline needs. Your presets, settings, projects, recent files and printer carry over. If you have 5.6 or later, Inkline offers this update itself (**Help → Check for updates…**); otherwise, install it as below.
+
+**Windows**
+Run `inkline-6.4.0-windows-setup.exe`, or unzip `inkline-6.4.0-windows-portable.zip` and run `Inkline\Inkline.exe`.
+
+**macOS**
+Open `inkline-6.4.0-macos.dmg` and drag Inkline to Applications. It isn't signed by Apple yet, so the first time, Control-click Inkline and choose **Open**.
+
+**Debian / Ubuntu / Linux Mint / Pop!_OS / Raspberry Pi OS**
+```sh
+sudo apt install ./inkline_6.4.0-1_amd64.deb     # or _arm64.deb on ARM64
+```
+
+**Fedora / openSUSE**
+```sh
+sudo dnf install ./inkline-6.4.0-1.x86_64.rpm    # or .aarch64.rpm; openSUSE: sudo zypper install --allow-unsigned-rpm …
+```
+
+**Arch / CachyOS / Manjaro**
+```sh
+sudo pacman -U inkline-6.4.0-1-any.pkg.tar.zst
+```
+
+**Snap**
+```sh
+sudo snap install --dangerous ./inkline_6.4.0_amd64.snap   # or _arm64.snap
+```
+
+**Any distro, nothing installed**
+```sh
+chmod +x inkline-6.4.0-x86_64.AppImage && ./inkline-6.4.0-x86_64.AppImage   # or -aarch64.AppImage
+```
+
+**Any other distro**
+```sh
+sh inkline-6.4.0.run            # or --system for every user
+```
+
+**Flatpak**
+```sh
+flatpak install --user inkline-6.4.0.flatpak
+```
+
+### Found a problem?
+
+Please open an issue saying what you did, what you expected, and what happened. Include your system (distro, Windows or macOS version), and the printer if it's about printing.
+
 ## 6.3.0 - 2026-11-28
 
 Inkline 6.3 opens twice as fast, draws photo styles up to four times faster, adds six new things to make for the classroom, and makes it easy for native speakers to improve the translations.
