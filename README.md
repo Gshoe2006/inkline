@@ -24,7 +24,7 @@ A desktop app for Linux and Windows that converts photos to, or generates, black
 - **Printer test page** (*View → Printer test page*): true-size squares and rulers, edge-margin marks, every dither style and dot size, and every line weight, to check your printer at a glance.
 - **Print-ready output:** Letter or A4 at 150/300 dpi, with Print, Save PNG and Save PDF at true paper size. Booklets and photo books can print or save only some pages (*Print → Paper → Print or save only*, e.g. `3-5, 8, cover`). The preview hatches the edge your printer can't reach and warns if the design runs into it.
 - **Posters:** print any design or photo big across 2×1 up to 4×4 sheets, with overlap strips, trim marks and sheet labels (A1, A2…) for assembly.
-- **English, Spanish, French, Portuguese, German, Italian and Dutch:** Inkline uses your system's language, or choose one under *View → Language*. The window and everything printed are translated; word searches, crosswords and handwriting sheets use words and an alphabet in that language.
+- **English, Spanish, French, Portuguese, German, Italian, Dutch, Polish and Swedish:** Inkline uses your system's language, or choose one under *View → Language*. The window and everything printed are translated; word searches, crosswords and handwriting sheets use words and an alphabet in that language (Polish and Swedish puzzles keep their own letters, such as Ł, Ż, Å and Ö), and money sums use that country's money.
 - **SVG export:** generated designs save as true vector lines at real paper size, for Inkscape, Cricut/Silhouette cutting machines and laser cutters.
 
 ## Install
@@ -238,10 +238,15 @@ python packaging/windows/build.py         # dist/Inkline/, the -windows-setup.ex
 
 ## Translations
 
-Inkline is in English, Spanish (`es`), French (`fr`), Brazilian Portuguese (`pt`), German (`de`), Italian (`it`) and Dutch (`nl`). Each translation is `inkengine/locale/<code>.json`: the
-English text as written in the code, and its translation. Word search themes, crossword words and clues, and the
-default handwriting words are written in each language in `inkengine/patterns/words.py`, `crossword.py` and
-`trace.py`.
+Inkline is in English, Spanish (`es`), French (`fr`), Brazilian Portuguese (`pt`), German (`de`), Italian (`it`), Dutch (`nl`), Polish (`pl`) and Swedish (`sv`). Each translation is `inkengine/locale/<code>.json`: the
+English text as written in the code, and its translation. Word search themes, crossword words and clues, the logic
+puzzle's names and things, sayings, ladder words and the default handwriting words are written in each language in
+`inkengine/patterns/words.py`, `crossword.py`, `logic.py`, `cryptogram.py`, `ladder.py` and `trace.py`, and the
+reading passages in `inkengine/reading/<code>.json`. Japanese isn't there yet: [docs/japanese-plan.md](docs/japanese-plan.md)
+says what it needs.
+
+To try a page in another language from the command line, add `--lang`: `python3 -m inkengine words --lang pl -o
+words.png`.
 
 **Check a translation.** The translations were written without a native speaker's review, so corrections are
 very welcome: see [docs/translating.md](docs/translating.md) (also *Help → Help translate Inkline…*). Open a
@@ -332,4 +337,4 @@ update check, and only after the person using it says yes to it ([Updates](#upda
 
 Inkline is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version (GPL-3.0-or-later). See [LICENSE](LICENSE).
 
-The joined-up handwriting fonts in `inkengine/fonts` are Playwrite GB J, US Trad, US Modern, AU NSW, NZ, IE, CA, ES, MX, FR Trad, BR, PT and DE VA (copyright 2023 The Playwrite Project Authors), under the SIL Open Font License 1.1; see [inkengine/fonts/OFL.txt](inkengine/fonts/OFL.txt).
+The joined-up handwriting fonts in `inkengine/fonts` are Playwrite GB J, US Trad, US Modern, AU NSW, NZ, IE, CA, ES, MX, FR Trad, BR, PT, DE VA, IT Moderna, NL and PL (copyright 2023 The Playwrite Project Authors), under the SIL Open Font License 1.1; see [inkengine/fonts/OFL.txt](inkengine/fonts/OFL.txt).

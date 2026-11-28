@@ -3,11 +3,13 @@ given in the key.
 
 The saying is an old proverb or one of Inkline's own, in the current language (picked by the seed: short ones at
 complexity 1-3, longer ones at 4-7, the longest at 8-10), or your own text. The seed gives every letter of the
-alphabet its own code, 1-26 (27 with Spanish Ñ) or one of 27 shapes. Complexity sets how many letters the key
-gives away: seven at 1, down to one at 10, the saying's commonest letters first for the youngest.
+alphabet its own code, 1-26 (27 with Spanish Ñ, 29 in Swedish, 35 in Polish) or one of 36 shapes. Complexity sets
+how many letters the key gives away: seven at 1, down to one at 10, the saying's commonest letters first for the
+youngest.
 
-Letters lose their accents, as in the word puzzles (É is written E, Ä is A, ß is SS); Spanish keeps Ñ as a letter of
-its own. Anything else (spaces, commas, apostrophes, numbers) is printed as it is.
+Letters lose their accents, as in the word puzzles (É is written E, German Ä is A, ß is SS); Spanish keeps Ñ as a
+letter of its own, as Polish and Swedish keep theirs (Ł, Ż, Å, Ö...). Anything else (spaces, commas, apostrophes,
+numbers) is printed as it is.
 
 Each letter of the saying is a box with its code under it. The key lists every code in the saying with a box for
 its letter; the letters given are filled in there and in the saying. The answer page fills in every box.
@@ -66,11 +68,24 @@ SAYINGS = {
            "Boeken zijn deuren naar nieuwe werelden.", "Eendracht maakt macht.", "Wie zoekt, die vindt.",
            "Na regen komt zonneschijn.", "De aanhouder wint.", "Oost west, thuis best.",
            "Vriendelijkheid is een taal die iedereen begrijpt."],
+    "pl": ["Bądź miły.", "Marz śmiało.", "Nigdy się nie poddawaj.", "Ćwiczenie czyni mistrza.", "Kto pyta, nie błądzi.",
+           "Każdy dzień to nowy początek.", "Lepiej późno niż wcale.", "Uśmiech to prezent dla każdego.",
+           "Książki to drzwi do nowych światów.", "W jedności siła.", "Kto szuka, ten znajdzie.",
+           "Po burzy zawsze wychodzi słońce.", "Nie od razu Kraków zbudowano.",
+           "Ziarnko do ziarnka, a zbierze się miarka.", "Prawdziwych przyjaciół poznaje się w biedzie.",
+           "Życzliwość to język, który rozumie każdy."],
+    "sv": ["Var snäll.", "Dröm stort.", "Ge aldrig upp.", "Övning ger färdighet.", "Lagom är bäst.",
+           "Varje dag är en ny början.", "Bättre sent än aldrig.", "Ett leende är en present till alla.",
+           "Böcker är dörrar till nya världar.", "Enighet ger styrka.", "Den som söker, han finner.",
+           "Efter regn kommer solsken.", "Många bäckar små gör en stor å.", "Borta bra men hemma bäst.",
+           "Det finns inget dåligt väder, bara dåliga kläder.", "Vänlighet är ett språk som alla förstår."],
 }
 
 
 def _alphabet():
-    return i18n.alphabet()
+    """The language's alphabet, then any of A-Z it leaves out (Polish has no Q, V or X, but your own text might)."""
+    alpha = i18n.alphabet()
+    return alpha + "".join(ch for ch in "ABCDEFGHIJKLMNOPQRSTUVWXYZ" if ch not in alpha)
 
 
 def letters_of(ch):
@@ -147,8 +162,8 @@ def make(rnd, c, settings=None):
 # --- drawing ------------------------------------------------------------------------------------------------------
 
 def symbol(ctx, k, cx, cy, r, lw):
-    """Shape k (0-26) centred at (cx, cy), about r across from the middle: nine outlines, each plain, filled or with
-    a dot in the middle."""
+    """Shape k (0-35) centred at (cx, cy), about r across from the middle: nine outlines, each plain, filled, with
+    a dot in the middle or (for the longer alphabets, Polish's 35 letters) with a line across."""
     shape, style = k % 9, k // 9
     pts = None
     if shape == 0:
@@ -187,6 +202,13 @@ def symbol(ctx, k, cx, cy, r, lw):
         ctx.arc(cx, cy + (r * 0.3 if shape == 2 else -r * 0.2 if shape == 3 else r * 0.1 if shape == 8 else 0),
                 r * 0.22, 0, math.pi * 2)
         ctx.fill()
+    if style == 3:   # a line across the middle, from edge to edge of the shape
+        y = cy + (r * 0.3 if shape == 2 else -r * 0.2 if shape == 3 else -r * 0.1 if shape == 8 else 0)
+        half = r * (0.6 if shape == 2 else 0.55 if shape == 3 else 0.6 if shape == 7 else 0.8 if shape in (6, 8) else 0.85)
+        ctx.begin_path()
+        ctx.move_to(cx - half, y)
+        ctx.line_to(cx + half, y)
+        ctx.stroke()
 
 
 def _words(toks):

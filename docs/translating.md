@@ -1,9 +1,9 @@
 # Helping translate Inkline
 
-Inkline is in English, Spanish, French, Brazilian Portuguese, German, Italian and Dutch. The translations were
-written without a native speaker, so they're probably understandable but not always natural, and some may be
-plain wrong. If you speak one of these languages, you can help a lot by reading through them and suggesting
-better wording. You don't need to know any programming.
+Inkline is in English, Spanish, French, Brazilian Portuguese, German, Italian, Dutch, Polish and Swedish. The
+translations were written without a native speaker, so they're probably understandable but not always natural, and
+some may be plain wrong. If you speak one of these languages, you can help a lot by reading through them and
+suggesting better wording. You don't need to know any programming.
 
 In Inkline, **Help → Help translate Inkline…** opens this page.
 
@@ -87,7 +87,7 @@ app or on a worksheet? Some things to keep in mind:
   than the English, and shorter is better. A long label wraps or is cut off, especially on a phone. Printed titles
   and instructions have more room but should still fit on one or two lines. If the only good translation is much
   longer, say so in the comment and the maintainers will check it fits.
-- **Formal or informal.** The translations use the informal form throughout (*tú*, *tu*, *du*, *jij*…), in the
+- **Formal or informal.** The translations use the informal form throughout (*tú*, *tu*, *du*, *jij*, *ty*…), in the
   window and on printed pages, which children read. Keep to it unless it really sounds wrong, and say why.
 - **Consistency.** The same thing should have the same name everywhere ("booklet", "pattern", "answer pages").
   The search box on the web page helps check.
@@ -102,14 +102,24 @@ English. They're printed for children to solve, so:
 
 - **Real, common words that a child would know**, spelled the usual way. No rare, adult, rude or upsetting words,
   no brand names. Clues should be short and simple.
-- **Letters**: puzzle grids drop accents (É → E), except Spanish Ñ, and German writes Ä Ö Ü as AE OE UE and ß as
-  SS. A word that's ambiguous without its accent may be a poor choice.
+- **Letters**: puzzle grids drop accents (É → E), except Spanish Ñ, Polish Ą Ć Ę Ł Ń Ó Ś Ź Ż and Swedish Å Ä Ö,
+  which are letters of their own in those alphabets and stay as they are (and fill the grids' gaps too). German
+  writes Ä Ö Ü as AE OE UE and ß as SS. A word that's ambiguous without its accent may be a poor choice.
 - **Lengths**: word search words of up to 8 letters fit every grid (longer words only appear in the bigger ones);
   crossword answers are at most 15 letters; cryptogram sayings at most 120 characters; ladder words are three,
   four or five letters, and every step of a ladder must be a real word, so a list with lots of words one letter
   apart works best.
 - **Names** in the logic puzzle should be common children's first names in your language's countries, short and
   easy to tell apart.
+- **Logic puzzle clues** are built from a sentence ("{who} has {x}.") and each thing's words. Where a language
+  changes a word's form with the verb, a thing can give a second form for the "does not" sentences: Polish says
+  *Zosia ma psa* but *Zosia nie ma psa* / *nie ma rybki* (accusative, then genitive), so each Polish pet and fruit
+  lists both. Colours are said in a way that doesn't change (Polish *ubiera się na czerwono*, Swedish *har röda
+  kläder*). Check a few printed clues read naturally.
+- **Reading passages** (`inkengine/reading/<code>.json`) are the English ones retold in each language, with the
+  same questions and the same right answers (the multiple-choice answers stay in the same order).
+- **Money**: Polish sums are in złoty and grosze (1,20 zł, 45 gr) and Swedish ones in whole kronor (there are no
+  öre coins any more).
 
 ## 3. Suggest changes
 
@@ -124,7 +134,9 @@ or "every row in the attached sheet"): that's just as useful, since they can the
 after the colon), and in `packaging/translations/review.json` move each string you checked from `needs_review` to
 `reviewed` for your language, with the date. Keep the files sorted and indented as they are: the easiest way is to
 write your changes as a CSV and let `apply.py` (below) make the edit. Word lists are in
-`inkengine/patterns/words.py`, `crossword.py`, `logic.py`, `cryptogram.py`, `ladder.py` and `trace.py`.
+`inkengine/patterns/words.py`, `crossword.py`, `logic.py`, `cryptogram.py`, `ladder.py`, `trace.py` and
+`drawread.py`, the memory cards' picture words in `inkengine/pictures.py`, and the reading passages in
+`inkengine/reading/<code>.json`.
 
 ## 4. For maintainers: applying suggestions
 
@@ -150,6 +162,6 @@ them with a line such as `@crossword: Animals,fr,` (empty `new_text`).
 exist. Accelerator letters aren't checked automatically: when applying menu items, look at the other items in
 the same menu.
 
-When adding a new string in English, add its translations to all six files as before; it counts as needing review
+When adding a new string in English, add its translations to all eight files as before; it counts as needing review
 until someone checks it, with no change to `review.json` needed (run `review.py --sync` to record when it was
 written).

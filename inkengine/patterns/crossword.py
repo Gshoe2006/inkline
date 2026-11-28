@@ -538,7 +538,150 @@ THEMES_NL = {
               "meloen: Groot sappig fruit; aardbei: Rood zomerfruit; barbecue: Daarop grill je worstjes; boot: "
               "Vaart over het water; zonnebrand: Smeer je op tegen verbranden",
 }
-THEMES_BY_LANGUAGE = {"es": THEMES_ES, "fr": THEMES_FR, "pt": THEMES_PT, "de": THEMES_DE, "it": THEMES_IT, "nl": THEMES_NL}
+THEMES_PL = {
+    "animals": "kot: Mówi miau i łapie myszy; pies: Szczeka i merda ogonem; krowa: Daje nam mleko; koń: Można na nim "
+               "jeździć; owca: Z jej wełny robi się swetry; kaczka: Mówi kwa, kwa; żaba: Zielona i skacze; sowa: "
+               "Pohukuje w nocy; lew: Król zwierząt; tygrys: Duży kot w paski; zebra: Koń w czarno-białe paski; "
+               "małpa: Skacze po drzewach; królik: Ma długie uszy i kica; mysz: Mała i lubi ser; słoń: Ma długą "
+               "trąbę; żyrafa: Ma bardzo długą szyję; wąż: Długi i nie ma nóg; niedźwiedź: Duży, włochaty i lubi "
+               "miód; ryba: Pływa i ma płetwy; pszczoła: Robi miód",
+    "food": "jabłko: Czerwone lub zielone, rośnie na drzewie; banan: Żółty i wygięty; chleb: Kroi się go na kromki; "
+            "ser: Żółty, często z dziurami; mleko: Białe, pijemy je od krowy; jajko: Znosi je kura; zupa: Je się ją "
+            "łyżką z talerza; pizza: Okrągła, z pomidorami i serem; tort: Jemy go na urodziny; marchewka: "
+            "Pomarańczowe warzywo, które lubią króliki; gruszka: Owoc szerszy na dole; winogrono: Mały owoc w kiści; "
+            "cytryna: Żółta i bardzo kwaśna; miód: Słodki, robią go pszczoły; ryż: Małe białe ziarenka; pomidor: "
+            "Czerwony i okrągły, do sałatki; truskawka: Czerwony owoc z pestkami na zewnątrz; pierogi: Lepi się je "
+            "z ciasta i farszu",
+    "space": "słońce: Najbliższa nam gwiazda; księżyc: Świeci nocą na niebie; gwiazda: Migocze w nocy; ziemia: "
+             "Planeta, na której mieszkamy; mars: Czerwona planeta; rakieta: Leci w kosmos; astronauta: Podróżuje w "
+             "kosmos; kometa: Ma długi ogon z lodu i pyłu; planeta: Krąży wokół Słońca; saturn: Planeta z pięknymi "
+             "pierścieniami; jowisz: Największa planeta; krater: Dziura na Księżycu; teleskop: Patrzy się przez "
+             "niego na gwiazdy; satelita: Krąży wokół Ziemi; galaktyka: Wielka grupa gwiazd; meteor: Spadająca gwiazda",
+    "ocean": "fala: Toczy się w stronę plaży; muszla: Znajdziesz ją na plaży; krab: Chodzi bokiem i ma szczypce; "
+             "wieloryb: Największe zwierzę w morzu; rekin: Ryba z ostrymi zębami; koral: Tworzy kolorowe rafy; "
+             "ośmiornica: Ma osiem ramion; delfin: Mądre morskie zwierzę, które skacze; foka: Lubi leżeć na skałach; "
+             "piasek: Budujesz z niego zamki; rozgwiazda: Wygląda jak gwiazda; meduza: Przezroczysta i może "
+             "parzyć; homar: Czerwony po ugotowaniu; kotwica: Trzyma statek w miejscu; łódź: Pływa po wodzie; "
+             "perła: Błyszczy w muszli; sól: Przez nią morska woda jest słona; mewa: Ptak nad morzem",
+    "weather": "deszcz: Woda, która spada z chmur; śnieg: Białe płatki zimą; wiatr: Unosi latawiec; chmura: Biała "
+               "lub szara, wysoko na niebie; słońce: Daje ciepło i światło; burza: Grzmi i błyska się; grzmot: "
+               "Huk po błyskawicy; błyskawica: Jasny błysk w czasie burzy; mgła: Przez nią nic nie widać; grad: "
+               "Małe kulki lodu z nieba; mróz: Wtedy woda zamarza; tęcza: Kolorowy łuk na niebie; parasol: Chroni "
+               "przed deszczem; szron: Biały nalot na trawie w zimny poranek; rosa: Kropelki na trawie o poranku; "
+               "termometr: Mierzy, jak jest ciepło; huragan: Ogromna burza z wiatrem",
+    "sports": "piłka: Kopiesz ją do bramki; tenis: Odbijasz piłkę rakietą nad siatką; pływanie: Robisz to w wodzie; "
+              "łyżwy: Jeździsz na nich po lodzie; rower: Pedałujesz na dwóch kołach; hokej: Kij, krążek i lód; judo: "
+              "Sport walki w białym stroju; gimnastyka: Fikołki i równoważnia; taniec: Ruch przy muzyce; wioślarstwo: "
+              "Płyniesz łodzią z wiosłami; żeglarstwo: Wiatr pcha twoją łódź; koszykówka: Rzucasz piłkę do kosza; "
+              "siatkówka: Odbijasz piłkę nad wysoką siatką; narty: Zjeżdżasz na nich z ośnieżonej góry; bieganie: "
+              "Biegniesz jak najszybciej; sędzia: Gwiżdże, gdy ktoś zrobi faul; medal: Dostajesz go za zwycięstwo; "
+              "bramkarz: Broni bramki",
+    "autumn": "jesień: Pora roku, gdy spadają liście; liść: Spada jesienią z drzewa; kasztan: Brązowy i błyszczący, "
+              "z kolczastej łupinki; żołądź: Rośnie na dębie; grzyb: Rośnie w lesie, zbiera się go do koszyka; "
+              "dynia: Duże pomarańczowe warzywo; jeż: Ma kolce i szuka miejsca na sen; wiewiórka: Zbiera orzechy na "
+              "zimę; deszcz: Jesienią pada bardzo często; wiatr: Zdmuchuje liście; kalosze: Zakładasz je, żeby "
+              "skakać po kałużach; szalik: Grzeje szyję; latawiec: Leci wysoko, gdy wieje; orzech: Ma twardą "
+              "skorupkę; zbiory: Wtedy zrywa się jabłka i zboże; mgła: Szara chmura tuż przy ziemi; jarzębina: "
+              "Czerwone korale na drzewie",
+    "halloween": "dynia: Wycina się w niej buzię; czarownica: Lata na miotle; duch: Białe prześcieradło z dziurami; "
+                 "miotła: Lata na niej czarownica; kocioł: Czarownica miesza w nim eliksir; pająk: Ma osiem nóg i "
+                 "plecie sieć; nietoperz: Wisi głową w dół i lata nocą; świeca: Świeci w dyni; maska: Zasłania "
+                 "twarz; księżyc: Świeci w ciemną noc; sowa: Pohukuje w nocy; kot: Czarny pasuje do czarownicy; "
+                 "wampir: Ma długie kły; potwór: Straszny stwór z bajki; przebranie: Zakładasz je, żeby kogoś "
+                 "udawać; cukierek: Dostajesz go pod drzwiami; szkielet: Wszystkie twoje kości razem; zamek: "
+                 "Stara budowla z wieżami",
+    "winter": "śnieg: Białe płatki z nieba; lód: Zamarznięta woda; sanki: Zjeżdżasz na nich z górki; szalik: Grzeje "
+              "szyję; czapka: Zakładasz ją na zimno; rękawiczka: Grzeje dłoń; bałwan: Ma marchewkę zamiast nosa; "
+              "łyżwy: Jeździsz na nich po lodowisku; niedźwiedź: Śpi przez całą zimę; pingwin: Ptak, który nie lata, "
+              "ale pływa; igloo: Dom ze śniegu; sopel: Wisi z dachu i kapie; kominek: Pali się w nim ogień; koc: "
+              "Chowasz się pod niego; choinka: Ubiera się ją na święta; mróz: Wtedy wszystko zamarza; kakao: "
+              "Ciepłe, brązowe i słodkie do picia",
+    "spring": "wiosna: Pora roku po zimie; kwiat: Rośnie i ładnie pachnie; tulipan: Kwiat w kształcie kielicha; "
+              "pąk: Wyrasta z niego liść albo kwiat; ptak: Buduje gniazdo i śpiewa; gniazdo: Ptak składa w nim jajka; "
+              "jajko: Wykluwa się z niego pisklę; kurczątko: Mała żółta kuleczka; jagnię: Mała owieczka; pszczoła: "
+              "Lata od kwiatka do kwiatka; gąsienica: Później zmienia się w motyla; motyl: Ma kolorowe skrzydła; "
+              "deszcz: Pomaga roślinom rosnąć; ogród: Sadzisz w nim kwiaty; trawa: Zielona i trzeba ją kosić; "
+              "pisanka: Kolorowe jajko na Wielkanoc; bocian: Wraca do nas wiosną; przebiśnieg: Pierwszy biały kwiat",
+    "summer": "lato: Najcieplejsza pora roku; słońce: Mocno świeci na niebie; plaża: Piasek nad morzem; morze: "
+              "Wielka słona woda; piasek: Budujesz z niego zamek; lody: Zimne i pyszne w waflu; wakacje: Nie ma "
+              "szkoły, jedziemy w podróż; basen: Można w nim pływać i nurkować; muszla: Znajdziesz ją na plaży; "
+              "namiot: Śpisz w nim na biwaku; piknik: Jedzenie na kocu na trawie; okulary: Chronią oczy przed "
+              "słońcem; arbuz: Duży, soczysty owoc; truskawka: Czerwony letni owoc; grill: Piecze się na nim "
+              "kiełbaski; łódka: Płynie po wodzie; latawiec: Unosi się na wietrze",
+}
+THEMES_SV = {
+    "animals": "katt: Säger mjau och fångar möss; hund: Skäller och viftar på svansen; ko: Ger oss mjölk; häst: Den "
+               "kan man rida på; får: Av dess ull stickar man tröjor; anka: Säger kvack; groda: Grön och hoppar; "
+               "uggla: Hoar på natten; lejon: Djurens kung; tiger: Stort kattdjur med ränder; zebra: En häst med "
+               "ränder; apa: Klättrar i träden; kanin: Har långa öron och skuttar; mus: Liten och tycker om ost; "
+               "elefant: Har en lång snabel; giraff: Har en mycket lång hals; orm: Lång och utan ben; björn: Stor, "
+               "lurvig och älskar honung; fisk: Simmar och har fenor; älg: Skogens konung med stora horn",
+    "food": "äpple: Rött eller grönt och växer på ett träd; banan: Gul och böjd; bröd: Man skär skivor av det; ost: "
+            "Gul, ibland med hål i; mjölk: Vit dryck från kon; ägg: Värps av hönan; soppa: Äts varm med sked; pizza: "
+            "Rund, med tomat och ost; tårta: Äts på födelsedagen; morot: Orange grönsak som kaniner gillar; päron: "
+            "Frukt som är tjockare nertill; druva: Liten rund frukt i klasar; citron: Gul och mycket sur; honung: "
+            "Söt och gjord av bin; ris: Små vita korn; tomat: Röd och rund, i salladen; jordgubbe: Rött bär med frön "
+            "på utsidan; pannkaka: Platt och rund, gjord i stekpannan",
+    "space": "sol: Den stjärna som är närmast oss; måne: Lyser på himlen på natten; stjärna: Tindrar i natten; "
+             "jorden: Planeten där vi bor; mars: Den röda planeten; raket: Flyger ut i rymden; astronaut: Reser ut i "
+             "rymden; komet: Har en lång svans av is och damm; planet: Går runt solen; saturnus: Planet med vackra "
+             "ringar; jupiter: Den största planeten; krater: Ett hål i månen; teleskop: Med det tittar man på "
+             "stjärnorna; satellit: Går runt jorden; galax: En jättestor samling stjärnor; meteor: Ett "
+             "stjärnfall",
+    "ocean": "våg: Rullar mot stranden; snäcka: Hittar man på stranden; krabba: Går i sidled och har klor; val: Det "
+             "största djuret i havet; haj: En fisk med vassa tänder; korall: Bildar färgglada rev; bläckfisk: Har "
+             "åtta armar; delfin: Ett smart havsdjur som hoppar; säl: Ligger gärna på klipporna; sand: Man bygger "
+             "slott av den; sjöstjärna: Ser ut som en stjärna; manet: Genomskinlig och kan bränna; hummer: Röd när "
+             "den är kokt; ankare: Håller båten på plats; båt: Flyter på vattnet; pärla: Glänser i ett musselskal; "
+             "salt: Därför smakar havsvatten illa; mås: Fågel vid havet",
+    "weather": "regn: Vatten som faller från molnen; snö: Vita flingor på vintern; vind: Får draken att flyga; moln: "
+               "Vitt eller grått, högt uppe på himlen; sol: Gör det varmt och ljust; storm: Mycket hård vind; åska: "
+               "Mullret efter blixten; blixt: En skarp ljusglimt vid åska; dimma: Då kan man inte se långt; hagel: "
+               "Små iskulor från himlen; frost: Då fryser vattnet; regnbåge: Färgglad båge på himlen; paraply: "
+               "Håller dig torr när det regnar; halka: Gör vägen hal som is; dagg: Droppar på gräset på morgonen; "
+               "termometer: Mäter hur varmt det är; orkan: En enorm storm",
+    "sports": "fotboll: Du sparkar bollen i mål; tennis: Slå bollen med en racket över nätet; simning: Det gör man i "
+              "vattnet; skridsko: Med den glider man på isen; cykling: Trampa på två hjul; hockey: Klubba, puck och "
+              "is; judo: En kampsport i vit dräkt; gymnastik: Kullerbyttor och bom; dans: Röra sig till musik; rodd: "
+              "Med åror genom vattnet; segling: Vinden driver båten framåt; basket: Kasta bollen genom korgen; golf: "
+              "Slå en liten boll i ett hål; skidor: Åka nerför ett snöigt berg; innebandy: Klubba och en lätt boll "
+              "med hål; löpning: Springa så fort man kan; domare: Blåser i visselpipan vid ett regelbrott; medalj: "
+              "Får man när man vinner",
+    "autumn": "höst: Årstiden när löven faller; löv: Faller från träden på hösten; kastanj: Brun och blank, ur ett "
+              "taggigt skal; ekollon: Växer på en ek; svamp: Växer i skogen, man plockar den i en korg; pumpa: Stor "
+              "orange frukt; igelkott: Har taggar och letar efter en plats att sova; ekorre: Samlar nötter inför "
+              "vintern; regn: Faller mycket ofta på hösten; vind: Blåser bort löven; stövlar: Har man på sig för att "
+              "hoppa i vattenpölar; halsduk: Håller halsen varm; drake: Flyger högt när det blåser; nöt: Har ett "
+              "hårt skal; skörd: Då plockas äpplen och säd; dimma: Grått moln nära marken; lingon: Röda bär i "
+              "skogen",
+    "halloween": "pumpa: Man skär ut ett ansikte i den; häxa: Flyger på en kvast; spöke: Ett vitt lakan med hål; "
+                 "kvast: Häxan flyger på den; kittel: Häxan rör om sin trolldryck i den; spindel: Har åtta ben och "
+                 "spinner ett nät; fladdermus: Hänger upp och ner och flyger på natten; ljus: Lyser inne i pumpan; "
+                 "mask: Döljer ansiktet; måne: Lyser i den mörka natten; uggla: Hoar i natten; katt: En svart hör "
+                 "ihop med häxan; vampyr: Har långa hörntänder; monster: Läskig varelse från en saga; dräkt: Tar man "
+                 "på sig för att klä ut sig; godis: Får man vid dörren; skelett: Alla dina ben tillsammans; slott: "
+                 "En gammal byggnad med torn",
+    "winter": "snö: Vita flingor från himlen; is: Fruset vatten; pulka: Med den åker man nerför en backe; halsduk: "
+              "Håller halsen varm; mössa: Tar man på sig mot kylan; vante: En handske utan fingrar; snögubbe: Har en "
+              "morot som näsa; skridskor: Med dem åker man på isen; isbjörn: Vitt djur vid Nordpolen; pingvin: Fågel "
+              "som inte flyger men simmar; igloo: Ett hus av snö; istapp: Hänger från taket och droppar; brasa: Elden "
+              "i den öppna spisen; filt: Den kryper man ner under; julgran: Pyntat träd till jul; tomte: Kommer med "
+              "julklappar; kakao: Varm, brun och söt dryck",
+    "spring": "vår: Årstiden efter vintern; blomma: Växer och doftar gott; tulpan: Blomma som ser ut som en bägare; "
+              "knopp: Ur den kommer ett blad eller en blomma; fågel: Bygger bo och sjunger; fågelbo: Där lägger "
+              "fågeln sina ägg; ägg: Ur det kläcks en kyckling; kyckling: Liten gul dunboll; lamm: Ungt får; bi: "
+              "Flyger från blomma till blomma; larv: Blir senare en fjäril; fjäril: Har färgglada vingar; regn: "
+              "Får växterna att växa; trädgård: Där planterar man blommor; gräs: Grönt och måste klippas; påsk: "
+              "Högtid med målade ägg; frö: Ur det växer en planta; vitsippa: Vit blomma i vårskogen",
+    "summer": "sommar: Den varmaste årstiden; sol: Lyser starkt på himlen; strand: Sand vid havet; hav: Stort salt "
+              "vatten; sand: Av den bygger man ett slott; glass: Kall och god i en strut; semester: Ingen skola, ut "
+              "och resa; badplats: Där kan man simma och dyka; snäcka: Hittar man på stranden; tält: Man sover i det "
+              "när man campar; picknick: Mat på en filt i gräset; solglasögon: Skyddar ögonen; vattenmelon: Stor "
+              "saftig frukt; jordgubbe: Röd sommarfrukt; grill: På den grillar man korv; båt: Åker på vattnet; "
+              "midsommar: Fest med blommor och dans runt stången",
+}
+THEMES_BY_LANGUAGE = {"es": THEMES_ES, "fr": THEMES_FR, "pt": THEMES_PT, "de": THEMES_DE, "it": THEMES_IT, "nl": THEMES_NL,
+                      "pl": THEMES_PL, "sv": THEMES_SV}
 THEME_NAMES = {"animals": "Animals", "food": "Food", "space": "Space", "ocean": "Ocean", "weather": "Weather",
                "sports": "Sports", "autumn": "Autumn", "halloween": "Halloween", "winter": "Winter", "spring": "Spring",
                "summer": "Summer", "custom": "Your own words and clues"}
