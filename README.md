@@ -18,6 +18,7 @@ A desktop app for Linux and Windows that converts photos to, or generates, black
 - **Calendars and planners:** a month calendar for any month (next month to start with), weeks starting on Monday or Sunday, or a weekly planner with lines for each day, with a mandala, woven tiles, flow lines or contours to colour above it.
 - **Booklets:** turn any pattern (or every pattern but name pages, mixed) into a multi-page PDF with a cover, a title and name line, page numbers, difficulty that ramps up page by page, a *New design for this page* button to swap any single page (answers follow), and answer pages for mazes, dot-to-dots, sudoku, word search, nonograms, spot the difference and kakuro. Or build a booklet page by page: *Edit pages one by one* lists its pages, each with a small picture and its own pattern, options and complexity (so each word search page can have its own words, and each name page its own name), to add, drag into order, duplicate (with a new design) or remove.
 - **Projects:** *File → Save project* (Ctrl+S) keeps everything you're making in one `.inkline` file, with the photos inside it, so it opens again later or on another computer even if the original pictures have moved. *File → Open project…* (Ctrl+Shift+O) and *Open recent project* bring it back; the window title shows the project's name and whether it has unsaved changes. Installed from a package, project files get their own icon in your file manager and open in Inkline with a double-click; `python3 inkline.py book.inkline` does the same from a terminal. If Inkline closes unexpectedly, the next start offers to bring back the work you hadn't saved: while there's unsaved work, a copy is kept in the settings folder at most once a minute.
+- **Templates to share:** *File → Export template…* saves the design as a small `.inklinetemplate` file to give to another teacher; see [Sharing templates](#sharing-templates).
 - **Presets:** twenty-seven built-in starting points (start fresh, a week's worksheet pack, colouring page, name page, maze worksheet, maze booklet, name maze, word search booklet, sudoku booklet, nonogram booklet, dot-to-dot booklet, spot the difference booklet, logic puzzle booklet, times-table speed test, memory cards with backs, Battleships, kakuro booklet, calendar for next month, colour-by-number mandala, halftone photo, engraved photo, stippled photo, colour-by-number photo, photo dot-to-dot, photo nonogram, photo colouring page, wall poster) plus your own saved settings.
 - **Picks up where you left off:** settings and the current design are restored on the next start (*Presets → Start fresh* resets them). Shortcuts: Ctrl+P print, Ctrl+S save project, Ctrl+Shift+S save project as, Ctrl+E save PDF, Ctrl+Shift+E save PNG, Ctrl+O open image, Ctrl+Shift+N new project, Ctrl+Shift+O open project, Ctrl+N new design, Ctrl+Shift+M more designs (six to choose from), Ctrl+Z undo, Ctrl+Shift+Z redo, Ctrl+H undo history, ←/→ booklet pages; **Help → Keyboard shortcuts** lists them all (the footer shows three). Recently opened photos are under *File → Open recent image*.
 - **Printer test page** (*View → Printer test page*): true-size squares and rulers, edge-margin marks, every dither style and dot size, and every line weight, to check your printer at a glance.
@@ -49,7 +50,7 @@ The ARM64 packages need a system from 2024 or later (glibc 2.39: Ubuntu 24.04, D
 
 The `.snap` file isn't from the Snap Store yet, so it's installed with `--dangerous` (not checked by the Store) and doesn't update by itself: Inkline says when there's a new one. The portable `.zip` keeps your settings in your user profile, like the installed app; to update it, Help → Check for updates downloads the new `.zip` for you to unzip in place of the old folder.
 
-The Windows installer isn't signed yet, so Windows SmartScreen may warn that it's from an unknown publisher: choose **More info → Run anyway**. It adds Inkline to the Start menu, opens `.inkline` projects with a double-click, and uninstalls from Settings → Apps. Settings are kept in `%APPDATA%\Inkline`.
+The Windows installer isn't signed yet, so Windows SmartScreen may warn that it's from an unknown publisher: choose **More info → Run anyway**. It adds Inkline to the Start menu, opens `.inkline` projects and `.inklinetemplate` templates with a double-click, and uninstalls from Settings → Apps. Settings are kept in `%APPDATA%\Inkline`.
 
 The macOS app isn't signed with an Apple Developer ID or notarized yet, so the first time you open it macOS says it can't check it: Control-click Inkline in Applications and choose **Open** (or open it from System Settings → Privacy & Security → **Open Anyway**). `inkline-<version>-macos.dmg` holds one app for both Apple silicon and Intel Macs (and is the one Help → Check for updates installs); the `-arm64` and `-intel` disk images are smaller, each for one kind of Mac. Help → Check for updates installs a newer version in place of the app, and checking while Inkline is closed uses a launchd agent of your own (`~/Library/LaunchAgents/io.github.gshoe2006.Inkline.update.plist`); its notification has no button, so Inkline offers the update when you next open it.
 
@@ -64,6 +65,38 @@ The first time 6.0 opens, a short tour points at the rail, the gallery, the tool
 To look closer at the page, pinch the preview (a touch screen or a trackpad), use **Ctrl+wheel**, or **View → Zoom in** / **Zoom out** (Ctrl++ and Ctrl+-). While it's zoomed, drag it (one finger, or the mouse) to look round; a double tap, a double click or **View → Whole page** (Ctrl+0) shows the whole page again. The zoom only changes the view: what's printed stays the same, and with a photo open the wheel still zooms the photo.
 
 With the touch-screen layout (always on Android, or **Edit → Settings → Appearance**), a window narrower than 1000 px shows one column with a bottom bar; a tablet held sideways keeps the rail, gives the page the window's height and the options the room beside it, and shows **More designs…** in the toolbar when there's room.
+
+## Sharing templates
+
+A **project** (`.inkline`) is your own work, kept whole: its photos, the class set's names, everything. A **template**
+(`.inklinetemplate`) is a starting point to share: how the page is made, and nothing personal.
+
+- **File → Export template…** asks for a name and an optional short description, then where to save the file. It
+  holds the design's settings, a booklet's own pages (one by one, each with its pattern, options and words) or a
+  worksheet pack's five days, the title, word lists and spelling words.
+- Left out, always: photos, the class set (copies and names), the name or word typed for name pages and name mazes,
+  the paper size, orientation, margin and resolution (the one who imports it keeps their own), file names and paths,
+  and recent files.
+- **Presets → Share…** exports one of your saved presets the same way, without opening it first.
+- **File → Import template…**, dropping a template on the window, or double-clicking it in the file manager asks
+  first, showing its name, description and what it is. Importing replaces the design and the booklet's pages; your
+  photos, class names and paper stay as they are, and **Edit → Undo** takes it back. Tick **Add to Presets** to keep
+  it under Presets → Saved too.
+- A template is read as untrusted: Inkline only opens JSON files up to 512 KB, checks every setting against what it
+  allows (its type, range, choices and length), skips settings it doesn't know, and refuses a file that's damaged,
+  uses a pattern it doesn't have, or comes from a newer Inkline whose templates it can't read, saying why.
+
+A template is JSON, so it can be read, and checked, in any text editor:
+
+```json
+{
+ "app": "Inkline", "kind": "template", "format": 1, "version": "6.4.0",
+ "name": "Puzzle week", "description": "Five puzzles with answers",
+ "what": "booklet",
+ "settings": {"gen": "maze", "booklet": true, "cover": true, "key": true, "title": "Puzzle week", "...": "...",
+              "page_list": [{"gen": "maze", "seed": 11, "complexity": 3}, {"gen": "words", "seed": 12}]}
+}
+```
 
 ## Accessibility
 
@@ -246,7 +279,7 @@ Which strings a native speaker has checked is kept in `packaging/translations/re
 | `tests/` | Tests for `inkengine/`, with recordings of what Inkline 2.5 drew to match |
 | `inkline.svg`, `icons/` | App icon; regenerate with `python3 packaging/make_icon.py` |
 | `inkline.desktop` | Application menu entry |
-| `inkline-mime.xml` | The `.inkline` project file type, so file managers open projects in Inkline |
+| `inkline-mime.xml` | The `.inkline` project and `.inklinetemplate` template file types, so file managers open them in Inkline |
 | `rust/inkline_fast/` | Optional Rust versions of the slowest photo loops, shipped in most packages and used when installed ([docs/performance.md](docs/performance.md)) |
 | `packaging/` | Build script, Arch PKGBUILD, self-extracting installer stub, release notes script |
 | `CHANGELOG.md` | What changed in each release; each section becomes that release's notes |

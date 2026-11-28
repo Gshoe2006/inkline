@@ -60,6 +60,11 @@ Root: HKA; Subkey: "Software\Classes\.inkline"; ValueType: string; ValueName: ""
 Root: HKA; Subkey: "Software\Classes\Inkline.Project"; ValueType: string; ValueName: ""; ValueData: "Inkline project"; Flags: uninsdeletekey
 Root: HKA; Subkey: "Software\Classes\Inkline.Project\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\Inkline.exe,0"
 Root: HKA; Subkey: "Software\Classes\Inkline.Project\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\Inkline.exe"" ""%1"""
+; .inklinetemplate templates too: a double-click asks to import one
+Root: HKA; Subkey: "Software\Classes\.inklinetemplate"; ValueType: string; ValueName: ""; ValueData: "Inkline.Template"; Flags: uninsdeletevalue
+Root: HKA; Subkey: "Software\Classes\Inkline.Template"; ValueType: string; ValueName: ""; ValueData: "Inkline template"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\Inkline.Template\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\Inkline.exe,0"
+Root: HKA; Subkey: "Software\Classes\Inkline.Template\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\Inkline.exe"" ""%1"""
 
 [UninstallRun]
 ; the update check Help -> Check for updates automatically set up, if any (none there is fine)

@@ -49,7 +49,8 @@ if [ "$ACTION" = uninstall ]; then
   if [ ! -d "$APP" ]; then echo "Inkline isn't installed in $PREFIX."; exit 0; fi
   rm -rf "$APP"
   rm -f "$BIN/inkline" "$DESK/inkline.desktop" "$ICONS/scalable/apps/inkline.svg" "$ICONS"/*/apps/inkline.png
-  rm -f "$MIME/packages/inkline.xml" "$ICONS/scalable/mimetypes/application-x-inkline-project.svg"
+  rm -f "$MIME/packages/inkline.xml" "$ICONS/scalable/mimetypes/application-x-inkline-project.svg" \
+    "$ICONS/scalable/mimetypes/application-x-inkline-template.svg"
   if [ "$MODE" = user ]; then   # the update check Help → Check for updates automatically set up, if any
     UNITS="${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user"
     if [ -f "$UNITS/inkline-update.timer" ]; then
@@ -89,9 +90,11 @@ cp "$TMP/inkline.py" "$TMP/inkline.svg" "$TMP/VERSION" "$TMP/LICENSE" "$TMP/CHAN
 cp -R "$TMP/inkengine" "$TMP/inkapp" "$APP/"
 echo "run-$MODE" > "$APP/install-kind"   # Help → Check for updates: how to install a newer one
 cp "$TMP/inkline.svg" "$ICONS/scalable/apps/inkline.svg"
-# .inkline projects: their own icon in the file manager, and a double-click opens them in Inkline
+# .inkline projects and .inklinetemplate templates: their own icons in the file manager, and a double-click opens
+# them in Inkline
 cp "$TMP/inkline-mime.xml" "$MIME/packages/inkline.xml"
 cp "$TMP/icons/hicolor/scalable/mimetypes/application-x-inkline-project.svg" "$ICONS/scalable/mimetypes/"
+cp "$TMP/icons/hicolor/scalable/mimetypes/application-x-inkline-template.svg" "$ICONS/scalable/mimetypes/"
 for png in "$TMP"/icons/hicolor/*/apps/inkline.png; do
   size="$(basename "$(dirname "$(dirname "$png")")")"
   mkdir -p "$ICONS/$size/apps" && cp "$png" "$ICONS/$size/apps/inkline.png"
