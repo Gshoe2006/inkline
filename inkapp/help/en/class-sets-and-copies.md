@@ -1,0 +1,29 @@
+# Class sets and copies
+
+Print the same page for a whole class, a different puzzle for every child, or a booklet with each child's name on it. Choose **Print** on the rail and open **Copies and names**.
+
+## Copies
+
+Type how many in **Copies** (up to 100). **A new design on each copy** gives every copy its own design, so neighbours can't copy each other's answers; untick it for copies all alike. The first copy is the design you see.
+
+## Names
+
+Type the children's names in **Names**, separated by commas: Inkline makes one copy for each name and writes it on the copy's Name line (the name line turns on by itself). On a booklet, each name goes on its cover and Name lines too.
+
+**Save names as a list…** keeps the names to use again; choose a saved list from **Saved lists…** next time, or **Delete** it.
+
+Look through the copies with the arrows under the options: the preview shows each copy's design and name.
+
+## Answers
+
+- **Answer pages at the end**: the answers follow the copies, each labelled with its copy's name or number.
+- **Answer pages in a separate teacher's book**: for a set of booklets, the answers go in one book for you instead of in each child's booklet. Each booklet is numbered, or named, to match.
+
+## Good to know
+
+- **Bingo** cards are all different with copies, and the answer page is the caller's sheet.
+- **Reward chart** certificates get each child's name.
+- Copies and names are kept in a project, but not in your settings, so a class set doesn't surprise you the next day.
+- PDF and Print make all the copies; PNG and SVG save the one shown.
+
+See also: [Booklets and worksheet packs](booklets-and-worksheet-packs.md), [Printing](printing.md).

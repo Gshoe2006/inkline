@@ -265,6 +265,8 @@ class Window(QMainWindow):
         for i, (key, _text) in enumerate(RAIL):
             sc = QShortcut(QKeySequence(f"Ctrl+{i + 1}"), self)
             sc.activated.connect(lambda k=key: self._rail_key(k))
+        f1 = QShortcut(QKeySequence(Qt.Key.Key_F1), self)
+        f1.activated.connect(lambda: self.show_guide())
         QApplication.instance().installEventFilter(self)
         theme.follow_system(QApplication.instance(), self.preview.page.update)
         if self.state.settings.mode == "convert" and not self.state.photos:
@@ -430,6 +432,9 @@ class Window(QMainWindow):
         v.setToolTipsVisible(True)
         h = mb.addMenu(tr("&Help"))
         self._top_menus.append(h)
+        # the guide at its contents; F1 (the window's own shortcut, below) opens it at the page for what's shown
+        act(h, "User &guide\tF1", lambda: self.show_guide("index"))
+        h.addSeparator()
         act(h, "&What's new", lambda: self.show_whats_new())
         act(h, "T&our of the window", lambda: self.show_tour())
         act(h, "&Keyboard shortcuts", self.show_shortcuts)
@@ -2032,6 +2037,18 @@ class Window(QMainWindow):
         """Help → Keyboard shortcuts: every one, from the menus and the window."""
         from .shortcuts import ShortcutsDialog
         ShortcutsDialog(self).exec()
+
+    def show_guide(self, page=None):
+        """Help → User guide (at its contents), or F1: at the page about the rail's page shown. One guide window,
+        beside this one, as History is; on a phone it fills the window."""
+        from . import guide
+        if page is None:
+            page = guide.CONTEXT.get(self.sidebar.page_key(), "index")
+        if getattr(self, "_guide", None) is None:
+            self._guide = guide.GuideDialog(self)
+        self._guide.set_one_column(theme.TOUCH["on"] and self._narrow)
+        self._guide.open_page(page)
+        return self._guide
 
     def show_history(self):
         """Every undo step in a list beside the window: choosing one goes back (or forward) to it."""

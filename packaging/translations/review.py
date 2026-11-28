@@ -13,7 +13,8 @@ review.json has two parts, each {language: {key: note}}:
 
 A key is a string's English text (as in inkengine/locale/<code>.json), or, for the word lists written in the
 language itself (word search themes, crossword words, the logic puzzle's names and things, sayings, ladder words,
-handwriting words), "@" and where the review sheet lists it, e.g. "@crossword: Animals". A string in neither part
+handwriting words) and the user guide's pages (inkapp/help/<code>/<page>.md), "@" and where the review sheet lists
+it, e.g. "@crossword: Animals" or "@help: printing". A string in neither part
 (added since review.json was last synced) counts as needing review.
 
 The file is kept apart from the translations so that adding a string to them never touches it. It's written

@@ -1,0 +1,48 @@
+# Patterns
+
+Choose a pattern on **Create**, from the gallery, the **Pattern** list or **All patterns…**. Every pattern has **Complexity** and **Line weight**; the hint under Complexity says what it changes for that pattern. **Age** sets them to suit a child. Most puzzles get an answer page (see [Booklets](booklets-and-worksheet-packs.md) and [Class sets](class-sets-and-copies.md)).
+
+**On the sheet** puts two, three or four designs on one page; they share Complexity and the options.
+
+## Colouring and art
+
+- **Mandala**, **Woven tiles**, **Contours** and **Flow lines**: drawings to colour. Mandalas, woven tiles and contours can be **Colour by number**, with **Colours** and **Colour by maths** (a sum in each space).
+- **Name page**: a name or word in bubble letters. **Around the letters** fills the page round it.
+- **Symmetry**: shade the mirror half.
+
+## Puzzles
+
+- **Maze**: **Maze shape** can be a heart, star, fish, house or **A word or name**.
+- **Dot-to-dot**, **Sudoku**, **Kakuro** and **Nonogram**: every sudoku, kakuro and nonogram has exactly one solution.
+- **Word search** and **Crossword**: **Words from** a theme, sight words or **Your own list**.
+- **Spot the difference**: **Picture** chooses what the two copies are drawn from.
+- **Unscramble**: **Mixed-up letters** or **Missing letters**.
+- **Logic puzzle**: clues and a grid, who has which pet, colour or sport.
+- **Cryptogram**: a saying, or **Your own text**, in a **Code** of numbers or symbols.
+
+## Maths
+
+- **Maths drill**: **Sums** chooses adding, taking away, times tables, number bonds, sharing, missing numbers or **Money**.
+- **Times-table speed test**: **How many facts**, **Tables**, **Order**, **Times or sharing**, and a progress chart.
+- **Early maths**: **Pictures** chooses ten frames, number bonds, tens and ones, or counting, for ages 4–6.
+- **Telling the time**: **Clocks** to read, hands to draw, or both.
+- **Fractions and number lines**: **Worksheet** chooses fractions of shapes, number lines or a times grid.
+- **Coordinate grid**: plot the points to draw a picture, or Battleships for two players.
+
+## Reading and writing
+
+- **Handwriting**: **Trace** letters, numbers, your words or a name, in print or joined-up letters, in your country's school **Style**.
+- **Spelling test** and **Look, say, cover, write, check**: lines for spelling words; fold along the dashed line to cover them.
+- **Reading comprehension**: a passage for the age, with questions.
+- **Draw what you read**: **Sentences** with a box to draw in.
+- **Word ladder**: change one letter at a time; **Clue** can mark the letter that changes.
+
+## Classroom
+
+- **Bingo**: **Call out** numbers, words or sums. With copies, every card is different, and the answer page is the caller's sheet.
+- **Memory cards**: **Cards** to cut out; **Card backs** adds a page to print on the back (print double-sided, flipping on the long edge).
+- **Reward chart**: a sticker chart or certificate; **For** says what it's for.
+- **Graph and lined paper**: squared, dot, isometric, lined, handwriting lines or music staves.
+- **Calendar**: a month calendar or weekly planner, with a **Picture** to colour.
+
+Under the pattern's options: **Draw a border around the design**, and **Page text** for a **Title**, a name line and **Easier to read**.
