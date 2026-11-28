@@ -16,6 +16,7 @@ on:
       - "packaging/translation_sheet.py"
       - "inkengine/patterns/**"        # the word lists the review pages list too
       - "inkengine/pictures.py"        # the memory cards' picture words
+      - "inkapp/help/**"               # the user guide's pages
       - ".github/workflows/translations-site.yml"
   workflow_dispatch:
 

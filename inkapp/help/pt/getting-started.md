@@ -1,0 +1,34 @@
+# Primeiros passos
+
+## A janela
+
+A barra à esquerda escolhe no que você está trabalhando:
+
+- **Criar**: um modelo inventado para você, como uma mandala, um labirinto ou contas de matemática.
+- **Foto**: uma foto transformada em página preto e branco.
+- **Livreto**, **Pôster** e **Imprimir**: mais opções para o que você fez: muitas páginas, um pôster grande, e o papel e as cópias.
+
+Ctrl+1 a Ctrl+5 escolhem pelo teclado. Cada página guarda as opções em seções que se revezam: abrir uma fecha as outras, para a página caber sem rolar.
+
+A barra de ferramentas acima da visualização tem **Predefinições**, **Novo desenho**, **Mais desenhos…**, os botões para salvar **PDF**, **PNG** e **SVG**, e **Imprimir…**. Uma mensagem curta abaixo da visualização diz o que acabou de acontecer.
+
+## A sua primeira página
+
+1. Escolha **Criar**.
+2. Clique em uma imagem da galeria, ou escolha na lista **Modelo**. **Todos os modelos…** mostra todos os modelos como imagens, por tipo, com uma caixa de pesquisa.
+3. Escolha uma **Idade**. Ela ajusta **Complexidade**, **Espessura da linha** e as opções para essa idade; depois você pode mudar qualquer uma.
+4. Não gostou do desenho? **Novo desenho** (Ctrl+N) faz outro. **Mais desenhos…** (Ctrl+Shift+M) mostra seis para escolher.
+5. Abra **Texto da página** para colocar um **Título** ou uma linha para o nome.
+6. **Imprimir…** (Ctrl+P) imprime, e **PDF** (Ctrl+E) salva.
+
+Toda mudança pode ser desfeita: **Editar → Desfazer** (Ctrl+Z), ou **Editar → Histórico…** para voltar vários passos de uma vez.
+
+## Olhar de perto
+
+Faça o gesto de pinça na visualização, use Ctrl e a roda do mouse, ou **Exibir → Ampliar** e **Reduzir**. Arraste para olhar em volta; **Exibir → Ver a página inteira** (Ctrl+0) mostra a página toda de novo. O zoom só muda a visualização: a página impressa continua igual.
+
+## Da próxima vez
+
+O Inkline abre de novo com as suas últimas configurações e o seu desenho. **Predefinições → Começar do zero** volta tudo ao início. **Ajuda → Passeio pela janela** mostra de novo o passeio do primeiro uso.
+
+Veja também: [Modelos](patterns.md), [Impressão](printing.md), [Projetos e predefinições](projects-and-presets.md).

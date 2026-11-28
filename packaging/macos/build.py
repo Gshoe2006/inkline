@@ -106,6 +106,7 @@ def app(arch="arm64"):
     data = [f"{os.path.join(ROOT, name)}:." for name in ("VERSION", "CHANGELOG.md", "inkline.svg", "LICENSE")]
     for sub in ("locale", "reading", "fonts"):   # translations, reading passages, handwriting and reading fonts
         data.append(f"{os.path.join(ROOT, 'inkengine', sub)}:inkengine/{sub}")
+    data.append(f"{os.path.join(ROOT, 'inkapp', 'help')}:inkapp/help")   # Help → User guide
     cmd = [sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean", "--windowed", "--name", "Inkline",
            "--icon", icns, "--osx-bundle-identifier", BUNDLE_ID, "--target-arch", ARCHES[arch][0],
            "--distpath", DIST, "--workpath", BUILD, "--specpath", BUILD,

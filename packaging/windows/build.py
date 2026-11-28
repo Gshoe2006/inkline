@@ -70,6 +70,7 @@ def app_folder():
     data.append(f"{os.path.join(ROOT, 'inkengine', 'locale')}{sep}inkengine/locale")   # the translations
     data.append(f"{os.path.join(ROOT, 'inkengine', 'reading')}{sep}inkengine/reading")   # reading passages
     data.append(f"{os.path.join(ROOT, 'inkengine', 'fonts')}{sep}inkengine/fonts")     # joined-up handwriting
+    data.append(f"{os.path.join(ROOT, 'inkapp', 'help')}{sep}inkapp/help")             # Help → User guide
     cmd = [sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean", "--windowed", "--name", "Inkline",
            "--icon", ico, "--distpath", DIST, "--workpath", BUILD, "--specpath", BUILD,
            "--collect-submodules", "inkengine", "--collect-submodules", "inkapp",

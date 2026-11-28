@@ -1,0 +1,36 @@
+# Hefte und Übungspakete
+
+## Ein einfaches Heft
+
+1. Wähle eine Art unter **Gestalten**.
+2. Wähle **Heft** in der Leiste und kreuze **Mehrseitiges Heft erstellen** an.
+3. **Designseiten** stellt ein, wie viele Seiten. **Seite für Seite schwerer** steigert die Schwierigkeit, und **Alle Arten mischen (außer Namensseiten)** macht jede Seite zu einer anderen Art.
+4. Kreuze **Deckblatt**, **Seitenzahlen** und **Lösungsseiten (Rätsel, Arbeitsblätter und Malen nach Zahlen)** nach Wunsch an. Titel und Namenszeile aus **Seitentext** kommen aufs Deckblatt.
+
+Blättere mit den Pfeilen unter den Optionen, oder mit ← und →. **Neues Design für diese Seite** tauscht nur die gezeigte Seite aus (ihre Lösung folgt), und **Zurück zum Original** holt sie zurück.
+
+## Seite für Seite
+
+**Seiten einzeln bearbeiten** listet die Seiten auf, jede mit einem kleinen Bild, damit jede Seite ihre eigene Art, Optionen und Schwierigkeit haben kann: ein Buchstabensalat mit Tieren, der nächste mit deinen eigenen Wörtern.
+
+- **Seite hinzufügen** fügt eine wie die letzte hinzu, mit neuem Design.
+- Doppelklicke auf eine Seite, oder wähle sie und drücke **Diese Seite ändern**, um sie mit den Bedienelementen von Gestalten zu ändern; **‹ Zurück zur Seitenliste** führt zurück.
+- Zieh eine Seite, um sie zu verschieben. Hat die Liste den Fokus, verschieben Alt+↑ und Alt+↓ sie, Ctrl+D verdoppelt sie und Entf entfernt sie.
+- **Diese Seite in die Lösungsseiten aufnehmen** lässt, wenn nicht angekreuzt, die Lösung dieser Seite weg.
+- **Bearbeiten → Seite kopieren** und **Bearbeiten → Einfügen** kopieren Seiten zwischen Heften.
+
+**Zurück zum einfachen Heft** macht die Seiten wieder aus Designseiten (Rückgängig holt deine Seiten zurück). Linienstärke, Rahmen, Titel und Papier gelten für alle Seiten.
+
+## Eine Woche Arbeitsblätter
+
+Öffne **Übungspaket** auf der Seite Heft. Wähle ein **Thema**, oder **Lernwörter** und tippe die Wörter dieser Woche ein. Jeder Tag, Montag bis Freitag, hat sein eigenes Blatt: Ändere jedes davon, oder drücke **Übliche Tage** für die üblichen Blätter des Themas. **Eine Woche Arbeitsblätter** macht ein Heft mit fünf Arbeitsblättern, mit Lösungen, für das unter Gestalten gewählte **Alter**. Rückgängig holt zurück, was du vorher hattest.
+
+## Ein Falzheft
+
+Kreuze unter **Drucken → Papier** das **Falzheft (2 Seiten pro Blatt)** an. Drucke beidseitig, an der kurzen Kante gewendet, staple die Blätter der Reihe nach, falte sie in der Mitte und hefte sie im Falz. Wenn nötig, kommen am Ende leere Seiten dazu.
+
+## Lösungen und Lehrerhefte
+
+Die Lösungsseiten stehen am Ende des Hefts. Für ein Heft pro Kind mit den Lösungen in einem einzigen Heft für dich, siehe [Klassensätze und Exemplare](class-sets-and-copies.md).
+
+PDF und Drucken nehmen alle Seiten, oder nur einige: siehe [Drucken](printing.md). PNG und SVG speichern die gezeigte Seite.

@@ -1,0 +1,29 @@
+# Juegos para la clase y copias
+
+Imprime la misma página para toda la clase, un pasatiempo distinto para cada niño, o un cuadernillo con el nombre de cada uno. Elige **Imprimir** en la barra y abre **Copias y nombres**.
+
+## Copias
+
+Escribe cuántas en **Copias** (hasta 100). **Un diseño nuevo en cada copia** da a cada copia su propio diseño, para que los compañeros no se copien las respuestas; desmárcalo para copias iguales. La primera copia es el diseño que ves.
+
+## Nombres
+
+Escribe los nombres de los niños en **Nombres**, separados por comas: Inkline hace una copia para cada nombre y lo escribe en su línea para el nombre (que se activa sola). En un cuadernillo, cada nombre va también en su portada y sus líneas para el nombre.
+
+**Guardar como lista…** guarda los nombres para usarlos otra vez; la próxima vez elige una lista en **Listas guardadas…**, o **Borrar** para quitarla.
+
+Recorre las copias con las flechas bajo las opciones: la vista previa muestra el diseño y el nombre de cada copia.
+
+## Soluciones
+
+- **Páginas de soluciones al final**: las soluciones siguen a las copias, cada una con el nombre o el número de su copia.
+- **Páginas de soluciones en un cuaderno aparte para el profesor**: en un juego de cuadernillos, las soluciones van en un solo cuaderno para ti, no en el cuadernillo de cada niño. Cada cuadernillo lleva un número, o un nombre, que coincide.
+
+## Conviene saber
+
+- Los cartones de **Bingo** son todos distintos con copias, y la página de soluciones es la hoja de quien canta.
+- Los diplomas de la **Tabla de premios** llevan el nombre de cada niño.
+- Las copias y los nombres se guardan en el proyecto, pero no en tus ajustes, para que un juego de la clase no te sorprenda al día siguiente.
+- PDF e Imprimir hacen todas las copias; PNG y SVG guardan la que se ve.
+
+Ver también: [Cuadernillos y fichas de la semana](booklets-and-worksheet-packs.md), [Imprimir](printing.md).

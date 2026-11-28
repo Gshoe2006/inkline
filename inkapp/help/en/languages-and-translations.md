@@ -1,0 +1,25 @@
+# Languages and translations
+
+Inkline speaks English, Spanish, French, Portuguese, German, Italian and Dutch. It uses your system's language at first.
+
+## Choosing a language
+
+Choose one under **View → Language**, or under **Edit → Settings… → Language**. Each language is listed in its own name, so anyone can find theirs. Inkline uses it from the next start.
+
+The language changes more than the window:
+
+- Everything printed is translated: titles, instructions and answer pages.
+- Word searches, crosswords, word ladders, cryptograms and logic puzzles use words in that language, and handwriting sheets its alphabet.
+- **Handwriting** chooses your language's school style of joined-up letters; its **Style** list has others.
+- This guide is translated too. A page that isn't translated yet shows in English.
+
+## Help make the translations better
+
+The translations were written without a native speaker's check, so corrections are very welcome. **Help → Help translate Inkline…** opens the guide to it in your browser. In short:
+
+- The review pages list every string, word list and page of this guide, side by side with the English, with a box to type a better wording. They need nothing installed.
+- Copy your better wordings into a "Suggest a better translation" issue on GitHub.
+
+Nothing is sent from Inkline itself: you choose what to share.
+
+See also: [Keyboard and accessibility](keyboard-and-accessibility.md).

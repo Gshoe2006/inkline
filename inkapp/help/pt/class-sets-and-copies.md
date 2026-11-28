@@ -1,0 +1,29 @@
+# Conjuntos para a turma e cópias
+
+Imprima a mesma página para a turma toda, um passatempo diferente para cada criança, ou um livreto com o nome de cada uma. Escolha **Imprimir** na barra e abra **Cópias e nomes**.
+
+## Cópias
+
+Digite quantas em **Cópias** (até 100). **Um desenho novo em cada cópia** dá a cada cópia o próprio desenho, para que os colegas não copiem as respostas; desmarque para cópias iguais. A primeira cópia é o desenho que você vê.
+
+## Nomes
+
+Digite os nomes das crianças em **Nomes**, separados por vírgulas: o Inkline faz uma cópia para cada nome e o escreve na linha para o nome (que se liga sozinha). Em um livreto, cada nome vai também na capa e nas linhas para o nome.
+
+**Salvar como lista…** guarda os nomes para usar de novo; da próxima vez, escolha uma lista em **Listas salvas…**, ou **Excluir** para apagá-la.
+
+Veja as cópias com as setas abaixo das opções: a visualização mostra o desenho e o nome de cada cópia.
+
+## Respostas
+
+- **Páginas de respostas no final**: as respostas vêm depois das cópias, cada uma com o nome ou o número da sua cópia.
+- **Páginas de respostas em um caderno separado para o professor**: em um conjunto de livretos, as respostas vão em um só caderno para você, e não no livreto de cada criança. Cada livreto recebe um número, ou um nome, que combina.
+
+## Bom saber
+
+- As cartelas de **Bingo** são todas diferentes com cópias, e a página de respostas é a folha de quem canta.
+- Os certificados do **Quadro de recompensas** levam o nome de cada criança.
+- As cópias e os nomes ficam guardados no projeto, mas não nas suas configurações, para que um conjunto para a turma não surpreenda você no dia seguinte.
+- PDF e Imprimir fazem todas as cópias; PNG e SVG salvam a que está sendo mostrada.
+
+Veja também: [Livretos e atividades da semana](booklets-and-worksheet-packs.md), [Impressão](printing.md).
