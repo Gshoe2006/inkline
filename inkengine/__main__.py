@@ -38,6 +38,7 @@
     python3 -m inkengine memory --cards words --card-backs -o cards.pdf    (memory cards, backs on page 2)
     python3 -m inkengine memory --cards custom --pairs "cat: chat; dog: chien" -o french.pdf
     python3 -m inkengine testpage -o test.pdf    (printer test page)
+    python3 -m inkengine crossword --lang pl --answers -o krzyzowka.pdf    (in Polish: --lang es, fr, pt, de, it, nl, pl, sv)
 """
 
 import argparse
@@ -45,7 +46,7 @@ import random
 import sys
 
 from .page import PageSpec, Settings, answer_page, backs_page, has_answer, pattern_name, single_page
-from . import photo, poster
+from . import i18n, photo, poster
 from .patterns import (GENERATORS, NAMES, coords, cryptogram, drawread, ladder, maze, memory, name, planner, scramble, speed, spot,
                        words)
 
@@ -58,6 +59,8 @@ def main(argv=None):
     ap.add_argument("--seed", type=int, help="design number (default: random)")
     ap.add_argument("--complexity", type=int, default=5, choices=range(1, 11), metavar="1-10")
     ap.add_argument("--weight", type=int, default=4, choices=range(1, 11), metavar="1-10", help="line weight")
+    ap.add_argument("--lang", default="en", choices=sorted(i18n.LANGUAGES),
+                    help="the language of the page's words, word lists and money (default: en)")
     ap.add_argument("--shape", default="rect", choices=maze.SHAPES, help="maze shape")
     ap.add_argument("--word", default="Maze", help="word or name for --shape word (up to 12 letters)")
     ap.add_argument("--theme", default="animals", choices=sorted(words.THEME_NAMES), help="word search words")
@@ -129,6 +132,7 @@ def main(argv=None):
                     help="print big across sheets: " + ", ".join(poster.GRIDS) + " (across x down); PDF gives the sheets, SVG the whole poster")
     po.add_argument("--overlap", type=float, default=0.25, choices=[0, 0.25, 0.5], help="inches neighbouring sheets share")
     a = ap.parse_args(argv)
+    i18n.set_language(a.lang)
 
     s = Settings(gen=a.pattern if a.pattern in GENERATORS else "maze", seed=a.seed if a.seed is not None else random.randrange(10**9),
                  complexity=a.complexity, weight=a.weight, frame=a.frame, title=a.title, name_line=a.name_line,

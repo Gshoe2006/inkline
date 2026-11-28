@@ -1,0 +1,1172 @@
+[
+ {
+  "level": 1,
+  "title": "Olle och draken",
+  "text": "Olle har en röd drake. Den har en lång blå svans. På lördag går Olle till parken med mormor. Det blåser mycket. Olle springer fort och draken åker upp, upp, upp. Den flyger över träden. Mormor klappar händerna. Olle ler. Att flyga drake är det roligaste han vet.",
+  "questions": [
+   {
+    "q": "Vilken färg har draken?",
+    "choices": [
+     "Blå",
+     "Röd",
+     "Grön"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Vem går till parken med Olle?",
+    "choices": [
+     "Mormor",
+     "Pappa",
+     "Hans kompis"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Vad gör mormor?",
+    "choices": [
+     "Hon springer",
+     "Hon sjunger",
+     "Hon klappar händerna"
+    ],
+    "answer": 2
+   }
+  ]
+ },
+ {
+  "level": 1,
+  "title": "En snöig morgon",
+  "text": "Maja tittar ut genom fönstret. Allt är vitt! Det ligger snö på gräset och på bilarna. Maja tar på sig jackan, mössan och de varma stövlarna. Hon går ut med sin bror. De bygger en stor snögubbe. Han har en morot till näsa och två stenar till ögon. Sedan går de in och dricker varm mjölk.",
+  "questions": [
+   {
+    "q": "Vad ligger på gräset?",
+    "choices": [
+     "Regn",
+     "Löv",
+     "Snö"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Vad har snögubben till näsa?",
+    "choices": [
+     "En morot",
+     "En sten",
+     "En pinne"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Vad dricker de inne?",
+    "choices": [
+     "Apelsinjuice",
+     "Varm mjölk",
+     "Vatten"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ {
+  "level": 1,
+  "title": "Min nya matlåda",
+  "text": "Elias har en ny matlåda. Den är grön med gula stjärnor. I dag har Elias en ostsmörgås, ett äpple och några morotsstavar. På lunchen sitter han bredvid sin kompis Ella. Ella har glömt sitt äpple. Elias delar sitt äpple på mitten och ger Ella den ena halvan. Ella säger tack. Att dela gör dem båda glada.",
+  "questions": [
+   {
+    "q": "Vad finns på matlådan?",
+    "choices": [
+     "Gula stjärnor",
+     "Röda prickar",
+     "Blå fiskar"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Vad har Ella glömt?",
+    "choices": [
+     "Sin smörgås",
+     "Sin dryck",
+     "Sitt äpple"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Vad ger Elias till Ella?",
+    "choices": [
+     "En morotsstav",
+     "Halva sitt äpple",
+     "Sin smörgås"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ {
+  "level": 1,
+  "title": "Den lilla ankan",
+  "text": "En liten anka bor vid dammen. Varje morgon simmar hon med sin mamma. Hon tycker om att plaska i vattnet. En dag ser hon en groda på ett näckrosblad. Grodan hoppar ner i dammen. Plask! Den lilla ankan kvackar och simmar iväg för att berätta det för sin mamma. Sedan tar hon en tupplur i den varma solen.",
+  "questions": [
+   {
+    "q": "Var bor den lilla ankan?",
+    "choices": [
+     "I en lada",
+     "Vid dammen",
+     "I ett träd"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Vad ser ankan på ett näckrosblad?",
+    "choices": [
+     "En groda",
+     "En fisk",
+     "En fågel"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Vad gör hon i slutet?",
+    "choices": [
+     "Hon äter bröd",
+     "Hon flyger iväg",
+     "Hon tar en tupplur"
+    ],
+    "answer": 2
+   }
+  ]
+ },
+ {
+  "level": 1,
+  "title": "Vi sår ett frö",
+  "text": "Hugo och hans mamma sår ett solrosfrö. De lägger jord i en kruka. Hugo trycker ner fröet i jorden med fingret. Mamma vattnar det. De ställer krukan i fönstret där solen lyser. Varje dag tittar Hugo i krukan. Efter en vecka sticker ett litet grönt skott upp. Hugo blir jätteglad.",
+  "questions": [
+   {
+    "q": "Vilket frö sår de?",
+    "choices": [
+     "Ett bönfrö",
+     "Ett pumpafrö",
+     "Ett solrosfrö"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Var ställer de krukan?",
+    "choices": [
+     "I fönstret",
+     "Under sängen",
+     "I trädgårdsboden"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "När sticker det gröna skottet upp?",
+    "choices": [
+     "Nästa dag",
+     "Efter en vecka",
+     "Efter ett år"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ {
+  "level": 1,
+  "title": "På biblioteket",
+  "text": "På tisdag går klass två till biblioteket. Det är tyst på biblioteket. Det står massor av böcker på hyllorna. Saga hittar en bok om dinosaurier. Nils hittar en bok om tåg. Bibliotekarien Karin hjälper dem att låna sina böcker. De får behålla dem i två veckor. Saga vill läsa sin bok när hon ska sova.",
+  "questions": [
+   {
+    "q": "Vilken dag går klass två till biblioteket?",
+    "choices": [
+     "Måndag",
+     "Tisdag",
+     "Fredag"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Vad handlar Nils bok om?",
+    "choices": [
+     "Tåg",
+     "Dinosaurier",
+     "Katter"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hur länge får de behålla böckerna?",
+    "choices": [
+     "En dag",
+     "Två veckor",
+     "En månad"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ {
+  "level": 1,
+  "title": "Kul en regnig dag",
+  "text": "Det regnar. Ebba kan inte leka ute. Hon blir lite ledsen. Då får pappa en idé. De bygger en koja av en filt och två stolar. Ebba hämtar sin ficklampa och sin nalle. Inne i kojan läser pappa en saga. Ebba lyssnar på regnet mot fönstret. Nu tycker hon om regniga dagar.",
+  "questions": [
+   {
+    "q": "Varför kan Ebba inte leka ute?",
+    "choices": [
+     "Det är mörkt",
+     "Det regnar",
+     "Det är för varmt"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Vad bygger de?",
+    "choices": [
+     "En koja",
+     "En båt",
+     "Ett torn"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Vad tycker Ebba om regniga dagar i slutet?",
+    "choices": [
+     "Hon är rädd för dem",
+     "Hon tycker att de är tråkiga",
+     "Hon tycker om dem"
+    ],
+    "answer": 2
+   }
+  ]
+ },
+ {
+  "level": 1,
+  "title": "Idrottsdag",
+  "text": "I dag är det idrottsdag i skolan. Solen skiner. Liam är med i äggloppet. Han går väldigt försiktigt. Ägget vickar, men det trillar inte ner. Liam kommer tvåa! Sedan är det säckhoppning. Alla hoppar och skrattar. I slutet får alla barn ett klistermärke. Liam sätter sitt klistermärke på tröjan.",
+  "questions": [
+   {
+    "q": "Vilket lopp är Liam med i först?",
+    "choices": [
+     "Säckhoppningen",
+     "Äggloppet",
+     "Löparloppet"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Vilken plats kommer Liam på?",
+    "choices": [
+     "Andra",
+     "Första",
+     "Sista"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Vad får alla barn i slutet?",
+    "choices": [
+     "En medalj",
+     "En kaka",
+     "Ett klistermärke"
+    ],
+    "answer": 2
+   }
+  ]
+ },
+ {
+  "level": 1,
+  "title": "Pannkaksdag",
+  "text": "Alva och morfar gör pannkakor. De blandar mjöl, ägg och mjölk i en stor skål. Morfar värmer stekpannan. Han häller i smeten. När pannkakan är klar vänder han den högt upp i luften. Alva fnissar. Hon har citron och socker på sin pannkaka. Morfar vill ha sylt på sin. De äter upp allihop.",
+  "questions": [
+   {
+    "q": "Vem gör pannkakor med Alva?",
+    "choices": [
+     "Morfar",
+     "Mamma",
+     "Hennes lärare"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Vad har Alva på sin pannkaka?",
+    "choices": [
+     "Sylt",
+     "Choklad",
+     "Citron och socker"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Vad gör morfar med pannkakan?",
+    "choices": [
+     "Han tappar den",
+     "Han vänder den i luften",
+     "Han ger den till hunden"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ {
+  "level": 1,
+  "title": "Vi tittar på månen",
+  "text": "På natten tittar Axel upp mot himlen. Han kan se månen. I kväll är den stor och rund. Axel kan också se massor av små stjärnor. Mamma berättar att månen ser olika ut olika nätter. Ibland är den smal som ett leende. Axel vinkar god natt till månen och går och lägger sig.",
+  "questions": [
+   {
+    "q": "Hur ser månen ut i kväll?",
+    "choices": [
+     "Stor och rund",
+     "Smal som ett leende",
+     "Röd och liten"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Vad mer kan Axel se på himlen?",
+    "choices": [
+     "Moln och regn",
+     "En regnbåge",
+     "Små stjärnor"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Vad gör Axel i slutet?",
+    "choices": [
+     "Han läser en bok",
+     "Han vinkar god natt till månen",
+     "Han äter ett mellanmål"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ {
+  "level": 2,
+  "title": "Den borttappade biblioteksboken",
+  "text": "Oskar älskade sin biblioteksbok om vulkaner. Han hade läst den tre gånger. På fredag skulle den lämnas tillbaka, men Oskar kunde inte hitta den någonstans. Han letade under sängen och i skolväskan. Han letade till och med i badrummet. Oskar började bli orolig. Vad skulle bibliotekarien Per säga?\n\nDå kom hans lillasyster Ada in med boken i händerna. Hon hade lånat den för att titta på bilderna av den glödheta lavan. Oskar skrattade av lättnad. Han lämnade tillbaka boken till biblioteket precis i tid. Per log och berättade om en ny bok om jordbävningar. Oskar lånade den direkt, och den här gången förvarade han den i sin bokhylla.",
+  "questions": [
+   {
+    "q": "Vad handlade Oskars biblioteksbok om?",
+    "choices": [
+     "Jordbävningar",
+     "Vulkaner",
+     "Floder"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Vem hade boken?",
+    "choices": [
+     "Hans syster Ada",
+     "Hans pappa",
+     "Per"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Var förvarade Oskar den nya boken?",
+    "choices": [
+     "Under sängen",
+     "I skolväskan",
+     "I sin bokhylla"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Varför började Oskar bli orolig?",
+    "answer": "Han kunde inte hitta boken och den skulle lämnas tillbaka."
+   }
+  ]
+ },
+ {
+  "level": 2,
+  "title": "Höstlöv",
+  "text": "På hösten byter träden på Hasselvägen färg. De gröna löven blir gula, orange och röda. Det händer för att dagarna blir kortare och kallare och träden gör sig redo att vila över vintern. Snart börjar löven falla, och trottoaren täcks av en prasslande matta.\n\nWilma och hennes kompis Theo älskar hösten. Efter skolan samlar de de finaste löv de kan hitta. De väljer stora, små och löv med taggiga kanter. Hemma klistrar Wilma upp dem på papper och gör en lövbild av en räv. Theo gör en färgglad krona av sina. De letar också efter kastanjer under hästkastanjen. Hösten är deras favoritårstid.",
+  "questions": [
+   {
+    "q": "Vilka färger får löven?",
+    "choices": [
+     "Blå, lila och rosa",
+     "Gula, orange och röda",
+     "Svarta och vita"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Vad gör Theo av sina löv?",
+    "choices": [
+     "En krona",
+     "En rävbild",
+     "Ett bokmärke"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Var letar de efter kastanjer?",
+    "choices": [
+     "På skolgården",
+     "I dammen i parken",
+     "Under hästkastanjen"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Varför byter löven färg?",
+    "answer": "Dagarna blir kortare och kallare."
+   }
+  ]
+ },
+ {
+  "level": 2,
+  "title": "Skolträdgården",
+  "text": "Klass fyra hade en liten trädgård bakom sitt klassrum. På våren satte de potatis, ärtor och sallad. Varje barn hade en uppgift. Jamal ansvarade för vattningen. Selma rensade ogräs. Viktor räknade sniglarna och flyttade dem försiktigt till häcken.\n\nEn vecka var det väldigt varmt och torrt. Salladsbladen började hänga. Jamal märkte det och frågade om han fick vattna trädgården två gånger om dagen. Fröken Lind sa ja. Snart stod plantorna raka igen. Till sommaren hade klassen odlat tillräckligt med grönsaker för att göra en stor sallad. De delade den med klassen bredvid. Alla tyckte att den smakade bättre än någon sallad från affären, eftersom de hade odlat den själva.",
+  "questions": [
+   {
+    "q": "Vad var Jamals uppgift?",
+    "choices": [
+     "Att rensa ogräs",
+     "Att vattna",
+     "Att räkna sniglar"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Vad gjorde Viktor med sniglarna?",
+    "choices": [
+     "Flyttade dem till häcken",
+     "Satte dem i en burk",
+     "Gav dem sallad"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Vem delade klassen salladen med?",
+    "choices": [
+     "Sina föräldrar",
+     "Rektorn",
+     "Klassen bredvid"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Vad märkte Jamal när det var varmt?",
+    "answer": "Salladsbladen hängde."
+   }
+  ]
+ },
+ {
+  "level": 2,
+  "title": "Farmors födelsedagstårta",
+  "text": "Farmor Ros fyllde sjuttio år, och Eli ville baka en tårta till henne. Pappa hjälpte honom att läsa receptet. De vägde smöret, sockret och mjölet, och Eli knäckte äggen väldigt försiktigt. Bara en liten bit skal ramlade ner, och pappa hjälpte honom att fiska upp den.\n\nMedan kakan gräddades doftade det sött och varmt i köket. När den hade svalnat bredde Eli rosa glasyr ovanpå och satte i sju ljus, ett för varje tiotal år. På kalaset sjöng alla. Farmor Ros blåste ut ljusen med ett enda stort andetag. Hon sa att det var den godaste tårta hon någonsin hade smakat. Eli var stolt och frågade om de kunde baka tillsammans igen nästa vecka.",
+  "questions": [
+   {
+    "q": "Hur gammal blev farmor Ros?",
+    "choices": [
+     "Sextio",
+     "Sjuttio",
+     "Sju"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Vilken färg hade glasyren?",
+    "choices": [
+     "Rosa",
+     "Vit",
+     "Gul"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Vem hjälpte Eli att läsa receptet?",
+    "choices": [
+     "Farmor Ros",
+     "Hans syster",
+     "Pappa"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Varför satte Eli sju ljus på tårtan?",
+    "answer": "Ett ljus för varje tiotal år."
+   }
+  ]
+ },
+ {
+  "level": 2,
+  "title": "En dag vid havet",
+  "text": "Familjen Hassan åkte till havet en solig söndag. Layla kunde känna den salta luften innan hon såg havet. På stranden byggde hon ett sandslott med sin lillebror. De dekorerade det med snäckor och en flagga av tång.\n\nSenare letade Layla efter djur i klippgölarna med mamma. De hittade en liten krabba som gömde sig under en sten och några havsanemoner som såg ut som röd gelé. Mamma påminde henne om att titta noga och lägga tillbaka allt där hon hade hittat det. Vid lunch försökte en fräck mås ta pappas smörgås, men han höll i den hårt. Innan de åkte hem plaskade alla i de svala vågorna. Layla somnade i bilen och drömde om krabbor.",
+  "questions": [
+   {
+    "q": "Vad använde de till flaggan på sandslottet?",
+    "choices": [
+     "En pinne",
+     "Ett löv",
+     "Tång"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Hur såg havsanemonerna ut?",
+    "choices": [
+     "Som röd gelé",
+     "Som gröna stenar",
+     "Som små stjärnor"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Vad försökte måsen ta?",
+    "choices": [
+     "Laylas glass",
+     "Pappas smörgås",
+     "En snäcka"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Vad påminde mamma Layla om vid klippgölarna?",
+    "answer": "Att titta noga och lägga tillbaka allt."
+   }
+  ]
+ },
+ {
+  "level": 2,
+  "title": "Lyktfesten",
+  "text": "Varje vinter har staden Kvarnby en lyktfest. I flera veckor innan gör familjerna lyktor av papper, pinnar och snöre. I år gjorde Leo en lykta formad som en fisk, med orange fjäll och en krullig stjärt. Hans kompis Stina gjorde en klargul stjärna.\n\nPå festkvällen samlades alla på torget. Lyktorna tändes med små, säkra lampor inuti. Sedan började tåget. Hundratals lysande lyktor rörde sig långsamt genom de mörka gatorna som en flod av ljus. En orkester spelade trummor och flöjter. Leo höll upp sin fisk högt så att det såg ut som om den simmade. Efteråt fanns det varm soppa till alla i stadshuset.",
+  "questions": [
+   {
+    "q": "Vilken form hade Leos lykta?",
+    "choices": [
+     "En stjärna",
+     "En fisk",
+     "En måne"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "När är lyktfesten?",
+    "choices": [
+     "Varje vinter",
+     "Varje sommar",
+     "Varje vår"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Vad fick alla efteråt?",
+    "choices": [
+     "Glass",
+     "Varm choklad",
+     "Varm soppa"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Hur såg tåget ut?",
+    "answer": "Som en flod av ljus."
+   }
+  ]
+ },
+ {
+  "level": 2,
+  "title": "Fotbollsmatchen",
+  "text": "Majas fotbollslag, De gröna rävarna, hade en viktig match på lördagsmorgonen. Maja var målvakt. Före matchen kändes det pirrigt i magen. Hennes tränare, Daniel, sa åt henne att ta tre djupa andetag och titta på bollen.\n\nDet andra laget, De blå ugglorna, var väldigt snabba. I första halvleken gjorde de ett mål. Maja blev besviken, men lagkamraterna gav henne en high five och sa: ”Fortsätt kämpa!” I andra halvleken gjorde Maja två fantastiska räddningar, först åt vänster och sedan åt höger. Sedan gjorde hennes kompis Isa mål för Rävarna. Matchen slutade oavgjort, ett mål var. Maja var glad, för hon hade gjort sitt bästa.",
+  "questions": [
+   {
+    "q": "Vilken position spelade Maja?",
+    "choices": [
+     "Anfallare",
+     "Försvarare",
+     "Målvakt"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Vad hette det andra laget?",
+    "choices": [
+     "De blå ugglorna",
+     "De röda hökarna",
+     "De gröna rävarna"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Vem gjorde mål för De gröna rävarna?",
+    "choices": [
+     "Maja",
+     "Isa",
+     "Daniel"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Vad sa tränaren åt Maja att göra?",
+    "answer": "Ta tre djupa andetag och titta på bollen."
+   }
+  ]
+ },
+ {
+  "level": 2,
+  "title": "Igelkotten i trädgården",
+  "text": "En kväll fick Vincent syn på något litet och taggigt vid trädgårdsstaketet. Det var en igelkott! Den snusade bland löven och letade efter skalbaggar och maskar att äta. Vincent stod helt stilla för att inte skrämma den.\n\nNästa dag läste Vincent och hans mamma om igelkottar. De fick veta att igelkottar är ute på natten och vandrar långt för att hitta mat. De fick också veta att igelkottar behöver hål i staketen för att kunna ta sig mellan trädgårdarna. Så Vincents mamma sågade ett litet hål längst ner i staketet. Vincent ställde ut en grund skål med vatten. Några nätter senare kom igelkotten tillbaka. Den här gången såg Vincent den vandra genom det nya hålet in i grannens trädgård.",
+  "questions": [
+   {
+    "q": "Vad äter igelkotten?",
+    "choices": [
+     "Bröd och mjölk",
+     "Skalbaggar och maskar",
+     "Frön och nötter"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "När är igelkottar ute?",
+    "choices": [
+     "På natten",
+     "Vid lunch",
+     "Bara på sommaren"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Vad ställde Vincent ut?",
+    "choices": [
+     "En låda med löv",
+     "Lite ost",
+     "En grund skål med vatten"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Varför sågade Vincents mamma ett hål i staketet?",
+    "answer": "Så att igelkottar kunde ta sig mellan trädgårdarna."
+   }
+  ]
+ },
+ {
+  "level": 2,
+  "title": "Åskvädret",
+  "text": "Eftermiddagshimlen blev mörkgrå. Stora regndroppar började falla, och sedan kom en skarp blixt. Ronja räknade långsamt, ett, två, tre, fyra, tills hon hörde mullret från åskan. Hennes storebror Sami förklarade att ljuset färdas snabbare än ljudet, så vi ser blixten innan vi hör åskan.\n\n– Ju större tal, desto längre bort är ovädret, sa Sami. De tittade ut genom fönstret och räknade efter varje blixt. Först blev det fyra, sedan sex, sedan nio. Ronja blev glad, för det betydde att ovädret drog bort. Snart slutade det regna och solen kom fram. En regnbåge sträckte sig över himlen ovanför hustaken.",
+  "questions": [
+   {
+    "q": "Vilken färg fick himlen?",
+    "choices": [
+     "Mörkgrå",
+     "Klarrosa",
+     "Ljusblå"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Vem förklarade om blixt och åska?",
+    "choices": [
+     "Ronjas mamma",
+     "Ronjas lärare",
+     "Ronjas bror Sami"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Vad syntes efter ovädret?",
+    "choices": [
+     "Snö",
+     "En regnbåge",
+     "Dimma"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Hur visste Ronja att ovädret drog bort?",
+    "answer": "Talen hon räknade till blev större."
+   }
+  ]
+ },
+ {
+  "level": 2,
+  "title": "Vi bygger en fågelholk",
+  "text": "Moster Jo kom med en påse brädor, några spikar och en liten hammare. – I dag ska vi bygga en fågelholk, sa hon till Noah. Först mätte de bitarna och moster Jo sågade dem i rätt storlek. Sedan hjälpte Noah till att spika ihop dem och höll hammaren nära änden, som hon hade visat honom.\n\nDe gjorde ett runt hål på framsidan, precis lagom stort för en liten fågel. Moster Jo sa att hålet inte fick vara för stort, så att större fåglar inte kunde komma in. Noah målade holken ljusgrön. De satte upp den högt på väggen till förrådet, långt från katter. Några veckor senare såg Noah en liten blåmes flyga in med näbben full av mossa.",
+  "questions": [
+   {
+    "q": "Vilken färg målade Noah holken?",
+    "choices": [
+     "Ljusgrön",
+     "Klarröd",
+     "Mörkbrun"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Var satte de upp fågelholken?",
+    "choices": [
+     "På en staketstolpe",
+     "I en häck",
+     "Högt på väggen till förrådet"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Vad bar blåmesen?",
+    "choices": [
+     "En mask",
+     "Näbben full av mossa",
+     "En kvist"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Varför fick hålet inte vara för stort?",
+    "answer": "Så att större fåglar inte kan komma in."
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Pingvinerna på isen",
+  "text": "Kejsarpingviner lever i Antarktis, en av de kallaste platserna på jorden. På vintern kan temperaturen sjunka under minus fyrtio grader, och starka vindar sveper över isen. Ändå har de här märkvärdiga fåglarna hittat smarta sätt att överleva.\n\nKejsarpingviner har tjocka lager av fett och tätt packade fjädrar som stänger ute kylan och vattnet. När vädret är som värst trängs hundratals pingviner ihop i en stor grupp. De turas om att stå i mitten, där det är varmast, och på utsidan, där det är kallast. På så sätt får alla en chans att värma sig.\n\nPingvinpapporna har en mycket viktig uppgift. När mamman har lagt ett enda ägg lämnar hon det till pappan och vandrar till havet för att äta. Pappan balanserar ägget på fötterna och täcker det med ett varmt hudveck som kallas ruvficka. Han tar hand om det i ungefär två månader utan att äta någonting alls. När ungen kläcks kommer mamman tillbaka med mat i magen för att mata den. Pingviner kan inte flyga, men de är utmärkta simmare som dyker djupt för att fånga fisk och bläckfisk.",
+  "questions": [
+   {
+    "q": "Var lever kejsarpingviner?",
+    "choices": [
+     "I Arktis",
+     "I Antarktis",
+     "I Australien",
+     "På Island"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Vem tar hand om ägget medan mamman äter?",
+    "choices": [
+     "Mor- och farföräldrarna",
+     "De andra ungarna",
+     "Pappan",
+     "Ingen"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Vad är ruvfickan?",
+    "choices": [
+     "Ett varmt hudveck",
+     "Ett bo av stenar",
+     "Ett hål i isen",
+     "En sorts fjäder"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Varför turas pingvinerna om att stå i mitten av gruppen?",
+    "answer": "Så att alla får en chans att värma sig."
+   },
+   {
+    "q": "Hur länge tar pappan hand om ägget?",
+    "answer": "Ungefär två månader."
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Urverksgåtan",
+  "text": "Ivys gammelmorbror Ezra hade en verkstad full av tickande klockor. Där fanns höga klockor, pyttesmå klockor och en klocka formad som en fyr. Varje sommar bodde Ivy hos honom och hjälpte till att laga dem.\n\nEn morgon såg morbror Ezra fundersam ut. Fyrklockan hade stannat, och han kunde inte förstå varför. Han hade dragit upp den, oljat den och kontrollerat varje fjäder. Ivy erbjöd sig att hjälpa till. Hon hämtade förstoringsglaset och kikade in. Bland de gyllene kugghjulen fick hon syn på något konstigt: ett enda riskorn som satt fastkilat mellan två små kuggar.\n\n– Det förklarar saken! skrattade morbror Ezra. Han kom ihåg att han hade ätit lunch vid arbetsbänken dagen innan. Med en fin pincett lyfte Ivy ut kornet. Med ett mjukt klick började kugghjulen snurra, och det lilla ljuset högst upp i fyren började blinka igen.\n\nMorbror Ezra blev förtjust. Han införde en ny regel i verkstaden: ingen mat vid arbetsbänken. Sedan gav han Ivy en alldeles egen pincett och ett litet anteckningsblock. På första sidan skrev han: Ivy, Chefsdetektiv för klockor. Ivy bestämde sig för att behålla blocket för alltid.",
+  "questions": [
+   {
+    "q": "Vilken form hade klockan som hade stannat?",
+    "choices": [
+     "Ett hus",
+     "En fyr",
+     "Ett skepp",
+     "Ett träd"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Vad satt fast i klockan?",
+    "choices": [
+     "Ett riskorn",
+     "En liten skruv",
+     "En bit snöre",
+     "En brödsmula"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Vilken ny regel införde morbror Ezra?",
+    "choices": [
+     "Inget spring i verkstaden",
+     "Inga besökare efter mörkrets inbrott",
+     "Ingen mat vid arbetsbänken",
+     "Ingen får röra klockorna"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Hur kom riset in i klockan?",
+    "answer": "Morbror Ezra åt lunch vid arbetsbänken."
+   },
+   {
+    "q": "Vad gav morbror Ezra till Ivy?",
+    "answer": "En pincett och ett litet anteckningsblock."
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Hur bina gör honung",
+  "text": "Honungsbin är pyttesmå insekter, men de hör till de flitigaste arbetarna i naturen. En enda kupa kan rymma tiotusentals bin, och vart och ett har en uppgift.\n\nBina som samlar mat kallas dragbin. De flyger från blomma till blomma och suger upp en söt vätska som kallas nektar med sina långa, sugrörsliknande tungor. De förvarar den i en särskild mage, skild från den de använder till sin egen mat. När de besöker blommor fastnar pollen på deras luddiga kroppar och följer med till nästa blomma. Det hjälper växterna att bilda frön och frukt, och därför är bina så viktiga för bönderna.\n\nTillbaka i kupan lämnar dragbina nektarn till andra bin, som tuggar den och lägger den i vaxceller. Nektarn är fortfarande för vattnig för att vara honung. För att ändra på det fläktar bina den med vingarna, så att en del av vattnet torkar bort. Långsamt blir nektarn tjock, kladdig honung. Till sist förseglar bina varje cell med ett vaxlock för att hålla honungen färsk. Bina äter honungen under vintern, när det inte finns några blommor att besöka.",
+  "questions": [
+   {
+    "q": "Vad heter den söta vätska som bina samlar från blommorna?",
+    "choices": [
+     "Pollen",
+     "Vax",
+     "Sav",
+     "Nektar"
+    ],
+    "answer": 3
+   },
+   {
+    "q": "Vad kallas bina som samlar mat?",
+    "choices": [
+     "Dragbin",
+     "Byggbin",
+     "Vaktbin",
+     "Fläktbin"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hur gör bina nektarn mindre vattnig?",
+    "choices": [
+     "De tillsätter pollen",
+     "De fläktar den med vingarna",
+     "De låter den stå i solen",
+     "De blandar den med vax"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Varför är bina viktiga för bönderna?",
+    "answer": "De bär pollen och hjälper växterna att bilda frön och frukt."
+   },
+   {
+    "q": "När äter bina honungen?",
+    "answer": "På vintern, när det inte finns några blommor."
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Den stora fyren",
+  "text": "För länge sedan hade sjömännen inga kartor på skärmar och ingen radio som kunde varna dem för fara. På natten var det mycket svårt att se klippor som låg gömda under vågorna. För att hålla fartygen säkra byggde man fyrar längs klippiga kuster.\n\nEn fyr är ett högt torn med ett starkt ljus högst upp. Förr kom ljuset från stearinljus eller oljelampor. Senare lade skickliga uppfinnare till stora glaslinser. Linserna böjde ljuset till en stark stråle som kunde ses många kilometer ut till havs. Varje fyr blinkade i sitt eget mönster, så att sjömännen kunde se vilken fyr de tittade på och räkna ut var de var.\n\nFyrvaktarna bodde i tornet eller bredvid det. Deras uppgift var att hålla lampan tänd hela natten, varje natt. De klippte vekarna, putsade glaset och drog upp maskineriet som vred runt ljuset. I dimma, när ljuset var svårt att se, lät de i stället en kraftig mistlur ljuda. Det var ofta ett ensamt arbete, särskilt på fyrar som byggts på pyttesmå öar.\n\nI dag sköter sig de flesta fyrar själva, med elektriskt ljus och datorer. Men många står fortfarande stolt kvar vid kusten, och en del har blivit museer som besökare kan utforska.",
+  "questions": [
+   {
+    "q": "Varför byggde man fyrar?",
+    "choices": [
+     "För att förvara fisk",
+     "För att hålla fartygen säkra",
+     "För att hålla koll på vädret",
+     "För att sjömän skulle bo där"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Vad gjorde glaslinserna med ljuset?",
+    "choices": [
+     "Fick det att byta färg",
+     "Gjorde det mjukare",
+     "Böjde det till en stark stråle",
+     "Fick det att blinka snabbare"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Vad använde fyrvaktarna i dimma?",
+    "choices": [
+     "En kraftig mistlur",
+     "Ett större ljus",
+     "En flagga",
+     "En klocka på en båt"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Varför blinkade varje fyr i sitt eget mönster?",
+    "answer": "Så att sjömännen kunde se vilken fyr det var."
+   },
+   {
+    "q": "Varför var arbetet ofta ensamt?",
+    "answer": "Vissa fyrar låg på pyttesmå öar."
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Resan till Mars",
+  "text": "Mars kallas ofta den röda planeten. Färgen kommer från rostigt damm som täcker dess klippor och mark. Mars är den fjärde planeten från solen, och den är mindre än jorden, ungefär hälften så bred.\n\nEtt dygn på Mars är bara lite längre än ett dygn på jorden, men ett år är mycket längre. Det tar Mars nästan två jordår att färdas ett varv runt solen. Det är också mycket kallare än på jorden, eftersom Mars ligger längre från solen och har ett väldigt tunt lager luft. Man skulle inte kunna andas på Mars utan en särskild dräkt.\n\nPå Mars finns solsystemets högsta vulkan, som heter Olympus Mons. Den är ungefär tre gånger så hög som det högsta berget på jorden. Mars har också två små månar, som heter Phobos och Deimos.\n\nForskare har skickat robotfordon för att utforska Mars. De här robotarna är som små bilar som styrs från jorden. De kör långsamt över ytan, tar fotografier och undersöker stenar. Robotarna har hittat tecken på att det för länge sedan fanns floder och sjöar på Mars. Forskarna hoppas att astronauter en dag också ska resa dit, även om resan skulle ta många månader.",
+  "questions": [
+   {
+    "q": "Varför är Mars röd?",
+    "choices": [
+     "Den är väldigt varm",
+     "Den är täckt av rostigt damm",
+     "Den har röda hav",
+     "Den speglar solen"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Hur många månar har Mars?",
+    "choices": [
+     "Ingen",
+     "En",
+     "Tre",
+     "Två"
+    ],
+    "answer": 3
+   },
+   {
+    "q": "Vad är Olympus Mons?",
+    "choices": [
+     "En vulkan",
+     "Ett robotfordon",
+     "En måne",
+     "En sjö"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Varför är Mars kallare än jorden?",
+    "answer": "Den ligger längre från solen och har tunn luft."
+   },
+   {
+    "q": "Vad har robotfordonen hittat tecken på?",
+    "answer": "Floder och sjöar för länge sedan."
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Planen om midnattsfesten",
+  "text": "På skolresan till lägergården delade Kemi, Dev och Hedda en trästuga i skogen. Den andra natten viskade Dev fram en plan. – Vi har midnattsfest! De hade sparat några kex, tre äpplen och en påse russin.\n\nDe ställde ett alarm på Heddas klocka och stoppade in den under hennes kudde. Vid midnatt pep den tyst. De tre kompisarna smög på tå till mitten av stugan och tände en ficklampa. Precis när Kemi öppnade kexen hörde de steg utanför. Hjärtat dunkade. Dörren knarrade upp, och in klev deras lärare, fröken Lo, i morgonrock.\n\nBarnen frös till is. Men i stället för att bli arg log fröken Lo. Hon sa att hon hade hört pipet och kommit för att se att allt var bra. Sedan satte hon sig och berättade att hon hade gjort precis samma sak på sin egen skolresa när hon var i deras ålder. Hon lät dem äta upp ett kex var och skickade sedan tillbaka dem till sängs.\n\nNästa morgon vid frukosten blinkade fröken Lo åt dem. Kemi bestämde sig för att det här var den bästa resan någonsin.",
+  "questions": [
+   {
+    "q": "Var bodde barnen?",
+    "choices": [
+     "I ett tält",
+     "På ett hotell",
+     "I en trästuga",
+     "Hemma hos en kompis"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Vad hade de till festen?",
+    "choices": [
+     "Chips och tårta",
+     "Kex, äpplen och russin",
+     "Smörgåsar och saft",
+     "Godis och popcorn"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Hur vaknade de vid midnatt?",
+    "choices": [
+     "Ett alarm på Heddas klocka",
+     "En tupp gol",
+     "Fröken Lo väckte dem",
+     "Dev höll sig vaken"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Varför kom fröken Lo till stugan?",
+    "answer": "Hon hörde pipet och kom för att se efter."
+   },
+   {
+    "q": "Hur vet vi att fröken Lo inte var arg?",
+    "answer": "Hon log och lät dem äta ett kex."
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "De första cyklarna",
+  "text": "I dag finns cyklar överallt, men det tog lång tid innan de blev de maskiner vi känner till. En av de tidigaste uppfanns för ungefär tvåhundra år sedan. Den var gjord av trä och hade två hjul, men inga pedaler. Man satt på den och sköt sig fram med fötterna, lite som på en sparkcykel. Folk kallade den springmaskinen.\n\nSenare satte uppfinnare pedaler på framhjulet. Det gick mycket fortare, men det fanns ett problem. Varje varv med pedalerna vred hjulet bara ett varv. För att komma fortare byggde man cyklar med enorma framhjul och pyttesmå bakhjul. I England kallades de penny-farthing, efter ett stort och ett litet mynt. Man satt väldigt högt upp, och det var vanligt att ramla av.\n\nDen stora förändringen kom med kedjan. En kedja kopplade pedalerna till bakhjulet, så att båda hjulen kunde vara lika stora. De här cyklarna var säkrare, så de kallades säkerhetscyklar. Luftfyllda gummidäck lades också till, vilket gjorde åkturen mycket mindre skumpig. Snart blev cykling populärt bland alla sorters människor, som nu kunde resa längre och billigare än någonsin förut.",
+  "questions": [
+   {
+    "q": "Vad hade de tidigaste cyklarna inte?",
+    "choices": [
+     "Hjul",
+     "En sadel",
+     "Pedaler",
+     "En ram"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Var kom namnet penny-farthing ifrån?",
+    "choices": [
+     "Uppfinnarens namn",
+     "Ett stort och ett litet mynt",
+     "Staden där den gjordes",
+     "Ljudet den gav ifrån sig"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Vad kopplade pedalerna till bakhjulet på säkerhetscyklarna?",
+    "choices": [
+     "En kedja",
+     "Ett rep",
+     "En fjäder",
+     "En läderrem"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Varför byggde man så enorma framhjul?",
+    "answer": "För att komma fortare, eftersom pedalerna vred hjulet ett varv."
+   },
+   {
+    "q": "Vad gjorde åkturen mindre skumpig?",
+    "answer": "Luftfyllda gummidäck."
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Livet på ett korallrev",
+  "text": "Korallrev finns i varma, grunda hav runt om i världen. Vid första anblicken kan koraller se ut som färgglada stenar eller växter, men de består egentligen av miljontals pyttesmå djur som kallas polyper. Varje polyp bygger ett hårt skelett runt sig. Under hundratals år staplas skeletten på varandra och bildar ett rev.\n\nReven täcker bara en mycket liten del av havsbotten, men ändå är de hem för ungefär en fjärdedel av alla olika sorters havsdjur. Färgglada fiskar pilar in och ut mellan korallerna. Havssköldpaddor glider förbi, och bläckfiskar gömmer sig i springor. Vissa fiskar, till exempel clownfiskar, lever bland havsanemonernas brännande armar. Anemonen skyddar clownfisken, och clownfisken hjälper till att hålla anemonen ren.\n\nKorallpolyperna har också hjälpare som bor inuti dem: pyttesmå växtliknande organismer som använder solljus för att tillverka mat. De delar maten med korallen och ger den mycket av dess färg. Därför växer reven i grunt, klart vatten, där solljuset når fram.\n\nRunt om i världen arbetar många människor för att skydda korallreven genom att hålla havet rent och odla nya koraller i särskilda plantskolor.",
+  "questions": [
+   {
+    "q": "Vad består koraller av?",
+    "choices": [
+     "Färgade stenar",
+     "Havsväxter",
+     "Pyttesmå djur som kallas polyper",
+     "Sand"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Vilken fisk lever bland havsanemonernas armar?",
+    "choices": [
+     "Clownfisken",
+     "Hajen",
+     "Bläckfisken",
+     "Sköldpaddan"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Ungefär hur stor del av alla sorters havsdjur lever på reven?",
+    "choices": [
+     "Nästan inga",
+     "En fjärdedel",
+     "Hälften",
+     "Alla"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Varför växer reven i grunt, klart vatten?",
+    "answer": "Där når solljuset korallens hjälpare."
+   },
+   {
+    "q": "Hur hjälper clownfisken och anemonen varandra?",
+    "answer": "Anemonen skyddar, och clownfisken håller den ren."
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Skolans väderstation",
+  "text": "När den nya väderstationen kom till Almskolan fick klass sex uppdraget att ta hand om den. Den stod på en stolpe i hörnet av idrottsplanen och hade flera instrument. En regnmätare samlade nederbörd, en termometer mätte temperaturen och en liten apparat med snurrande skålar, en vindmätare, mätte vindhastigheten.\n\nVarje morgon klockan nio gick två elever ut och skrev in mätvärdena i en loggbok. Tariq och Bella var det första paret. De lärde sig snart att mätningarna måste göras vid samma tid varje dag, så att de gick att jämföra rättvist. I slutet av månaden gjorde klassen ett diagram som visade hur vädret hade förändrats.\n\nEn fredag märkte Bella att temperaturen hade sjunkit kraftigt under natten och att vinden hade vänt och kom från norr. Hon kom ihåg från lektionerna att nordlig vind ofta förde med sig kallare luft. Hon föreslog att skolan skulle påminna alla om att ta med varma jackor på måndagen. Rektorn höll med och skrev om det i veckobrevet. På måndagen var skolgården täckt av lätt frost, och alla barn kom varmt klädda. Bella och Tariq kände sig som riktiga meteorologer.",
+  "questions": [
+   {
+    "q": "Vad mäter en vindmätare?",
+    "choices": [
+     "Nederbörd",
+     "Temperatur",
+     "Solsken",
+     "Vindhastighet"
+    ],
+    "answer": 3
+   },
+   {
+    "q": "När gjordes mätningarna varje dag?",
+    "choices": [
+     "Klockan nio",
+     "Vid lunch",
+     "Efter skolan",
+     "Vid midnatt"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Vad låg på skolgården på måndagen?",
+    "choices": [
+     "Vattenpölar",
+     "Lätt frost",
+     "Djup snö",
+     "Fallna löv"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Varför gjordes mätningarna vid samma tid varje dag?",
+    "answer": "Så att de gick att jämföra rättvist."
+   },
+   {
+    "q": "Hur gissade Bella att det skulle bli kallare?",
+    "answer": "Temperaturen sjönk och vinden kom från norr."
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Ökenkamelen",
+  "text": "Öknar hör till de svåraste platserna att leva på jorden. Där faller väldigt lite regn, dagarna kan vara stekheta och nätterna förvånansvärt kalla. Ändå är kameler perfekt anpassade för livet i de här torra trakterna.\n\nMånga tror att kamelen förvarar vatten i puckeln, men det stämmer inte. Puckeln är egentligen full av fett. När det är svårt att hitta mat kan kamelens kropp använda fettet som energi. En kamel som inte har ätit på länge kan ha en hängig, slapp puckel.\n\nKameler kan klara sig i många dagar utan att dricka. När de väl hittar vatten kan de dricka en enorm mängd mycket snabbt, ibland mer än hundra liter på bara några minuter. Deras kroppar är också bra på att spara vatten, så de förlorar väldigt lite av det.\n\nKameler har andra smarta egenskaper också. De har två rader långa ögonfransar som håller sanden borta från ögonen, och de kan stänga näsborrarna under sandstormar. Deras breda, mjuka fötter breder ut sig på den lösa sanden så att de inte sjunker ner. I tusentals år har människor använt kameler för att bära tunga lass genom öknen, och därför kallas de ibland för öknens skepp.",
+  "questions": [
+   {
+    "q": "Vad finns i kamelens puckel?",
+    "choices": [
+     "Vatten",
+     "Fett",
+     "Luft",
+     "Mjölk"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Hur håller kameler sanden borta från ögonen?",
+    "choices": [
+     "De täcker dem med pälsen",
+     "De håller dem stängda hela dagen",
+     "De har två rader långa ögonfransar",
+     "De går baklänges"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Hur mycket kan en kamel dricka på några minuter?",
+    "choices": [
+     "Mer än hundra liter",
+     "Ungefär en liter",
+     "En liten kopp",
+     "Tio liter"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Varför kan en kamels puckel se hängig ut?",
+    "answer": "Den har gjort av med sitt fett efter att inte ha ätit."
+   },
+   {
+    "q": "Hur hjälper kamelens fötter den på sanden?",
+    "answer": "Breda, mjuka fötter gör att den inte sjunker ner."
+   }
+  ]
+ }
+]

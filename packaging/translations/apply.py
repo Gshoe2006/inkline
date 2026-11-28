@@ -35,8 +35,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import review  # noqa: E402
 
-NAMES = {"es": "Español", "fr": "Français", "pt": "Português", "de": "Deutsch", "it": "Italiano", "nl": "Nederlands"}
-ENGLISH_NAMES = {"es": "Spanish", "fr": "French", "pt": "Portuguese", "de": "German", "it": "Italian", "nl": "Dutch"}
+NAMES = {"es": "Español", "fr": "Français", "pt": "Português", "de": "Deutsch", "it": "Italiano", "nl": "Nederlands",
+         "pl": "Polski", "sv": "Svenska"}
+ENGLISH_NAMES = {"es": "Spanish", "fr": "French", "pt": "Portuguese", "de": "German", "it": "Italian", "nl": "Dutch",
+                 "pl": "Polish", "sv": "Swedish"}
 
 
 class Problem(Exception):
@@ -44,7 +46,7 @@ class Problem(Exception):
 
 
 def language(text):
-    """A language code from "fr", "Français", "French" or "Français (French)"; None if it isn't one of the six."""
+    """A language code from "fr", "Français", "French" or "Français (French)"; None if it isn't one of Inkline's languages."""
     t = (text or "").strip()
     low = t.lower()
     if low in NAMES:

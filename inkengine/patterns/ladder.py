@@ -11,7 +11,7 @@ steps at 4-7, five letters and 5 steps at 8-10 (three ladders). Where a language
 shorter word length is tried, then English words (note() says so). "Mark the letter that changes" shades the box of
 each rung that differs from the rung above, as a clue.
 
-Letters lose their accents, as in the word puzzles (Spanish keeps Ñ).
+Letters lose their accents, as in the word puzzles (Spanish keeps Ñ; Polish Ą, Ł, Ż...; Swedish Å, Ä, Ö).
 """
 
 from collections import deque
@@ -178,6 +178,30 @@ kerk koek koop land loop maal maan mand meer melk mond naam paal paar peer poot 
 veer voet waar wand weer werk zaal zand zoek zoon kind wind lint vlag vlam klok blok slak slim
 bloem broek brood groot grond groen kaars paard steen stoel stoep fiets appel tafel vogel kogel zegel regel regen
 wegen tegen deken teken leven zeven beker peper water later kater vader
+""",
+    "pl": """
+bal bar bat bez bok ból bór bób but byk cel cud dal dar dąb dom dół dym gol gra hak jak jar kit koc kod kok kos
+kot kół kur las lek lew lis lód lok los lot lud mak mam mur muł nic noc nos oko pan pas pal pąk pot por pył rak rok
+rów ryk rym ryż sad sam sen ser sok sos sól sum syn tak tam ten tor tom tył wał wąs wir wór wóz żal żar żuk żur
+kasa kosa masa rasa rosa koza kora kura kula góra nora lata lato mata mapa lama rama rana rata data tata mama dama
+nuta buty koty kity kosy losy lasy nosy sosy soki boki wody lody woda soda moda pole pola sala fala dach duch ruch
+mech kino lina mina mila lipa rola sowa sowy nowy mowa rowy ryby ryba kawa łapa łaty łata lisy maki raki
+dary dziś góry kury nory domy tamy rury kurs park bank dzik ławy miły mały piły pije wije żyje
+żona żony bony tony tona noga nogi rogi nowa wola pora dola wata waza wazy kasy lupa zupa żaba mała bała cała
+mleko kotek kotki kotka lotka łódka łódki górka norka nóżka kózka kózki lasek kasza
+wazon balon salon kolor kosze koszt lampa lampy rampa rampy trawa trawy krowa krowy głowa słowa słowo
+ławka ławki łapka łapki lalka lalki paski pasek motyl motor mokry mokra sucha suchy
+""",
+    "sv": """
+arm bad bal bas ben bil bit bok bor bot bra bro bur bus bär dag dal dam dop eld fat fel fin fot får gas get gul gås
+går hal hat hav hem het hes hon hud hus hål hår häl här kal kam kan kar kil kol kor kul kåk lag lam lat led lek lin
+lus lås lår lök mal man mat med mod mor mos mun mus mål mås nos not ner ord ost ram rar ren ris rot ros rök sal sax
+sil sin sol son sur syl säl sår tak tal tam tid tom tro tur tåg vad val vas vid vik väg vår yxa ägg öra öga
+hund rund rand band land sand hand sund lind vind vild mild bild vilt filt film fält hall hals halv kalv halm palm
+fall kall katt hatt natt matt mätt rätt lätt tand tant kant kort fort port sort park mark boll fisk disk salt mjöl
+rosa rost lamm lapp låda låna näsa sova sola sten stol stor stod stad stav stal dans bord gård hård kaka baka bada
+bara vara fara fura bära lära tala mala mata hata vila vika lada lata bana låga såga hela tack säck
+lampa pumpa mössa kakor
 """,
 }
 

@@ -25,6 +25,8 @@ body:
         - Deutsch (German)
         - Italiano (Italian)
         - Nederlands (Dutch)
+        - Polski (Polish)
+        - Svenska (Swedish)
     validations:
       required: true
   - type: input

@@ -75,8 +75,8 @@ def rows(code):
         if kind == "child":
             out.append(("logic puzzle: names", en, items))
         else:
-            for (word, said), (en_word, en_said) in zip(items, en):
-                out.append((f"logic puzzle: {logic.HEADINGS[kind]}", f"{en_word} ({en_said})", f"{word} ({said})"))
+            for (word, *said), (en_word, en_said) in zip(items, en):   # Polish adds the "does not" clue's form
+                out.append((f"logic puzzle: {logic.HEADINGS[kind]}", f"{en_word} ({en_said})", f"{word} ({' / '.join(said)})"))
     for saying in cryptogram.SAYINGS.get(code, []):
         out.append(("cryptogram: sayings", "", saying))
     out.append(("word ladder: words", "", " ".join(ladder.WORDS.get(code, "").split())))
@@ -156,7 +156,7 @@ SITE_URL = "https://gshoe2006.github.io/inkline/"
 ISSUE_URL = "https://github.com/Gshoe2006/inkline/issues/new?template=translation.yml"
 GUIDE_URL = "https://github.com/Gshoe2006/inkline/blob/main/docs/translating.md"
 ENGLISH_NAMES = {"es": "Spanish", "fr": "French", "pt": "Brazilian Portuguese", "de": "German", "it": "Italian",
-                 "nl": "Dutch"}
+                 "nl": "Dutch", "pl": "Polish", "sv": "Swedish"}
 
 
 def index_page(counts, names, commit=None):

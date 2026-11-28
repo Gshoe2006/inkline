@@ -1,0 +1,1172 @@
+[
+ {
+  "level": 1,
+  "title": "Staś i latawiec",
+  "text": "Staś ma czerwony latawiec. Latawiec ma długi niebieski ogon. W sobotę Staś idzie z babcią do parku. Wieje mocny wiatr. Staś szybko biegnie, a latawiec leci w górę, w górę, w górę. Leci nad drzewami. Babcia klaszcze w dłonie. Staś się uśmiecha. Puszczanie latawca to jego ulubiona zabawa.",
+  "questions": [
+   {
+    "q": "Jakiego koloru jest latawiec?",
+    "choices": [
+     "Niebieskiego",
+     "Czerwonego",
+     "Zielonego"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Kto idzie ze Stasiem do parku?",
+    "choices": [
+     "Babcia",
+     "Tata",
+     "Jego kolega"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Co robi babcia?",
+    "choices": [
+     "Biegnie",
+     "Śpiewa",
+     "Klaszcze w dłonie"
+    ],
+    "answer": 2
+   }
+  ]
+ },
+ {
+  "level": 1,
+  "title": "Śnieżny poranek",
+  "text": "Ola wygląda przez okno. Wszystko jest białe! Śnieg leży na trawie i na samochodach. Ola zakłada kurtkę, czapkę i ciepłe buty. Wychodzi na dwór z bratem. Lepią dużego bałwana. Bałwan ma nos z marchewki i oczy z dwóch kamyków. Potem wracają do domu na gorące mleko.",
+  "questions": [
+   {
+    "q": "Co leży na trawie?",
+    "choices": [
+     "Deszcz",
+     "Liście",
+     "Śnieg"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Z czego jest nos bałwana?",
+    "choices": [
+     "Z marchewki",
+     "Z kamyka",
+     "Z patyka"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Co piją w domu?",
+    "choices": [
+     "Sok pomarańczowy",
+     "Gorące mleko",
+     "Wodę"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ {
+  "level": 1,
+  "title": "Moja nowa śniadaniówka",
+  "text": "Kuba ma nową śniadaniówkę. Jest zielona w żółte gwiazdki. Dzisiaj Kuba ma kanapkę z serem, jabłko i paski marchewki. W czasie przerwy siada obok swojej koleżanki Eli. Ela zapomniała jabłka. Kuba kroi swoje jabłko na pół i daje Eli jedną połówkę. Ela mówi dziękuję. Dzielenie się sprawia, że oboje są szczęśliwi.",
+  "questions": [
+   {
+    "q": "Co jest na śniadaniówce?",
+    "choices": [
+     "Żółte gwiazdki",
+     "Czerwone kropki",
+     "Niebieskie rybki"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Czego zapomniała Ela?",
+    "choices": [
+     "Kanapki",
+     "Picia",
+     "Jabłka"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Co Kuba daje Eli?",
+    "choices": [
+     "Pasek marchewki",
+     "Połowę jabłka",
+     "Swoją kanapkę"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ {
+  "level": 1,
+  "title": "Mała kaczuszka",
+  "text": "Mała kaczuszka mieszka przy stawie. Każdego ranka pływa ze swoją mamą. Lubi chlapać się w wodzie. Pewnego dnia widzi żabę na liściu lilii wodnej. Żaba skacze do stawu. Plusk! Kaczuszka kwacze i płynie powiedzieć o tym mamie. Potem drzemie w ciepłym słońcu.",
+  "questions": [
+   {
+    "q": "Gdzie mieszka mała kaczuszka?",
+    "choices": [
+     "W stodole",
+     "Przy stawie",
+     "Na drzewie"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Co kaczuszka widzi na liściu lilii wodnej?",
+    "choices": [
+     "Żabę",
+     "Rybę",
+     "Ptaka"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Co robi na końcu?",
+    "choices": [
+     "Je chleb",
+     "Odlatuje",
+     "Drzemie"
+    ],
+    "answer": 2
+   }
+  ]
+ },
+ {
+  "level": 1,
+  "title": "Sadzimy nasionko",
+  "text": "Antek i jego mama sadzą nasionko słonecznika. Wsypują ziemię do doniczki. Antek wciska nasionko palcem do ziemi. Mama je podlewa. Stawiają doniczkę na parapecie w słońcu. Codziennie Antek zagląda do doniczki. Po tygodniu wyrasta malutki zielony kiełek. Antek bardzo się cieszy.",
+  "questions": [
+   {
+    "q": "Jakie nasionko sadzą?",
+    "choices": [
+     "Nasionko fasoli",
+     "Nasionko dyni",
+     "Nasionko słonecznika"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Gdzie stawiają doniczkę?",
+    "choices": [
+     "Na parapecie",
+     "Pod łóżkiem",
+     "W szopie w ogrodzie"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Kiedy wyrasta zielony kiełek?",
+    "choices": [
+     "Następnego dnia",
+     "Po tygodniu",
+     "Po roku"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ {
+  "level": 1,
+  "title": "W bibliotece",
+  "text": "We wtorek klasa druga idzie do biblioteki. W bibliotece jest cicho. Na półkach stoi mnóstwo książek. Hania znajduje książkę o dinozaurach. Bartek znajduje książkę o pociągach. Pani Wanda, bibliotekarka, pomaga im wypożyczyć książki. Mogą je zatrzymać na dwa tygodnie. Hania chce czytać swoją książkę przed snem.",
+  "questions": [
+   {
+    "q": "W jaki dzień klasa druga idzie do biblioteki?",
+    "choices": [
+     "W poniedziałek",
+     "We wtorek",
+     "W piątek"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "O czym jest książka Bartka?",
+    "choices": [
+     "O pociągach",
+     "O dinozaurach",
+     "O kotach"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Na jak długo mogą zatrzymać książki?",
+    "choices": [
+     "Na jeden dzień",
+     "Na dwa tygodnie",
+     "Na miesiąc"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ {
+  "level": 1,
+  "title": "Zabawa w deszczowy dzień",
+  "text": "Pada deszcz. Zuzia nie może bawić się na dworze. Jest jej trochę smutno. Wtedy tata ma pomysł. Budują domek z koca i dwóch krzeseł. Zuzia przynosi latarkę i misia. W domku tata czyta bajkę. Zuzia słucha, jak deszcz stuka w okno. Teraz lubi deszczowe dni.",
+  "questions": [
+   {
+    "q": "Dlaczego Zuzia nie może bawić się na dworze?",
+    "choices": [
+     "Jest ciemno",
+     "Pada deszcz",
+     "Jest za gorąco"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Co budują?",
+    "choices": [
+     "Domek",
+     "Łódkę",
+     "Wieżę"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Co Zuzia myśli o deszczowych dniach na końcu?",
+    "choices": [
+     "Boi się ich",
+     "Nudzą ją",
+     "Lubi je"
+    ],
+    "answer": 2
+   }
+  ]
+ },
+ {
+  "level": 1,
+  "title": "Dzień sportu",
+  "text": "Dzisiaj w szkole jest dzień sportu. Świeci słońce. Franek bierze udział w wyścigu z jajkiem na łyżce. Idzie bardzo ostrożnie. Jajko się chwieje, ale nie spada. Franek zajmuje drugie miejsce! Potem jest wyścig w workach. Wszyscy skaczą i się śmieją. Na końcu każde dziecko dostaje naklejkę. Franek przykleja ją sobie na koszulkę.",
+  "questions": [
+   {
+    "q": "W jakim wyścigu Franek bierze udział najpierw?",
+    "choices": [
+     "W wyścigu w workach",
+     "W wyścigu z jajkiem na łyżce",
+     "W biegu"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Które miejsce zajmuje Franek?",
+    "choices": [
+     "Drugie",
+     "Pierwsze",
+     "Ostatnie"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Co dostają wszystkie dzieci na końcu?",
+    "choices": [
+     "Medal",
+     "Ciastko",
+     "Naklejkę"
+    ],
+    "answer": 2
+   }
+  ]
+ },
+ {
+  "level": 1,
+  "title": "Naleśniki z dziadkiem",
+  "text": "Lena i dziadek robią naleśniki. Mieszają mąkę, jajka i mleko w dużej misce. Dziadek rozgrzewa patelnię. Wlewa ciasto. Kiedy naleśnik jest gotowy, dziadek podrzuca go wysoko w górę. Lena chichocze. Na swój naleśnik kładzie cytrynę i cukier. Dziadek lubi swój z dżemem. Zjadają wszystkie naleśniki.",
+  "questions": [
+   {
+    "q": "Kto robi naleśniki z Leną?",
+    "choices": [
+     "Dziadek",
+     "Mama",
+     "Jej pani"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Co Lena kładzie na swój naleśnik?",
+    "choices": [
+     "Dżem",
+     "Czekoladę",
+     "Cytrynę i cukier"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Co dziadek robi z naleśnikiem?",
+    "choices": [
+     "Upuszcza go",
+     "Podrzuca go w górę",
+     "Daje go psu"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ {
+  "level": 1,
+  "title": "Patrzymy na Księżyc",
+  "text": "W nocy Janek patrzy w niebo. Widzi Księżyc. Dzisiaj jest duży i okrągły. Janek widzi też mnóstwo malutkich gwiazd. Mama mówi mu, że Księżyc w różne noce wygląda inaczej. Czasem jest cienki jak uśmiech. Janek macha Księżycowi na dobranoc i idzie spać.",
+  "questions": [
+   {
+    "q": "Jak dzisiaj wygląda Księżyc?",
+    "choices": [
+     "Duży i okrągły",
+     "Cienki jak uśmiech",
+     "Czerwony i mały"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Co jeszcze Janek widzi na niebie?",
+    "choices": [
+     "Chmury i deszcz",
+     "Tęczę",
+     "Malutkie gwiazdy"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Co Janek robi na końcu?",
+    "choices": [
+     "Czyta książkę",
+     "Macha Księżycowi na dobranoc",
+     "Je przekąskę"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ {
+  "level": 2,
+  "title": "Zgubiona książka z biblioteki",
+  "text": "Olek uwielbiał swoją książkę z biblioteki o wulkanach. Przeczytał ją już trzy razy. W piątek trzeba ją było oddać, ale Olek nigdzie nie mógł jej znaleźć. Szukał pod łóżkiem i w plecaku. Szukał nawet w łazience. Olek zaczął się martwić. Co powie pan Marek, bibliotekarz?\n\nWtedy do pokoju weszła jego młodsza siostra Ada z książką w rękach. Pożyczyła ją, żeby pooglądać obrazki rozżarzonej czerwonej lawy. Olek roześmiał się z ulgą. Odniósł książkę do biblioteki w samą porę. Pan Marek uśmiechnął się i opowiedział mu o nowej książce o trzęsieniach ziemi. Olek od razu ją wypożyczył i tym razem trzymał ją na swojej półce.",
+  "questions": [
+   {
+    "q": "O czym była książka Olka?",
+    "choices": [
+     "O trzęsieniach ziemi",
+     "O wulkanach",
+     "O rzekach"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Kto miał książkę?",
+    "choices": [
+     "Jego siostra Ada",
+     "Jego tata",
+     "Pan Marek"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Gdzie Olek trzymał nową książkę?",
+    "choices": [
+     "Pod łóżkiem",
+     "W plecaku",
+     "Na swojej półce"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Dlaczego Olek zaczął się martwić?",
+    "answer": "Nie mógł znaleźć książki, a trzeba ją było oddać."
+   }
+  ]
+ },
+ {
+  "level": 2,
+  "title": "Jesienne liście",
+  "text": "Jesienią drzewa na ulicy Leszczynowej zmieniają kolor. Zielone liście robią się żółte, pomarańczowe i czerwone. Dzieje się tak, bo dni stają się krótsze i zimniejsze, a drzewa szykują się do zimowego odpoczynku. Wkrótce liście zaczynają spadać, a chodnik pokrywa szeleszczący dywan.\n\nMaja i jej kolega Tomek uwielbiają jesień. Po szkole zbierają najpiękniejsze liście, jakie mogą znaleźć. Wybierają duże, małe i takie z ząbkowanymi brzegami. W domu Maja nakleja je na papier i robi z nich obrazek lisa. Tomek robi ze swoich kolorową koronę. Szukają też kasztanów pod kasztanowcem. Jesień to ich ulubiona pora roku.",
+  "questions": [
+   {
+    "q": "Jakie kolory przybierają liście?",
+    "choices": [
+     "Niebieski, fioletowy i różowy",
+     "Żółty, pomarańczowy i czerwony",
+     "Czarny i biały"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Co Tomek robi ze swoich liści?",
+    "choices": [
+     "Koronę",
+     "Obrazek lisa",
+     "Zakładkę do książki"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Gdzie szukają kasztanów?",
+    "choices": [
+     "Na placu zabaw",
+     "W stawie w parku",
+     "Pod kasztanowcem"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Dlaczego liście zmieniają kolor?",
+    "answer": "Dni stają się krótsze i zimniejsze."
+   }
+  ]
+ },
+ {
+  "level": 2,
+  "title": "Szkolny ogródek",
+  "text": "Klasa czwarta miała mały ogródek za swoją salą. Wiosną dzieci posadziły ziemniaki, groszek i sałatę. Każde dziecko miało swoje zadanie. Kacper odpowiadał za podlewanie. Zosia wyrywała chwasty. Bartek liczył ślimaki i delikatnie przenosił je pod żywopłot.\n\nPewnego tygodnia było bardzo gorąco i sucho. Liście sałaty zaczęły więdnąć. Kacper to zauważył i zapytał, czy może podlewać ogródek dwa razy dziennie. Pani Nowak się zgodziła. Wkrótce rośliny znów stały prosto. Do lata klasa wyhodowała tyle warzyw, że starczyło na dużą sałatkę. Podzielili się nią z klasą obok. Wszyscy zgodzili się, że smakowała lepiej niż każda sałatka ze sklepu, bo sami ją wyhodowali.",
+  "questions": [
+   {
+    "q": "Jakie zadanie miał Kacper?",
+    "choices": [
+     "Wyrywanie chwastów",
+     "Podlewanie",
+     "Liczenie ślimaków"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Co Bartek robił ze ślimakami?",
+    "choices": [
+     "Przenosił je pod żywopłot",
+     "Wkładał je do słoika",
+     "Karmił je sałatą"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Z kim klasa podzieliła się sałatką?",
+    "choices": [
+     "Z rodzicami",
+     "Z panią dyrektor",
+     "Z klasą obok"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Co zauważył Kacper, gdy było gorąco?",
+    "answer": "Liście sałaty więdły."
+   }
+  ]
+ },
+ {
+  "level": 2,
+  "title": "Tort dla babci",
+  "text": "Babcia Róża obchodziła siedemdziesiąte urodziny i Eryk chciał upiec jej tort. Tata pomógł mu przeczytać przepis. Odważyli masło, cukier i mąkę, a Eryk bardzo ostrożnie wbił jajka. Do miski wpadł tylko malutki kawałek skorupki i tata pomógł go wyłowić.\n\nKiedy ciasto się piekło, w kuchni pachniało słodko i ciepło. Gdy ostygło, Eryk posmarował je różowym lukrem i wbił siedem świeczek, po jednej na każde dziesięć lat. Na przyjęciu wszyscy śpiewali. Babcia Róża zdmuchnęła świeczki jednym dużym dmuchnięciem. Powiedziała, że to najlepszy tort, jaki kiedykolwiek jadła. Eryk był dumny i zapytał, czy mogą upiec coś razem w przyszłym tygodniu.",
+  "questions": [
+   {
+    "q": "Ile lat skończyła babcia Róża?",
+    "choices": [
+     "Sześćdziesiąt",
+     "Siedemdziesiąt",
+     "Siedem"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Jakiego koloru był lukier?",
+    "choices": [
+     "Różowego",
+     "Białego",
+     "Żółtego"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Kto pomógł Erykowi przeczytać przepis?",
+    "choices": [
+     "Babcia Róża",
+     "Jego siostra",
+     "Tata"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Dlaczego Eryk wbił w tort siedem świeczek?",
+    "answer": "Po jednej świeczce na każde dziesięć lat."
+   }
+  ]
+ },
+ {
+  "level": 2,
+  "title": "Dzień nad morzem",
+  "text": "W słoneczną niedzielę rodzina Kowalskich pojechała nad morze. Kasia czuła słone powietrze, zanim jeszcze zobaczyła morze. Na plaży zbudowała zamek z piasku ze swoim małym braciszkiem. Ozdobili go muszelkami i flagą z wodorostów.\n\nPóźniej Kasia poszła z mamą szukać stworzeń w skalnych kałużach. Znalazły małego kraba schowanego pod kamieniem i ukwiały, które wyglądały jak czerwona galaretka. Mama przypomniała jej, żeby uważnie patrzeć i odkładać wszystko tam, gdzie to znalazła. W porze obiadu bezczelna mewa próbowała porwać tacie kanapkę, ale tata mocno ją trzymał. Przed powrotem do domu wszyscy brodzili w chłodnych falach. Kasia zasnęła w samochodzie i śniła o krabach.",
+  "questions": [
+   {
+    "q": "Z czego zrobili flagę na zamek z piasku?",
+    "choices": [
+     "Z patyka",
+     "Z liścia",
+     "Z wodorostów"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Jak wyglądały ukwiały?",
+    "choices": [
+     "Jak czerwona galaretka",
+     "Jak zielone kamienie",
+     "Jak malutkie gwiazdki"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Co próbowała porwać mewa?",
+    "choices": [
+     "Lody Kasi",
+     "Kanapkę taty",
+     "Muszelkę"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "O czym mama przypomniała Kasi przy skalnych kałużach?",
+    "answer": "Żeby uważnie patrzeć i wszystko odkładać na miejsce."
+   }
+  ]
+ },
+ {
+  "level": 2,
+  "title": "Święto lampionów",
+  "text": "Każdej zimy w miasteczku Młynówka odbywa się święto lampionów. Przez całe tygodnie rodziny robią lampiony z papieru, patyczków i sznurka. W tym roku Wojtek zrobił lampion w kształcie ryby, z pomarańczowymi łuskami i zakręconym ogonem. Jego koleżanka Gosia zrobiła jasnożółtą gwiazdę.\n\nW noc święta wszyscy zebrali się na rynku. W lampionach zapalono małe, bezpieczne światełka. Potem ruszył pochód. Setki świecących lampionów przesuwały się powoli ciemnymi ulicami jak rzeka światła. Orkiestra grała na bębnach i fletach. Wojtek trzymał swoją rybę wysoko, tak że wyglądała, jakby płynęła. Na koniec w ratuszu była ciepła zupa dla wszystkich.",
+  "questions": [
+   {
+    "q": "Jaki kształt miał lampion Wojtka?",
+    "choices": [
+     "Gwiazdy",
+     "Ryby",
+     "Księżyca"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Kiedy odbywa się święto lampionów?",
+    "choices": [
+     "Każdej zimy",
+     "Każdego lata",
+     "Każdej wiosny"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Co wszyscy dostali na koniec?",
+    "choices": [
+     "Lody",
+     "Gorącą czekoladę",
+     "Ciepłą zupę"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Jak wyglądał pochód?",
+    "answer": "Jak rzeka światła."
+   }
+  ]
+ },
+ {
+  "level": 2,
+  "title": "Mecz piłki nożnej",
+  "text": "Drużyna Mai, Zielone Lisy, miała w sobotę rano ważny mecz. Maja była bramkarką. Przed meczem czuła w brzuchu motylki. Jej trener, pan Daniel, powiedział jej, żeby wzięła trzy głębokie oddechy i patrzyła na piłkę.\n\nDruga drużyna, Niebieskie Sowy, była bardzo szybka. W pierwszej połowie strzeliła jednego gola. Maja była zawiedziona, ale koledzy z drużyny przybili jej piątkę i powiedzieli: „Nie poddawaj się!”. W drugiej połowie Maja dwa razy świetnie obroniła, rzucając się najpierw w lewo, a potem w prawo. Potem jej koleżanka Iza strzeliła gola dla Lisów. Mecz skończył się remisem, jeden do jednego. Maja była zadowolona, bo dała z siebie wszystko.",
+  "questions": [
+   {
+    "q": "Na jakiej pozycji grała Maja?",
+    "choices": [
+     "W ataku",
+     "W obronie",
+     "Na bramce"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Jak nazywała się druga drużyna?",
+    "choices": [
+     "Niebieskie Sowy",
+     "Czerwone Jastrzębie",
+     "Zielone Lisy"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Kto strzelił gola dla Zielonych Lisów?",
+    "choices": [
+     "Maja",
+     "Iza",
+     "Pan Daniel"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Co trener powiedział Mai?",
+    "answer": "Żeby wzięła trzy głębokie oddechy i patrzyła na piłkę."
+   }
+  ]
+ },
+ {
+  "level": 2,
+  "title": "Jeż w ogrodzie",
+  "text": "Pewnego wieczoru Filip zauważył przy płocie w ogrodzie coś małego i kolczastego. To był jeż! Węszył w liściach, szukając żuków i dżdżownic do zjedzenia. Filip stał bez ruchu, żeby go nie przestraszyć.\n\nNastępnego dnia Filip i jego mama czytali o jeżach. Dowiedzieli się, że jeże wychodzą nocą i przemierzają długą drogę w poszukiwaniu jedzenia. Dowiedzieli się też, że jeże potrzebują przejść w płotach, żeby wędrować między ogrodami. Mama Filipa wycięła więc małą dziurę na dole płotu. Filip wystawił płaską miseczkę z wodą. Kilka nocy później jeż wrócił. Tym razem Filip zobaczył, jak przechodzi przez nowe przejście do ogrodu sąsiadów.",
+  "questions": [
+   {
+    "q": "Co je jeż?",
+    "choices": [
+     "Chleb i mleko",
+     "Żuki i dżdżownice",
+     "Nasiona i orzechy"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Kiedy jeże wychodzą?",
+    "choices": [
+     "Nocą",
+     "W porze obiadu",
+     "Tylko latem"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Co wystawił Filip?",
+    "choices": [
+     "Pudełko liści",
+     "Trochę sera",
+     "Płaską miseczkę z wodą"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Dlaczego mama Filipa wycięła dziurę w płocie?",
+    "answer": "Żeby jeże mogły wędrować między ogrodami."
+   }
+  ]
+ },
+ {
+  "level": 2,
+  "title": "Burza",
+  "text": "Popołudniowe niebo zrobiło się ciemnoszare. Zaczęły spadać duże krople deszczu, a potem błysnęła jasna błyskawica. Rózia liczyła powoli: raz, dwa, trzy, cztery, aż usłyszała huk grzmotu. Jej starszy brat Szymon wyjaśnił, że światło porusza się szybciej niż dźwięk, więc widzimy błyskawicę, zanim usłyszymy grzmot.\n\n– Im większa liczba, tym dalej jest burza – powiedział Szymon. Patrzyli przez okno i liczyli po każdym błysku. Najpierw wyszło cztery, potem sześć, potem dziewięć. Rózia się ucieszyła, bo to znaczyło, że burza się oddala. Wkrótce deszcz przestał padać i wyszło słońce. Nad dachami rozciągnęła się tęcza.",
+  "questions": [
+   {
+    "q": "Jakiego koloru zrobiło się niebo?",
+    "choices": [
+     "Ciemnoszarego",
+     "Jaskraworóżowego",
+     "Jasnoniebieskiego"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Kto wyjaśnił, skąd się biorą błyskawica i grzmot?",
+    "choices": [
+     "Mama Rózi",
+     "Pani Rózi",
+     "Brat Rózi, Szymon"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Co pojawiło się po burzy?",
+    "choices": [
+     "Śnieg",
+     "Tęcza",
+     "Mgła"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Skąd Rózia wiedziała, że burza się oddala?",
+    "answer": "Liczby, do których liczyła, były coraz większe."
+   }
+  ]
+ },
+ {
+  "level": 2,
+  "title": "Budka dla ptaków",
+  "text": "Ciocia Joasia przyszła z torbą deszczułek, gwoździami i małym młotkiem. – Dzisiaj zbudujemy budkę dla ptaków – powiedziała do Natana. Najpierw zmierzyli kawałki, a ciocia Joasia przycięła je piłą na odpowiedni wymiar. Potem Natan pomagał je zbijać, trzymając młotek blisko końca, tak jak mu pokazała.\n\nZ przodu zrobili okrągły otwór, akurat taki, żeby zmieścił się mały ptak. Ciocia Joasia powiedziała, że otwór nie może być za duży, żeby większe ptaki nie mogły wejść do środka. Natan pomalował budkę na jasnozielono. Przymocowali ją wysoko na ścianie szopy, z dala od kotów. Kilka tygodni później Natan zobaczył malutką modraszkę, która wlatywała do środka z dziobem pełnym mchu.",
+  "questions": [
+   {
+    "q": "Na jaki kolor Natan pomalował budkę?",
+    "choices": [
+     "Na jasnozielono",
+     "Na jaskrawoczerwono",
+     "Na ciemnobrązowo"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Gdzie przymocowali budkę?",
+    "choices": [
+     "Na słupku płotu",
+     "W żywopłocie",
+     "Wysoko na ścianie szopy"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Co niosła modraszka?",
+    "choices": [
+     "Dżdżownicę",
+     "Dziób pełen mchu",
+     "Gałązkę"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Dlaczego otwór nie może być za duży?",
+    "answer": "Żeby większe ptaki nie mogły wejść do środka."
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Pingwiny wśród lodu",
+  "text": "Pingwiny cesarskie żyją na Antarktydzie, w jednym z najzimniejszych miejsc na Ziemi. Zimą temperatura może spaść poniżej minus czterdziestu stopni, a nad lodem hulają silne wiatry. A jednak te niezwykłe ptaki znalazły sprytne sposoby, żeby przetrwać.\n\nPingwiny cesarskie mają grube warstwy tłuszczu i ciasno ułożone pióra, które nie przepuszczają zimna ani wody. Kiedy pogoda jest najgorsza, setki pingwinów tulą się do siebie w dużej grupie. Na zmianę stają w środku, gdzie jest najcieplej, i na zewnątrz, gdzie jest najzimniej. Dzięki temu każdy ma szansę się ogrzać.\n\nPingwiny tatusiowie mają bardzo ważne zadanie. Gdy mama złoży jedno jajo, przekazuje je tacie i idzie do morza, żeby się najeść. Tata trzyma jajo na stopach i przykrywa je ciepłym fałdem skóry, który nazywa się fałdem lęgowym. Opiekuje się nim przez około dwa miesiące i w tym czasie w ogóle nie je. Kiedy pisklę się wykluje, mama wraca z jedzeniem w żołądku, żeby je nakarmić. Pingwiny nie umieją latać, ale świetnie pływają i nurkują głęboko, żeby łowić ryby i kałamarnice.",
+  "questions": [
+   {
+    "q": "Gdzie żyją pingwiny cesarskie?",
+    "choices": [
+     "W Arktyce",
+     "Na Antarktydzie",
+     "W Australii",
+     "Na Islandii"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Kto opiekuje się jajem, gdy mama się żywi?",
+    "choices": [
+     "Dziadkowie",
+     "Inne pisklęta",
+     "Tata",
+     "Nikt"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Czym jest fałd lęgowy?",
+    "choices": [
+     "Ciepłym fałdem skóry",
+     "Gniazdem z kamieni",
+     "Dziurą w lodzie",
+     "Rodzajem pióra"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Dlaczego pingwiny na zmianę stają w środku grupy?",
+    "answer": "Żeby każdy miał szansę się ogrzać."
+   },
+   {
+    "q": "Jak długo tata opiekuje się jajem?",
+    "answer": "Około dwóch miesięcy."
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Zagadka zegarmistrza",
+  "text": "Wujek Ignacy, brat dziadka Igi, miał warsztat pełen tykających zegarów. Były tam zegary wysokie, zegary malutkie i jeden zegar w kształcie latarni morskiej. Każdego lata Iga u niego mieszkała i pomagała je naprawiać.\n\nPewnego ranka wujek Ignacy wyglądał na zakłopotanego. Zegar-latarnia stanął, a on nie mógł zrozumieć dlaczego. Nakręcił go, naoliwił i sprawdził każdą sprężynę. Iga zaproponowała, że pomoże. Przyniosła lupę i zajrzała do środka. Wśród złotych kółek zębatych zauważyła coś dziwnego: jedno ziarenko ryżu wciśnięte między dwa malutkie ząbki.\n\n– To wszystko wyjaśnia! – roześmiał się wujek Ignacy. Przypomniał sobie, że dzień wcześniej jadł obiad przy stole warsztatowym. Iga wyjęła ziarenko cienką pęsetą. Coś cicho kliknęło, kółka zaczęły się obracać, a małe światełko na szczycie latarni znów zaczęło migać.\n\nWujek Ignacy był zachwycony. Wprowadził w warsztacie nową zasadę: żadnego jedzenia przy stole warsztatowym. Potem dał Idze jej własną pęsetę i mały notes. Na pierwszej stronie napisał: Iga, Główna Detektyw od Zegarów. Iga postanowiła, że zachowa ten notes na zawsze.",
+  "questions": [
+   {
+    "q": "Jaki kształt miał zegar, który stanął?",
+    "choices": [
+     "Domu",
+     "Latarni morskiej",
+     "Statku",
+     "Drzewa"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Co utknęło w zegarze?",
+    "choices": [
+     "Ziarenko ryżu",
+     "Mała śrubka",
+     "Kawałek sznurka",
+     "Okruszek chleba"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Jaką nową zasadę wprowadził wujek Ignacy?",
+    "choices": [
+     "Żadnego biegania w warsztacie",
+     "Żadnych gości po zmroku",
+     "Żadnego jedzenia przy stole warsztatowym",
+     "Żadnego dotykania zegarów"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Jak ryż dostał się do zegara?",
+    "answer": "Wujek Ignacy jadł obiad przy stole warsztatowym."
+   },
+   {
+    "q": "Co wujek Ignacy dał Idze?",
+    "answer": "Pęsetę i mały notes."
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Jak pszczoły robią miód",
+  "text": "Pszczoły miodne to malutkie owady, ale należą do największych pracusiów w przyrodzie. W jednym ulu może mieszkać kilkadziesiąt tysięcy pszczół i każda ma coś do zrobienia.\n\nPszczoły, które zbierają pożywienie, nazywają się zbieraczkami. Latają od kwiatka do kwiatka i wysysają słodki płyn zwany nektarem swoimi długimi języczkami podobnymi do słomek. Przechowują go w specjalnym żołądku, osobnym od tego, którego używają do własnego jedzenia. Gdy odwiedzają kwiaty, do ich puszystych ciał przykleja się pyłek, który zanoszą na następny kwiat. To pomaga roślinom wytwarzać nasiona i owoce, i dlatego pszczoły są tak ważne dla rolników.\n\nW ulu zbieraczki przekazują nektar innym pszczołom, które go przeżuwają i umieszczają w woskowych komórkach. Nektar jest jeszcze zbyt wodnisty, żeby był miodem. Żeby to zmienić, pszczoły wachlują go skrzydłami, a wtedy część wody odparowuje. Powoli nektar zamienia się w gęsty, lepki miód. Na koniec pszczoły zamykają każdą komórkę woskowym wieczkiem, żeby miód był świeży. Pszczoły jedzą ten miód zimą, kiedy nie ma kwiatów do odwiedzania.",
+  "questions": [
+   {
+    "q": "Jak nazywa się słodki płyn, który pszczoły zbierają z kwiatów?",
+    "choices": [
+     "Pyłek",
+     "Wosk",
+     "Sok",
+     "Nektar"
+    ],
+    "answer": 3
+   },
+   {
+    "q": "Jak nazywają się pszczoły, które zbierają pożywienie?",
+    "choices": [
+     "Zbieraczki",
+     "Budowniczki",
+     "Strażniczki",
+     "Wachlarki"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Jak pszczoły sprawiają, że nektar jest mniej wodnisty?",
+    "choices": [
+     "Dodają pyłek",
+     "Wachlują go skrzydłami",
+     "Zostawiają go na słońcu",
+     "Mieszają go z woskiem"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Dlaczego pszczoły są ważne dla rolników?",
+    "answer": "Przenoszą pyłek i pomagają roślinom wytwarzać nasiona i owoce."
+   },
+   {
+    "q": "Kiedy pszczoły jedzą miód?",
+    "answer": "Zimą, kiedy nie ma kwiatów."
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Wielka latarnia morska",
+  "text": "Dawno temu żeglarze nie mieli map na ekranach ani radia, które ostrzegłoby ich przed niebezpieczeństwem. Nocą bardzo trudno było dostrzec skały ukryte pod falami. Żeby statki były bezpieczne, ludzie budowali latarnie morskie wzdłuż skalistych wybrzeży.\n\nLatarnia morska to wysoka wieża z mocnym światłem na szczycie. Dawniej światło dawały świece albo lampy oliwne. Później pomysłowi wynalazcy dodali duże szklane soczewki. Soczewki skupiały światło w mocny snop, który było widać wiele kilometrów od brzegu. Każda latarnia błyskała w swoim własnym rytmie, więc żeglarze mogli rozpoznać, na którą patrzą, i ustalić, gdzie są.\n\nLatarnicy mieszkali w wieży albo obok niej. Ich zadaniem było pilnować, żeby lampa paliła się całą noc, każdej nocy. Przycinali knoty, polerowali szkło i nakręcali mechanizm, który obracał światło. Podczas mgły, kiedy światło było słabo widać, zamiast tego włączali głośną syrenę. Często była to samotna praca, zwłaszcza w latarniach zbudowanych na malutkich wyspach.\n\nDziś większość latarni działa sama, dzięki elektrycznym lampom i komputerom. Wiele z nich wciąż jednak dumnie stoi na wybrzeżu, a niektóre są teraz muzeami, które można zwiedzać.",
+  "questions": [
+   {
+    "q": "Po co budowano latarnie morskie?",
+    "choices": [
+     "Żeby przechowywać ryby",
+     "Żeby statki były bezpieczne",
+     "Żeby obserwować pogodę",
+     "Żeby mieszkali w nich żeglarze"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Co szklane soczewki robiły ze światłem?",
+    "choices": [
+     "Zmieniały jego kolor",
+     "Robiły je słabszym",
+     "Skupiały je w mocny snop",
+     "Sprawiały, że błyskało szybciej"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Czego latarnicy używali podczas mgły?",
+    "choices": [
+     "Głośnej syreny",
+     "Większej świecy",
+     "Flagi",
+     "Dzwonu na łodzi"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Dlaczego każda latarnia błyskała w swoim własnym rytmie?",
+    "answer": "Żeby żeglarze mogli rozpoznać, która to latarnia."
+   },
+   {
+    "q": "Dlaczego ta praca była często samotna?",
+    "answer": "Niektóre latarnie stały na malutkich wyspach."
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Podróż na Marsa",
+  "text": "Marsa często nazywa się Czerwoną Planetą. Jego kolor pochodzi od rdzawego pyłu, który pokrywa skały i grunt. Mars jest czwartą planetą od Słońca i jest mniejszy od Ziemi, mniej więcej o połowę węższy.\n\nDzień na Marsie jest tylko trochę dłuższy niż na Ziemi, ale rok jest dużo dłuższy. Jedno okrążenie Słońca zajmuje Marsowi prawie dwa ziemskie lata. Jest tam też dużo zimniej niż na Ziemi, bo Mars jest dalej od Słońca i ma bardzo cienką warstwę powietrza. Bez specjalnego skafandra nie dałoby się tam oddychać.\n\nNa Marsie jest najwyższy wulkan w Układzie Słonecznym, zwany Olympus Mons. Jest mniej więcej trzy razy wyższy niż najwyższa góra na Ziemi. Mars ma też dwa małe księżyce, Fobosa i Deimosa.\n\nNaukowcy wysłali na Marsa roboty zwane łazikami. Łaziki są jak małe samochody sterowane z Ziemi. Jeżdżą powoli po powierzchni, robią zdjęcia i badają skały. Łaziki znalazły ślady tego, że dawno temu na Marsie były rzeki i jeziora. Naukowcy mają nadzieję, że kiedyś polecą tam też astronauci, choć podróż trwałaby wiele miesięcy.",
+  "questions": [
+   {
+    "q": "Dlaczego Mars jest czerwony?",
+    "choices": [
+     "Jest bardzo gorący",
+     "Pokrywa go rdzawy pył",
+     "Ma czerwone oceany",
+     "Odbija Słońce"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Ile księżyców ma Mars?",
+    "choices": [
+     "Żadnego",
+     "Jeden",
+     "Trzy",
+     "Dwa"
+    ],
+    "answer": 3
+   },
+   {
+    "q": "Czym jest Olympus Mons?",
+    "choices": [
+     "Wulkanem",
+     "Łazikiem",
+     "Księżycem",
+     "Jeziorem"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Dlaczego na Marsie jest zimniej niż na Ziemi?",
+    "answer": "Jest dalej od Słońca i ma cienkie powietrze."
+   },
+   {
+    "q": "Ślady czego znalazły łaziki?",
+    "answer": "Rzek i jezior sprzed dawnych lat."
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Plan nocnej uczty",
+  "text": "Na wycieczce szkolnej do ośrodka w lesie Kinga, Dawid i Hela mieszkali razem w drewnianym domku. Drugiej nocy Dawid wyszeptał plan: – Zróbmy nocną ucztę! Odłożyli sobie trochę herbatników, trzy jabłka i paczkę rodzynek.\n\nNastawili budzik w zegarku Heli i wsunęli go pod jej poduszkę. O północy cicho zapiszczał. Troje przyjaciół na palcach przeszło na środek domku i zapaliło latarkę. Akurat gdy Kinga otworzyła herbatniki, usłyszeli kroki na zewnątrz. Serca im waliły. Drzwi zaskrzypiały i do środka weszła ich wychowawczyni, pani Lucyna, w szlafroku.\n\nDzieci zamarły. Ale zamiast się złościć, pani Lucyna się uśmiechnęła. Powiedziała, że usłyszała piszczenie i przyszła sprawdzić, czy wszystko w porządku. Potem usiadła i opowiedziała im, że kiedy była w ich wieku, zrobiła dokładnie to samo na swojej wycieczce szkolnej. Pozwoliła każdemu zjeść po jednym herbatniku, a potem odesłała ich do łóżek.\n\nNastępnego ranka przy śniadaniu pani Lucyna puściła do nich oko. Kinga uznała, że to była najlepsza wycieczka w życiu.",
+  "questions": [
+   {
+    "q": "Gdzie mieszkały dzieci?",
+    "choices": [
+     "W namiocie",
+     "W hotelu",
+     "W drewnianym domku",
+     "U kolegi"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Co mieli na ucztę?",
+    "choices": [
+     "Chipsy i ciasto",
+     "Herbatniki, jabłka i rodzynki",
+     "Kanapki i sok",
+     "Cukierki i popcorn"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Jak obudzili się o północy?",
+    "choices": [
+     "Budzik w zegarku Heli",
+     "Zapiał kogut",
+     "Obudziła ich pani Lucyna",
+     "Dawid nie spał"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Dlaczego pani Lucyna przyszła do domku?",
+    "answer": "Usłyszała piszczenie i przyszła sprawdzić."
+   },
+   {
+    "q": "Skąd wiemy, że pani Lucyna się nie złościła?",
+    "answer": "Uśmiechnęła się i pozwoliła im zjeść herbatnika."
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Pierwsze rowery",
+  "text": "Dziś rowery są wszędzie, ale minęło dużo czasu, zanim stały się takie, jakie znamy. Jeden z najwcześniejszych wynaleziono około dwustu lat temu. Był zrobiony z drewna i miał dwa koła, ale nie miał pedałów. Jeźdźcy siadali na nim i odpychali się nogami, trochę jak na hulajnodze. Nazywano go maszyną do biegania.\n\nPóźniej wynalazcy dodali pedały do przedniego koła. To było dużo szybsze, ale był pewien kłopot. Jeden obrót pedałów obracał koło tylko raz. Żeby jeździć szybciej, budowano rowery z ogromnym przednim kołem i malutkim tylnym. W Anglii nazywano je penny-farthing, od nazw dużej i małej monety. Jeźdźcy siedzieli bardzo wysoko i często spadali.\n\nWielka zmiana przyszła razem z łańcuchem. Łańcuch łączył pedały z tylnym kołem, więc oba koła mogły mieć ten sam rozmiar. Takie rowery były bezpieczniejsze, dlatego nazywano je rowerami bezpiecznymi. Dodano też gumowe opony wypełnione powietrzem, dzięki którym jazda była dużo mniej wyboista. Wkrótce jazda na rowerze stała się popularna wśród najróżniejszych ludzi, którzy mogli teraz podróżować dalej i taniej niż kiedykolwiek wcześniej.",
+  "questions": [
+   {
+    "q": "Czego nie miały najwcześniejsze rowery?",
+    "choices": [
+     "Kół",
+     "Siodełka",
+     "Pedałów",
+     "Ramy"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Skąd pochodzi nazwa penny-farthing?",
+    "choices": [
+     "Od nazwiska wynalazcy",
+     "Od dużej i małej monety",
+     "Od miasta, w którym go zrobiono",
+     "Od dźwięku, który wydawał"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Co łączyło pedały z tylnym kołem w rowerach bezpiecznych?",
+    "choices": [
+     "Łańcuch",
+     "Lina",
+     "Sprężyna",
+     "Skórzany pasek"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Dlaczego budowano tak ogromne przednie koła?",
+    "answer": "Żeby jeździć szybciej, bo pedały obracały koło tylko raz."
+   },
+   {
+    "q": "Co sprawiło, że jazda była mniej wyboista?",
+    "answer": "Gumowe opony wypełnione powietrzem."
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Życie na rafie koralowej",
+  "text": "Rafy koralowe znajdują się w ciepłych, płytkich morzach na całym świecie. Na pierwszy rzut oka koralowce mogą wyglądać jak kolorowe skały albo rośliny, ale tak naprawdę składają się z milionów malutkich zwierząt zwanych polipami. Każdy polip buduje wokół siebie twardy szkielet. Przez setki lat te szkielety piętrzą się i tworzą rafę.\n\nRafy zajmują tylko bardzo małą część dna oceanu, a jednak żyje na nich mniej więcej jedna czwarta wszystkich rodzajów morskich stworzeń. Jaskrawo ubarwione ryby śmigają między koralowcami. Obok przepływają żółwie morskie, a ośmiornice chowają się w szczelinach. Niektóre ryby, na przykład błazenki, żyją wśród parzących ramion ukwiałów. Ukwiał chroni błazenka, a błazenek pomaga utrzymać ukwiał w czystości.\n\nPolipy koralowców mają też pomocników, którzy mieszkają w ich wnętrzu: malutkie istoty podobne do roślin, które ze światła słonecznego robią pożywienie. Dzielą się nim z koralowcami i nadają im dużą część ich barw. Dlatego rafy rosną w płytkiej, przejrzystej wodzie, do której dociera słońce.\n\nNa całym świecie wielu ludzi chroni rafy koralowe, dbając o czystość morza i hodując nowe koralowce w specjalnych szkółkach.",
+  "questions": [
+   {
+    "q": "Z czego składają się koralowce?",
+    "choices": [
+     "Z kolorowych skał",
+     "Z roślin morskich",
+     "Z malutkich zwierząt zwanych polipami",
+     "Z piasku"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Która ryba żyje wśród ramion ukwiałów?",
+    "choices": [
+     "Błazenek",
+     "Rekin",
+     "Ośmiornica",
+     "Żółw"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Mniej więcej ile rodzajów morskich stworzeń żyje na rafach?",
+    "choices": [
+     "Prawie żadne",
+     "Jedna czwarta",
+     "Połowa",
+     "Wszystkie"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Dlaczego rafy rosną w płytkiej, przejrzystej wodzie?",
+    "answer": "Tam światło słoneczne dociera do pomocników koralowców."
+   },
+   {
+    "q": "Jak błazenek i ukwiał sobie pomagają?",
+    "answer": "Ukwiał chroni błazenka, a błazenek utrzymuje ukwiał w czystości."
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Szkolna stacja pogodowa",
+  "text": "Kiedy do Szkoły Podstawowej w Wiązowie przywieziono nową stację pogodową, opiekę nad nią powierzono klasie szóstej. Stacja stała na słupie w rogu boiska i miała kilka przyrządów. Deszczomierz zbierał opady, termometr mierzył temperaturę, a małe urządzenie z obracającymi się czaszami, zwane wiatromierzem, mierzyło prędkość wiatru.\n\nCodziennie o dziewiątej rano dwoje uczniów wychodziło zapisać odczyty w dzienniku. Tarik i Bela byli pierwszą parą. Szybko się nauczyli, że odczyty trzeba robić codziennie o tej samej porze, żeby można je było uczciwie porównywać. Pod koniec miesiąca klasa zrobiła wykres, który pokazywał, jak zmieniała się pogoda.\n\nPewnego piątku Bela zauważyła, że w nocy temperatura gwałtownie spadła, a wiatr zaczął wiać z północy. Przypomniała sobie z lekcji, że północny wiatr często przynosi zimniejsze powietrze. Zaproponowała, żeby szkoła ostrzegła wszystkich, by w poniedziałek przyszli w ciepłych kurtkach. Pani dyrektor się zgodziła i napisała o tym w szkolnej gazetce. W poniedziałek boisko pokrywał lekki szron, a każde dziecko przyszło ciepło ubrane. Bela i Tarik poczuli się jak prawdziwi synoptycy.",
+  "questions": [
+   {
+    "q": "Co mierzy wiatromierz?",
+    "choices": [
+     "Opady",
+     "Temperaturę",
+     "Nasłonecznienie",
+     "Prędkość wiatru"
+    ],
+    "answer": 3
+   },
+   {
+    "q": "Kiedy codziennie robiono odczyty?",
+    "choices": [
+     "O dziewiątej rano",
+     "W porze obiadu",
+     "Po lekcjach",
+     "O północy"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Co było na boisku w poniedziałek?",
+    "choices": [
+     "Kałuże",
+     "Lekki szron",
+     "Głęboki śnieg",
+     "Opadłe liście"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Dlaczego odczyty robiono codziennie o tej samej porze?",
+    "answer": "Żeby można je było uczciwie porównywać."
+   },
+   {
+    "q": "Skąd Bela domyśliła się, że będzie zimniej?",
+    "answer": "Temperatura spadła, a wiatr wiał z północy."
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Wielbłąd na pustyni",
+  "text": "Pustynie to jedne z najtrudniejszych miejsc do życia na Ziemi. Spada tam bardzo mało deszczu, dni bywają upalne, a noce zaskakująco zimne. A jednak wielbłądy są doskonale przystosowane do życia na tych suchych ziemiach.\n\nWiele osób myśli, że wielbłąd przechowuje wodę w garbie, ale to nieprawda. Garb jest tak naprawdę pełen tłuszczu. Kiedy trudno o jedzenie, organizm wielbłąda może czerpać z tego tłuszczu energię. Wielbłąd, który długo nic nie jadł, może mieć oklapnięty, zwisający garb.\n\nWielbłądy mogą przez wiele dni nie pić. Kiedy w końcu znajdą wodę, potrafią bardzo szybko wypić jej ogromne ilości, czasem ponad sto litrów w kilka minut. Ich organizmy dobrze też oszczędzają wodę, więc tracą jej bardzo mało.\n\nWielbłądy mają też inne sprytne cechy. Mają dwa rzędy długich rzęs, które chronią oczy przed piaskiem, a podczas burz piaskowych potrafią zamykać nozdrza. Ich szerokie, miękkie stopy rozkładają się na sypkim piasku i nie pozwalają im się zapadać. Od tysięcy lat ludzie korzystają z wielbłądów, żeby przewozić ciężkie ładunki przez pustynię, i dlatego czasem nazywa się je okrętami pustyni.",
+  "questions": [
+   {
+    "q": "Co jest w garbie wielbłąda?",
+    "choices": [
+     "Woda",
+     "Tłuszcz",
+     "Powietrze",
+     "Mleko"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Jak wielbłądy chronią oczy przed piaskiem?",
+    "choices": [
+     "Zasłaniają je sierścią",
+     "Cały dzień trzymają je zamknięte",
+     "Mają dwa rzędy długich rzęs",
+     "Chodzą tyłem"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Ile wielbłąd może wypić w kilka minut?",
+    "choices": [
+     "Ponad sto litrów",
+     "Około litra",
+     "Mały kubek",
+     "Dziesięć litrów"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Dlaczego garb wielbłąda może być oklapnięty?",
+    "answer": "Zużył tłuszcz, bo długo nic nie jadł."
+   },
+   {
+    "q": "Jak stopy wielbłąda pomagają mu na piasku?",
+    "answer": "Szerokie, miękkie stopy nie pozwalają mu się zapadać."
+   }
+  ]
+ }
+]

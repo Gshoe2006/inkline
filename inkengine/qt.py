@@ -34,15 +34,16 @@ def ensure_app():
 
 
 # Joined-up handwriting fonts shipped with Inkline (inkengine/fonts, SIL Open Font License): Playwrite, made for
-# teaching children to write, in thirteen countries' school styles. Registered with Qt the first time one is asked for.
+# teaching children to write, in fifteen countries' school styles. Registered with Qt the first time one is asked for.
 FONTS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")
 HAND_FONTS = {"gb": "PlaywriteGBJ-Regular.ttf", "us-trad": "PlaywriteUSTrad-Regular.ttf",
               "us-modern": "PlaywriteUSModern-Regular.ttf", "au": "PlaywriteAUNSW-Regular.ttf", "nz": "PlaywriteNZ-Regular.ttf",
               "ie": "PlaywriteIE-Regular.ttf", "ca": "PlaywriteCA-Regular.ttf", "es": "PlaywriteES-Regular.ttf",
               "mx": "PlaywriteMX-Regular.ttf", "fr": "PlaywriteFRTrad-Regular.ttf", "br": "PlaywriteBR-Regular.ttf",
               "pt": "PlaywritePT-Regular.ttf", "de": "PlaywriteDEVA-Regular.ttf", "it": "PlaywriteITModerna-Regular.ttf",
-              "nl": "PlaywriteNL-Regular.ttf"}
-LANGUAGE_HANDS = {"en": "gb", "es": "es", "fr": "fr", "pt": "br", "de": "de", "it": "it", "nl": "nl"}   # "auto": the school style of Inkline's language
+              "nl": "PlaywriteNL-Regular.ttf", "pl": "PlaywritePL-Regular.ttf"}
+# "auto": the school style of Inkline's language (Playwrite has no Swedish style, so Swedish gets England's)
+LANGUAGE_HANDS = {"en": "gb", "es": "es", "fr": "fr", "pt": "br", "de": "de", "it": "it", "nl": "nl", "pl": "pl"}
 _registered = {}
 
 

@@ -14,7 +14,8 @@ The page has the grid (the children down the side, then the third thing under th
 logic puzzles have it) and the numbered clues. The answer page ticks the grid and lists who has what.
 
 Words are written in each language, as the word search's themes are: each item has the short word for the grid
-and the words a clue uses (with "the" or "den" or "au" as that language needs); the sentences are translated.
+and the words a clue uses (with "the" or "den" or "au" as that language needs, and in Polish a second form for the
+"does not" clues, whose case differs); the sentences are translated.
 """
 
 from .. import i18n
@@ -30,7 +31,7 @@ WHO_PHRASES = {"pet": "the child who has {x}", "colour": "the child who wears {x
                "sport": "the child who plays {x}"}
 HEADINGS = {"child": "Child", "pet": "Pet", "colour": "Colour", "fruit": "Fruit", "sport": "Sport"}
 
-# each item: (the word in the grid, the words in a clue)
+# each item: (the word in the grid, the words in a clue[, the words in a "does not" clue, where they differ])
 WORDS = {
     "en": {
         "child": "Mia Sam Leo Ava Ben Zoe Max Lily Noah Ella",
@@ -108,6 +109,33 @@ WORDS = {
                   ("druiven", "de druiven"), ("kersen", "de kersen"), ("pruim", "de pruim")],
         "sport": [("voetbal", "voetbal"), ("tennis", "tennis"), ("hockey", "hockey"), ("golf", "golf"),
                   ("basketbal", "basketbal"), ("volleybal", "volleybal")],
+    },
+    # Polish clues take the accusative after "ma" and "je" but the genitive after "nie ma" and "nie je" (ma psa, nie
+    # ma rybki): an item can give a third form, for the "not" sentences. Colours are said "na czerwono" (dressed in
+    # red) and sports "w tenisa", which don't change.
+    "pl": {
+        "child": "Zosia Kuba Ola Antek Hania Staś Lena Franek Maja Janek",
+        "pet": [("pies", "psa", "psa"), ("kot", "kota", "kota"), ("królik", "królika", "królika"),
+                ("rybka", "rybkę", "rybki"), ("papuga", "papugę", "papugi"), ("chomik", "chomika", "chomika"),
+                ("żółw", "żółwia", "żółwia")],
+        "colour": [("czerwony", "czerwono"), ("niebieski", "niebiesko"), ("zielony", "zielono"), ("żółty", "żółto"),
+                   ("fioletowy", "fioletowo"), ("pomarańczowy", "pomarańczowo")],
+        "fruit": [("jabłko", "jabłko", "jabłka"), ("banan", "banana", "banana"), ("gruszka", "gruszkę", "gruszki"),
+                  ("pomarańcza", "pomarańczę", "pomarańczy"), ("winogrona", "winogrona", "winogron"),
+                  ("czereśnie", "czereśnie", "czereśni"), ("śliwka", "śliwkę", "śliwki")],
+        "sport": [("tenis", "tenisa"), ("hokej", "hokeja"), ("golf", "golfa"), ("koszykówka", "koszykówkę"),
+                  ("siatkówka", "siatkówkę"), ("badminton", "badmintona")],
+    },
+    "sv": {
+        "child": "Alva Elias Maja Hugo Ella Liam Saga Olle Ebba Nils",
+        "pet": [("hund", "hunden"), ("katt", "katten"), ("kanin", "kaninen"), ("fisk", "fisken"),
+                ("papegoja", "papegojan"), ("hamster", "hamstern"), ("sköldpadda", "sköldpaddan")],
+        "colour": [("röd", "röda"), ("blå", "blå"), ("grön", "gröna"), ("gul", "gula"), ("lila", "lila"),
+                   ("orange", "orange")],
+        "fruit": [("äpple", "äpple"), ("banan", "banan"), ("päron", "päron"), ("apelsin", "apelsin"),
+                  ("vindruvor", "vindruvor"), ("körsbär", "körsbär"), ("plommon", "plommon")],
+        "sport": [("tennis", "tennis"), ("fotboll", "fotboll"), ("basket", "basket"), ("golf", "golf"),
+                  ("innebandy", "innebandy"), ("badminton", "badminton")],
     },
 }
 THINGS = ("pet", "colour", "fruit", "sport")
@@ -272,7 +300,8 @@ def sentence(p, clue):
     kinds, items = p["kinds"], p["items"]
     said = tr((SENTENCES if yes else NOT_SENTENCES)[kinds[y]])
     who = items[x][i][1] if x == 0 else tr(WHO_PHRASES[kinds[x]]).format(x=items[x][i][1])
-    text = said.format(who=who, x=items[y][j][1])
+    item = items[y][j]
+    text = said.format(who=who, x=item[2] if not yes and len(item) > 2 else item[1])   # Polish "not": genitive
     return text[:1].upper() + text[1:]
 
 
@@ -293,8 +322,8 @@ def _wrap(ctx, text, width):
 def _grid_size(ctx, p, w, h):
     """The square size, the row labels' width and the column labels' height for the grid to fit in w x h."""
     n = len(p["items"][0])
-    rows = [t for t, _ in p["items"][0]] + [t for t, _ in p["items"][2]]
-    cols = [t for t, _ in p["items"][1]] + [t for t, _ in p["items"][2]]
+    rows = [t for t, *_ in p["items"][0]] + [t for t, *_ in p["items"][2]]
+    cols = [t for t, *_ in p["items"][1]] + [t for t, *_ in p["items"][2]]
     cell = min(w / (2 * n + 2.5), h / (2 * n + 3))
     for _ in range(30):
         fs = cell * 0.42
