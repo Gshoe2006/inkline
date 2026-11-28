@@ -1,4 +1,5 @@
-"""Project files in the desktop: the .inkline type, its icon, and the menu entry that opens it, in every package."""
+"""Project and template files in the desktop: the .inkline and .inklinetemplate types, their icons, and the menu entry
+that opens them, in every package."""
 
 import importlib.util
 import os
@@ -29,7 +30,7 @@ def test_the_type_matches_project_files():
 def test_the_menu_entry_opens_them():
     desktop = _read("inkline.desktop").splitlines()
     assert "Exec=inkline %f" in desktop
-    assert f"MimeType={TYPE};" in desktop
+    assert any(line.startswith("MimeType=") and TYPE in line.split("=", 1)[1].split(";") for line in desktop)
 
 
 def test_the_icon_is_a_picture():
@@ -59,3 +60,75 @@ def test_a_project_named_at_start_is_opened():
     assert main.startup_project(["/home/me/Maya's book.inkline"]) == "/home/me/Maya's book.inkline"
     assert main.startup_project(["photo.png", "B.INKLINE"]) == "B.INKLINE"
     assert main.startup_project([]) is None and main.startup_project(["--selftest", "x"]) is None
+
+
+# --- templates (.inklinetemplate): registered everywhere projects are --------------------------------------------
+TEMPLATE_TYPE = "application/x-inkline-template"
+TEMPLATE_ICON = "icons/hicolor/scalable/mimetypes/application-x-inkline-template.svg"
+
+
+def test_the_template_type_matches_template_files():
+    from inkapp import template
+    root = ET.fromstring(_read("inkline-mime.xml"))
+    types = {t.get("type"): t for t in root.findall(f"{NS}mime-type")}
+    t = types[TEMPLATE_TYPE]
+    assert t.find(f"{NS}glob").get("pattern") == f"*.{template.EXT}"
+    assert t.find(f"{NS}comment").text == "Inkline template"
+    assert t.find(f"{NS}sub-class-of").get("type") == "application/json"
+    assert "<!-- template icon -->" in _read("inkline-mime.xml")
+    assert f"MimeType={TYPE};{TEMPLATE_TYPE};" in _read("inkline.desktop").splitlines()
+
+
+def test_the_template_icon_is_a_picture_of_its_own():
+    root = ET.fromstring(_read(TEMPLATE_ICON))
+    assert root.tag.endswith("svg") and root.get("viewBox") == "0 0 256 256"
+    assert _read(TEMPLATE_ICON) != _read(ICON)
+    spec = importlib.util.spec_from_file_location("make_icon", os.path.join(ROOT, "packaging", "make_icon.py"))
+    make_icon = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(make_icon)
+    assert make_icon.TEMPLATE == _read(TEMPLATE_ICON) and make_icon.PROJECT == _read(ICON)   # the generator's
+
+
+def test_every_package_installs_the_template_type_and_icon():
+    name = "application-x-inkline-template.svg"
+    stub = _read("packaging", "installer-stub.sh")
+    assert f'cp "$TMP/icons/hicolor/scalable/mimetypes/{name}"' in stub and f'"$ICONS/scalable/mimetypes/{name}"' in stub
+    assert f"mimetypes/{name}" in _read("packaging", "arch", "PKGBUILD")
+    assert f"mimetypes/{name}" in _read("packaging", "stores", "make_manifests.py")
+    for script in (("packaging", "debian", "build-deb.sh"), ("packaging", "rpm", "build-rpm.sh")):
+        assert f'"$SRC/icons/hicolor/scalable/mimetypes/{name}"' in _read(*script)
+    assert f"/usr/share/icons/hicolor/scalable/mimetypes/{name}" in _read("packaging", "rpm", "inkline.spec")
+    manifest = _read("packaging", "flatpak", "io.github.gshoe2006.Inkline.yml")
+    assert '<!-- template icon -->|<icon name=\\"${FLATPAK_ID}.application-x-inkline-template\\"/>' in manifest
+    assert f"mimetypes/${{FLATPAK_ID}}.{name}" in manifest
+    assert f"<mediatype>{TEMPLATE_TYPE}</mediatype>" in _read("packaging", "flatpak",
+                                                              "io.github.gshoe2006.Inkline.metainfo.xml")
+    assert "  - inklinetemplate" in _read("packaging", "stores", "make_manifests.py")   # winget's FileExtensions
+
+
+def test_windows_opens_both_kinds_of_file():
+    iss = _read("packaging", "windows", "inkline.iss")
+    for ext, prog in (("inkline", "Inkline.Project"), ("inklinetemplate", "Inkline.Template")):
+        assert f'Subkey: "Software\\Classes\\.{ext}"; ValueType: string; ValueName: ""; ValueData: "{prog}"' in iss
+        assert f'Subkey: "Software\\Classes\\{prog}\\shell\\open\\command"' in iss
+
+
+def test_macos_declares_and_opens_both_kinds_of_file():
+    spec = importlib.util.spec_from_file_location("macos_build", os.path.join(ROOT, "packaging", "macos", "build.py"))
+    build = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(build)
+    info = build.document_types({"CFBundleName": "Inkline"})
+    assert info["CFBundleName"] == "Inkline"
+    exts = {d["UTTypeIdentifier"]: d["UTTypeTagSpecification"]["public.filename-extension"]
+            for d in info["UTExportedTypeDeclarations"]}
+    assert exts == {"io.github.gshoe2006.Inkline.project": ["inkline"],
+                    "io.github.gshoe2006.Inkline.template": ["inklinetemplate"]}
+    assert sorted(t for d in info["CFBundleDocumentTypes"] for t in d["LSItemContentTypes"]) == sorted(exts)
+
+
+def test_a_template_named_at_start_is_opened():
+    spec = importlib.util.spec_from_file_location("inkline_main", os.path.join(ROOT, "inkline.py"))
+    main = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(main)
+    assert main.startup_project(["/home/me/Week 3.inklinetemplate"]) == "/home/me/Week 3.inklinetemplate"
+    assert main.startup_project(["photo.png", "W.INKLINETEMPLATE"]) == "W.INKLINETEMPLATE"

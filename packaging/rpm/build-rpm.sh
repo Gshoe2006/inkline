@@ -64,6 +64,8 @@ install -Dm644 "$SRC/inkline-mime.xml" "$R/usr/share/mime/packages/inkline.xml"
 install -Dm644 "$SRC/inkline.svg" "$R/usr/share/icons/hicolor/scalable/apps/inkline.svg"
 install -Dm644 "$SRC/icons/hicolor/scalable/mimetypes/application-x-inkline-project.svg" \
   "$R/usr/share/icons/hicolor/scalable/mimetypes/application-x-inkline-project.svg"
+install -Dm644 "$SRC/icons/hicolor/scalable/mimetypes/application-x-inkline-template.svg" \
+  "$R/usr/share/icons/hicolor/scalable/mimetypes/application-x-inkline-template.svg"
 for png in "$SRC"/icons/hicolor/*/apps/inkline.png; do
   size=$(basename "$(dirname "$(dirname "$png")")")
   install -Dm644 "$png" "$R/usr/share/icons/hicolor/$size/apps/inkline.png"

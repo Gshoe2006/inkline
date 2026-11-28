@@ -132,6 +132,7 @@ class Sidebar(QFrame):
     preset_chosen = Signal(str, str)   # ("b" built-in or "s" saved, name)
     preset_save = Signal(str)
     preset_delete = Signal(str)
+    preset_share = Signal(str)          # a saved preset, to export as a template
     class_list_save = Signal(str)     # Paper → Names: save the names as a list (the one chosen, to update it)
     class_list_delete = Signal(str)
     class_set_changed = Signal()      # Copies, Names or their switches changed (a project keeps them)
@@ -273,7 +274,7 @@ class Sidebar(QFrame):
         lay.addWidget(self.brand)
         lay.addSpacing(theme.PAD_X)
         self.presets_btn = Popup("Presets", self.presets_panel)
-        self.presets_btn.setToolTip(tr("Apply, save or delete a preset"))
+        self.presets_btn.setToolTip(tr("Apply, save, share or delete a preset"))
         lay.addWidget(self.presets_btn)
         lay.addWidget(self.new_design)
         lay.addWidget(self.more_btn)
@@ -484,13 +485,17 @@ class Sidebar(QFrame):
         self.preset.setAccessibleName(tr("Apply a preset"))
         self.preset_del = button("Delete")
         self.preset_del.setEnabled(False)
-        sec.add(_row(self.preset, self.preset_del))
+        # a saved preset as a template file, to give to someone else (File → Export template… for what's open)
+        self.preset_share_btn = button("Share…", tip="Export this saved preset as a template file to give to others")
+        self.preset_share_btn.setEnabled(False)
+        sec.add(_row(self.preset, self.preset_share_btn, self.preset_del))
         self.preset_name = line_edit(placeholder="Name for current settings", max_length=40)
         self.preset_name.setAccessibleName(tr("Preset name"))
         save = button("Save")
         sec.add(_row(self.preset_name, save))
         self.preset.activated.connect(self._preset_picked)
         self.preset_del.clicked.connect(lambda: self.preset_delete.emit(self.preset.value()[2:]))
+        self.preset_share_btn.clicked.connect(lambda: self.preset_share.emit(self.preset.value()[2:]))
         save.clicked.connect(lambda: self.preset_save.emit(self.preset_name.text().strip()))
         self.preset_name.returnPressed.connect(save.click)
         self.presets_panel = sec   # in the toolbar's Presets panel, whose button says Presets: no heading of its own
@@ -1349,11 +1354,13 @@ class Sidebar(QFrame):
                 c.addItem(n, f"s:{n}")
         c.setCurrentIndex(max(0, c.findData(selected)))
         self.preset_del.setEnabled(selected.startswith("s:"))
+        self.preset_share_btn.setEnabled(selected.startswith("s:"))
         self._loading = False
 
     def _preset_picked(self, _i):
         v = self.preset.value() or ""
         self.preset_del.setEnabled(v.startswith("s:"))
+        self.preset_share_btn.setEnabled(v.startswith("s:"))
         if v:
             self.preset_chosen.emit(v[0], v[2:])
 
@@ -2019,7 +2026,7 @@ def _tools(*buttons):
     return w
 
 
-def _row(first, second, stretch_first=False):
+def _row(first, second, *more, stretch_first=False):
     w = QWidget()
     lay = QHBoxLayout(w)
     lay.setContentsMargins(0, 0, 0, 0)
@@ -2027,5 +2034,6 @@ def _row(first, second, stretch_first=False):
     if isinstance(first, QLabel):   # a label beside a button wraps rather than widening the sidebar (a longer
         first.setWordWrap(True)     # language, or a desktop font wider than Inkline's)
     lay.addWidget(first, 1)
-    lay.addWidget(second, 0)
+    for b in (second, *more):
+        lay.addWidget(b, 0)
     return w
