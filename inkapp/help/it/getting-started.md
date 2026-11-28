@@ -10,7 +10,7 @@ La barra a sinistra sceglie su cosa lavori:
 
 Da Ctrl+1 a Ctrl+5 le scelgono con la tastiera. Ogni pagina tiene le sue opzioni in sezioni che si alternano: aprirne una chiude le altre, così la pagina sta tutta senza scorrere.
 
-La barra degli strumenti sopra l'anteprima ha **Preimpostazioni**, **Nuovo disegno**, **Altri disegni…**, i pulsanti per salvare **PDF**, **PNG** e **SVG**, e **Stampa…**. Un breve messaggio sotto le opzioni dice cosa è appena successo.
+La barra degli strumenti sopra l'anteprima ha **Preimpostazioni**, **Nuovo disegno**, **Altri disegni…**, i pulsanti per salvare **PDF**, **PNG** e **SVG**, e **Stampa…**. Un breve messaggio sotto l'anteprima dice cosa è appena successo.
 
 ## La tua prima pagina
 

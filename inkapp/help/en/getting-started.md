@@ -10,7 +10,7 @@ The rail on the left chooses what you're working on:
 
 Ctrl+1 to Ctrl+5 choose them from the keyboard. Each page holds its options in sections that take turns: opening one closes the others, so the page fits without scrolling.
 
-The toolbar over the preview has **Presets**, **New design**, **More designs…**, the **PDF**, **PNG** and **SVG** saves, and **Print…**. A short message under the options says what just happened.
+The toolbar over the preview has **Presets**, **New design**, **More designs…**, the **PDF**, **PNG** and **SVG** saves, and **Print…**. A short message under the preview says what just happened.
 
 ## Your first page
 

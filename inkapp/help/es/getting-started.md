@@ -10,7 +10,7 @@ La barra de la izquierda elige en qué trabajas:
 
 Ctrl+1 a Ctrl+5 los eligen con el teclado. Cada página guarda sus opciones en secciones que se turnan: al abrir una se cierran las demás, así la página cabe sin desplazarse.
 
-La barra de herramientas sobre la vista previa tiene **Ajustes guardados**, **Nuevo diseño**, **Más diseños…**, los botones para guardar **PDF**, **PNG** y **SVG**, e **Imprimir…**. Un mensaje corto bajo las opciones dice lo que acaba de pasar.
+La barra de herramientas sobre la vista previa tiene **Ajustes guardados**, **Nuevo diseño**, **Más diseños…**, los botones para guardar **PDF**, **PNG** y **SVG**, e **Imprimir…**. Un mensaje corto bajo la vista previa dice lo que acaba de pasar.
 
 ## Tu primera página
 

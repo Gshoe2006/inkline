@@ -10,7 +10,7 @@ La barre à gauche choisit ce sur quoi tu travailles :
 
 Ctrl+1 à Ctrl+5 les choisissent au clavier. Chaque page range ses options dans des sections qui se relaient : en ouvrir une ferme les autres, pour que la page tienne sans défiler.
 
-La barre d'outils au-dessus de l'aperçu contient **Préréglages**, **Nouveau dessin**, **Plus de dessins…**, les enregistrements **PDF**, **PNG** et **SVG**, et **Imprimer…**. Un court message sous les options dit ce qui vient de se passer.
+La barre d'outils au-dessus de l'aperçu contient **Préréglages**, **Nouveau dessin**, **Plus de dessins…**, les enregistrements **PDF**, **PNG** et **SVG**, et **Imprimer…**. Un court message sous l'aperçu dit ce qui vient de se passer.
 
 ## Ta première page
 

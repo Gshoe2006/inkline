@@ -10,7 +10,7 @@ Die Leiste links wählt, woran du arbeitest:
 
 Ctrl+1 bis Ctrl+5 wählen sie mit der Tastatur. Jede Seite ordnet ihre Optionen in Abschnitte, die sich abwechseln: Öffnest du einen, schließen sich die anderen, damit die Seite ohne Scrollen passt.
 
-Die Werkzeugleiste über der Vorschau hat **Vorlagen**, **Neues Design**, **Mehr Designs…**, die Knöpfe zum Speichern als **PDF**, **PNG** und **SVG**, und **Drucken…**. Eine kurze Meldung unter den Optionen sagt, was gerade passiert ist.
+Die Werkzeugleiste über der Vorschau hat **Vorlagen**, **Neues Design**, **Mehr Designs…**, die Knöpfe zum Speichern als **PDF**, **PNG** und **SVG**, und **Drucken…**. Eine kurze Meldung unter der Vorschau sagt, was gerade passiert ist.
 
 ## Deine erste Seite
 

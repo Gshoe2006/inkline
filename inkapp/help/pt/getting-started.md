@@ -10,7 +10,7 @@ A barra à esquerda escolhe no que você está trabalhando:
 
 Ctrl+1 a Ctrl+5 escolhem pelo teclado. Cada página guarda as opções em seções que se revezam: abrir uma fecha as outras, para a página caber sem rolar.
 
-A barra de ferramentas acima da visualização tem **Predefinições**, **Novo desenho**, **Mais desenhos…**, os botões para salvar **PDF**, **PNG** e **SVG**, e **Imprimir…**. Uma mensagem curta abaixo das opções diz o que acabou de acontecer.
+A barra de ferramentas acima da visualização tem **Predefinições**, **Novo desenho**, **Mais desenhos…**, os botões para salvar **PDF**, **PNG** e **SVG**, e **Imprimir…**. Uma mensagem curta abaixo da visualização diz o que acabou de acontecer.
 
 ## A sua primeira página
 

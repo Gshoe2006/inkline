@@ -10,7 +10,7 @@ De balk links kiest waar je aan werkt:
 
 Ctrl+1 tot Ctrl+5 kiezen ze met het toetsenbord. Elke pagina bewaart haar opties in onderdelen die elkaar afwisselen: open je er één, dan gaan de andere dicht, zodat de pagina past zonder te scrollen.
 
-De werkbalk boven het voorbeeld heeft **Sjablonen**, **Nieuw ontwerp**, **Meer ontwerpen…**, de knoppen om **PDF**, **PNG** en **SVG** op te slaan, en **Afdrukken…**. Een kort bericht onder de opties zegt wat er net is gebeurd.
+De werkbalk boven het voorbeeld heeft **Sjablonen**, **Nieuw ontwerp**, **Meer ontwerpen…**, de knoppen om **PDF**, **PNG** en **SVG** op te slaan, en **Afdrukken…**. Een kort bericht onder het voorbeeld zegt wat er net is gebeurd.
 
 ## Je eerste pagina
 
