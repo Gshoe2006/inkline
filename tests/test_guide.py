@@ -85,6 +85,7 @@ def _variants(text):
     """The ways a page may name an on-screen string: as it is, without its keyboard letter, the shortcut after a tab,
     a closing …, or what follows a ( or a colon."""
     text = re.sub(r"&(?=\w)", "", text.split("\t")[0].replace("&&", "\0")).replace("\0", "&")
+    text = text.replace("\xa0", " ")   # French puts a no-break space before : and ?
     out = {text, text.rstrip("…").rstrip()}
     for sep in (" (", ": ", " : "):
         if sep in text:
@@ -106,7 +107,7 @@ def _source_strings():
 
 def bold_names(text):
     """The on-screen names a page writes in bold, a menu path (File → Save project) as each of its parts."""
-    return [part.strip() for b in re.findall(r"\*\*(.+?)\*\*", text) for part in b.split(" → ")]
+    return [part.replace("\xa0", " ").strip() for b in re.findall(r"\*\*(.+?)\*\*", text) for part in b.split(" → ")]
 
 
 def test_every_name_in_bold_is_on_screen():
@@ -147,7 +148,7 @@ def test_search_finds_pages_by_their_words():
 
 
 def test_search_ignores_accents_and_finds_english_words_in_another_language():
-    assert "printing" in guide.search("marges", "fr") and "printing" in guide.search("MARGES", "fr")
+    assert "printing" in guide.search("marge", "fr") and "printing" in guide.search("MARGE", "fr")
     assert "printing" in guide.search("margin", "fr")          # the English page, behind the French one
     assert "printing" in guide.search("impresion", "es")       # impresión, without its accent
 

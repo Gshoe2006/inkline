@@ -1,0 +1,48 @@
+# Modèles
+
+Choisis un modèle dans **Créer** : dans la galerie, la liste **Modèle** ou **Tous les modèles…**. Chaque modèle a une **Complexité** et une **Épaisseur du trait** ; l'aide sous Complexité dit ce qu'elle change pour ce modèle. **Âge** les règle pour un enfant. La plupart des jeux ont une page de solutions (voir [Livrets](booklets-and-worksheet-packs.md) et [Séries pour la classe](class-sets-and-copies.md)).
+
+**Sur la feuille** met deux, trois ou quatre dessins sur une page ; ils partagent la Complexité et les options.
+
+## Coloriage et art
+
+- **Mandala**, **Carreaux entrelacés**, **Courbes de niveau** et **Lignes de flux** : des dessins à colorier. Les mandalas, les carreaux et les courbes de niveau peuvent être en **Coloriage magique**, avec **Couleurs** et **Coloriage magique (calculs)** (un calcul dans chaque zone).
+- **Page de prénom** : un prénom ou un mot en lettres bulles. **Autour des lettres** remplit la page autour.
+- **Symétrie** : colorie la moitié en miroir.
+
+## Jeux
+
+- **Labyrinthe** : la **Forme du labyrinthe** peut être un cœur, une étoile, un poisson, une maison ou **Un mot ou un prénom**.
+- **Points à relier**, **Sudoku**, **Kakuro** et **Logimage** : chaque sudoku, kakuro et logimage a une seule solution.
+- **Mots mêlés** et **Mots croisés** : des **Mots sur le thème** choisi, des mots courants ou **Ta propre liste**.
+- **Jeu des différences** : **Image** choisit d'où viennent les deux copies.
+- **Lettres mélangées** : lettres en désordre ou **Lettres manquantes**.
+- **Problème de logique** : des indices et une grille : qui a quel animal, quelle couleur ou quel sport.
+- **Cryptogramme** : un proverbe, ou **Ton propre texte**, dans un **Code** de nombres ou de symboles.
+
+## Maths
+
+- **Fiche de calcul** : **Calculs** choisit additions, soustractions, tables de multiplication, compléments, partages, nombres manquants ou **Monnaie**.
+- **Test de rapidité des tables** : **Combien de calculs**, **Tables**, **Ordre**, **Multiplier ou partager**, et un tableau de progrès.
+- **Premiers calculs** : **Images** choisit cadres de dix, compléments, dizaines et unités, ou dénombrement, pour les 4–6 ans.
+- **Lire l'heure** : des **Horloges** à lire, des aiguilles à dessiner, ou les deux.
+- **Fractions et droites numériques** : **Fiche** choisit fractions de formes, droites numériques ou table de multiplication.
+- **Repère de coordonnées** : place les points pour dessiner une image, ou une bataille navale à deux joueurs.
+
+## Lire et écrire
+
+- **Écriture** : **Repasser** des lettres, des chiffres, tes mots ou un prénom, en script ou en cursive, dans le **Style** scolaire de ton pays.
+- **Dictée** et **Regarde, dis, cache, écris, vérifie** : des lignes pour les mots à apprendre ; plie le long des pointillés pour les cacher.
+- **Compréhension écrite** : un texte pour l'âge, avec des questions.
+- **Dessine ce que tu lis** : des **Phrases** avec un cadre pour dessiner.
+- **Échelle de mots** : change une lettre à la fois ; **Indice** peut marquer la lettre qui change.
+
+## Pour la classe
+
+- **Bingo** : **Annoncer** des nombres, des mots ou des calculs. Avec des exemplaires, chaque carton est différent, et la page de solutions est la feuille de l'animateur.
+- **Cartes de mémoire** : des **Cartes** à découper ; **Dos des cartes** ajoute une page à imprimer au dos (imprime en recto verso, en retournant sur le bord long).
+- **Tableau de récompenses** : un tableau d'autocollants ou un diplôme ; **Pour** dit pourquoi.
+- **Papier quadrillé et ligné** : quadrillé, à points, isométrique, ligné, lignes d'écriture ou portées.
+- **Calendrier** : un calendrier du mois ou un agenda de la semaine, avec une **Image** à colorier.
+
+Sous les options du modèle : **Tracer une bordure autour du dessin**, et **Texte de la page** pour un **Titre**, une ligne pour le prénom et **Plus facile à lire**.

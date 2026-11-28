@@ -1,0 +1,36 @@
+# Boekjes en werkbladpakketten
+
+## Een eenvoudig boekje
+
+1. Kies een soort onder **Maken**.
+2. Kies **Boekje** in de balk en vink **Boekje met meer pagina's maken** aan.
+3. **Ontwerppagina's** stelt in hoeveel pagina's. **Pagina voor pagina moeilijker** voert de moeilijkheid op, en **Alle soorten mengen (behalve naampagina's)** maakt van elke pagina een andere soort.
+4. Vink **Omslag**, **Paginanummers** en **Antwoordpagina's (puzzels, werkbladen en kleuren op nummer)** aan zoals je wilt. De titel en de naamregel uit **Paginatekst** komen op de omslag.
+
+Blader met de pijlen onder de opties, of met ← en →. **Nieuw ontwerp voor deze pagina** vervangt alleen de getoonde pagina (het antwoord gaat mee), en **Terug naar origineel** haalt hem terug.
+
+## Pagina voor pagina
+
+**Pagina's een voor een bewerken** zet de pagina's in een lijst, elk met een klein plaatje, zodat elke pagina een eigen soort, opties en moeilijkheid kan hebben: een woordzoeker met dieren, de volgende met je eigen woorden.
+
+- **Pagina toevoegen** voegt er een toe zoals de laatste, met een nieuw ontwerp.
+- Dubbelklik op een pagina, of kies hem en druk op **Deze pagina wijzigen**, om hem met de knoppen van Maken te veranderen; **‹ Terug naar de paginalijst** gaat terug.
+- Sleep een pagina om hem te verplaatsen. Heeft de lijst de focus, dan verplaatsen Alt+↑ en Alt+↓ hem, verdubbelt Ctrl+D hem en haalt Del hem weg.
+- **Deze pagina opnemen in de antwoordpagina's** laat, als het niet is aangevinkt, het antwoord van die pagina weg.
+- **Bewerken → Pagina kopiëren** en **Bewerken → Plakken** kopiëren pagina's tussen boekjes.
+
+**Terug naar eenvoudig boekje** maakt de pagina's weer uit Ontwerppagina's (Ongedaan maken haalt je pagina's terug). Lijndikte, kader, titel en papier gelden voor alle pagina's.
+
+## Een week werkbladen
+
+Open **Werkbladpakket** op de pagina Boekje. Kies een **Thema**, of **Spellingwoorden** en typ de woorden van deze week. Elke dag, maandag tot vrijdag, heeft een eigen blad: verander welke je wilt, of druk op **Gewone dagen** voor de gewone bladen van het thema. **Een week werkbladen maken** maakt een boekje met vijf werkbladen, met antwoorden, voor de **Leeftijd** die onder Maken gekozen is. Ongedaan maken haalt terug wat je had.
+
+## Een vouwboekje
+
+Vink onder **Afdrukken → Papier** het **Vouwboekje (2 pagina's per vel)** aan. Druk dubbelzijdig af, omslaan langs de korte kant, leg de vellen op volgorde, vouw ze dubbel en niet ze in de vouw. Als het nodig is, komen er aan het eind lege pagina's bij.
+
+## Antwoorden en docentenboekjes
+
+De antwoordpagina's staan aan het eind van het boekje. Voor een boekje per kind met de antwoorden in één boekje voor jou, zie [Klassensets en exemplaren](class-sets-and-copies.md).
+
+PDF en Afdrukken gebruiken alle pagina's, of alleen sommige: zie [Afdrukken](printing.md). PNG en SVG slaan de getoonde pagina op.

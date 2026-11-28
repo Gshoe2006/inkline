@@ -1,0 +1,48 @@
+# Soorten
+
+Kies een soort onder **Maken**: in de galerij, de lijst **Soort** of **Alle soorten…**. Elke soort heeft **Moeilijkheid** en **Lijndikte**; de hint onder Moeilijkheid zegt wat die bij deze soort verandert. **Leeftijd** stelt ze in voor een kind. De meeste puzzels krijgen een antwoordpagina (zie [Boekjes](booklets-and-worksheet-packs.md) en [Klassensets](class-sets-and-copies.md)).
+
+**Op het vel** zet twee, drie of vier ontwerpen op één pagina; ze delen de Moeilijkheid en de opties.
+
+## Kleuren en kunst
+
+- **Mandala**, **Vlechtpatroon**, **Hoogtelijnen** en **Stroomlijnen**: tekeningen om in te kleuren. Mandala's, vlechtpatronen en hoogtelijnen kunnen **Kleuren op nummer** zijn, met **Kleuren** en **Kleuren met sommen** (een som in elk vak).
+- **Naampagina**: een naam of woord in ballonletters. **Rond de letters** vult de pagina eromheen.
+- **Symmetrie**: kleur de gespiegelde helft.
+
+## Puzzels
+
+- **Doolhof**: de **Vorm** kan een hart, een ster, een vis, een huis of **Woord of naam** zijn.
+- **Stip-naar-stip**, **Sudoku**, **Kakuro** en **Nonogram**: elke sudoku, kakuro en nonogram heeft precies één oplossing.
+- **Woordzoeker** en **Kruiswoordpuzzel**: **Woorden uit** een thema, veelvoorkomende woorden of **Je eigen lijst**.
+- **Zoek de verschillen**: **Plaatje** kiest waarvan de twee tekeningen gemaakt worden.
+- **Husselwoorden**: **Husselletters** of **Ontbrekende letters**.
+- **Logicapuzzel**: aanwijzingen en een rooster: wie heeft welk huisdier, welke kleur of welke sport?
+- **Cryptogram**: een spreekwoord, of **Je eigen tekst**, in een **Code** van getallen of symbolen.
+
+## Rekenen
+
+- **Rekenoefeningen**: **Sommen** kiest optellen, aftrekken, tafels, splitsen, verdelen, ontbrekende getallen of **Geld**.
+- **Tafels-snelheidstoets**: **Hoeveel sommen**, **Tafels**, **Volgorde**, **Keer of verdelen**, en een voortgangskaart.
+- **Eerste rekenen**: **Plaatjes** kiest tienvakken, splitsen, tientallen en eenheden, of tellen, voor 4 tot 6 jaar.
+- **Klokkijken**: **Klokken** om af te lezen, wijzers om te tekenen, of allebei.
+- **Breuken en getallenlijnen**: **Werkblad** kiest breuken van figuren, getallenlijnen of een tafelrooster.
+- **Assenstelsel**: zet de punten om een plaatje te tekenen, of zeeslag voor twee spelers.
+
+## Lezen en schrijven
+
+- **Schrijven**: letters, cijfers, je eigen woorden of een naam **Overtrekken**, in losse letters of schrijfletters, in de schoolse **Stijl** van je land.
+- **Dictee** en **Kijk, zeg, dek af, schrijf, controleer**: regels voor spellingwoorden; vouw langs de stippellijn om ze af te dekken.
+- **Begrijpend lezen**: een tekst voor de leeftijd, met vragen.
+- **Teken wat je leest**: **Zinnen** met een vak om in te tekenen.
+- **Woordladder**: verander telkens één letter; **Hint** kan de letter markeren die verandert.
+
+## Voor de klas
+
+- **Bingo**: **Omroepen** van getallen, woorden of sommen. Met exemplaren is elke kaart anders, en de antwoordpagina is het blad voor wie omroept.
+- **Memorykaarten**: **Kaarten** om uit te knippen; **Achterkanten van de kaarten** voegt een pagina toe voor de achterkant (druk dubbelzijdig af, omslaan langs de lange kant).
+- **Beloningskaart**: een stickerkaart of een oorkonde; **Voor** zegt waarvoor.
+- **Ruitjes- en lijntjespapier**: ruitjes, stippen, isometrisch, lijntjes, schrijflijnen of notenbalken.
+- **Kalender**: een maandkalender of weekplanner, met een **Plaatje** om in te kleuren.
+
+Onder de opties van de soort: **Kader om het ontwerp tekenen**, en **Paginatekst** voor een **Titel**, een naamregel en **Makkelijker leesbaar**.

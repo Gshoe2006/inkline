@@ -1,0 +1,34 @@
+# Aan de slag
+
+## Het venster
+
+De balk links kiest waar je aan werkt:
+
+- **Maken**: een soort die voor je wordt bedacht, zoals een mandala, een doolhof of rekenoefeningen.
+- **Foto**: een foto die een zwart-witpagina wordt.
+- **Boekje**, **Poster** en **Afdrukken**: meer opties voor wat je hebt gemaakt: veel pagina's, één grote poster, en het papier en de exemplaren.
+
+Ctrl+1 tot Ctrl+5 kiezen ze met het toetsenbord. Elke pagina bewaart haar opties in onderdelen die elkaar afwisselen: open je er één, dan gaan de andere dicht, zodat de pagina past zonder te scrollen.
+
+De werkbalk boven het voorbeeld heeft **Sjablonen**, **Nieuw ontwerp**, **Meer ontwerpen…**, de knoppen om **PDF**, **PNG** en **SVG** op te slaan, en **Afdrukken…**. Een kort bericht onder de opties zegt wat er net is gebeurd.
+
+## Je eerste pagina
+
+1. Kies **Maken**.
+2. Klik op een plaatje in de galerij, of kies uit de lijst **Soort**. **Alle soorten…** toont elke soort als plaatje, per groep, met een zoekvak.
+3. Kies een **Leeftijd**. Die zet **Moeilijkheid**, **Lijndikte** en de opties passend; daarna kun je alles nog veranderen.
+4. Vind je het ontwerp niet mooi? **Nieuw ontwerp** (Ctrl+N) maakt een ander. **Meer ontwerpen…** (Ctrl+Shift+M) toont er zes om uit te kiezen.
+5. Open **Paginatekst** om een **Titel** of een naamregel toe te voegen.
+6. **Afdrukken…** (Ctrl+P) drukt het af, en **PDF** (Ctrl+E) slaat het op.
+
+Elke wijziging kun je ongedaan maken: **Bewerken → Ongedaan maken** (Ctrl+Z), of **Bewerken → Geschiedenis…** om meerdere stappen tegelijk terug te gaan.
+
+## Van dichtbij kijken
+
+Knijp in het voorbeeld, gebruik Ctrl en het muiswiel, of **Beeld → Inzoomen** en **Uitzoomen**. Sleep om rond te kijken; **Beeld → Hele pagina** (Ctrl+0) toont weer alles. Zoomen verandert alleen de weergave: de afgedrukte pagina blijft hetzelfde.
+
+## De volgende keer
+
+Inkline opent weer met je laatste instellingen en ontwerp. **Sjablonen → Opnieuw beginnen** zet alles terug. **Help → Rondleiding door het venster** toont de rondleiding van de eerste start nog eens.
+
+Zie ook: [Soorten](patterns.md), [Afdrukken](printing.md), [Projecten en sjablonen](projects-and-presets.md).

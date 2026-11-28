@@ -32,6 +32,7 @@ PAGES = ["index", "getting-started", "patterns", "photos", "booklets-and-workshe
 CONTEXT = {"make": "patterns", "photo": "photos", "booklet": "booklets-and-worksheet-packs", "poster": "posters",
            "print": "printing"}
 CONTENTS_WIDTH = 220   # px: the contents list beside the page
+ONE_COLUMN_CONTENTS = 0.3   # in one column (a phone), the share of the height the contents get, above the page
 
 
 def page_path(page, lang=None):
@@ -220,9 +221,10 @@ class GuideDialog(QDialog):
         """On a phone: the contents above the page, filling the window (the window's own size)."""
         self.split.setOrientation(Qt.Orientation.Vertical if on else Qt.Orientation.Horizontal)
         if on:
-            self.contents.setMaximumHeight(16777215)
-            self.split.setSizes([1, 3])
+            self.split.widget(0).setMaximumWidth(16777215)
             self.setGeometry(self.window.geometry())
+            h = self.window.height()
+            self.split.setSizes([int(h * ONE_COLUMN_CONTENTS), int(h * (1 - ONE_COLUMN_CONTENTS))])
         else:
             self.split.widget(0).setMaximumWidth(CONTENTS_WIDTH * 2)
 

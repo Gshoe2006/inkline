@@ -61,6 +61,8 @@ Since 6.0 the options come a page at a time. The rail on the left chooses what y
 
 The first time 6.0 opens, a short tour points at the rail, the gallery, the toolbar, the sections and Settings in turn (Back, Next, Skip, or Escape); **Help → Tour of the window** shows it again.
 
+**Help → User guide** opens Inkline's guide in a window beside it: short pages on getting started, every pattern, photos, booklets and worksheet packs, class sets, posters, printing, projects and presets, touch screens, the keyboard and accessibility, languages and troubleshooting, with a search box and links between them. **F1** opens the page about the rail's page you're on (Create, Photo, Booklet, Poster or Print). It works offline, follows the theme, and is in every language Inkline speaks (a page not yet translated shows in English). The pages are Markdown files in `inkapp/help/<language>/`, and the [review pages](https://gshoe2006.github.io/inkline/) list them for native speakers to check.
+
 To look closer at the page, pinch the preview (a touch screen or a trackpad), use **Ctrl+wheel**, or **View → Zoom in** / **Zoom out** (Ctrl++ and Ctrl+-). While it's zoomed, drag it (one finger, or the mouse) to look round; a double tap, a double click or **View → Whole page** (Ctrl+0) shows the whole page again. The zoom only changes the view: what's printed stays the same, and with a photo open the wheel still zooms the photo.
 
 With the touch-screen layout (always on Android, or **Edit → Settings → Appearance**), a window narrower than 1000 px shows one column with a bottom bar; a tablet held sideways keeps the rail, gives the page the window's height and the options the room beside it, and shows **More designs…** in the toolbar when there's room.
