@@ -19,7 +19,7 @@ from inkengine.testpage import draw_test_page
 from inkengine.i18n import tr
 
 from .classset import (MAX_COPIES, ClassSet, copies_have_answers, copies_vary, copy_labels, copy_seed,  # noqa: F401
-                       copy_settings, named_pages, parse_names, always_vary)
+                       copy_settings, named_pages, parse_names, always_vary, takes_names, writes_names)
 from .render import shown_copy, view
 
 PAPER_IDS = {"letter": QPageSize.PageSizeId.Letter, "a4": QPageSize.PageSizeId.A4}
@@ -160,7 +160,7 @@ def job(state, only="", copies=1, vary=False, answers=False, names=(), answer_bo
     books; empty for all). copies: how many of a single page, each with its own design when vary (Make one up),
     then with answers their answer pages, each copy numbered to match. Raises ValueError when the choice of
     pages doesn't make sense. names: a class set, one copy per name, each name on its copy's "Name" line (only
-    with the Name line on); they replace copies."""
+    with the Name line on, or on a design that writes the name itself: takes_names); they replace copies."""
     s, v = state.settings, view(state)
     if v.kind == "testpage":
         st = replace(s, orient="portrait")
@@ -170,7 +170,7 @@ def job(state, only="", copies=1, vary=False, answers=False, names=(), answer_bo
         return Job(f"{base_name(state)}-poster-{P.cols}x{P.rows}", "poster", P.sheets, s.orient, geometry(s),
                    lambda ctx, i: poster.draw_sheet(ctx, s, P, spec, i))
     photo_book = s.mode == "convert" and s.photobook and state.photos
-    named = list(names)[:MAX_COPIES] if s.name_line else []
+    named = list(names)[:MAX_COPIES] if takes_names(s) else []
     if v.kind in ("booklet", "fold") and not photo_book and (named or int(copies or 1) > 1):
         return _booklets(state, only, copies, vary, named, answer_book and s.key)
     if v.kind in ("booklet", "photobook", "fold"):
@@ -190,7 +190,7 @@ def job(state, only="", copies=1, vary=False, answers=False, names=(), answer_bo
         g = geometry(s)
         return Job(name, label, len(picked), s.orient, g, lambda ctx, i: draw_page(ctx, g, pages[picked[i]], s))
     g, spec = geometry(s), single_page(s, state.photo)
-    names = list(names)[:MAX_COPIES] if s.name_line else []
+    names = list(names)[:MAX_COPIES] if takes_names(s) else []
     copies = len(names) if names else max(1, min(MAX_COPIES, int(copies or 1)))
     backs = card_backs(s)
     if copies == 1 and not names:

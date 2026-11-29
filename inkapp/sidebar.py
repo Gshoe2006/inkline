@@ -784,7 +784,7 @@ class Sidebar(QFrame):
         # turns with Design, or with Photo
         self.text_section = sec = Fold("Page text")
         sec.add(OptionRow("Title", self._text("title", "e.g. Rainy Day Mazes", 60)))
-        sec.add(self._check("name_line", 'Add a "Name ______" line'))
+        self.name_line_check = sec.add(self._check("name_line", 'Add a "Name ______" line'))
         sec.add(self._check("easy_read", "Easier to read: a clearer font, with letters and words spaced wider"))
         self.col.addWidget(sec)
 
@@ -1253,8 +1253,9 @@ class Sidebar(QFrame):
         return cs if cs.active else None   # one name is a class set too: it goes on the page
 
     def copies_names_list(self):
-        """The names typed for a class set: they replace Copies, but only with the Name line on."""
-        return jobs.parse_names(self.copies_names.text()) if self.state.settings.name_line else []
+        """The names typed for a class set: they replace Copies, but only with somewhere to write them (the Name
+        line, or a sticker chart's own)."""
+        return jobs.parse_names(self.copies_names.text()) if jobs.takes_names(self.state.settings) else []
 
     def copies_count(self):
         """The copies asked for: 1 when the field is empty or not a number, at most MAX_COPIES."""
@@ -1591,6 +1592,8 @@ class Sidebar(QFrame):
         self.complexity_hint.setText(tr(hint) if hint else "")
         self.complexity_hint.setVisible(bool(hint))
         self.age_hint.setVisible(s.age != "any")
+        # a sticker chart or certificate has its own Name line (class names go there): the page's would do nothing
+        self.name_line_check.setVisible(not (jobs.writes_names(s) and not s.booklet))
         sheet_ok = make and not s.booklet and not s.poster and not s.testpage   # single designs only
         self.sheet_row.setVisible(sheet_ok)
         n_panels = PANELS.get(s.sheet, 1) if sheet_ok else 1
@@ -1832,8 +1835,9 @@ class Sidebar(QFrame):
         (once for the project: turned off again, even after the names are cleared and typed again, the hint says how
         to turn it back on)."""
         typed = bool(jobs.parse_names(self.copies_names.text()))
+        own_line = jobs.writes_names(self.state.settings) and not self.state.settings.booklet   # a sticker chart's
         if typed and not self._had_names and self._auto_name_line and not self._name_line_done \
-                and not self.state.settings.name_line:
+                and not self.state.settings.name_line and not own_line:
             self._name_line_done = True
             self.state.update(name_line=True)
             control, write = self._binds["name_line"]
