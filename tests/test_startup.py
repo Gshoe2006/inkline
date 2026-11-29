@@ -85,3 +85,17 @@ def test_the_central_widget_is_placed_before_it_is_filled(app, tmp_path, monkeyp
     w = Window("test", remember=False)
     assert sizes == [0]
     w.close()
+
+
+def test_it_starts_again_after_closing_on_the_photo_page(app, tmp_path, monkeypatch):
+    """Closed on the Photo page, the remembered settings start the next window there: building it used to fit the
+    toolbar before the Menu button existed (an AttributeError, and no window). Found when a timer saved Photo
+    between two windows of a test on a loaded machine."""
+    monkeypatch.setenv("INKLINE_CONFIG_DIR", str(tmp_path))
+    from inkapp import config
+    from inkapp.window import Window
+    from inkengine.page import Settings
+    config.write("last-settings.json", Settings(mode="convert").to_dict(), "Settings")
+    w = Window("test", remember=True)
+    assert w.state.settings.mode == "convert" and w.sidebar.new_design.isHidden()
+    w.close()
