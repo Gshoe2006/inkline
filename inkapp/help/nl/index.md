@@ -8,6 +8,7 @@ Kies links een pagina, of typ in het zoekvak erboven. F1 opent de pagina over wa
 
 - [Aan de slag](getting-started.md): het venster, je eerste pagina en hoe je die afdrukt.
 - [Soorten](patterns.md): elke soort onder **Maken**, en wat de opties doen.
+- [Een pagina zelf indelen](arranging-a-page.md): zet zelf ontwerpen, tekst en lijnen op een pagina.
 - [Foto's](photos.md): maak van een foto een kleurplaat, een stip-naar-stip of een rasterafdruk, of maak een fotoboek.
 
 ## Grotere klussen

@@ -8,6 +8,7 @@ Wybierz stronę po lewej albo wpisz coś w polu wyszukiwania nad listą. F1 otwi
 
 - [Pierwsze kroki](getting-started.md): okno, twoja pierwsza strona i jej wydruk.
 - [Wzory](patterns.md): każdy wzór w sekcji **Twórz** i to, co robią jego opcje.
+- [Układanie strony](arranging-a-page.md): sam umieść na stronie wzory, tekst i linie.
 - [Zdjęcia](photos.md): zamień zdjęcie w kolorowankę, połącz kropki albo wydruk rastrowy lub zrób fotoksiążkę.
 
 ## Większe zadania

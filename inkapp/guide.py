@@ -33,8 +33,8 @@ from .widgets import Hint, button, line_edit
 
 HELP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "help")
 # the contents, in order (each is <name>.md)
-PAGES = ["index", "getting-started", "patterns", "photos", "booklets-and-worksheet-packs", "class-sets-and-copies",
-         "word-lists", "posters", "printing", "projects-and-presets", "shared-templates",
+PAGES = ["index", "getting-started", "patterns", "arranging-a-page", "photos", "booklets-and-worksheet-packs",
+         "class-sets-and-copies", "word-lists", "posters", "printing", "projects-and-presets", "shared-templates",
          "touch-screens-and-tablets", "keyboard-and-accessibility", "languages-and-translations", "troubleshooting"]
 # F1 on each of the rail's pages opens the guide here
 CONTEXT = {"make": "patterns", "photo": "photos", "booklet": "booklets-and-worksheet-packs", "poster": "posters",

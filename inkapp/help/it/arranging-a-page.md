@@ -1,0 +1,48 @@
+# Comporre una pagina
+
+Metti disegni, testo e linee proprio dove vuoi: un labirinto accanto a un unisci i puntini con la consegna sotto, un grande disegno da colorare con un cerca parole in un angolo, o una scheda con i tuoi titoli.
+
+## Parti da un layout
+
+1. In **Crea**, sotto **Disegno**, scegli **Sul foglio** → **Libero**.
+2. La pagina tiene quello che aveva (un disegno, o due, tre o quattro sul foglio), ora come riquadri che puoi spostare. Il titolo e la riga del nome hanno riquadri propri.
+3. Per ricomporla, usa **Ricomincia** e scegli **Un disegno**, **Impilati**, **Affiancati**, **Tre**, **Quattro** o **Pagina vuota**.
+
+Scegliere un’altra disposizione in **Sul foglio** torna a un foglio fisso. **Modifica → Annulla** riporta i tuoi riquadri.
+
+## Spostare e ridimensionare i riquadri
+
+- Fai clic su un riquadro dell’anteprima per sceglierlo. Trascinalo per spostarlo, oppure trascina i quadratini sui bordi e sugli angoli per ridimensionarlo.
+- I riquadri si allineano a una griglia e ai bordi e al centro degli altri riquadri. Tieni premuto Maiusc mentre trascini per posizionare un riquadro liberamente.
+- Le frecce spostano di poco il riquadro scelto (Maiusc e una freccia, un passo più piccolo). **Elimina** (il tasto Canc) lo toglie e Ctrl+D lo duplica.
+- Clic destro su un riquadro per il suo menu: **Duplica**, **Elimina**, **Porta in primo piano** e **Porta sullo sfondo**. I riquadri possono sovrapporsi; quello davanti viene disegnato per ultimo.
+- Ogni trascinamento è un solo passo per **Modifica → Annulla**.
+
+## Aggiungere disegni, testo e linee
+
+Usa **Aggiungi** sotto **Disegno**:
+
+- **Disegno…** mostra tutti i modelli come immagini. Il nuovo disegno prende le opzioni mostrate sotto **Disegno**.
+- **Casella di testo** aggiunge un riquadro con le tue parole. Sceglila, scrivi in **Testo** e scegli **Dimensione del testo**, **Allineamento** e **Grassetto**. Il testo lungo va a capo dentro il riquadro, con il carattere della pagina (vale anche **Più facile da leggere**).
+- **Linea** aggiunge una separazione: di traverso in un riquadro largo, o in verticale in uno alto.
+- **Titolo** e la riga del nome aggiungono il titolo della pagina e la sua riga «Nome ______», se non ci sono ancora. Le loro parole vengono da **Testo della pagina**.
+
+Una pagina contiene al massimo 12 riquadri.
+
+## Cambiare un solo disegno
+
+Quando scegli un disegno nell’anteprima, le opzioni sotto **Disegno** (il modello, la complessità e le opzioni del modello) cambiano solo quel disegno. La nota in cima a **Disegno** dice quale cambiano. **Nuovo disegno** crea una nuova versione di tutti i disegni della pagina.
+
+## Libretti, soluzioni e salvataggio
+
+- In un libretto fatto con **Modifica le pagine una per una**, apri una pagina con **Cambia questa pagina** e usa **Componi la pagina**. **Torna a un layout fisso** la riporta a un solo disegno.
+- Le pagine delle soluzioni mostrano la soluzione di ogni gioco nello stesso riquadro che ha sulla pagina, con i tuoi testi e le tue linee.
+- Formato e orientamento della carta possono cambiare in qualsiasi momento: i riquadri mantengono le proporzioni.
+- Progetti e modelli conservano la pagina composta. Un progetto con una pagina composta richiede Inkline 7.0 o più recente per aprirsi.
+
+## Con uno schermo touch o la tastiera
+
+- Con il dito, tocca un riquadro per sceglierlo e trascinalo, oppure trascina le sue maniglie rotonde. Tieni premuto un riquadro per il suo menu. Due dita continuano a ingrandire l’anteprima.
+- Con la tastiera, arriva all’anteprima con Tab; poi Tab e Maiusc+Tab passano da un riquadro all’altro. Esc lascia il riquadro scelto.
+
+Vedi anche: [Modelli](patterns.md), [Libretti e schede della settimana](booklets-and-worksheet-packs.md), [Schermi touch e tablet](touch-screens-and-tablets.md).

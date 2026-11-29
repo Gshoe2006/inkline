@@ -8,6 +8,7 @@ Välj en sida till vänster, eller skriv i sökrutan ovanför. F1 öppnar sidan 
 
 - [Kom igång](getting-started.md): fönstret, din första sida och att skriva ut den.
 - [Mönster](patterns.md): alla mönster under **Skapa**, och vad deras alternativ gör.
+- [Ordna en sida själv](arranging-a-page.md): placera mönster, text och linjer på en sida själv.
 - [Foton](photos.md): gör ett foto till en målarbild, prick till prick eller en rasterutskrift, eller gör en fotobok.
 
 ## Större uppgifter

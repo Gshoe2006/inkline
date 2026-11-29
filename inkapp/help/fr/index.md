@@ -8,6 +8,7 @@ Choisis une page à gauche, ou tape dans la zone de recherche au-dessus. F1 ouvr
 
 - [Premiers pas](getting-started.md) : la fenêtre, ta première page, et comment l'imprimer.
 - [Modèles](patterns.md) : tous les modèles de **Créer**, et ce que font leurs options.
+- [Composer une page](arranging-a-page.md) : place toi-même des dessins, du texte et des traits sur une page.
 - [Photos](photos.md) : transforme une photo en coloriage, en points à relier ou en image tramée, ou crée un album.
 
 ## Projets plus grands

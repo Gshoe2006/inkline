@@ -8,6 +8,7 @@ Choose a page on the left, or type in the search box above it. F1 opens the page
 
 - [Getting started](getting-started.md): the window, your first page, and printing it.
 - [Patterns](patterns.md): every pattern on **Create**, and what its options do.
+- [Arranging a page](arranging-a-page.md): place designs, text and lines on a page yourself.
 - [Photos](photos.md): turn a photo into a colouring page, a dot-to-dot or a halftone print, or make a photo book.
 
 ## Bigger jobs

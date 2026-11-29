@@ -8,6 +8,7 @@ Wähle links eine Seite, oder tippe in das Suchfeld darüber. F1 öffnet die Sei
 
 - [Erste Schritte](getting-started.md): das Fenster, deine erste Seite und wie du sie druckst.
 - [Arten](patterns.md): jede Art unter **Gestalten**, und was ihre Optionen tun.
+- [Eine Seite selbst anordnen](arranging-a-page.md): Designs, Text und Linien selbst auf eine Seite setzen.
 - [Fotos](photos.md): mach aus einem Foto ein Ausmalbild, ein Punkt-zu-Punkt-Bild oder ein Rasterbild, oder ein Fotobuch.
 
 ## Größere Aufgaben

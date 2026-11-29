@@ -8,6 +8,7 @@ Elige una página a la izquierda, o escribe en el cuadro de búsqueda de arriba.
 
 - [Primeros pasos](getting-started.md): la ventana, tu primera página y cómo imprimirla.
 - [Diseños](patterns.md): todos los diseños de **Crear**, y qué hacen sus opciones.
+- [Organizar una página](arranging-a-page.md): coloca tú mismo diseños, texto y líneas en una página.
 - [Fotos](photos.md): convierte una foto en una página para colorear, unir los puntos o semitono, o haz un libro de fotos.
 
 ## Trabajos más grandes

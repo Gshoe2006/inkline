@@ -8,6 +8,7 @@ Scegli una pagina a sinistra, o scrivi nella casella di ricerca sopra. F1 apre l
 
 - [Primi passi](getting-started.md): la finestra, la tua prima pagina e come stamparla.
 - [Modelli](patterns.md): tutti i modelli di **Crea**, e cosa fanno le loro opzioni.
+- [Comporre una pagina](arranging-a-page.md): metti tu disegni, testo e linee su una pagina.
 - [Foto](photos.md): trasforma una foto in una pagina da colorare, un unisci i puntini o un'immagine a retino, o crea un album.
 
 ## Lavori più grandi
