@@ -104,6 +104,10 @@ def main(argv=None):
     ws.add_argument("--boxes", default="auto", choices=sorted(wordday.BOXES), help="word of the day: which boxes")
     ws.add_argument("--blank-words", default="", help='fill in the blanks: your words, or sentences with the word in [brackets]')
     ws.add_argument("--no-word-bank", action="store_true", help="fill in the blanks: leave out the word bank")
+    ws.add_argument("--down", action="store_true",
+                    help="reading and handwriting in Japanese or Chinese: written down in columns, right to left (縦書き)")
+    ws.add_argument("--stroke-order", action="store_true",
+                    help="handwriting in Japanese or Chinese: kanji (hanzi) with their stroke order")
     cal = ap.add_argument_group("calendars (pattern: calendar)")
     cal.add_argument("--planner", default="month", choices=sorted(planner.KINDS), help="a month calendar or a weekly planner")
     cal.add_argument("--month", type=int, default=0, choices=range(0, 13), metavar="1-12", help="the month (default: next month)")
@@ -177,7 +181,8 @@ def main(argv=None):
                  phonics_stage=a.sounds, phonics_task="cut" if a.cut else "write",
                  wotd_word=wordday.clean_word(a.day_word), wotd_boxes=a.boxes,
                  blanks_source="custom" if a.blank_words.strip() else "sentences", blanks_text=a.blank_words[:blanks.MAX_TEXT],
-                 blanks_bank=not a.no_word_bank,
+                 blanks_bank=not a.no_word_bank, read_dir="down" if a.down else "across",
+                 trace_dir="down" if a.down else "across", trace_source="strokes" if a.stroke_order else "upper",
                  pcbn_colours=max(4, min(16, a.crayons)), cbn=bool(a.cbn), cbn_colours=max(3, min(12, a.cbn or 6)),
                  pcover=not a.no_cover, ppage_nums=not a.no_page_numbers)
     from . import output   # imported here so --help works without starting Qt

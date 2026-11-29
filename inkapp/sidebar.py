@@ -1176,10 +1176,21 @@ class Sidebar(QFrame):
         self.clock_task = self._combo("clock_task", list(clock.TASKS.items()))
         self.clock_opts.add(OptionRow("Clocks", self.clock_task))
 
+    def _panel_read(self):
+        """Reading in Japanese or Chinese: written across, or down in columns (縦書き)."""
+        from inkengine import vertical
+        self.read_opts = SubOptions()
+        self.read_dir = self._combo("read_dir", list(vertical.DIRECTIONS.items()))
+        self.read_opts.add(OptionRow("Writing direction", self.read_dir))
+
     def _panel_trace(self):
+        from inkengine import vertical
         self.trace_opts = SubOptions()
-        self.trace_source = self._combo("trace_source", list(trace.SOURCES.items()))
+        sources = [(k, v) for k, v in trace.SOURCES.items() if k != "strokes" or i18n.LANG in trace.STROKE_LANGS]
+        self.trace_source = self._combo("trace_source", sources)
         self.trace_opts.add(OptionRow("Trace", self.trace_source))
+        self.trace_dir = self._combo("trace_dir", list(vertical.DIRECTIONS.items()))
+        self.trace_dir_row = self.trace_opts.add(OptionRow("Writing direction", self.trace_dir))
         self.trace_style = self._combo("trace_style", list(trace.LETTERS.items()))
         self.trace_opts.add(OptionRow("Letters", self.trace_style))
         self.trace_hand = self._combo("trace_hand", list(trace.HANDS.items()))
@@ -1252,6 +1263,9 @@ class Sidebar(QFrame):
         """The chosen pattern's options shown (built first, the first time), the others hidden."""
         for key, (gens, _names) in PATTERN_PANELS.items():
             want = s.gen in gens or (key == "maze" and mix_book)
+            if key == "read":   # Writing direction: only where vertical writing is offered
+                from inkengine import vertical
+                want = want and i18n.LANG in vertical.LANGS
             box = self.build_panel(key) if want else self._built.get(key)
             if box is not None:
                 box.setVisible(want)
@@ -1334,6 +1348,10 @@ class Sidebar(QFrame):
         self.cross_note.setVisible(bool(self.cross_note.text()))
 
     def _sync_trace(self, s):
+        from inkengine import vertical
+        squares = i18n.LANG in vertical.LANGS and s.trace_source != "strokes" and \
+            not (i18n.LANG == "zh" and s.trace_source == "lower")
+        self.trace_dir_row.setVisible(squares)   # (in Japanese and Chinese, where it's written in squares)
         self.trace_text_row.setVisible(s.trace_source == "words")
         self.trace_hand_row.setVisible(s.trace_style == "joined")
         hints = ([tr("Traces each child's name from Print → Copies and names, or else the name page's text.")]
@@ -2247,7 +2265,8 @@ PATTERN_PANELS = {
     "wordday": (("wordday",), "wordday_opts wotd_boxes wotd_note wotd_word"),
     "blanks": (("blanks",), "blanks_bank_check blanks_count blanks_count_row blanks_note blanks_opts blanks_source blanks_text blanks_text_row"),
     "clock": (("clock",), "clock_opts clock_task"),
-    "trace": (("trace",), "trace_hand trace_hand_row trace_hint trace_opts trace_source trace_style trace_text trace_text_row"),
+    "read": (("reading",), "read_dir read_opts"),
+    "trace": (("trace",), "trace_dir trace_dir_row trace_hand trace_hand_row trace_hint trace_opts trace_source trace_style trace_text trace_text_row"),
     "cross": (("crossword",), "cross_note cross_opts cross_theme cross_words cross_words_hint cross_words_row"),
 }
 _PANEL_OF = {name: key for key, (_gens, names) in PATTERN_PANELS.items() for name in names.split()}

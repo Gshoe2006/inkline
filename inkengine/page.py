@@ -47,7 +47,7 @@ LENGTHS = {"title": 80, "pack_words": 600, "pack_days": 200, "reward_text": 60, 
 
 
 def _choices():
-    from . import pack, poster
+    from . import pack, poster, vertical
     from .patterns import (blanks, bonds, bingo, clock, coords, drawread, early, crossword, cryptogram, fractions, ladder, maths, memory, money, phonics, planner,
                            reward, ruled, name, scramble, speed, spot, trace, wordday, words)
     try:
@@ -56,7 +56,7 @@ def _choices():
         STYLES = None
     return {"gen": set(NAMES), "paper": set(PAPER), "orient": {"portrait", "landscape"}, "maze_shape": set(maze.SHAPE_NAMES),
             "spot_base": set(spot.BASES), "ws_theme": set(words.THEME_NAMES) | {"custom"}, "name_bg": set(name.BACKGROUNDS),
-            "age": {"any", "4-6", "7-9", "10+"}, "sheet": set(SHEETS) | {"free"}, "maths_kind": set(maths.KINDS), "clock_task": set(clock.TASKS), "frac_kind": set(fractions.KINDS), "ruled_kind": set(ruled.KINDS), "reward_kind": set(reward.KINDS), "bingo_kind": set(bingo.KINDS), "early_kind": set(early.KINDS), "bingo_theme": set(words.THEME_NAMES) | {"custom"}, "money": set(money.CURRENCIES), "pack_theme": set(pack.THEME_NAMES), "trace_source": set(trace.SOURCES), "trace_style": set(trace.LETTERS), "trace_hand": set(trace.HANDS), "cross_theme": set(crossword.THEME_NAMES),
+            "age": {"any", "4-6", "7-9", "10+"}, "sheet": set(SHEETS) | {"free"}, "maths_kind": set(maths.KINDS), "clock_task": set(clock.TASKS), "frac_kind": set(fractions.KINDS), "ruled_kind": set(ruled.KINDS), "reward_kind": set(reward.KINDS), "bingo_kind": set(bingo.KINDS), "early_kind": set(early.KINDS), "bingo_theme": set(words.THEME_NAMES) | {"custom"}, "money": set(money.CURRENCIES), "pack_theme": set(pack.THEME_NAMES), "trace_source": set(trace.SOURCES), "trace_dir": set(vertical.DIRECTIONS), "read_dir": set(vertical.DIRECTIONS), "trace_style": set(trace.LETTERS), "trace_hand": set(trace.HANDS), "cross_theme": set(crossword.THEME_NAMES),
             "crypto_code": set(cryptogram.KINDS), "crypto_source": set(cryptogram.SOURCES), "ladder_kind": set(ladder.KINDS),
             "cal_kind": set(planner.KINDS), "cal_art": set(planner.BACKGROUNDS), "cal_start": set(planner.WEEK_STARTS),
             "scramble_kind": set(scramble.KINDS), "speed_count": set(dict(speed.COUNTS)), "speed_order": set(speed.ORDERS),
@@ -160,6 +160,8 @@ class Settings:
     trace_hand: str = "auto"     # joined-up handwriting: patterns.trace.HANDS (auto: the language's school style)
     trace_source: str = "upper"  # handwriting: patterns.trace.SOURCES (upper, lower, numbers, words, name)
     trace_text: str = ""         # handwriting: your own words, for trace_source "words"
+    trace_dir: str = "across"    # handwriting in Japanese or Chinese: rows across, or columns down (vertical.DIRECTIONS)
+    read_dir: str = "across"     # reading in Japanese or Chinese: written across, or down in columns (縦書き)
     cross_theme: str = "animals" # crossword: a theme from patterns.crossword.THEMES, or "custom"
     cross_words: str = ""        # crossword: your own "word: clue" lines, for cross_theme "custom"
     sheet: str = "one"           # several designs on one sheet: SHEETS (one, halves, sides, banner, quarters), or
@@ -243,7 +245,7 @@ PAGE_KEYS = ("gen", "seed", "complexity", "cbn", "cbn_colours", "cbn_maths", "ma
              "cal_kind", "cal_month", "cal_year", "cal_start", "cal_art", "scramble_kind", "speed_count", "speed_tables",
              "speed_order", "speed_op", "speed_chart", "draw_source", "draw_text", "coord_kind", "coord_answer", "memory_kind", "memory_words", "bonds_to", "bonds_missing", "bonds_style", "bonds_count",
              "phonics_stage", "phonics_task", "wotd_word", "wotd_boxes", "blanks_source", "blanks_text", "blanks_count",
-             "blanks_bank", "clock_task", "trace_source", "trace_style", "trace_hand", "trace_text",
+             "blanks_bank", "clock_task", "trace_source", "trace_style", "trace_hand", "trace_text", "trace_dir", "read_dir",
              "cross_theme", "cross_words")
 
 
