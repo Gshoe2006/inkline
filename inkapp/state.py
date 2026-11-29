@@ -57,6 +57,8 @@ class State:
     page: int = 0                                 # the booklet / photo book page (or folded side) shown
     book_sel: int = 0                             # the booklet page being edited, when it's built page by page
     copy: int = 0                                 # a class set: the copy the preview shows
+    layout_sel: int = -1                          # a page arranged by hand: the box selected on the preview
+    design_sel: int = 0                           # ... and the design Create's controls change (the last one selected)
     class_set: object = None                      # the Paper section's class set (classset.ClassSet), for the preview
 
     @property
@@ -91,13 +93,52 @@ class State:
 
     def mirror(self):
         """Show the selected page's settings in the top-level ones (its seed stays its own: the cover art uses
-        the booklet's)."""
+        the booklet's); on a page arranged by hand, the settings of the design being changed."""
         pl = self.settings.page_list
-        if not self.listing:
-            return
-        self.book_sel = max(0, min(self.book_sel, len(pl) - 1))
-        p = pl[self.book_sel]
-        self.update(**{k: p[k] for k in PAGE_KEYS if k in p and k != "seed"})
+        if self.listing:
+            self.book_sel = max(0, min(self.book_sel, len(pl) - 1))
+            p = pl[self.book_sel]
+            self.update(**{k: p[k] for k in PAGE_KEYS if k in p and k != "seed"})
+        item = self.design_item
+        if item is not None:
+            self.update(**{k: item[k] for k in PAGE_KEYS if k in item and k != "seed"})
+
+    # --- a page arranged by hand (inkengine.arrange) -----------------------------------------------------
+    # Its boxes are the single page's layout, or the booklet page being edited's. Create's controls change one design
+    # on it (design_sel), copied into the top-level settings as a booklet page's are.
+    @property
+    def arranging(self):
+        return arranging(self.settings, self.book_sel)
+
+    @property
+    def layout(self):
+        """The boxes of the page being arranged ([] when none is)."""
+        return page_layout(self.settings, self.book_sel)
+
+    def set_layout(self, items):
+        """Change the page being arranged (a new list, never changed in place)."""
+        items = list(items)
+        if self.listing:
+            self.write_page(layout=items)
+        else:
+            self.update(layout=items)
+        self.layout_sel = min(self.layout_sel, len(items) - 1)
+
+    @property
+    def design_item(self):
+        """The design Create's controls change on the page being arranged, or None."""
+        items = self.layout
+        designs = [k for k, it in enumerate(items) if it.get("kind") == "design"]
+        if not designs:
+            return None
+        if self.design_sel not in designs:
+            self.design_sel = designs[0]
+        return items[self.design_sel]
+
+    def write_item(self, k, **changes):
+        items = list(self.layout)
+        items[k] = {**items[k], **changes}
+        self.set_layout(items)
 
     def write_page(self, **changes):
         """Change the selected page (a new list with a new copy of that page)."""
@@ -115,3 +156,20 @@ def _named(preset, key):
     """Whether a preset (2.x's camelCase or 3.0's snake_case keys) sets this setting."""
     import re
     return any(re.sub(r"(?<!^)([A-Z])", r"_\1", k).lower() == key for k in preset)
+
+
+def page_layout(s, book_sel=0):
+    """The boxes of the page arranged by hand that Create shows: the single page's, or with a booklet built page by
+    page, the page being edited's; [] when it isn't arranged by hand."""
+    if s.mode != "make" or s.poster:
+        return []
+    if s.booklet:
+        pl = s.page_list
+        if pl and 0 <= book_sel < len(pl):
+            return pl[book_sel].get("layout") or []
+        return []
+    return s.layout if s.sheet == "free" else []
+
+
+def arranging(s, book_sel=0):
+    return bool(page_layout(s, book_sel))

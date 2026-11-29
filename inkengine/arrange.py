@@ -26,7 +26,7 @@ from dataclasses import replace
 
 from .box import Box
 
-KINDS = ("design", "text", "line", "title", "name")
+ITEM_KINDS = ("design", "text", "line", "title", "name")
 MAX_ITEMS = 12
 MIN_SIZE = 0.03          # the smallest box, as a share of the area each way
 MAX_TEXT = 600
@@ -65,7 +65,7 @@ def clean_item(d, types=None, choices=None, personal=()):
     """One item as it may be drawn, or None when it can't be (no kind this version knows, no box). personal: page
     keys left out (a template's: names typed for name pages)."""
     from .page import PAGE_KEYS, PAGE_ONLY, clean_page
-    if not isinstance(d, dict) or d.get("kind") not in KINDS:
+    if not isinstance(d, dict) or d.get("kind") not in ITEM_KINDS:
         return None
     box = clean_box(d.get("box"))
     if box is None:
@@ -177,13 +177,38 @@ def starting_layout(s, start=None):
     return items
 
 
+def with_page_keys(items, s):
+    """The layout with every design item holding all of its settings (page.PAGE_KEYS but the seed), those it hasn't
+    got taken from s: what the page's settings are now stays each design's, whichever one Create's controls show."""
+    from .page import PAGE_KEYS
+    base = {k: getattr(s, k) for k in PAGE_KEYS if k != "seed"}
+    return [{**base, **it} if it.get("kind") == "design" else it for it in items]
+
+
+def _overlap(a, b):
+    return max(0.0, min(a[0] + a[2], b[0] + b[2]) - max(a[0], b[0])) * max(0.0, min(a[1] + a[3], b[1] + b[3]) - max(a[1], b[1]))
+
+
+def free_place(items, w, h, steps=24):
+    """Where a w × h box covers least of the boxes already there (nearest the middle among equals)."""
+    best = None
+    for j in range(steps + 1):
+        for i in range(steps + 1):
+            x, y = (1 - w) * i / steps, (1 - h) * j / steps
+            box = [x, y, w, h]
+            cover = sum(_overlap(box, it["box"]) for it in items)
+            far = (x + w / 2 - 0.5) ** 2 + (y + h / 2 - 0.5) ** 2
+            if best is None or (round(cover, 6), far) < best[0]:
+                best = ((round(cover, 6), far), box)
+    return best[1]
+
+
 def new_item(kind, items, gen=None, box=None):
     """A new item of a kind, in a free place near the middle (a design: gen)."""
     sizes = {"design": (0.5, 0.4), "text": (0.6, 0.08), "line": (0.8, 0.02), "title": (0.55, 0.06), "name": (0.4, 0.06)}
     w, h = sizes[kind]
     if box is None:
-        k = len(items) % 6
-        box = [0.5 - w / 2 + 0.03 * k - 0.075, 0.5 - h / 2 + 0.03 * k - 0.075, w, h]
+        box = free_place(items, w, h)
     item = {"kind": kind, "box": clean_box(box)}
     if kind == "design":
         item.update(gen=gen or "maze", n=free_slot(items))
@@ -335,7 +360,7 @@ def draw_layout(ctx, g, spec, s, lw):
             draw_line(ctx, b, lw)
         elif kind == "title":
             draw_title(ctx, b, spec.title)
-        elif kind == "name":
+        elif kind == "name" and spec.name:   # (Page text → Add a "Name ______" line turns it on and off)
             draw_name(ctx, g, b, spec.filled_name)
         ctx.restore()
     return {"panels": out}

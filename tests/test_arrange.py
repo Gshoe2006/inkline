@@ -59,7 +59,7 @@ def test_settings_round_trip_and_unknown_sheet_values():
     s = _free()
     back = Settings.from_dict(json.loads(json.dumps(s.to_dict())))
     assert back == s
-    assert Settings.from_dict({"sheet": "free"}).sheet == "free"
+    assert Settings.from_dict({"sheet": "free"}).sheet == "one"   # nothing arranged: one design
     assert Settings.from_dict({"layout": [{"kind": "line", "box": [0, 0, 2, 2]}]}).layout == [
         {"kind": "line", "box": [0.0, 0.0, 1.0, 1.0]}]
     # a booklet page arranged by hand keeps its layout; nonsense in it is dropped

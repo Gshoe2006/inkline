@@ -25,7 +25,7 @@ from PySide6.QtWidgets import (QAbstractItemView, QAbstractSlider, QAbstractSpin
                                QStackedWidget, QUndoView, QVBoxLayout, QWidget)
 from PySide6.QtGui import QPdfWriter
 
-from inkengine import ages, book, pack, photo
+from inkengine import ages, arrange, book, pack, photo
 from inkengine import i18n
 from inkengine.i18n import tr
 from inkengine.engine import CURRENT as ENGINE
@@ -39,7 +39,7 @@ from .preview import ZOOM_STEP, Preview
 from .render import PREVIEW_DPI, Renderer, render_view, view
 from .sample import sample_photo
 from .sidebar import MARGINS, MAX_BOOK_PAGES, MAX_PHOTOS, Sidebar
-from .state import BUILTIN_PRESETS, State, new_seed
+from .state import BUILTIN_PRESETS, State, arranging, new_seed
 
 IMAGE_FILTER = "Images (*.png *.jpg *.jpeg *.webp *.bmp *.gif *.tif *.tiff)"
 MAX_RECENT = 10      # File → Open recent lists this many photos
@@ -59,7 +59,8 @@ STEP_NAMES = {"gen": "Pattern", "complexity": "Complexity", "weight": "Line weig
               "pnono_answer": "Show the answer", "pdots_n": "Dots", "pdots_answer": "Show the answer", "pcbn_colours": "Colours", "photobook": "Photo book", "pcover": "Cover page",
               "ppage_nums": "Page numbers", "title": "Title", "name_line": "Name line", "poster": "Poster", "grid": "Sheets",
               "overlap": "Overlap", "testpage": "Printer test page", "fold": "Fold-and-staple", "paper": "Paper size",
-              "orient": "Orientation", "margin": "Margin", "dpi": "Resolution", "page_list": "Pages"}
+              "orient": "Orientation", "margin": "Margin", "dpi": "Resolution", "page_list": "Pages",
+              "layout": "Arrange the page"}
 KEEP_SECONDS = 60     # unsaved work is copied for recovery at most this often
 STATUS_SECONDS = 8    # the status line's message goes after this long (longer messages stay longer)
 PAGES_MIME = "application/x-inkline-pages"   # booklet pages on the clipboard: {"app": "Inkline", "pages": [...]}
@@ -77,13 +78,15 @@ class _Snapshot:
         self.crops = [(p.rot, p.zoom, p.panx, p.pany) for p in state.photos]
         self.sel = state.sel
         self.book_sel = state.book_sel
+        self.design_sel = state.design_sel
 
     def edits(self):
         """The settings that count as edits. In a booklet built page by page the Design section's top-level
-        values only show the selected page (State.mirror), so choosing another page isn't a change."""
+        values only show the selected page (State.mirror), so choosing another page isn't a change; on a page arranged
+        by hand they show the design chosen on it."""
         d = self.settings.to_dict()
         s = self.settings
-        if s.page_list and s.booklet and s.mode == "make" and not s.poster:
+        if (s.page_list and s.booklet and s.mode == "make" and not s.poster) or arranging(s, self.book_sel):
             d = {k: v for k, v in d.items() if k not in PAGE_KEYS or k == "seed"}
         return d
 
@@ -359,6 +362,17 @@ class Window(QMainWindow):
         sb.print_.connect(self.print_)
         sb.save.connect(self.save)
         sb.synced.connect(self._sync_actions)
+        sb.arrange_start.connect(self._arrange_start)
+        sb.arrange_stop.connect(self._arrange_stop)
+        sb.arrange_add.connect(self._arrange_add)
+        sb.arrange_text.connect(self._arrange_text)
+        ar = pv.page.arranger
+        ar.selected.connect(self._layout_selected)
+        ar.changed.connect(self._layout_changed)
+        ar.finished.connect(self._drag_ended)
+        ar.removed.connect(self._remove_box)
+        ar.duplicated.connect(self._duplicate_box)
+        ar.menu_wanted.connect(self._box_menu)
         pv.page.pan.connect(self._pan)
         pv.page.zoom.connect(self._wheel_zoom)
         pv.page.pan_end.connect(self._drag_ended)
@@ -516,6 +530,15 @@ class Window(QMainWindow):
             st.page = 0
         elif key == "cover" and st.book_page is not None:
             self._show_book_page()
+        if key == "sheet" and not s.booklet:   # Free layout: the boxes, from the sheet chosen before; another
+            was = self._last.settings.sheet       # sheet: the boxes go (Undo brings them back)
+            if s.sheet == "free" and was != "free":
+                self._arrange_start("", start=was)
+                return
+            if s.sheet != "free" and was == "free":
+                st.update(layout=[])
+                st.layout_sel = -1
+                self._sync_arranger()
         more = {}
         if key == "age":   # an age: complexity and options to suit (one step with the age itself)
             more = ages.for_age(st.settings)
@@ -525,7 +548,12 @@ class Window(QMainWindow):
             st.update(**more)
             self.sidebar.load()
             self._step_name = tr(STEP_NAMES.get(key, key))   # "Undo Age", not "Undo Changes"
-        if st.book_page is not None and (key in PAGE_KEYS or more) and key != "seed":
+        if st.arranging and st.design_item is not None and (key in PAGE_KEYS or more) and key != "seed":
+            # a page arranged by hand: the Design section edits the design chosen on it
+            st.write_item(st.design_sel, **{k: getattr(st.settings, k) for k in [key, *more] if k in PAGE_KEYS})
+            if st.listing:
+                self.sidebar.fill_pages()
+        elif st.book_page is not None and (key in PAGE_KEYS or more) and key != "seed":
             # the Design section edits the selected page
             st.write_page(**{k: getattr(st.settings, k) for k in [key, *more] if k in PAGE_KEYS})
             self.sidebar.fill_pages()
@@ -533,6 +561,8 @@ class Window(QMainWindow):
             self.sidebar.refresh_thumbs()
         elif st.listing and key == "key":
             self.sidebar.fill_pages()   # rows say "no answer" only while there are answer pages   # every page's picture shows the booklet's line weight, border and paper
+        if st.arranging and key in ("title", "name_line"):   # its title and Name line have a place of their own
+            self._arranged_text_items(key)
         if key in ("booklet", "poster", "photobook"):
             self.sidebar.only_pages.clear()   # a choice of pages was for that book: a different one starts with all
             st.mirror()   # back to a booklet built page by page: Design shows the page being edited again
@@ -556,6 +586,8 @@ class Window(QMainWindow):
                     and not (focus is not None and focus.objectName() == "galleryItem")   # its arrows: layout.ArrowKeys
                     and not (focus is self.preview.page and self.preview.page.zoomed()   # the arrows move the zoomed
                              and e.key() in (Qt.Key.Key_Left, Qt.Key.Key_Right))      # view; Page Up/Down still turn
+                    and not (focus is self.preview.page and self.preview.page.arranger.sel >= 0   # or nudge a box
+                             and e.key() in (Qt.Key.Key_Left, Qt.Key.Key_Right))
                     and self.step_page(d)):
                 return True   # taken only when there were pages to turn; menus keep their arrow keys
         if obj is self.sidebar and e.type() == QEvent.Type.Resize and not theme.TOUCH["on"]:
@@ -832,6 +864,238 @@ class Window(QMainWindow):
             seeds[key] = random.randrange(4294967296)
         self.state.update(page_seeds=seeds)
         self._changed("page_seeds")
+
+    # --- a page arranged by hand (inkengine.arrange; the preview's Arranger) -------------------------------------
+    def _arrange_start(self, again="", start=None):
+        """Arrange the page (or On the sheet → Free layout): its boxes, laid out as the page is now (start: the
+        sheet it was; a booklet page: one design); with again, Start again from that layout. Every design keeps the
+        settings it has now (arrange.with_page_keys)."""
+        st = self.state
+        s = st.settings
+        if s.mode != "make" or s.poster or (s.booklet and st.book_page is None):
+            return
+        start = again or (start if start in arrange.STARTS else None)
+        base = replace(s, sheet="one") if s.booklet else s
+        items = arrange.with_page_keys(arrange.starting_layout(base, start), s)
+        self._step_name = tr("Start again") if again and st.arranging else tr(
+            "Arrange the page" if s.booklet else "Free layout")
+        if not s.booklet:
+            st.update(sheet="free")
+        st.set_layout(items)
+        st.layout_sel = -1
+        st.design_sel = next((k for k, it in enumerate(items) if it["kind"] == "design"), 0)
+        self._arranged()
+
+    def _arrange_stop(self):
+        """Back to a fixed layout: the page as one design again (the one being changed), the boxes gone (Undo brings
+        them back)."""
+        st = self.state
+        if not st.arranging:
+            return
+        self._step_name = tr("Back to a fixed layout")
+        if st.listing:
+            pl = list(st.settings.page_list)
+            page = {k: v for k, v in pl[st.book_sel].items() if k != "layout"}
+            page.update({k: getattr(st.settings, k) for k in PAGE_KEYS if k != "seed"})
+            pl[st.book_sel] = page
+            st.update(page_list=pl)
+        else:
+            st.update(sheet="one", layout=[])
+        st.layout_sel = -1
+        self._arranged()
+
+    def _arranged(self):
+        """After the boxes changed (not a drag): the controls show the design being changed; draw again."""
+        self.state.mirror()
+        self.sidebar.load()
+        if self.state.listing:
+            self.sidebar.fill_pages()
+        self._sync_arranger()
+        self.schedule()
+        self.remember_soon()
+
+    def _arranged_text_items(self, key):
+        """A title typed, or the Name line turned on, on a page arranged by hand without a place for it: one at the top
+        (in the same undo step)."""
+        st = self.state
+        s, items = st.settings, st.layout
+        kind = "title" if key == "title" else "name"
+        if (kind == "title" and not s.title.strip()) or (kind == "name" and not s.name_line):
+            return
+        if any(it["kind"] == kind for it in items) or len(items) >= arrange.MAX_ITEMS:
+            return
+        st.set_layout([*items, arrange.new_item(kind, items, box=self._top_box(kind))])
+        self._sync_arranger()
+
+    def _top_box(self, kind):
+        return [0, 0, 0.55, 0.06] if kind == "title" else [0.6, 0, 0.4, 0.06]
+
+    def _arrange_add(self, kind):
+        if kind == "design":   # which pattern: the All patterns window
+            from .layout import show_all_patterns
+            from .sidebar import GEN_OPTIONS
+            d = show_all_patterns(self, NAMES, dict(GEN_OPTIONS), self.state.settings.gen,
+                                  lambda gen: self.add_box("design", gen))
+            self._add_patterns = d
+            d.open()
+        else:
+            self.add_box(kind)
+
+    def add_box(self, kind, gen=None):
+        """Add a box to the page being arranged (a design: of the pattern gen, with the options Create shows)."""
+        st = self.state
+        items = st.layout
+        if not st.arranging:
+            return
+        if len(items) >= arrange.MAX_ITEMS:
+            self._msg(tr("A page holds up to {n} boxes.").format(n=arrange.MAX_ITEMS))
+            return
+        new = arrange.new_item(kind, items, gen=gen, box=self._top_box(kind) if kind in ("title", "name") else None)
+        if kind == "design":
+            new = arrange.with_page_keys([new], st.settings)[0]
+            new["gen"] = gen
+        self._step_name = {"design": tr("Add design"), "text": tr("Add text box"), "line": tr("Add line"),
+                           "title": tr("Add title"), "name": tr("Add Name line")}[kind]
+        st.set_layout([*items, new])
+        st.layout_sel = len(items)
+        if kind == "design":
+            st.design_sel = len(items)
+        if kind == "name" and not st.settings.name_line:   # a Name line to see: Page text's switch on
+            st.update(name_line=True)
+        if kind == "title" and not st.settings.title.strip():
+            self._msg(tr("Type the title under Page text → Title."))
+        self._arranged()
+
+    def _layout_selected(self, k):
+        """A box chosen on the preview (not an edit): a design's options show in Create's controls."""
+        st = self.state
+        st.layout_sel = k
+        items = st.layout
+        if 0 <= k < len(items) and items[k].get("kind") == "design" and k != st.design_sel:
+            st.design_sel = k
+            st.mirror()
+            self.sidebar.load()
+            self._last = _Snapshot(st)   # the next step starts from this design
+        else:
+            self.sidebar.sync()
+        self.preview.page.setAccessibleDescription(self._page_description(self._view) if self._view else "")
+
+    def _layout_changed(self, items, how):
+        """A box moved or resized on the preview: one undo step for a whole drag; nudges close together join."""
+        st = self.state
+        st.set_layout(items)
+        self._step_name = {"move": tr("Move box"), "resize": tr("Resize box"), "nudge": tr("Move box")}[how]
+        self._timed = how == "nudge"
+        self.schedule()
+        self.remember_soon()
+
+    def _remove_box(self, k):
+        st = self.state
+        items = st.layout
+        if not 0 <= k < len(items):
+            return
+        if len(items) == 1:
+            self._msg(tr("A page needs at least one box. Back to a fixed layout, under Design, lays it out again."))
+            return
+        self._step_name = tr("Delete box")
+        st.set_layout(items[:k] + items[k + 1:])
+        st.layout_sel = -1
+        if st.design_sel > k:
+            st.design_sel -= 1
+        self._arranged()
+
+    def _duplicate_box(self, k):
+        st = self.state
+        items = st.layout
+        if not 0 <= k < len(items):
+            return
+        if len(items) >= arrange.MAX_ITEMS:
+            self._msg(tr("A page holds up to {n} boxes.").format(n=arrange.MAX_ITEMS))
+            return
+        x, y, w, h = items[k]["box"]
+        copy = {key: v for key, v in items[k].items() if key != "seed"}
+        copy["box"] = arrange.clean_box([x + 0.03, y + 0.03, w, h])
+        if copy["kind"] == "design":   # the same settings, its own design
+            copy["n"] = arrange.free_slot(items)
+        self._step_name = tr("Duplicate box")
+        st.set_layout([*items, copy])
+        st.layout_sel = len(items)
+        if copy["kind"] == "design":
+            st.design_sel = len(items)
+        self._arranged()
+
+    def _order_box(self, k, front):
+        st = self.state
+        items = list(st.layout)
+        item = items.pop(k)
+        items = [*items, item] if front else [item, *items]
+        new = len(items) - 1 if front else 0
+        if st.design_sel == k:
+            st.design_sel = new
+        elif front and st.design_sel > k:
+            st.design_sel -= 1
+        elif not front and st.design_sel < k:
+            st.design_sel += 1
+        self._step_name = tr("Bring to front") if front else tr("Send to back")
+        st.set_layout(items)
+        st.layout_sel = new
+        self._arranged()
+
+    def _box_menu(self, k, pos):
+        """A box's menu (a right click, a long press, the Menu key): duplicate, delete, its place in the pile."""
+        items = self.state.layout
+        if not 0 <= k < len(items):
+            return
+        m = QMenu(self)
+        m.addAction(tr("Duplicate") + "\tCtrl+D", lambda: self._duplicate_box(k))
+        m.addAction(tr("Delete") + "\tDel", lambda: self._remove_box(k))
+        m.addSeparator()
+        front = m.addAction(tr("Bring to front"), lambda: self._order_box(k, True))
+        back = m.addAction(tr("Send to back"), lambda: self._order_box(k, False))
+        front.setEnabled(k < len(items) - 1)
+        back.setEnabled(k > 0)
+        self._box_menu_shown = m
+        m.popup(self.preview.page.mapToGlobal(pos.toPoint()))
+
+    def _arrange_text(self, key, value):
+        """The selected text box's text, size, alignment or boldness (from Arrange's options)."""
+        st = self.state
+        k, items = st.layout_sel, st.layout
+        if not (0 <= k < len(items)) or items[k].get("kind") != "text":
+            return
+        st.write_item(k, **{key: value})
+        self._step_name = tr("Text box")
+        self._typed = self.sidebar.text_box_text if key == "text" else None
+        self._sync_arranger()
+        self.schedule()
+        self.remember_soon()
+
+    def _shown_arranged(self, v):
+        """The page the preview shows, when it's the page being arranged (else None)."""
+        st = self.state
+        if v is None or not st.arranging:
+            return None
+        if v.kind == "page" and not st.settings.booklet:
+            return single_page(st.settings)
+        if v.kind == "booklet" and v.pages and st.listing:
+            p = v.pages[v.index]
+            if p.kind == "design" and p.idx == st.book_sel and p.layout:
+                return p
+        return None
+
+    def _sync_arranger(self, v=None):
+        """The preview's boxes: those of the page shown when it's being arranged, else none."""
+        from PySide6.QtCore import QRectF
+        v = v or self._view
+        spec = self._shown_arranged(v)
+        page = self.preview.page
+        if spec is None:
+            page.arranger.set_items([], QRectF(0, 0, 1, 1), -1)
+            return
+        g = geometry(self.state.settings, PREVIEW_DPI)
+        a = arrange.layout_area(g, spec)
+        page.arranger.set_items(self.state.layout, QRectF(a.x / g.W, a.y / g.H, a.w / g.W, a.h / g.H),
+                                self.state.layout_sel)
 
     def _focus_moved(self, *_a):
         self._focus_moves += 1
@@ -1738,6 +2002,8 @@ class Window(QMainWindow):
         """What the change in progress belongs to: a slider held down, a drag of the photo, typing in one field."""
         if self._pan_start is not None:
             return ("drag", self._drags)
+        if self.preview.page.arranger.dragging():   # a box moved or resized: the whole drag is one step
+            return ("arrange", self._drags)
         for key, (control, _write) in self.sidebar._binds.items():
             if isinstance(control, QAbstractSlider) and control.isSliderDown():
                 return ("slider", key, self._drags)
@@ -1758,6 +2024,8 @@ class Window(QMainWindow):
                 p.rot, p.zoom, p.panx, p.pany = rot, zoom, panx, pany
             st.sel = max(0, min(snap.sel, len(st.photos) - 1))
             st.book_sel = snap.book_sel
+            st.design_sel = snap.design_sel
+            st.layout_sel = min(st.layout_sel, len(st.layout) - 1)
             st.mirror()
             if st.listing:
                 self._show_book_page()   # the preview shows the page the list highlights
@@ -1803,6 +2071,7 @@ class Window(QMainWindow):
         self.preview.page.set_pannable(self.state.settings.mode == "convert" and bool(self.state.photos)
                                        and r.view.kind not in ("fold", "testpage"))
         self.preview.set_info(r.info)
+        self._sync_arranger(r.view)
         self.preview.page.setAccessibleDescription(self._page_description(r.view))
         if theme.TOUCH["on"]:   # a page of another shape: the room beside it changes
             self._fit_tablet()
@@ -1811,9 +2080,22 @@ class Window(QMainWindow):
         self.sidebar.set_render_note(r.note)
         self.sidebar.sync(r.view)
         self._view = r.view
+        self._sync_arranger(r.view)
         self._show_printer_edges()
 
     def _page_description(self, v):
+        """What a screen reader says the preview shows, and on a page arranged by hand, the box chosen."""
+        text = self._what_is_shown(v)
+        ar = self.preview.page.arranger
+        if ar.items and 0 <= ar.sel < len(ar.items):
+            from .arrange import item_name
+            text += " · " + tr("Chosen: {name}, box {i} of {n}").format(name=item_name(ar.items[ar.sel]), i=ar.sel + 1,
+                                                                         n=len(ar.items))
+        elif ar.items:
+            text += " · " + tr("Arranged by hand: Tab goes from box to box")
+        return text
+
+    def _what_is_shown(self, v):
         """What a screen reader says the preview shows: "Page 2 of 10: Maze", or the design's (or photo's) name."""
         s, ph = self.state.settings, self.state.photo
         if v.kind == "testpage":
@@ -2337,10 +2619,14 @@ class Window(QMainWindow):
         self.worker.submit(lambda: ("job", jobs.run(j, device, progress, cancel.is_set), done, failed))
 
     def _escape(self):
-        """Esc: closes the tour if it's showing, else cancels a print or save."""
+        """Esc: closes the tour if it's showing, lets go of the box chosen on a page arranged by hand, else cancels a
+        print or save."""
         t = getattr(self, "_tour", None)
         if t is not None and t.isVisible():
             t.finish()
+            return
+        if self.preview.page.arranger.sel >= 0 and not self._busy_saving:
+            self.preview.page.arranger.select(-1)
             return
         self.cancel_job()
 

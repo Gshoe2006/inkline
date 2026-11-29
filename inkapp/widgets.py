@@ -24,6 +24,7 @@ from . import theme
 # Pair, or a photo style), shown as its tooltip there
 OPTION_TIPS = {("sheet", "halves"): "Two, one above the other", ("sheet", "sides"): "Two, side by side",
                ("sheet", "banner"): "One wide, two below",
+               ("sheet", "free"): "Place and size the designs yourself, and add text and lines",
                ("cal_start", "auto"): "As usual for the language",
                ("cal_art", "mandala"): "A mandala to colour", ("cal_art", "truchet"): "Woven tiles to colour",
                ("cal_art", "flow"): "Flow lines to colour", ("cal_art", "contour"): "Contours to colour",

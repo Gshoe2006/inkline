@@ -29,7 +29,7 @@ import unicodedata
 from dataclasses import fields, field
 
 from inkengine import engine
-from inkengine.arrange import ALIGNS, KINDS, MAX_ITEMS, MAX_SLOT, MAX_TEXT, MIN_SIZE, TEXT_SIZES
+from inkengine.arrange import ALIGNS, ITEM_KINDS, MAX_ITEMS, MAX_SLOT, MAX_TEXT, MIN_SIZE, TEXT_SIZES
 from inkengine.page import LENGTHS, PAGE_KEYS, PAGE_ONLY, RANGES, Settings, _choices
 
 EXT = "inklinetemplate"
@@ -183,7 +183,7 @@ def _layout(v, types, choices):
         raise _bad("layout")
     out = []
     for it in v:
-        if not isinstance(it, dict) or it.get("kind") not in KINDS:
+        if not isinstance(it, dict) or it.get("kind") not in ITEM_KINDS:
             raise _bad("layout")
         box = it.get("box")
         if not isinstance(box, list) or len(box) != 4 or not all(_real(n) for n in box):

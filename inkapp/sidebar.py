@@ -11,7 +11,7 @@ from PySide6.QtGui import QAction, QIntValidator, QKeySequence, QPixmap, QShortc
 from PySide6.QtWidgets import (QStackedWidget, QAbstractItemView, QFrame, QHBoxLayout, QLabel, QListWidget, QListWidgetItem,
                                QMenu, QProgressBar, QScrollArea, QVBoxLayout, QWidget)
 
-from inkengine import ages, book, cbn, i18n, pack, photo
+from inkengine import ages, arrange, book, cbn, i18n, pack, photo
 from inkengine.i18n import tr
 from inkengine.page import PAGE_KEYS, PANELS, SHEETS, has_answer, pattern_name, sheet_gens
 from inkengine.patterns import (NAMES, WRITES_NAME, blanks, bonds, bingo, clock, coords, drawread, early, crossword, cryptogram, fractions, ladder, lscwc, memory, phonics, planner,
@@ -101,7 +101,15 @@ TOUCH_HINTS = {
         "Print → Paper.",
     "Change the selected page's pattern and options here (or double-click a page)":
         "Change the selected page's pattern and options here (or double-tap a page)",
+    "Click a box on the preview to choose it, then drag it, or drag its handles to resize it; it lines up with the "
+    "grid and the other boxes (hold Shift to place it freely). Arrow keys nudge it, Delete removes it, Ctrl+D "
+    "duplicates it; right-click for its menu.":
+        "Tap a box on the preview to choose it, then drag it, or drag its handles to resize it; it lines up with the "
+        "grid and the other boxes. Hold a box for its menu.",
 }
+
+
+TEXT_SIZES = (10, 12, 14, 16, 18, 24, 32, 48, 72)   # Arrange: a text box's sizes, in points
 
 
 def complexity_hint(s):
@@ -169,6 +177,10 @@ class Sidebar(QFrame):
     page_shown = Signal(str)      # a page of options was shown (the window's bottom bar marks it, in one column)
     synced = Signal()             # sync() ran: the window matches its menu actions to the footer buttons
     panel_built = Signal(str)     # a pattern's own options were built (build_panel)
+    arrange_start = Signal(str)   # Arrange the page (""), or Start again from one of arrange.STARTS
+    arrange_stop = Signal()       # Back to a fixed layout
+    arrange_add = Signal(str)     # Add: design, text, line, title or name
+    arrange_text = Signal(str, object)   # the selected text box's text, size, align or bold changed
 
     def __init__(self, state, version):
         super().__init__()
@@ -551,7 +563,8 @@ class Sidebar(QFrame):
         # no row of its own, so Create fits without scrolling
         pattern_row.layout().itemAt(0).layout().addWidget(self.all_patterns_btn, 0, Qt.AlignmentFlag.AlignBottom)
         # several designs on one sheet (single pages): the layout, then the patterns after this one
-        self.sheet = self._combo("sheet", list(SHEETS.items()))
+        # ... or the page arranged by hand (Free layout), starting from the sheet chosen before
+        self.sheet = self._combo("sheet", list(SHEETS.items()) + [("free", "Free layout")])
         self.sheet_row = OptionRow("On the sheet", self.sheet)
         # Age and On the sheet side by side, as Size and Orientation are, so Create fits without scrolling (Age on the
         # left: On the sheet is hidden for a booklet or poster)
@@ -569,6 +582,63 @@ class Sidebar(QFrame):
                                                    "Print → Copies and names, show each puzzle's answer."))
         self.age_hint = sec.add(Hint("Sets complexity, line weight and options to suit. Change any of them after."))
         sec.add(self.sheet_opts)
+        # a page arranged by hand (inkengine.arrange): On the sheet → Free layout on a single page; a booklet page
+        # (changed on the Booklet page) has no On the sheet, so Arrange the page starts it, as Edit pages one by one
+        # starts a booklet built page by page, and Back to a fixed layout goes back, as Back to quick booklet does
+        self.arrange_btn = button("Arrange the page", "mini", "Place and size the design yourself, and add text and "
+                                  "lines")
+        self.arrange_btn.clicked.connect(lambda: self.arrange_start.emit(""))
+        self.arrange_row = sec.add(_tools(self.arrange_btn))
+        self.arrange_opts = SubOptions()
+        self.arrange_add_btn = button("Add", "mini", "Add a design, a text box or a line to the page")
+        add_menu = QMenu(self.arrange_add_btn)
+        self.arrange_add_actions = {}
+        for kind, text in (("design", tr("Design…")), ("text", tr("Text box")), ("line", tr("Line")),
+                           ("title", tr("Title")), ("name", tr('The "Name ______" line'))):
+            a = add_menu.addAction(text)
+            a.triggered.connect(lambda _c=False, k=kind: self.arrange_add.emit(k))
+            self.arrange_add_actions[kind] = a
+        self.arrange_add_btn.setMenu(add_menu)
+        self.arrange_again_btn = button("Start again", "mini", "Lay the page out again from a starting layout (Undo "
+                                        "brings your boxes back)")
+        again = QMenu(self.arrange_again_btn)
+        for key, text in arrange.STARTS.items():
+            a = again.addAction(tr(text))
+            a.triggered.connect(lambda _c=False, k=key: self.arrange_start.emit(k))
+        self.arrange_again_btn.setMenu(again)
+        self.arrange_opts.add(_tools(self.arrange_add_btn, self.arrange_again_btn))
+        # the selected text box: what it says and how
+        self.text_box_opts = QWidget()
+        tl = QVBoxLayout(self.text_box_opts)
+        tl.setContentsMargins(0, 0, 0, 0)
+        tl.setSpacing(theme.ROW_GAP)
+        self.text_box_text = line_edit(placeholder="e.g. Colour the shapes", max_length=arrange.MAX_TEXT)
+        self.text_box_text.textEdited.connect(lambda v: self.arrange_text.emit("text", v))
+        tl.addWidget(OptionRow("Text", self.text_box_text))
+        self.text_box_size = combo([])
+        for n in TEXT_SIZES:   # points: the same in every language (nothing to translate)
+            self.text_box_size.addItem(f"{n} pt", n)
+        self.text_box_size.currentIndexChanged.connect(
+            lambda _i: None if self._loading else self.arrange_text.emit("size", self.text_box_size.value()))
+        self.text_box_align = combo([("start", "Left"), ("center", "Centre"), ("end", "Right")])
+        self.text_box_align.currentIndexChanged.connect(
+            lambda _i: None if self._loading else self.arrange_text.emit("align", self.text_box_align.value()))
+        # one under the other: a Pair would narrow the Age | On the sheet lists while Arrange's options make the page scroll
+        tl.addWidget(OptionRow("Text size", self.text_box_size))
+        tl.addWidget(OptionRow("Alignment", self.text_box_align))
+        self.text_box_bold = check("Bold")
+        self.text_box_bold.toggled.connect(lambda on: None if self._loading else self.arrange_text.emit("bold", on))
+        tl.addWidget(self.text_box_bold)
+        self.arrange_opts.add(self.text_box_opts)
+        self.arrange_hint = self.arrange_opts.add(Hint(
+            "Click a box on the preview to choose it, then drag it, or drag its handles to resize it; it lines up with "
+            "the grid and the other boxes (hold Shift to place it freely). Arrow keys nudge it, Delete removes it, "
+            "Ctrl+D duplicates it; right-click for its menu."))
+        self.arrange_stop_btn = button("Back to a fixed layout", "mini", "The page as one design again (Undo brings "
+                                       "your boxes back)")
+        self.arrange_stop_btn.clicked.connect(self.arrange_stop)
+        self.arrange_stop_row = self.arrange_opts.add(_tools(self.arrange_stop_btn))
+        sec.add(self.arrange_opts)
         # each pattern's own options are built the first time they're wanted (build_panel), here: before Complexity
         self._panel_lay, self._built, self._render_note = sec._lay, {}, ""
         # Complexity and Line weight side by side, as Move ↔ and Move ↕ are; Complexity's hint straight under them
@@ -1712,8 +1782,9 @@ class Sidebar(QFrame):
         if not own_line and self._names_were_own and not s.name_line and self._auto_name_line and not self._name_line_done:
             QTimer.singleShot(0, self, self._names_typed)   # names typed on a sticker chart: now they need the line
         sheet_ok = make and not s.booklet and not s.poster and not s.testpage   # single designs only
+        arranging = make and self.state.arranging and not s.testpage   # a page arranged by hand: its boxes instead
         self.sheet_row.setVisible(sheet_ok)
-        n_panels = PANELS.get(s.sheet, 1) if sheet_ok else 1
+        n_panels = PANELS.get(s.sheet, 1) if sheet_ok and not arranging else 1
         self.sheet_opts.setVisible(n_panels > 1)
         gens = sheet_gens(s) + ["words", "maze", "dots"]
         was, self._loading = self._loading, True
@@ -1750,7 +1821,15 @@ class Sidebar(QFrame):
         self.design_number = page.get("seed", s.seed) if page else s.seed
         self.new_design.setToolTip(tr("New design (Ctrl+N)") + "\n" + tr("Design number {n}. Right-click to copy it.")
                                    .format(n=self.design_number))
-        self.design_note.setVisible(page is not None)
+        self.design_note.setVisible(page is not None or arranging)
+        # Arrange the page: the booklet page being changed (on the Booklet page, Change this page); a single page has
+        # On the sheet → Free layout
+        self.arrange_row.setVisible(make and not arranging and not s.testpage and page is not None and not s.poster
+                                    and not self.page_editor.isHidden())
+        self.arrange_opts.setVisible(arranging)
+        self.arrange_stop_row.setVisible(arranging and listing)
+        if arranging:
+            self._sync_arrange(s)
         answers = page is not None and s.key and has_answer(s.gen, s)
         self.page_answer_check.setVisible(answers)
         if answers:
@@ -1760,6 +1839,15 @@ class Sidebar(QFrame):
         if page is not None:
             self.design_note.setText(tr("Editing page {i} of {n} of the booklet. Line weight and border apply to every "
                                         "page.").format(i=self.state.book_sel + 1, n=len(s.page_list)))
+        if arranging:
+            items = self.state.layout
+            designs = [k for k, it in enumerate(items) if it.get("kind") == "design"]
+            if designs and self.state.design_item is not None:
+                self.design_note.setText(tr("These options change design {i} of {n} on the page. Choose another on the "
+                                            "preview to change it.").format(i=designs.index(self.state.design_sel) + 1,
+                                                                            n=len(designs)))
+            else:
+                self.design_note.setText(tr("No designs on the page: Add puts one there, with these options."))
         self.book_opts.setVisible(s.booklet)
         for w in (self.pages_row, self.ramp_check, self.mix_check, self.pages_edit_btn):
             w.setVisible(not listing)
@@ -1904,6 +1992,32 @@ class Sidebar(QFrame):
         self.save_tips(s)
         self.synced.emit()
 
+    def _sync_arrange(self, s):
+        """Arrange's options: the selected text box's, and what Add can still add (one title, one Name line)."""
+        items = self.state.layout
+        k = self.state.layout_sel
+        item = items[k] if 0 <= k < len(items) else None
+        text = item is not None and item.get("kind") == "text"
+        self.text_box_opts.setVisible(text)
+        if text:
+            was, self._loading = self._loading, True
+            if self.text_box_text.text() != item.get("text", ""):
+                self.text_box_text.setText(item.get("text", ""))
+            self.text_box_size.set_value(min(TEXT_SIZES, key=lambda n: abs(n - item.get("size", arrange.TEXT_SIZE))))
+            self.text_box_align.set_value(item.get("align", "start"))
+            self.text_box_bold.setChecked(bool(item.get("bold")))
+            self._loading = was
+        full = len(items) >= arrange.MAX_ITEMS
+        kinds = {it.get("kind") for it in items}
+        for kind, a in self.arrange_add_actions.items():
+            a.setEnabled(not full and not (kind in ("title", "name") and kind in kinds))
+        self.arrange_add_btn.setToolTip(tr("A page holds up to {n} boxes.").format(n=arrange.MAX_ITEMS) if full else
+                                        tr("Add a design, a text box or a line to the page"))
+        rtl = arrange.rtl()   # Left and Right as they are on the page: a text box's start is its right in Arabic
+        for i, value in enumerate(("start", "center", "end")):
+            self.text_box_align.setItemText(i, tr({"start": "Right" if rtl else "Left", "center": "Centre",
+                                                   "end": "Left" if rtl else "Right"}[value]))
+
     def save_tips(self, s):
         """The footer's save buttons' tooltips, with the shortcut each has (Ctrl+E saves Edit → Settings' format)."""
         fmt = getattr(self, "save_format", "pdf")
@@ -1934,7 +2048,7 @@ class Sidebar(QFrame):
     def set_touch(self, on):
         """Hints that say click, double-click or scroll say tap, double-tap and pinch on a touch screen."""
         setters = (self.drag_hint.setText, self.page_list_hint.setText, self.paper_hint.setText, self.pbook_hint.setText,
-                   self.page_change_btn.setToolTip)
+                   self.page_change_btn.setToolTip, self.arrange_hint.setText)
         for put, english in zip(setters, TOUCH_HINTS):   # in TOUCH_HINTS' order
             put(tr(TOUCH_HINTS[english] if on else english))
 

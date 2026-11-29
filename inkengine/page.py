@@ -229,6 +229,8 @@ class Settings:
                 out[k] = None if v is None else _allowed(k, v, choices)
         if "engine" not in out:   # saved before Inkline 7.0: its puzzles as they were made then
             out["engine"] = puzzle_engine.LEGACY
+        if out.get("sheet") == "free" and not out.get("layout"):   # nothing arranged: one design
+            out["sheet"] = "one"
         return cls(**{k: v for k, v in out.items() if v is not None})
 
     def to_dict(self):
