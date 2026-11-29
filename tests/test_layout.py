@@ -4,6 +4,7 @@ the toolbar holds what's used most."""
 import time
 
 import pytest
+from PySide6.QtCore import QEvent
 from PySide6.QtWidgets import QApplication
 
 from inkapp import config, layout
@@ -28,6 +29,16 @@ def spin(seconds=0.3):
     while time.time() < end:
         QApplication.processEvents()
         time.sleep(0.01)
+    settle_layouts()
+
+
+def settle_layouts():
+    """Every pending layout done. Each nested box lays itself out in its own event pass, so a busy machine can get
+    fewer passes into a timed spin than the sidebar's depth: a measure then still counts the panel just hidden
+    (cryptogram after the sticker chart read 810 px, not 714, now and then on CI)."""
+    for _ in range(32):
+        QApplication.sendPostedEvents(None, QEvent.Type.LayoutRequest)
+        QApplication.processEvents()
 
 
 def test_the_rail_chooses_the_page_and_the_mode(make_win):
