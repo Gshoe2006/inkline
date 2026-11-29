@@ -9,7 +9,7 @@ import re
 from dataclasses import dataclass, field, fields, replace
 
 from .box import Box
-from .patterns import GENERATORS, HAS_ANSWER, NAMES
+from .patterns import GENERATORS, HAS_ANSWER, NAMES, WRITES_NAME
 from .patterns import maze
 from .rng import mulberry32
 from .i18n import tr
@@ -312,6 +312,8 @@ class PageSpec:
     panel_box: object = None     # one of several designs on a sheet: its place on the page (a Box)
 
     def __post_init__(self):
+        if self.kind == "design" and self.gen in WRITES_NAME:
+            self.name = False   # it writes the name (a class set's too, filled_name) on its own line
         if self.header is None:
             self.header = self.kind == "answers" or (self.kind in ("design", "photo") and bool(self.title or self.name))
 
