@@ -15,7 +15,7 @@ from PySide6.QtGui import QFont, QGuiApplication
 # name the font their generic fallback was, so the Japanese fonts after them don't take over Latin text there.
 LATIN_FAMILIES = ["Cantarell", "Noto Sans", "Inter", "DejaVu Sans"] + \
     (["Segoe UI", "Arial"] if os.name == "nt" else []) + \
-    (["Helvetica"] if sys.platform == "darwin" else []) + (["Roboto"] if hasattr(sys, "getandroidapilevel") else [])
+    (["Helvetica"] if sys.platform in ("darwin", "ios") else []) + (["Roboto"] if hasattr(sys, "getandroidapilevel") else [])
 # Japanese text (and anything else the Latin fonts lack): Noto Sans CJK JP where it's installed, else the Noto Sans
 # JP Inkline ships (the same design, kana and the 2,965 commonest kanji), so pages look the same everywhere; then
 # each system's own Japanese fonts for any rarer kanji. Japanese ones by name, so kanji get Japanese shapes rather

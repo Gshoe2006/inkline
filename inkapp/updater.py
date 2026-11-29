@@ -14,6 +14,8 @@ How each copy updates (install_kind):
   without a permission Inkline doesn't ask for)
 - android-play (installed from Google Play): Play updates it, and Play's rules don't let an app send people elsewhere
   for updates, so Inkline doesn't check at all
+- ios-appstore (iPhone and iPad: the App Store, or TestFlight): the same as android-play. An iOS app can't install
+  anything itself, and the App Store's rules don't let it point people elsewhere for updates: no checks
 - flatpak, snap, source: say there's an update, and open the release page (Flatpak and Snap update the app
   themselves).
 
@@ -42,7 +44,7 @@ PAGE = f"https://github.com/{REPO}/releases/latest"
 DAY = 24 * 3600
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INSTALL_KINDS = ("windows", "windows-portable", "macos", "appimage", "run-user", "run-system", "deb", "rpm", "arch",
-                 "flatpak", "snap", "android", "android-play", "source")
+                 "flatpak", "snap", "android", "android-play", "ios-appstore", "source")
 NEEDS_ADMIN = ("run-system", "deb", "rpm", "arch")
 
 
@@ -74,6 +76,8 @@ def install_kind(env=None, frozen=None, root=ROOT, platform=None, installer=None
     if platform == "android":
         installer = android_installer() if installer is None else installer
         return "android-play" if installer == PLAY_STORE else "android"
+    if platform == "ios":   # (Python 3.13+ on iOS; there is no other way onto an iPhone or iPad)
+        return "ios-appstore"
     if frozen and os.name == "nt" or frozen == "windows":   # the portable .zip has a "portable" file beside Inkline.exe
         exe_dir = os.path.dirname(os.path.abspath(sys.executable))
         return "windows-portable" if os.path.exists(os.path.join(exe_dir, "portable")) else "windows"

@@ -10,12 +10,16 @@ import math
 import threading
 import uuid
 import os
+import sys
 import time
 from dataclasses import replace
 
 from PySide6.QtCore import QEvent, QMimeData, QObject, QTimer, Qt, QUrl, Signal
 from PySide6.QtGui import QAction, QDesktopServices, QGuiApplication, QImage, QKeySequence, QShortcut, QUndoCommand, QUndoStack
-from PySide6.QtPrintSupport import QAbstractPrintDialog, QPrintDialog, QPrinter
+try:
+    from PySide6.QtPrintSupport import QAbstractPrintDialog, QPrintDialog, QPrinter
+except ImportError:   # iOS: Qt has no printing there; Print goes through iOS's own dialog (ios_print)
+    QAbstractPrintDialog = QPrintDialog = QPrinter = None
 from PySide6.QtWidgets import (QAbstractItemView, QAbstractSlider, QAbstractSpinBox, QApplication, QCheckBox, QComboBox, QDialog,
                                QFileDialog, QHBoxLayout, QInputDialog, QLabel, QLineEdit, QMainWindow, QMenu, QMenuBar, QMessageBox,
                                QStackedWidget, QUndoView, QVBoxLayout, QWidget)
@@ -27,7 +31,7 @@ from inkengine.i18n import tr
 from inkengine.page import PAGE_KEYS, Settings, clean_page, design_box, geometry, single_page
 from inkengine.patterns import NAMES
 
-from . import android_print, config, jobs, project, recovery, settings, template, theme, update_ui, whatsnew
+from . import android_print, config, ios_print, jobs, project, recovery, settings, template, theme, update_ui, whatsnew
 from .layout import BottomBar, MenuButton
 from .preview import ZOOM_STEP, Preview
 from .render import PREVIEW_DPI, Renderer, render_view, view
@@ -160,6 +164,17 @@ class FileOpener(QObject):
         return super().eventFilter(obj, e)
 
 
+def start_folder(platform=None, home=None):
+    """Where the first Open or Save starts: ~/Pictures if there is one, else home. On iPhone and iPad, the app's
+    Documents folder, which the Files app shows as On My iPhone (iPad) → Inkline (a save dialog there can't leave
+    the app's own folders)."""
+    home = home or os.path.expanduser("~")
+    if (platform or sys.platform) == "ios":
+        return ios_print.documents_folder(home)
+    pictures = os.path.join(home, "Pictures")
+    return pictures if os.path.isdir(pictures) else home
+
+
 class Window(QMainWindow):
     status = Signal(str)
 
@@ -194,7 +209,7 @@ class Window(QMainWindow):
         if not restored:   # a first start: Edit → Settings' paper defaults, if chosen
             self.state.settings = replace(self.state.settings, **(settings.defaults() if remember else {}))
         self.state.mirror()
-        self.last_dir = os.path.expanduser("~/Pictures") if os.path.isdir(os.path.expanduser("~/Pictures")) else os.path.expanduser("~")
+        self.last_dir = start_folder()
 
         central = QWidget()
         central.setObjectName("central")
@@ -1993,6 +2008,8 @@ class Window(QMainWindow):
             return
         if android_print.available():   # no Qt print dialog on Android: a PDF, for Android's own
             return self._print_android(j, snap)
+        if ios_print.available():       # nor on iPhone and iPad: a PDF, for iOS's own
+            return self._print_ios(j, snap)
         printer = QPrinter(QPrinter.PrinterMode.HighResolution)
         printer.setPageLayout(jobs.page_layout(snap.settings, j.orient))
         printer.setFullPage(True)
@@ -2040,6 +2057,27 @@ class Window(QMainWindow):
                 return
             self._msg(tr("Choose a printer in Android's print dialog."))
         self._start(j, dev, tr("Opening Android's print dialog…"),
+                    tr("Couldn't write {path}. Check the folder permissions.").format(path=path),
+                    stopped=tr("Printing cancelled: nothing was sent to the printer."), path=path, then=opened)
+
+    def _print_ios(self, j, snap):
+        """Write the job as a PDF (as Save PDF does), then open iOS's print dialog for it."""
+        path = ios_print.job_path(j.name)
+        dev = QPdfWriter(path)
+        dev.setPageLayout(jobs.page_layout(snap.settings, j.orient))
+        dev.setResolution(j.geometry.dpi)
+        dev.setTitle(j.name)
+        dev.setCreator("Inkline")
+
+        def opened():
+            try:
+                ios_print.print_pdf(path, j.name, duplex=j.duplex, backs=bool(j.backs))
+            except OSError as e:
+                self._msg(tr("The print dialog didn't open ({why}). Save a PDF and print it from another app.").format(
+                    why=e))
+                return
+            self._msg(tr("Choose a printer in the print dialog."))
+        self._start(j, dev, tr("Opening the print dialog…"),
                     tr("Couldn't write {path}. Check the folder permissions.").format(path=path),
                     stopped=tr("Printing cancelled: nothing was sent to the printer."), path=path, then=opened)
 
@@ -2147,7 +2185,7 @@ class Window(QMainWindow):
             stopped = not ok and self._cancel.is_set()
             message = self._job_stopped if stopped else done if ok else failed
             path = self._job_path
-            if stopped and not path and isinstance(device, QPrinter) and device.outputFileName():
+            if stopped and not path and QPrinter is not None and isinstance(device, QPrinter) and device.outputFileName():
                 path = device.outputFileName()   # the print dialog's "Print to file": nothing written, or not kept
                 message = tr("Printing cancelled: no file was written.")
             if stopped and path and os.path.exists(path):   # a half-written PDF isn't kept

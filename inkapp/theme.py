@@ -184,16 +184,17 @@ def _icon(name, w, h, draw):
 
 
 def touch_wanted(prefs, platform=None, env=None):
-    """Whether to lay Inkline out for a finger: always on Android, else as Settings (or INKLINE_TOUCH=1) says."""
+    """Whether to lay Inkline out for a finger: always on Android, iPhone and iPad, else as Settings (or
+    INKLINE_TOUCH=1) says."""
     return touch_forced(platform, env) or prefs.get("touch") is True
 
 
 def touch_forced(platform=None, env=None):
-    """Touch mode that Settings can't turn off: on Android, or with INKLINE_TOUCH=1."""
+    """Touch mode that Settings can't turn off: on Android and iOS (iPhone, iPad), or with INKLINE_TOUCH=1."""
     import os
     import sys
     env = os.environ if env is None else env
-    return (platform or sys.platform) == "android" or env.get("INKLINE_TOUCH") == "1"
+    return (platform or sys.platform) in ("android", "ios") or env.get("INKLINE_TOUCH") == "1"
 
 
 def stylesheet(t, touch=None):

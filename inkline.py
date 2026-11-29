@@ -109,6 +109,10 @@ def main():
     theme.TOUCH["on"] = theme.touch_wanted(prefs)   # larger controls, menus in the toolbar: on Android, or as chosen
     theme.apply(app)
     win = Window(app_version())
+    if sys.platform == "ios":   # the whole screen (Qt keeps it inside the notch's and home bar's safe area)
+        from PySide6.QtCore import Qt
+        win.setWindowState(win.windowState() | Qt.WindowState.WindowMaximized)
+        win.setAttribute(Qt.WidgetAttribute.WA_ContentsMarginsRespectsSafeArea, True)   # (Qt's default, made sure of)
     win.show()
     from inkapp.window import FileOpener
     app.installEventFilter(FileOpener(win, app))   # macOS: a file opened from the Finder comes as an event

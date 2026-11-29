@@ -20,7 +20,7 @@ from inkengine.i18n import tr
 from . import config, update_schedule, updater, whatsnew
 
 NOTIFY_ONLY = ("flatpak", "snap", "android", "source")
-STORE_UPDATED = ("android-play",)   # the store updates it, and its rules don't let Inkline point elsewhere: no checks
+STORE_UPDATED = ("android-play", "ios-appstore")   # the store updates it, and its rules don't let Inkline point elsewhere: no checks
 
 
 class Updates(QObject):
@@ -88,7 +88,8 @@ class Updates(QObject):
         """Ask GitHub for the latest release, on a worker thread."""
         if self.kind in STORE_UPDATED:
             if asked:
-                self.window._msg(tr("Google Play keeps Inkline up to date."))
+                self.window._msg(tr("The App Store keeps Inkline up to date.") if self.kind == "ios-appstore"
+                                 else tr("Google Play keeps Inkline up to date."))
             return
         if asked:
             self.window._msg(tr("Checking for updates…"))

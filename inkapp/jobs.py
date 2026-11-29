@@ -10,7 +10,10 @@ from dataclasses import dataclass, replace
 
 from PySide6.QtCore import QMarginsF, QRectF
 from PySide6.QtGui import QPageLayout, QPageSize, QPainter, QPicture
-from PySide6.QtPrintSupport import QPrinter
+try:
+    from PySide6.QtPrintSupport import QPrinter
+except ImportError:   # iOS: Qt has no printing there (Print hands a PDF to iOS's own dialog: ios_print)
+    QPrinter = None
 
 from inkengine import book, output, poster
 from inkengine.canvas import QtCanvas
@@ -292,7 +295,10 @@ _margin_cache = {}
 def printer_margins(name, s, orient):
     """What a printer can't reach on this paper: (name shown to people, (left, top, right, bottom) in inches,
     (width, height) of the paper in inches). name "" is the system's default printer. None with no printer."""
-    from PySide6.QtPrintSupport import QPrinter, QPrinterInfo
+    try:
+        from PySide6.QtPrintSupport import QPrinter, QPrinterInfo
+    except ImportError:   # iOS: no printers Qt knows of
+        return None
     key = (name, s.paper, orient)
     if key not in _margin_cache:
         info = QPrinterInfo.printerInfo(name) if name else QPrinterInfo.defaultPrinter()
@@ -320,7 +326,7 @@ def page_layout(s, orient):
 def run(j, device, progress=None, cancelled=lambda: False):
     """Draw every page of the job onto a QPdfWriter or QPrinter (already set up). True when finished.
     A printer gets the job only once every page is drawn (see _print), so cancelling never prints anything."""
-    if isinstance(device, QPrinter):
+    if QPrinter is not None and isinstance(device, QPrinter):
         return _print(j, device, progress, cancelled)
     return _draw(j, device, progress, cancelled)
 
