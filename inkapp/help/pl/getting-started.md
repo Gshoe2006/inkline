@@ -29,6 +29,6 @@ Zsuń palce na podglądzie, użyj Ctrl i kółka myszy albo **Widok → Powięks
 
 ## Następnym razem
 
-Inkline otwiera się znowu z twoimi ostatnimi ustawieniami i wzorem. **Zestawy → Zacznij od nowa** przywraca wszystko do początku. **Pomoc → Przewodnik po oknie** pokazuje znów przewodnik z pierwszego uruchomienia.
+Inkline otwiera się znowu z twoimi ostatnimi ustawieniami i wzorem. **Zestawy → Zacznij od nowa (domyślne)** przywraca wszystko do początku. **Pomoc → Przewodnik po oknie** pokazuje znów przewodnik z pierwszego uruchomienia.
 
 Zobacz też: [Wzory](patterns.md), [Drukowanie](printing.md), [Projekty i zestawy](projects-and-presets.md).

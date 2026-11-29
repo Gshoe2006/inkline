@@ -16,7 +16,7 @@ Kies links een pagina, of typ in het zoekvak erboven. F1 opent de pagina over wa
 - [Klassensets en exemplaren](class-sets-and-copies.md): een exemplaar voor elk kind, met zijn of haar naam erop.
 - [Posters](posters.md): een ontwerp groot afdrukken, over meerdere vellen.
 - [Afdrukken](printing.md): papier, marges, dubbelzijdig afdrukken en de printertestpagina.
-- [Projecten en sjablonen](projects-and-presets.md): je werk bewaren, met een sjabloon beginnen en werk terughalen na een crash.
+- [Projecten en voorinstellingen](projects-and-presets.md): je werk bewaren, met een voorinstelling beginnen en werk terughalen na een crash.
 
 ## Op jouw manier
 

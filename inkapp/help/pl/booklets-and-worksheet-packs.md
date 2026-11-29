@@ -1,4 +1,4 @@
-# Książeczki i zestawy kart pracy
+# Książeczki i pakiety kart pracy
 
 ## Szybka książeczka
 
@@ -23,7 +23,7 @@ Przewracaj strony strzałkami pod opcjami albo klawiszami ← i →. **Nowy wzó
 
 ## Tydzień kart pracy
 
-Otwórz **Zestaw kart pracy** na stronie Książeczka. Wybierz **Motyw** albo **Słowa do nauki pisowni** i wpisz słowa z tego tygodnia. Każdy dzień, od poniedziałku do piątku, ma własny arkusz: zmień dowolny z nich albo naciśnij **Zwykłe dni**, żeby wrócić do zwykłych arkuszy tematu. **Utwórz tydzień kart pracy** tworzy książeczkę z pięcioma kartami pracy, z rozwiązaniami, dopasowanymi do wieku wybranego w sekcji Twórz (**Wiek**). Cofnij przywraca to, co było.
+Otwórz **Pakiet kart pracy** na stronie Książeczka. Wybierz **Motyw** albo **Słowa do nauki pisowni** i wpisz słowa z tego tygodnia. Każdy dzień, od poniedziałku do piątku, ma własny arkusz: zmień dowolny z nich albo naciśnij **Zwykłe dni**, żeby wrócić do zwykłych arkuszy tematu. **Utwórz tydzień kart pracy** tworzy książeczkę z pięcioma kartami pracy, z rozwiązaniami, dopasowanymi do wieku wybranego w sekcji Twórz (**Wiek**). Cofnij przywraca to, co było.
 
 ## Książeczka do złożenia i zszycia
 

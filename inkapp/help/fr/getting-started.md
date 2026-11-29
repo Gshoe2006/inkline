@@ -29,6 +29,6 @@ Pince l'aperçu, utilise Ctrl et la molette, ou **Affichage → Zoom avant** et 
 
 ## La prochaine fois
 
-Inkline se rouvre avec tes derniers réglages et ton dessin. **Préréglages → Repartir de zéro** remet tout comme au départ. **Aide → Visite de la fenêtre** remontre la visite du premier démarrage.
+Inkline se rouvre avec tes derniers réglages et ton dessin. **Préréglages → Repartir de zéro (par défaut)** remet tout comme au départ. **Aide → Visite de la fenêtre** remontre la visite du premier démarrage.
 
 Voir aussi : [Modèles](patterns.md), [Impression](printing.md), [Projets et préréglages](projects-and-presets.md).

@@ -32,7 +32,7 @@ Wähle eine Art unter **Gestalten**: in der Galerie, in der Liste **Art** oder u
 ## Lesen und Schreiben
 
 - **Schönschrift**: Buchstaben, Ziffern, deine Wörter oder einen Namen **Nachspuren**, in Druckschrift oder Schreibschrift, im **Stil** deines Landes.
-- **Diktat** und **Anschauen, sprechen, abdecken, schreiben, prüfen**: Zeilen für Lernwörter; an der gestrichelten Linie falten, um sie abzudecken.
+- **Diktat** und **Schau, sag, deck ab, schreib, prüf**: Zeilen für Lernwörter; an der gestrichelten Linie falten, um sie abzudecken.
 - **Leseverständnis**: ein Text fürs Alter, mit Fragen.
 - **Lesen und malen**: **Sätze** mit einem Kasten zum Malen.
 - **Wortleiter**: immer einen Buchstaben ändern; **Hinweis** kann den Buchstaben markieren, der sich ändert.

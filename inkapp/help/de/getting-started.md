@@ -29,6 +29,6 @@ Zieh die Vorschau mit zwei Fingern auf, nimm Strg und das Mausrad, oder **Ansich
 
 ## Beim nächsten Mal
 
-Inkline öffnet sich wieder mit deinen letzten Einstellungen und deinem Design. **Vorlagen → Neu beginnen** stellt alles zurück. **Hilfe → Rundgang durch das Fenster** zeigt den Rundgang vom ersten Start noch einmal.
+Inkline öffnet sich wieder mit deinen letzten Einstellungen und deinem Design. **Vorlagen → Neu beginnen (Standard)** stellt alles zurück. **Hilfe → Rundgang durch das Fenster** zeigt den Rundgang vom ersten Start noch einmal.
 
 Siehe auch: [Arten](patterns.md), [Drucken](printing.md), [Projekte und Vorlagen](projects-and-presets.md).

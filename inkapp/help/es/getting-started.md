@@ -29,6 +29,6 @@ Pellizca la vista previa, usa Ctrl y la rueda del ratón, o **Ver → Acercar** 
 
 ## La próxima vez
 
-Inkline se abre con tus últimos ajustes y tu diseño. **Ajustes guardados → Empezar de cero** lo devuelve todo a como estaba al principio. **Ayuda → Recorrido por la ventana** vuelve a mostrar el recorrido del primer inicio.
+Inkline se abre con tus últimos ajustes y tu diseño. **Ajustes guardados → Empezar de cero (valores iniciales)** lo devuelve todo a como estaba al principio. **Ayuda → Recorrido por la ventana** vuelve a mostrar el recorrido del primer inicio.
 
 Ver también: [Diseños](patterns.md), [Imprimir](printing.md), [Proyectos y ajustes guardados](projects-and-presets.md).

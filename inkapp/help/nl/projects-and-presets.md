@@ -1,4 +1,4 @@
-# Projecten en sjablonen
+# Projecten en voorinstellingen
 
 ## Projecten
 
@@ -14,25 +14,25 @@ De titel van het venster toont de naam van het project, en of het niet-opgeslage
 
 Zolang er niet-opgeslagen werk is, bewaart Inkline een kopie in zijn map met instellingen, hoogstens één keer per minuut. Sluit het voordat je hebt opgeslagen, dan vraagt de volgende start **Niet-opgeslagen werk herstellen?**: kies **Herstellen** om het terug te halen, en sla het dan op als project om het te houden.
 
-## Sjablonen
+## Voorinstellingen
 
-**Sjablonen** in de werkbalk opent een paneel met startpunten:
+**Voorinstellingen** in de werkbalk opent een paneel met startpunten:
 
 - Onder **— Ingebouwd —**: kant-en-klare instellingen zoals **Kleurplaat, dikke lijnen**, **Doolhofboekje met antwoorden**, **Werkbladpakket: een week, met antwoorden**, **Fotokleurplaat** en **Muurposter 3 × 3**. Er een kiezen verandert alleen waar het over gaat.
 - **Opnieuw beginnen (standaard)** zet alle opties terug zoals Inkline begint.
 - Om je eigen te bewaren, typ je een naam bij **Naam voor de huidige instellingen** en druk je op **Opslaan**. Hij verschijnt onder **— Opgeslagen —**; kies hem en druk op **Verwijderen** om hem weg te halen.
 
-Sjablonen bewaren instellingen, geen foto's of namen. De gekozen dagen van een werkbladpakket worden er ook mee bewaard.
+Voorinstellingen bewaren instellingen, geen foto's of namen. De gekozen dagen van een werkbladpakket worden er ook mee bewaard.
 
-Om een opgeslagen sjabloon aan iemand anders te geven, kies je het en druk je op **Delen…** (zie hieronder).
+Om een opgeslagen voorinstelling aan iemand anders te geven, kies je die en druk je op **Delen…** (zie hieronder).
 
 ## Sjabloonbestanden delen
 
 Een sjabloonbestand is een klein bestand om aan een andere leerkracht of ouder te geven: het ontwerp en de pagina's van een boekje, als beginpunt.
 
 - **Bestand → Sjabloonbestand exporteren…** slaat op wat nu open is, als een `.inklinetemplate`-bestand. Geef het een naam en, als je wilt, een **Beschrijving (optioneel)**, en druk op **Exporteren…**.
-- Om een van je sjablonen te delen, kies je het onder **— Opgeslagen —** en druk je op **Delen…**.
-- **Bestand → Sjabloonbestand importeren…** opent er een. Inkline zegt wat erin zit voordat het het ontwerp en de pagina's van het boekje vervangt; vink **Toevoegen aan sjablonen** aan om het daar ook te bewaren. **Bewerken → Ongedaan maken** draait het terug.
+- Om een van je voorinstellingen te delen, kies je die onder **— Opgeslagen —** en druk je op **Delen…**.
+- **Bestand → Sjabloonbestand importeren…** opent er een. Inkline zegt wat erin zit voordat het het ontwerp en de pagina's van het boekje vervangt; vink **Toevoegen aan voorinstellingen** aan om het daar ook te bewaren. **Bewerken → Ongedaan maken** draait het terug.
 
 Een sjabloonbestand laat je foto's, de namen van de klas, op naampagina's getypte namen en het papierformaat, de marge en de resolutie weg: wie het importeert, houdt de eigen instellingen. Een project bewaart alles: bewaar projecten voor jezelf en deel sjabloonbestanden.
 

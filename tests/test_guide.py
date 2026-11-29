@@ -131,6 +131,29 @@ def test_every_name_in_bold_is_on_screen_in_that_language(code):
     assert missing == []
 
 
+@pytest.mark.parametrize("code", ["en"] + TRANSLATED)
+def test_presets_and_patterns_are_named_exactly_as_their_lists_show_them(code):
+    """"Presets → Start fresh (defaults)", whole (a name cut short at its bracket passes the check above), and each
+    pattern by the short name the Pattern list shows, not its longer description (that is the entry's tooltip)."""
+    from inkapp.sidebar import GEN_OPTIONS
+    from inkapp.state import BUILTIN_PRESETS
+    from inkengine.patterns import NAMES
+    cat = {} if code == "en" else json.loads(read("inkengine", "locale", f"{code}.json"))
+    t = lambda s: cat.get(s, s)
+    presets = {t(n) for n in BUILTIN_PRESETS}
+    wrong = []
+    for page in guide.PAGES:
+        for b in re.findall(r"\*\*(.+?)\*\*", guide.page_text(page, code)):
+            parts = [p.replace("\xa0", " ").strip() for p in b.split(" → ")]
+            if len(parts) == 2 and parts[0] == t("Presets") and parts[1] not in presets:
+                wrong.append((page, b))
+    for b in bold_names(guide.page_text("patterns", code)):
+        for g, long in GEN_OPTIONS:
+            if b in {t(long), t(long).split(" (")[0]} and b != t(NAMES[g]):
+                wrong.append(("patterns", b, t(NAMES[g])))
+    assert wrong == []
+
+
 def test_a_name_that_isnt_there_is_caught():
     assert "Print or save only" in _source_strings() and "Print or save everything" not in _source_strings()
     assert bold_names("Use **File → Save project** and **Copies**.") == ["File", "Save project", "Copies"]

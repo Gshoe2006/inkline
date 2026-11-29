@@ -26,4 +26,4 @@ Przeglądaj kopie strzałkami pod opcjami: podgląd pokazuje wzór i imię każd
 - Kopie i imiona są zapisywane w projekcie, ale nie w twoich ustawieniach, więc komplet dla klasy nie zaskoczy cię następnego dnia.
 - PDF i Drukuj tworzą wszystkie kopie; PNG i SVG zapisują tę pokazaną.
 
-Zobacz też: [Książeczki i zestawy kart pracy](booklets-and-worksheet-packs.md), [Drukowanie](printing.md).
+Zobacz też: [Książeczki i pakiety kart pracy](booklets-and-worksheet-packs.md), [Drukowanie](printing.md).

@@ -26,15 +26,15 @@ Vorlagen heben Einstellungen auf, keine Fotos und keine Namen. Die gewählten Ta
 
 Um eine gespeicherte Vorlage weiterzugeben, wähle sie und drücke **Weitergeben…** (siehe unten).
 
-## Vorlagendateien weitergeben
+## Schablonendateien weitergeben
 
-Eine Vorlagendatei ist eine kleine Datei für eine andere Lehrkraft oder Familie: das Design und die Seiten eines Hefts, als Ausgangspunkt.
+Eine Schablonendatei ist eine kleine Datei für eine andere Lehrkraft oder Familie: das Design und die Seiten eines Hefts, als Ausgangspunkt.
 
-- **Datei → Vorlagendatei exportieren…** speichert, was gerade offen ist, als `.inklinetemplate`-Datei. Gib ihr einen Namen und, wenn du willst, eine **Beschreibung (freiwillig)**, und drücke **Exportieren…**.
+- **Datei → Schablonendatei exportieren…** speichert, was gerade offen ist, als `.inklinetemplate`-Datei. Gib ihr einen Namen und, wenn du willst, eine **Beschreibung (freiwillig)**, und drücke **Exportieren…**.
 - Um eine deiner Vorlagen weiterzugeben, wähle sie unter **— Gespeichert —** und drücke **Weitergeben…**.
-- **Datei → Vorlagendatei importieren…** öffnet eine. Inkline sagt, was darin ist, bevor es das Design und die Seiten des Hefts ersetzt; hake **Zu den Vorlagen hinzufügen** an, um sie auch dort zu behalten. **Bearbeiten → Rückgängig** nimmt es zurück.
+- **Datei → Schablonendatei importieren…** öffnet eine. Inkline sagt, was darin ist, bevor es das Design und die Seiten des Hefts ersetzt; hake **Zu den Vorlagen hinzufügen** an, um sie auch dort zu behalten. **Bearbeiten → Rückgängig** nimmt es zurück.
 
-Eine Vorlagendatei lässt deine Fotos, die Namen der Klasse, auf Namensseiten getippte Namen sowie Papierformat, Rand und Auflösung weg: Wer sie importiert, behält seine eigenen. Ein Projekt behält alles: Projekte sind für dich, Vorlagendateien zum Weitergeben.
+Eine Schablonendatei lässt deine Fotos, die Namen der Klasse, auf Namensseiten getippte Namen sowie Papierformat, Rand und Auflösung weg: Wer sie importiert, behält seine eigenen. Ein Projekt behält alles: Projekte sind für dich, Schablonendateien zum Weitergeben.
 
 ## Einstellungen, die bleiben
 

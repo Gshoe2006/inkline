@@ -30,10 +30,10 @@ Grote boekjes, posters en klassensets hebben tijd nodig om te tekenen: een beric
 
 ## De instellingen lijken vreemd
 
-**Sjablonen → Opnieuw beginnen (standaard)** zet alle opties terug. **Bewerken → Instellingen…** toont waarmee nieuwe projecten beginnen.
+**Voorinstellingen → Opnieuw beginnen (standaard)** zet alle opties terug. **Bewerken → Instellingen…** toont waarmee nieuwe projecten beginnen.
 
 ## Kom je er niet uit?
 
 **Help → Over Inkline** toont je versie. Meld het probleem op de GitHub-pagina van Inkline, en zeg welke versie en welk systeem je gebruikt.
 
-Zie ook: [Afdrukken](printing.md), [Projecten en sjablonen](projects-and-presets.md).
+Zie ook: [Afdrukken](printing.md), [Projecten en voorinstellingen](projects-and-presets.md).

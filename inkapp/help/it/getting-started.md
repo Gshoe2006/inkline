@@ -29,6 +29,6 @@ Allarga l'anteprima con due dita, usa Ctrl e la rotellina del mouse, o **Visuali
 
 ## La prossima volta
 
-Inkline si riapre con le tue ultime impostazioni e il tuo disegno. **Preimpostazioni → Ricomincia da zero** riporta tutto all'inizio. **Aiuto → Visita guidata della finestra** mostra di nuovo la visita del primo avvio.
+Inkline si riapre con le tue ultime impostazioni e il tuo disegno. **Preimpostazioni → Ricomincia da zero (predefinite)** riporta tutto all'inizio. **Aiuto → Visita guidata della finestra** mostra di nuovo la visita del primo avvio.
 
 Vedi anche: [Modelli](patterns.md), [Stampa](printing.md), [Progetti e preimpostazioni](projects-and-presets.md).

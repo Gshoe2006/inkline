@@ -18,11 +18,11 @@ Gdy jest niezapisana praca, Inkline trzyma jej kopię w swoim folderze ustawień
 
 **Zestawy** na pasku narzędzi otwierają panel z punktami wyjścia:
 
-- W **— Wbudowane —**: gotowe ustawienia, takie jak **Kolorowanka, grube linie**, **Książeczka z labiryntami i rozwiązaniami**, **Zestaw kart pracy: tydzień, z rozwiązaniami**, **Kolorowanka ze zdjęcia** i **Plakat ścienny 3 × 3**. Wybranie jednego zmienia tylko to, czego dotyczy.
+- W **— Wbudowane —**: gotowe ustawienia, takie jak **Kolorowanka, grube linie**, **Książeczka z labiryntami i rozwiązaniami**, **Pakiet kart pracy: tydzień, z rozwiązaniami**, **Kolorowanka ze zdjęcia** i **Plakat ścienny 3 × 3**. Wybranie jednego zmienia tylko to, czego dotyczy.
 - **Zacznij od nowa (domyślne)** przywraca każdą opcję do stanu, w jakim Inkline startuje.
 - Żeby zachować własne ustawienia, wpisz nazwę w polu **Nazwa dla obecnych ustawień** i naciśnij **Zapisz**. Pojawią się w **— Zapisane —**; wybierz je i naciśnij **Usuń**, żeby je usunąć.
 
-Zestawy zachowują ustawienia, a nie zdjęcia ani imiona. Wybór dni w zestawie kart pracy też jest zapisywany razem z twoimi zestawami.
+Zestawy zachowują ustawienia, a nie zdjęcia ani imiona. Wybór dni w pakiecie kart pracy też jest zapisywany razem z twoimi zestawami.
 
 Żeby dać zapisany zestaw komuś innemu, wybierz go i naciśnij **Udostępnij…** (zobacz niżej).
 

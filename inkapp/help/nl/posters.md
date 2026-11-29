@@ -14,6 +14,6 @@ Elk vel heeft een label (A1, A2…) en snijtekens. Knip langs de tekens, leg de 
 
 - Een poster is één ontwerp. Een boekje kan niet ook een poster zijn, dus het ene aanzetten zet het andere uit.
 - Voor een foto maakt **300 dpi** bij **Afdrukken → Papier → Resolutie** hem scherper.
-- Het sjabloon **Muurposter 3 × 3** zet een poster in één stap klaar.
+- De voorinstelling **Muurposter 3 × 3** zet een poster in één stap klaar.
 
-Zie ook: [Afdrukken](printing.md), [Projecten en sjablonen](projects-and-presets.md).
+Zie ook: [Afdrukken](printing.md), [Projecten en voorinstellingen](projects-and-presets.md).

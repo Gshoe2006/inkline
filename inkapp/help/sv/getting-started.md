@@ -29,6 +29,6 @@ Nyp på förhandsvisningen, använd Ctrl och mushjulet, eller **Visa → Zooma i
 
 ## Nästa gång
 
-Inkline öppnas igen med dina senaste inställningar och ditt senaste mönster. **Förinställningar → Börja om** återställer allt. **Hjälp → Rundtur i fönstret** visar rundturen från första starten igen.
+Inkline öppnas igen med dina senaste inställningar och ditt senaste mönster. **Förinställningar → Börja om (standard)** återställer allt. **Hjälp → Rundtur i fönstret** visar rundturen från första starten igen.
 
 Se också: [Mönster](patterns.md), [Utskrift](printing.md), [Projekt och förinställningar](projects-and-presets.md).

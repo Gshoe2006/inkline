@@ -29,6 +29,6 @@ Faça o gesto de pinça na visualização, use Ctrl e a roda do mouse, ou **Exib
 
 ## Da próxima vez
 
-O Inkline abre de novo com as suas últimas configurações e o seu desenho. **Predefinições → Começar do zero** volta tudo ao início. **Ajuda → Passeio pela janela** mostra de novo o passeio do primeiro uso.
+O Inkline abre de novo com as suas últimas configurações e o seu desenho. **Predefinições → Começar do zero (padrão)** volta tudo ao início. **Ajuda → Passeio pela janela** mostra de novo o passeio do primeiro uso.
 
 Veja também: [Modelos](patterns.md), [Impressão](printing.md), [Projetos e predefinições](projects-and-presets.md).

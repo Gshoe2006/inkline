@@ -29,6 +29,6 @@ Pinch the preview, use Ctrl and the mouse wheel, or **View → Zoom in** and **Z
 
 ## Next time
 
-Inkline opens again with your last settings and design. **Presets → Start fresh** sets everything back. **Help → Tour of the window** shows the first-start tour again.
+Inkline opens again with your last settings and design. **Presets → Start fresh (defaults)** sets everything back. **Help → Tour of the window** shows the first-start tour again.
 
 See also: [Patterns](patterns.md), [Printing](printing.md), [Projects and presets](projects-and-presets.md).

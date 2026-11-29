@@ -10,7 +10,7 @@ De balk links kiest waar je aan werkt:
 
 Ctrl+1 tot Ctrl+5 kiezen ze met het toetsenbord. Elke pagina bewaart haar opties in onderdelen die elkaar afwisselen: open je er één, dan gaan de andere dicht, zodat de pagina past zonder te scrollen.
 
-De werkbalk boven het voorbeeld heeft **Sjablonen**, **Nieuw ontwerp**, **Meer ontwerpen…**, de knoppen om **PDF**, **PNG** en **SVG** op te slaan, en **Afdrukken…**. Een kort bericht onder het voorbeeld zegt wat er net is gebeurd.
+De werkbalk boven het voorbeeld heeft **Voorinstellingen**, **Nieuw ontwerp**, **Meer ontwerpen…**, de knoppen om **PDF**, **PNG** en **SVG** op te slaan, en **Afdrukken…**. Een kort bericht onder het voorbeeld zegt wat er net is gebeurd.
 
 ## Je eerste pagina
 
@@ -29,6 +29,6 @@ Knijp in het voorbeeld, gebruik Ctrl en het muiswiel, of **Beeld → Inzoomen** 
 
 ## De volgende keer
 
-Inkline opent weer met je laatste instellingen en ontwerp. **Sjablonen → Opnieuw beginnen** zet alles terug. **Help → Rondleiding door het venster** toont de rondleiding van de eerste start nog eens.
+Inkline opent weer met je laatste instellingen en ontwerp. **Voorinstellingen → Opnieuw beginnen (standaard)** zet alles terug. **Help → Rondleiding door het venster** toont de rondleiding van de eerste start nog eens.
 
-Zie ook: [Soorten](patterns.md), [Afdrukken](printing.md), [Projecten en sjablonen](projects-and-presets.md).
+Zie ook: [Soorten](patterns.md), [Afdrukken](printing.md), [Projecten en voorinstellingen](projects-and-presets.md).
