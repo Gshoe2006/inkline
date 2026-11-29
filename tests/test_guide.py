@@ -270,6 +270,81 @@ def test_on_a_phone_the_guide_fills_the_window_in_one_column(win):
     assert g.split.orientation() == Qt.Orientation.Horizontal
 
 
+def test_the_guide_follows_touch_and_the_windows_width_while_open(win):
+    """Open in the wide layout, the guide goes to one column when touch is switched on at phone width, and back beside
+    the page when the window widens or touch is switched off, without being opened again."""
+    from PySide6.QtCore import Qt
+    g = win.show_guide("printing")
+    assert g.split.orientation() == Qt.Orientation.Horizontal
+    win.resize(420, 820)
+    QApplication.processEvents()
+    assert g.split.orientation() == Qt.Orientation.Horizontal     # the desktop: a narrow window keeps two columns
+    win.set_touch(True, save=False)
+    QApplication.processEvents()
+    assert g.split.orientation() == Qt.Orientation.Vertical and g.geometry() == win.geometry()
+    win.resize(400, 700)                                         # one column, another size: still filling it
+    QApplication.processEvents()
+    assert g.geometry() == win.geometry()
+    win.resize(1280, 820)                                        # a tablet's width: beside the page again
+    QApplication.processEvents()
+    assert g.split.orientation() == Qt.Orientation.Horizontal and g.width() < win.width()
+    win.resize(420, 820)
+    QApplication.processEvents()
+    assert g.split.orientation() == Qt.Orientation.Vertical
+    win.set_touch(False, save=False)                             # touch off: two columns
+    QApplication.processEvents()
+    assert g.split.orientation() == Qt.Orientation.Horizontal and g.page == "printing"
+
+
+@pytest.mark.parametrize("touch", [False, True])
+def test_the_contents_rows_are_a_fingers_height_with_touch(win, touch):
+    win.set_touch(touch, save=False)
+    QApplication.processEvents()
+    g = win.show_guide("index")
+    QApplication.processEvents()
+    margin = 4   # under each row (the stylesheet's margin-bottom), not part of the row's box
+    rows = [g.contents.visualItemRect(g.contents.item(i)).height() - margin for i in range(g.contents.count())]
+    if touch:
+        assert min(rows) >= theme.TOUCH_TARGET, rows
+    else:
+        assert 28 <= min(rows) < theme.TOUCH_TARGET, rows   # roomier than a dense list, smaller than a finger's
+
+
+@pytest.mark.parametrize("name", ["light", "dark", "contrast"])
+def test_no_page_found_says_so_where_the_list_was(win, name):
+    """As All patterns: the empty list goes, and the hint takes its place at the top under the search box, in the
+    hint's colour (High contrast's too)."""
+    from PySide6.QtCore import Qt
+    win.set_theme(name)
+    g = win.show_guide("index")
+    g.search.setText("zzzz")
+    QApplication.processEvents()
+    assert g.contents.isHidden() and g.empty.isVisible()
+    top = g.empty.mapTo(g, g.empty.rect().topLeft()).y()
+    assert top - (g.search.mapTo(g, g.search.rect().bottomLeft()).y()) < 40   # right under the search box
+    assert g.empty.alignment() & Qt.AlignmentFlag.AlignTop   # its text at the top of the room the list had
+    assert g.empty.palette().color(g.empty.foregroundRole()).name() == theme.THEMES[name].muted.lower()
+    g.search.clear()
+    QApplication.processEvents()
+    assert g.contents.isVisible() and g.empty.isHidden()
+
+
+def test_back_and_forward_tooltips_name_this_computers_keys(win):
+    from PySide6.QtGui import QKeySequence
+    g = win.show_guide("index")
+    for b, std, word in ((g.back_btn, QKeySequence.StandardKey.Back, "Back"),
+                         (g.forward_btn, QKeySequence.StandardKey.Forward, "Forward")):
+        key = QKeySequence.keyBindings(std)[0].toString(QKeySequence.SequenceFormat.NativeText)
+        assert b.toolTip() == f"{word} ({key})"
+    i18n.set_language("de")
+    try:
+        g = guide.GuideDialog(win)
+        key = QKeySequence.keyBindings(QKeySequence.StandardKey.Back)[0].toString(QKeySequence.SequenceFormat.NativeText)
+        assert g.back_btn.toolTip() == f"Zurück ({key})"
+    finally:
+        i18n.set_language("en")
+
+
 @pytest.mark.parametrize("name", ["light", "dark", "contrast"])
 def test_the_guide_follows_the_theme(win, name):
     win.set_theme(name)

@@ -188,3 +188,31 @@ def test_what_the_independent_check_found(make_win, monkeypatch):
     d = SettingsDialog(w)
     assert not d.touch.isEnabled()   # on Android it stays on
     d.close()
+
+
+@pytest.mark.parametrize("lang", ["en", "es", "fr", "pt", "de", "it", "nl", "pl", "sv"])
+def test_the_presets_panel_shows_everything_whole_on_the_desktop_and_with_touch(make_win, lang, ui_font):
+    """The Presets panel's list ("Choose a preset…") and its buttons, whole in every language, on the desktop and with
+    touch switched on after the window was built and the panel already opened once (its sizes measured again)."""
+    from test_layout import _cut_entries
+    from inkengine import i18n
+    try:
+        i18n.set_language(lang)
+        w = make_win()
+        sb = w.sidebar
+        p = sb.presets_btn
+        for touch in (False, True):
+            w.set_touch(touch, save=False)
+            QApplication.processEvents()
+            p.open()
+            QApplication.processEvents()
+            assert sb.preset.itemText(0) not in _cut_entries(sb.preset), (lang, touch, sb.preset.itemText(0))
+            for b in (sb.preset_share_btn, sb.preset_del, sb.preset_name):
+                assert b.width() >= b.minimumSizeHint().width(), (lang, touch, b.text())
+            for b in (sb.preset, sb.preset_share_btn, sb.preset_del, sb.preset_name):   # none past the panel's edge
+                assert p.frame.rect().contains(b.mapTo(p.frame, b.rect().bottomRight())), (lang, touch)
+            if touch:
+                assert sb.preset_del.height() >= theme.TOUCH_TARGET and sb.preset.height() >= theme.TOUCH_TARGET
+            p.close()
+    finally:
+        i18n.set_language("en")

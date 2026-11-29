@@ -488,7 +488,10 @@ class Sidebar(QFrame):
         # a saved preset as a template file, to give to someone else (File → Export template… for what's open)
         self.preset_share_btn = button("Share…", tip="Export this saved preset as a template file to give to others")
         self.preset_share_btn.setEnabled(False)
-        sec.add(_row(self.preset, self.preset_share_btn, self.preset_del))
+        # the list the panel's width, its buttons under it: beside them, "Choose a preset…" was cut short in every
+        # language once touch made the buttons larger (as the Worksheet pack's days: a list the whole width)
+        sec.add(self.preset)
+        sec.add(_tools(self.preset_share_btn, self.preset_del))
         self.preset_name = line_edit(placeholder="Name for current settings", max_length=40)
         self.preset_name.setAccessibleName(tr("Preset name"))
         save = button("Save")

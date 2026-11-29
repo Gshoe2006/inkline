@@ -869,6 +869,7 @@ class Window(QMainWindow):
         if self.state.listing:
             self.sidebar.fill_pages()
         self._arrange(bool(on) and self.width() < theme.ONE_COLUMN_WIDTH)
+        self._fit_guide()
         self._fit_tablet()
         self._fit_toolbar()
         if save and self.remember:
@@ -896,6 +897,8 @@ class Window(QMainWindow):
             narrow = self.width() < theme.ONE_COLUMN_WIDTH
             if narrow != self._narrow:
                 self._arrange(narrow)
+            elif narrow:
+                self._fit_guide()   # one column, a new size: the guide fills the window still
             self._fit_tablet()
             self._fit_toolbar()
 
@@ -948,6 +951,7 @@ class Window(QMainWindow):
         self.setCentralWidget(central)
         self._page_shown(sb.page_key())
         self._match_bottom()
+        self._fit_guide()
         if focused is not None and focused.isVisible():
             focused.setFocus()
 
@@ -2190,6 +2194,13 @@ class Window(QMainWindow):
         from .shortcuts import ShortcutsDialog
         ShortcutsDialog(self).exec()
 
+    def _fit_guide(self):
+        """The guide (once opened) in one column filling the window on a phone, else beside it: as touch is switched
+        and the window's width changes, while it's open too."""
+        g = getattr(self, "_guide", None)
+        if g is not None:
+            g.set_one_column(theme.TOUCH["on"] and self._narrow)
+
     def show_guide(self, page=None):
         """Help → User guide (at its contents), or F1: at the page about the rail's page shown. One guide window,
         beside this one, as History is; on a phone it fills the window."""
@@ -2198,7 +2209,7 @@ class Window(QMainWindow):
             page = guide.CONTEXT.get(self.sidebar.page_key(), "index")
         if getattr(self, "_guide", None) is None:
             self._guide = guide.GuideDialog(self)
-        self._guide.set_one_column(theme.TOUCH["on"] and self._narrow)
+        self._fit_guide()
         self._guide.open_page(page)
         return self._guide
 

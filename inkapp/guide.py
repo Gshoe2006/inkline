@@ -117,6 +117,15 @@ def spaced(doc):
         block = block.next()
 
 
+def key_tip(with_key, name, standard):
+    """A button's tooltip with its shortcut as this computer writes it ("Back (Alt+←)"; on a Mac, "Back (⌘[)"):
+    Back and Forward are the system's own keys, not the same everywhere."""
+    keys = QKeySequence.keyBindings(standard)
+    if not keys:
+        return name
+    return with_key.format(key=keys[0].toString(QKeySequence.SequenceFormat.NativeText))
+
+
 class GuideDialog(QDialog):
     """The guide's window: open_page(page) opens a page; Back and Forward go through the pages opened."""
 
@@ -133,9 +142,9 @@ class GuideDialog(QDialog):
         top = QHBoxLayout()
         top.setSpacing(theme.PAIR_GAP)
         # ‹ and ›, as the pager's buttons, named for a screen reader
-        self.back_btn = button("‹", tip="Back (Alt+←)")
+        self.back_btn = button("‹", tip=key_tip(tr("Back ({key})"), tr("Back"), QKeySequence.StandardKey.Back))
         self.back_btn.setAccessibleName(tr("Back"))
-        self.forward_btn = button("›", tip="Forward (Alt+→)")
+        self.forward_btn = button("›", tip=key_tip(tr("Forward ({key})"), tr("Forward"), QKeySequence.StandardKey.Forward))
         self.forward_btn.setAccessibleName(tr("Forward"))
         for b in (self.back_btn, self.forward_btn):
             b.setAutoDefault(False)
@@ -168,9 +177,11 @@ class GuideDialog(QDialog):
             self.contents.addItem(item)
         self.contents.currentItemChanged.connect(self._picked)
         lv.addWidget(self.contents, 1)
+        # nothing found: the list goes and this says so in its place, at the top under the search box (as All patterns)
         self.empty = Hint("No page matches. Try another word.")
+        self.empty.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignLeft)
         self.empty.hide()
-        lv.addWidget(self.empty)
+        lv.addWidget(self.empty, 1)
         self.view = QTextBrowser()
         self.view.setObjectName("helpPage")
         self.view.setAccessibleName(tr("Guide page"))
@@ -192,8 +203,7 @@ class GuideDialog(QDialog):
         for keys, fn in ((QKeySequence.StandardKey.Back, self.go_back), (QKeySequence.StandardKey.Forward, self.go_forward),
                          (QKeySequence.StandardKey.Find, self.search.setFocus)):
             QShortcut(keys, self).activated.connect(fn)
-        self.resize(820, 620)
-        self.split.setSizes([CONTENTS_WIDTH, 600])
+        self.one_column = None
         self.set_one_column(False)
 
     # --- what's shown ---------------------------------------------------------------------------------
@@ -218,15 +228,21 @@ class GuideDialog(QDialog):
         self.activateWindow()
 
     def set_one_column(self, on):
-        """On a phone: the contents above the page, filling the window (the window's own size)."""
-        self.split.setOrientation(Qt.Orientation.Vertical if on else Qt.Orientation.Horizontal)
+        """On a phone: the contents above the page, filling the window (the window's own size); else beside it, at
+        the guide's own size. The window calls it as touch or its width changes, with the guide open or not."""
+        on = bool(on)
         if on:
+            self.split.setOrientation(Qt.Orientation.Vertical)
             self.split.widget(0).setMaximumWidth(16777215)
             self.setGeometry(self.window.geometry())
             h = self.window.height()
             self.split.setSizes([int(h * ONE_COLUMN_CONTENTS), int(h * (1 - ONE_COLUMN_CONTENTS))])
-        else:
+        elif self.one_column is not False:   # built, or back from one column: beside the page, at its own size
+            self.split.setOrientation(Qt.Orientation.Horizontal)
             self.split.widget(0).setMaximumWidth(CONTENTS_WIDTH * 2)
+            self.resize(820, 620)
+            self.split.setSizes([CONTENTS_WIDTH, 600])
+        self.one_column = on
 
     def _mark(self, page):
         for i in range(self.contents.count()):
@@ -271,6 +287,7 @@ class GuideDialog(QDialog):
         for i in range(self.contents.count()):
             item = self.contents.item(i)
             item.setHidden(item.data(Qt.ItemDataRole.UserRole) not in found)
+        self.contents.setVisible(bool(found))
         self.empty.setVisible(not found)
         self._find_words()
         return [p for p in PAGES if p in found]

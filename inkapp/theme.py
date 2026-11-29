@@ -223,6 +223,8 @@ QSlider::groove:horizontal {{ height: 6px; border-radius: 3px; }}
 QSlider::handle:horizontal {{ width: 24px; height: 24px; margin: -9px 0; border-radius: 12px; }}
 QScrollBar:vertical {{ width: 12px; }}
 QMenu::item {{ padding: 12px 24px; }}
+QListWidget#helpContents {{ font-size: 14px; }}
+QListWidget#helpContents::item {{ padding: 10px; min-height: {h - 2 * 10 - 2}px; }}
 """
 
 
@@ -329,6 +331,8 @@ QListWidget#photoList, QListWidget#pageList, QListWidget#helpContents {{ backgro
   font-size: 12px; }}
 QListWidget#photoList:focus, QListWidget#pageList:focus, QListWidget#helpContents:focus {{ border-color: {t.accent}; }}
 QListWidget#photoList::item, QListWidget#pageList::item, QListWidget#helpContents::item {{ border: 1px solid {t.line}; border-radius: 6px; padding: 4px; margin-bottom: 4px; }}
+QListWidget#helpContents {{ font-size: 13px; }}
+QListWidget#helpContents::item {{ padding: 6px 8px; }}
 QListWidget#photoList::item:selected, QListWidget#pageList::item:selected,
 QListWidget#helpContents::item:selected {{ border-color: {t.accent}; background: {t.field}; color: {t.ink}; }}
 QFrame#drop {{ border: 2px dashed {t.line}; border-radius: 8px; }}
