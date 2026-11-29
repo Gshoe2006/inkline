@@ -24,6 +24,18 @@ Mientras hay trabajo sin guardar, Inkline guarda una copia en su carpeta de ajus
 
 Los ajustes guardados guardan opciones, no fotos ni nombres. Los días elegidos para las fichas de la semana también se guardan con ellos.
 
+Para dar a otra persona unos ajustes guardados, elígelos y pulsa **Compartir…** (mira más abajo).
+
+## Compartir plantillas
+
+Una plantilla es un archivo pequeño para dárselo a otro docente o a una familia: el diseño y las páginas de un cuadernillo, como punto de partida.
+
+- **Archivo → Exportar plantilla…** guarda lo que tienes abierto como un archivo `.inklinetemplate`. Ponle un nombre y, si quieres, una **Descripción (opcional)**, y pulsa **Exportar…**.
+- Para compartir uno de tus ajustes guardados, elígelo en **— Guardados —** y pulsa **Compartir…**.
+- **Archivo → Importar plantilla…** abre una. Inkline dice lo que contiene antes de sustituir el diseño y las páginas del cuadernillo; marca **Añadir a Ajustes guardados** para guardarla también ahí. **Editar → Deshacer** lo revierte.
+
+Una plantilla no lleva tus fotos, los nombres de la clase, los nombres escritos en las páginas de nombre ni el tamaño de papel, el margen y la resolución: quien la importa conserva los suyos. Un proyecto lo guarda todo, así que guarda proyectos para ti y comparte plantillas.
+
 ## Ajustes que se conservan
 
 Inkline recuerda tus últimos ajustes y tu diseño para la próxima vez, y **Editar → Configuración…** guarda con qué empiezan los proyectos nuevos: el papel, la impresora, lo que guarda Ctrl+E, las actualizaciones, el idioma y la apariencia.

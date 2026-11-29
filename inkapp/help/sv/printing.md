@@ -1,0 +1,38 @@
+# Utskrift
+
+**Skriv ut…** (Ctrl+P) öppnar systemets utskriftsdialog. **PDF** (Ctrl+E), **PNG** (Ctrl+Shift+E) och **SVG** sparar en fil i stället, i verklig pappersstorlek. Medan en utskrift eller ett sparande ritas stoppar **Avbryt** eller Esc det.
+
+## Papper
+
+Välj **Skriv ut** i listen och öppna **Papper**:
+
+- **Storlek**: Letter eller A4. **Orientering**: stående eller liggande.
+- **Marginal**: den vita kanten runt mönstret, från ¼ tum till 1 tum.
+- **Upplösning**: **150 dpi (utkast)** går fortare; **300 dpi** är skarpare.
+- **Krämfärgat papper på skärmen och i PDF-filer (Skriv ut använder fortfarande vitt papper)**: en ton som är skonsammare för ögonen.
+- **Skriv ut eller spara bara**: för ett häfte eller en fotobok skriver du de sidor du vill ha, till exempel `3-5, 8, omslag` eller `facit`. Lämna tomt för alla sidor. Det sparas inte, så en omutskrift kan inte oväntat korta ner en senare utskrift.
+
+Det här gäller mönstret som är öppet nu. **Redigera → Inställningar…** anger papperet som nya projekt börjar med; **Använd för det här mönstret** ger mönstret som är öppet nu de inställningarna.
+
+## Skrivarens kanter
+
+De flesta skrivare kan inte skriva ut ända ut till papperets kant. Välj din skrivare under **Redigera → Inställningar… → Utskrift → Skrivare**: förhandsvisningen streckar då kanten den inte når, och om mönstret går in i den säger **Papper** det och vilken **Marginal** som är tillräckligt bred.
+
+## Dubbelsidig utskrift
+
+Inkline ber skrivaren om dubbelsidig utskrift när en sida behöver det:
+
+- En **Vik-och-häfta-bok (2 sidor per ark)**: vänd längs kortsidan.
+- **Memorykort** med **Kortens baksidor**: vänd längs långsidan, så att varje baksida hamnar bakom sitt kort.
+
+Om din skrivare inte kan skriva ut på båda sidor, skriv ut de udda arken, lägg tillbaka bunten och skriv ut de jämna.
+
+## Skrivarens testsida
+
+**Visa → Skrivarens testsida** visar en sida med rutor och linjaler i verklig storlek, kantmärken, alla rastreringsstilar och punktstorlekar och alla linjetjocklekar. Skriv ut den i 100 % (”Faktisk storlek”) och kontrollera sedan rutorna med en linjal: om de har fel storlek, stäng av ”Anpassa till sidan” eller ”Skala” i utskriftsdialogen. Välj den igen för att gå tillbaka till ditt mönster.
+
+## Spara i stället
+
+**Redigera → Inställningar… → Sparar** väljer vad Ctrl+E sparar: PDF, PNG eller SVG. SVG sparar skapade mönster som riktiga vektorlinjer för Inkscape, skärmaskiner och laserskärare.
+
+Se också: [Felsökning](troubleshooting.md), [Affischer](posters.md), [Klassuppsättningar och kopior](class-sets-and-copies.md).

@@ -14,7 +14,7 @@ from inkengine import i18n
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LANGS = [c for c in i18n.LANGUAGES if c != "en"]
-TRANSLATED = ["es", "fr", "pt", "de", "it", "nl"]   # the languages the guide was written in (others fall back)
+TRANSLATED = ["es", "fr", "pt", "de", "it", "nl", "pl", "sv"]   # the languages the guide was written in (others fall back)
 
 
 def read(*parts):

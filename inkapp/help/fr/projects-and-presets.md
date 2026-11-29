@@ -24,6 +24,18 @@ Tant qu'il y a du travail non enregistré, Inkline en garde une copie dans son d
 
 Les préréglages gardent des réglages, pas des photos ni des prénoms. Le choix des jours des fiches de la semaine est gardé avec eux aussi.
 
+Pour donner un préréglage enregistré à quelqu'un d'autre, choisis-le et appuie sur **Partager…** (voir plus bas).
+
+## Partager des gabarits
+
+Un gabarit est un petit fichier à donner à un autre enseignant ou à un parent : le dessin et les pages d'un livret, comme point de départ.
+
+- **Fichier → Exporter un gabarit…** enregistre ce qui est ouvert sous la forme d'un fichier `.inklinetemplate`. Donne-lui un nom et, si tu veux, une **Description (facultative)**, puis appuie sur **Exporter…**.
+- Pour partager l'un de tes préréglages, choisis-le sous **— Enregistrés —** et appuie sur **Partager…**.
+- **Fichier → Importer un gabarit…** en ouvre un. Inkline dit ce qu'il contient avant de remplacer le dessin et les pages du livret ; coche **Ajouter aux préréglages** pour le garder aussi là. **Édition → Annuler** revient en arrière.
+
+Un gabarit laisse de côté tes photos, les noms de la classe, les noms tapés sur les pages de prénom, ainsi que le format du papier, la marge et la résolution : la personne qui l'importe garde les siens. Un projet garde tout : garde les projets pour toi et partage des gabarits.
+
 ## Les réglages qui restent
 
 Inkline retient tes derniers réglages et ton dessin pour la prochaine fois, et **Édition → Paramètres…** garde ce avec quoi commencent les nouveaux projets : le papier, l'imprimante, ce qu'enregistre Ctrl+E, les mises à jour, la langue et l'apparence.

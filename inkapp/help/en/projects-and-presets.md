@@ -24,6 +24,18 @@ While there's unsaved work, Inkline keeps a copy in its settings folder, at most
 
 Presets keep settings, not photos or names. A worksheet pack's choice of days is kept with your presets too.
 
+To give a saved preset to someone else, choose it and press **Share…** (see below).
+
+## Sharing templates
+
+A template is a small file to give another teacher or parent: the design and a booklet's pages, as a starting point.
+
+- **File → Export template…** saves what's open now as an `.inklinetemplate` file. Give it a name and, if you like, a **Description (optional)**, then press **Export…**.
+- To share one of your presets, choose it under **— Saved —** and press **Share…**.
+- **File → Import template…** opens one. Inkline says what it holds before it replaces the design and the booklet's pages; tick **Add to Presets** to keep it there too. **Edit → Undo** takes it back.
+
+A template leaves out your photos, class names, names typed on name pages, and the paper size, margin and resolution: whoever imports it keeps their own. A project keeps everything, so keep projects for yourself and share templates.
+
 ## Settings that carry over
 
 Inkline remembers your last settings and design for next time, and **Edit → Settings…** keeps what new projects start with: paper, the printer, what Ctrl+E saves, updates, language and appearance.

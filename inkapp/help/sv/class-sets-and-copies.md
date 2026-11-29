@@ -1,0 +1,29 @@
+# Klassuppsättningar och kopior
+
+Skriv ut samma sida till en hel klass, ett annat pussel till varje barn, eller ett häfte med varje barns namn på. Välj **Skriv ut** i listen och öppna **Kopior och namn**.
+
+## Kopior
+
+Skriv hur många i **Kopior** (upp till 100). **Ett nytt mönster på varje kopia** ger varje kopia sitt eget mönster, så att bänkgrannar inte kan skriva av varandras svar; kryssa ur det för likadana kopior. Den första kopian är mönstret du ser.
+
+## Namn
+
+Skriv barnens namn i **Namn**, åtskilda med kommatecken: Inkline gör en kopia för varje namn och skriver det på kopians namnrad (namnraden slås på av sig själv). I ett häfte hamnar varje namn också på omslaget och namnraderna.
+
+**Spara namnen som en lista…** behåller namnen för att använda dem igen; välj en sparad lista under **Sparade listor…** nästa gång, eller **Ta bort** den.
+
+Bläddra bland kopiorna med pilarna under alternativen: förhandsvisningen visar varje kopias mönster och namn.
+
+## Facit
+
+- **Facitsidor i slutet**: facit kommer efter kopiorna, var och en märkt med sin kopias namn eller nummer.
+- **Facitsidor i ett separat lärarhäfte**: för en uppsättning häften hamnar facit i ett enda häfte till dig i stället för i varje barns häfte. Varje häfte är numrerat, eller namngivet, så att det passar.
+
+## Bra att veta
+
+- **Bingo**brickor blir alla olika med kopior, och facitsidan är utroparens lista.
+- Diplom i **Belöningsschema** får varje barns namn.
+- Kopior och namn sparas i ett projekt, men inte i dina inställningar, så en klassuppsättning överraskar dig inte nästa dag.
+- PDF och Skriv ut gör alla kopior; PNG och SVG sparar den som visas.
+
+Se också: [Häften och arbetsbladspaket](booklets-and-worksheet-packs.md), [Utskrift](printing.md).

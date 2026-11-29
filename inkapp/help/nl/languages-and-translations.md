@@ -1,6 +1,6 @@
 # Talen en vertalingen
 
-Inkline spreekt Engels, Spaans, Frans, Portugees, Duits, Italiaans en Nederlands. In het begin gebruikt het de taal van je systeem.
+Inkline spreekt Engels, Spaans, Frans, Portugees, Duits, Italiaans, Nederlands, Pools en Zweeds. In het begin gebruikt het de taal van je systeem.
 
 ## Een taal kiezen
 

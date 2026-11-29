@@ -24,6 +24,18 @@ Enquanto há trabalho não salvo, o Inkline guarda uma cópia na pasta de config
 
 As predefinições guardam configurações, não fotos nem nomes. Os dias escolhidos para as atividades da semana também ficam guardados com elas.
 
+Para dar uma predefinição salva a outra pessoa, escolha-a e toque em **Compartilhar…** (veja abaixo).
+
+## Compartilhar moldes
+
+Um molde é um arquivo pequeno para dar a outro professor ou a uma família: o desenho e as páginas de um livreto, como ponto de partida.
+
+- **Arquivo → Exportar molde…** salva o que está aberto como um arquivo `.inklinetemplate`. Dê um nome e, se quiser, uma **Descrição (opcional)**, e toque em **Exportar…**.
+- Para compartilhar uma das suas predefinições, escolha-a em **— Salvas —** e toque em **Compartilhar…**.
+- **Arquivo → Importar molde…** abre um. O Inkline diz o que ele contém antes de substituir o desenho e as páginas do livreto; marque **Adicionar às predefinições** para guardá-lo lá também. **Editar → Desfazer** volta atrás.
+
+Um molde deixa de fora suas fotos, os nomes da turma, os nomes digitados nas páginas de nome e o tamanho do papel, a margem e a resolução: quem o importa mantém os seus. Um projeto guarda tudo, então guarde projetos para você e compartilhe moldes.
+
 ## Configurações que ficam
 
 O Inkline lembra as suas últimas configurações e o seu desenho para a próxima vez, e **Editar → Configurações…** guarda com o que os projetos novos começam: o papel, a impressora, o que Ctrl+E salva, as atualizações, o idioma e a aparência.
