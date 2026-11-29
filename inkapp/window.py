@@ -1797,7 +1797,8 @@ class Window(QMainWindow):
         self.sidebar.fill_pages()
         s = self.state.settings
         self._msg(tr("Made a week of worksheets for {age}: {theme}. Change any page in the page list.").format(
-            age=tr(ages.AGES[s.age]).lower(), theme=tr(pack.THEME_NAMES[s.pack_theme]).lower()))
+            age=tr(ages.AGES_IN_TEXT[s.age if s.age in ages.EXTRAS else pack.DEFAULT_AGE]),
+            theme=tr(pack.THEME_NAMES[s.pack_theme])))   # as written: German nouns keep their capitals
         self.schedule()
         self.remember_soon()
 
