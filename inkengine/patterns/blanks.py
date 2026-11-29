@@ -116,6 +116,18 @@ SENTENCES = {
            "Det gamla slottet var [mörkt] och fullt av spindelväv.", "Fröna behöver [vatten] för att växa.",
            "Kaninen gömde sig [under] busken.", "En [vecka] har sju dagar.",
            "Barnen [skrattade] åt clownen."],
+    # Japanese: hiragana with a space between phrases, as children's books write it; a particle stays beside the gap
+    "ja": ["[ねこ]が ソファで ねて います。", "あかい [バス]が みえます。", "がっこうの あとで [こうえん]で あそびます。",
+           "きょうは [たいよう]が あついです。", "いぬは はやく [はしる]のが すきです。", "さむいので [コート]を きました。",
+           "いけで [さかな]が およいで います。", "はこを はこぶのを [てつだって] ください。",
+           "とりが きに [す]を つくりました。", "わたしは [りんご]が すきです。", "おとうとは はちじに [ねました]。",
+           "あかちゃんは きょう とても [ごきげん]です。", "ドラゴンの [ほん]を よみました。",
+           "みずたまりを [とびこえ]られますか。", "[かえる]が はっぱの うえに とびのりました。",
+           "ともだちが たんじょうびに [プレゼント]を くれました。", "[あめ]が ふってきたので いえに はいりました。",
+           "まいあさ [のうか]の ひとが うしの ちちを しぼります。", "ねる まえに [は]を みがきます。",
+           "ふるい おしろは [くらくて] くものすだらけでした。", "たねを そだてるには [みず]が ひつようです。",
+           "うさぎは しげみの [した]に かくれました。", "いっしゅうかんは [なのか]です。",
+           "こどもたちは おもしろい ピエロを みて [わらいました]。"],
 }
 # a plain sentence for a typed word Inkline has none for
 PLAIN = {"en": ["My word is [{}].", "Can you spell [{}]?", "I can read the word [{}]."],
@@ -126,7 +138,8 @@ PLAIN = {"en": ["My word is [{}].", "Can you spell [{}]?", "I can read the word 
          "it": ["La mia parola è [{}].", "Sai scrivere [{}]?", "So leggere la parola [{}]."],
          "nl": ["Mijn woord is [{}].", "Kun jij [{}] schrijven?", "Ik kan het woord [{}] lezen."],
          "pl": ["Moje słowo to [{}].", "Czy umiesz napisać [{}]?", "Umiem przeczytać słowo [{}]."],
-         "sv": ["Mitt ord är [{}].", "Kan du stava [{}]?", "Jag kan läsa ordet [{}]."]}
+         "sv": ["Mitt ord är [{}].", "Kan du stava [{}]?", "Jag kan läsa ordet [{}]."],
+         "ja": ["わたしの ことばは [{}]です。", "[{}]を かけますか。", "[{}]と いう ことばが よめます。"]}
 _HIDDEN = {"‎", "‏", "‪", "‫", "‬", "‭", "‮", "⁦", "⁧", "⁨", "⁩"}
 
 
@@ -165,7 +178,7 @@ def parse(text):
                 out.append(f"{got[0]}[{got[1]}]{got[2]}")
             continue
         for w in re.split(r"[\s,]+", part):
-            w = w.strip(".!?¿¡:\"'()")[:MAX_WORD]
+            w = w.strip(".!?¿¡:\"'()。、！？「」")[:MAX_WORD]
             if not w or not any(ch.isalpha() for ch in w) or w.lower() in seen:
                 continue
             seen.add(w.lower())

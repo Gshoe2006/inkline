@@ -74,6 +74,13 @@ WORDS = {
             "sur"],
            ["motvillig", "magnifik", "skör", "övertyga", "uråldrig", "beslutsam", "dyster", "riklig", "försiktig",
             "livfull", "generös", "mystisk"]],
+    # Japanese: in kana, so the spelling boxes take one kana each and the circles count its beats (mora)
+    "ja": [["りんご", "にじ", "ロケット", "かめ", "おしろ", "えんぴつ", "ひまわり", "ちょうちょ", "さかな", "にわ",
+            "こねこ", "ゆきだるま"],
+           ["おおきい", "ささやく", "やさしい", "きらきら", "ゆうき", "くすくす", "ころがる", "ふしぎ", "ぽかぽか",
+            "さんぽ", "わくわく", "ぷんぷん"],
+           ["しんちょう", "すばらしい", "こわれやすい", "せっとく", "むかし", "けっしん", "どんより", "ゆたか",
+            "ていねい", "あざやか", "おもいやり", "なぞめいた"]],
 }
 
 # each box: (heading, how tall it is, half the width)

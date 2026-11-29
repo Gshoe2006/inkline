@@ -14,7 +14,7 @@ The answer page writes the words in their columns, in grey. All lists need a nat
 
 import math
 
-from .. import i18n, pictures
+from .. import i18n, linebreak, pictures
 from ..i18n import tr
 from ..rng import pick
 
@@ -161,6 +161,27 @@ SOUNDS = {
                 "ng": ["ring", "säng", "tunga", "kung", "sång", "ängel", "finger", "gunga"],
                 "ck": ["kock", "docka", "säck", "klocka", "flicka", "sticka", "nacke", "lock"]}),
     ],
+    # Japanese children learn kana by the rows of the kana table: first the plain kana a word starts with, then
+    # the ones with dakuten and handakuten (が ざ だ ば ぱ), then the small-kana sounds (拗音: しゃ, ちょ...) heard in
+    # a word. Words in hiragana, loanwords too, as books for young children write them.
+    "ja": [
+        ("start", {"あ": ["あり", "あめ", "あし", "あさがお", "あひる", "あたま", "あき", "あお"],
+                   "か": ["かさ", "かに", "かめ", "かき", "かお", "かばん", "かみ", "からす"],
+                   "さ": ["さる", "さかな", "さら", "さくら", "さい", "さつまいも", "さめ", "さんま"],
+                   "た": ["たこ", "たまご", "たいこ", "たぬき", "たけ", "たね", "たな", "たき"],
+                   "ま": ["まど", "まめ", "まくら", "まつ", "まゆ", "まり", "まと", "まち"]}),
+        ("start", {"が": ["がっこう", "がちょう", "がいこつ", "がけ", "がま", "がらす"],
+                   "ざ": ["ざる", "ざりがに", "ざぶとん", "ざっし", "ざいく", "ざしき"],
+                   "だ": ["だんご", "だるま", "だいこん", "だちょう", "だいく", "だんろ"],
+                   "ば": ["ばなな", "ばった", "ばけつ", "ばら", "ばす", "ばいく"],
+                   "ぱ": ["ぱん", "ぱんだ", "ぱんつ", "ぱじゃま", "ぱせり", "ぱずる"]}),
+        ("in", {"しゃ": ["しゃしん", "でんしゃ", "しゃもじ", "かいしゃ", "いしゃ", "はいしゃ"],
+                "しゅ": ["しゅくだい", "しゅりけん", "あくしゅ", "かしゅ", "しゅみ", "しゅっぱつ"],
+                "しょ": ["しょくどう", "としょかん", "しょっき", "ばしょ", "しょうゆ", "しょくぶつ"],
+                "ちゃ": ["おちゃ", "ちゃわん", "おもちゃ", "かぼちゃ", "あかちゃん", "ちゃいろ"],
+                "ちょ": ["ちょうちょ", "ちょうちん", "ちょきん", "がちょう", "ちょくせん", "ちょうりし"],
+                "きょ": ["きょうりゅう", "きょうしつ", "きょり", "きょねん", "きょうだい", "きょうかい"]}),
+    ],
 }
 
 
@@ -216,15 +237,8 @@ def _fit(ctx, text, size, room, weight=600):
 
 
 def _wrap(ctx, text, width):
-    lines, line = [], ""
-    for w in text.split():
-        trial = f"{line} {w}".strip()
-        if line and ctx.measure_text(trial) > width:
-            lines.append(line)
-            line = w
-        else:
-            line = trial
-    return lines + ([line] if line else [])
+    """text broken into lines no wider than width (linebreak.wrap: at spaces, or between Japanese characters)."""
+    return linebreak.wrap(ctx.measure_text, text, width)
 
 
 def _card(ctx, word, x, y, w, h, lw, dashed, fs):

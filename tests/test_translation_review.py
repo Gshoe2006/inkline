@@ -699,6 +699,8 @@ def test_apply_refuses_a_page_the_guide_hasnt(guide_copy):
 def test_every_guide_page_as_it_is_passes_the_checks():
     for code in LANGS:
         for name in os.listdir(os.path.join(apply.HELP, code)):
+            if not name.endswith(".md"):   # (the img folder of the guide's pictures)
+                continue
             page = name[:-3]
             text = apply.read_page(code, page)
             assert apply.page_problem(code, page, text) is None, (code, page)

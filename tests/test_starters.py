@@ -18,7 +18,7 @@ from inkengine.page import Settings, draw_page, geometry, single_page
 from conftest import settle
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LANGUAGES = ["en", "es", "fr", "pt", "de", "it", "nl", "pl", "sv"]
+LANGUAGES = ["en", "es", "fr", "pt", "de", "it", "nl", "pl", "sv", "ja"]
 
 
 def _wait(cond, seconds=60):

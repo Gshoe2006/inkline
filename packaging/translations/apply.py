@@ -166,7 +166,9 @@ def bold(text):
 
 def variants(text):
     """The ways a page may name an on-screen string (as tests/test_guide.py allows): without its keyboard letter,
-    the shortcut after a tab or a closing …, or only what comes before a ( or a colon."""
+    the shortcut after a tab or a closing …, or only what comes before a ( or a colon. A Japanese menu's keyboard
+    letter, ファイル(&F), goes with its brackets."""
+    text = re.sub(r"\(&\w\)", "", text)
     text = re.sub(r"&(?=\w)", "", text.split("\t")[0].replace("&&", "\0")).replace("\0", "&").replace("\xa0", " ")
     out = {text, text.rstrip("…").rstrip()}
     for sep in (" (", ": ", " : "):
