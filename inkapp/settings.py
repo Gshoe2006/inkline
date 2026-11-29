@@ -22,7 +22,7 @@ from .widgets import Hint, OptionRow, Pair, Section, button, check, combo
 
 PAPERS = [("letter", "Letter"), ("a4", "A4")]
 ORIENTS = [("portrait", "Portrait"), ("landscape", "Landscape")]
-DPIS = [(150, "150 dpi (draft)"), (300, "300 dpi")]
+DPIS = [(150, "150 dpi"), (300, "300 dpi")]   # 150's tooltip: widgets.OPTION_TIPS
 FORMATS = {"pdf": "PDF", "png": "PNG image", "svg": "SVG vector image"}
 PRINTER_DEFAULT = {"": "The system's default printer"}
 DEFAULT_KEYS = ("paper", "orient", "margin", "dpi")
@@ -83,7 +83,7 @@ class SettingsDialog(QDialog):
         self.paper = combo(PAPERS, start["paper"])
         self.orient = combo(ORIENTS, start["orient"])
         self.margin = combo(MARGINS, start["margin"])
-        self.dpi = combo(DPIS, start["dpi"])
+        self.dpi = combo(DPIS, start["dpi"], key="dpi")
         printing.add(Pair(OptionRow("Size", self.paper), OptionRow("Orientation", self.orient)))
         printing.add(Pair(OptionRow("Margin", self.margin), OptionRow("Resolution", self.dpi)))
         # the defaults; Print → Paper is the paper of the design open now

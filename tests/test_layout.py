@@ -338,3 +338,87 @@ def test_garbage_is_collected_on_the_ui_thread_only():
     app = QApplication.instance()
     assert not gc.isenabled()                       # never by a worker thread allocating
     assert app._inkline_gc_timer.isActive() and app._inkline_gc_timer.interval() == gcguard.EVERY_MS
+
+
+def _in_pair(widget):
+    from inkapp.widgets import Pair
+    p = widget.parentWidget()
+    while p is not None and not isinstance(p, Pair):
+        p = p.parentWidget()
+    return p is not None
+
+
+def _cut_entries(c):
+    """The entries a list shows cut short ("As usual for the…"): wider than the space its current entry is drawn in
+    (Qt elides at that width, and a pixel or two before it)."""
+    from PySide6.QtWidgets import QStyle, QStyleOptionComboBox
+    opt = QStyleOptionComboBox()
+    c.initStyleOption(opt)
+    field = QStyle.SubControl.SC_ComboBoxEditField
+    room = c.style().subControlRect(QStyle.ComplexControl.CC_ComboBox, opt, field, c).width()
+    fm = c.fontMetrics()
+    return [c.itemText(i) for i in range(c.count()) if fm.horizontalAdvance(c.itemText(i)) > room - 2]
+
+
+@pytest.mark.parametrize("lang", ["en", "es", "fr", "pt", "de", "it", "nl"])
+def test_half_width_lists_show_their_entries_whole(make_win, lang, ui_font):
+    """A list in half the sidebar's width (a Pair: Age | On the sheet, Week starts on | Picture, Times or sharing |
+    Order, Sheets | Overlap, Size | Orientation...) shows every entry whole, in each language and in Inkline's font and
+    CI's wider DejaVu Sans; the longer wording is the entry's tooltip. (The Worksheet pack's days, whose entries are
+    worksheet names, are a list each the whole width instead.)"""
+    from PySide6.QtWidgets import QComboBox
+    from inkapp import settings
+    from inkengine import i18n
+    try:
+        i18n.set_language(lang)
+        w = make_win()
+        sb = w.sidebar
+        sb.build_all()
+        halves = {c for c in sb.findChildren(QComboBox) if _in_pair(c)}
+        seen, cut = set(), []
+
+        def look(where, top):
+            for c in top.findChildren(QComboBox):
+                if c in halves and c.isVisible():
+                    seen.add(c)
+                    cut.extend((where, c.accessibleName(), t) for t in _cut_entries(c))
+
+        for gen in ("calendar", "speed"):                     # Age and On the sheet, and each one's own pairs
+            w.state.update(gen=gen)
+            sb.load()
+            w._changed("gen")
+            sb.show_page("make")
+            spin(0.15)
+            look(gen, sb)
+        sb.show_page("print")
+        sb.folds["paper"].set_open(True)
+        spin(0.1)
+        look("print", sb)
+        w.state.update(poster=True)
+        sb.load()
+        w._changed("poster")
+        sb.show_page("poster")
+        spin(0.1)
+        look("poster", sb)
+        assert seen == halves, sorted(c.accessibleName() for c in halves - seen)   # a new pair: show it above
+        d = settings.SettingsDialog(w)                       # Settings → Printing has pairs too
+        d.show()
+        spin(0.1)
+        dialog_halves = [c for c in d.findChildren(QComboBox) if _in_pair(c)]
+        assert dialog_halves
+        halves = set(dialog_halves)
+        look("settings", d)
+        assert not cut, (lang, ui_font, cut)
+    finally:
+        i18n.set_language("en")
+
+
+def test_short_entries_keep_their_longer_wording_as_a_tooltip(make_win):
+    from PySide6.QtCore import Qt
+    sb = make_win().sidebar
+    sb.build_panel("cal")
+    c = sb.cal_start
+    assert c.itemText(c.findData("auto")) == "By language"
+    assert c.itemData(c.findData("auto"), Qt.ItemDataRole.ToolTipRole) == "As usual for the language"
+    assert sb.cal_art.itemData(sb.cal_art.findData("mandala"), Qt.ItemDataRole.ToolTipRole) == "A mandala to colour"
+    assert sb.sheet.itemData(sb.sheet.findData("banner"), Qt.ItemDataRole.ToolTipRole) == "One wide, two below"

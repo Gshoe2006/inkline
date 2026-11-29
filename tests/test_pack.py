@@ -116,7 +116,7 @@ def test_the_booklet_section_makes_a_pack_from_its_own_controls(win):
     sb.pack_words.setText("rain, cloud, thunder")
     sb.pack_words.editingFinished.emit()
     QApplication.processEvents()
-    assert sb.pack_btn.isEnabled() and "missing letters" in sb.pack_hint.text() and "10 and up" in sb.pack_hint.text()
+    assert sb.pack_btn.isEnabled() and "missing letters" in sb.pack_hint.text() and "ages 10+" in sb.pack_hint.text()
     sb.pack_btn.click()
     settle(win)
     s = win.state.settings

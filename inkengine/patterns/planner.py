@@ -20,9 +20,10 @@ from .. import i18n
 from ..i18n import tr
 
 KINDS = {"month": "Month calendar", "week": "Weekly planner"}
-BACKGROUNDS = {"mandala": "A mandala to colour", "truchet": "Woven tiles to colour", "flow": "Flow lines to colour",
-               "contour": "Contours to colour", "none": "No picture"}
-WEEK_STARTS = {"auto": "As usual for the language", "mon": "Monday", "sun": "Sunday"}
+# short enough for half the sidebar (Picture beside Week starts on): the longer wording is each one's tooltip
+# (inkapp.widgets.OPTION_TIPS)
+BACKGROUNDS = {"mandala": "Mandala", "truchet": "Tiles", "flow": "Flow", "contour": "Contour", "none": "No picture"}
+WEEK_STARTS = {"auto": "By language", "mon": "Monday", "sun": "Sunday"}
 MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
           "November", "December")
 WEEKDAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")

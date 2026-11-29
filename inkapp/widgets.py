@@ -20,6 +20,18 @@ from inkengine.i18n import tr
 from . import theme
 
 
+# (setting, value): the longer wording of an option whose text is kept short to fit its list (half the sidebar, in a
+# Pair, or a photo style), shown as its tooltip there
+OPTION_TIPS = {("sheet", "halves"): "Two, one above the other", ("sheet", "sides"): "Two, side by side",
+               ("sheet", "banner"): "One wide, two below",
+               ("cal_start", "auto"): "As usual for the language",
+               ("cal_art", "mandala"): "A mandala to colour", ("cal_art", "truchet"): "Woven tiles to colour",
+               ("cal_art", "flow"): "Flow lines to colour", ("cal_art", "contour"): "Contours to colour",
+               ("dpi", 150): "150 dpi (draft)",
+               ("style", "cbn"): "Colour by number (with a crayon key)",
+               ("style", "dots"): "Dot-to-dot (numbered dots round the outline)"}
+
+
 def _role(widget, role):
     widget.setProperty("role", role)
     return widget
@@ -99,13 +111,17 @@ def check(text, checked=False):
     return Check(text, checked)   # Check's label translates it
 
 
-def combo(options, current=None):
-    """A list of (value, text); .value() gives the chosen value."""
+def combo(options, current=None, key=None):
+    """A list of (value, text); .value() gives the chosen value. With key (the setting it chooses), the entries in
+    OPTION_TIPS get their longer wording as a tooltip."""
     c = QComboBox()
     c.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
     c.setMinimumContentsLength(6)   # don't widen to the longest entry: the sidebar has a fixed width
     for value, text in options:
         c.addItem(tr(text), value)
+        tip = OPTION_TIPS.get((key, value))
+        if tip:
+            c.setItemData(c.count() - 1, tr(tip), Qt.ItemDataRole.ToolTipRole)
     if current is not None:
         c.setCurrentIndex(max(0, c.findData(current)))
     c.value = lambda: c.currentData()
