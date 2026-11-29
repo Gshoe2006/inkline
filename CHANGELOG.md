@@ -6,6 +6,63 @@ To release a new version, add a section headed `## <version>` (the same text as 
 pull request that bumps `VERSION`. When it merges, `.github/workflows/release.yml` builds the packages
 and publishes a GitHub Release with that section as its notes.
 
+## 6.5.1 - 2026-11-29
+
+A fix for Inkline 6.4 and 6.5: Inkline now starts again after being closed on the Photo page.
+
+### Fixed
+
+- **Inkline wouldn't start if it was last closed on the Photo page.** It stopped with an error while building the window, every time, until its saved settings were deleted. This came in with 6.4.0. If it happened to you, install 6.5.1 and Inkline starts as usual, with your settings as they were.
+
+### Upgrading
+
+Nothing changes in what Inkline needs. Your presets, settings, projects, recent files and printer carry over. If you have 5.6 or later, Inkline offers this update itself (**Help → Check for updates…**); otherwise, install it as below.
+
+**Windows**
+Run `inkline-6.5.1-windows-setup.exe`, or unzip `inkline-6.5.1-windows-portable.zip` and run `Inkline\Inkline.exe`.
+
+**macOS**
+Open `inkline-6.5.1-macos.dmg` and drag Inkline to Applications. It isn't signed by Apple yet, so the first time, Control-click Inkline and choose **Open**.
+
+**Debian / Ubuntu / Linux Mint / Pop!_OS / Raspberry Pi OS**
+```sh
+sudo apt install ./inkline_6.5.1-1_amd64.deb     # or _arm64.deb on ARM64
+```
+
+**Fedora / openSUSE**
+```sh
+sudo dnf install ./inkline-6.5.1-1.x86_64.rpm    # or .aarch64.rpm; openSUSE: sudo zypper install --allow-unsigned-rpm …
+```
+
+**Arch / CachyOS / Manjaro**
+```sh
+sudo pacman -U inkline-6.5.1-1-any.pkg.tar.zst
+```
+
+**Snap**
+```sh
+sudo snap install --dangerous ./inkline_6.5.1_amd64.snap   # or _arm64.snap
+```
+
+**Any distro, nothing installed**
+```sh
+chmod +x inkline-6.5.1-x86_64.AppImage && ./inkline-6.5.1-x86_64.AppImage   # or -aarch64.AppImage
+```
+
+**Any other distro**
+```sh
+sh inkline-6.5.1.run            # or --system for every user
+```
+
+**Flatpak**
+```sh
+flatpak install --user inkline-6.5.1.flatpak
+```
+
+### Found a problem?
+
+Please open an issue saying what you did, what you expected, and what happened. Include your system (distro, Windows or macOS version), and the printer if it's about printing.
+
 ## 6.5.0 - 2026-11-29
 
 Inkline 6.5 has a built-in user guide, lets teachers share their designs as templates, and speaks Polish and Swedish.
