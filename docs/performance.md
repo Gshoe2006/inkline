@@ -9,6 +9,8 @@ showed. Written for deciding what 8.0 should do about speed.
 python3 inkline.py --benchmark                      # prints a table, slowest first
 python3 inkline.py --benchmark out.json --runs 5    # also writes the numbers and the machine's details as JSON
 python3 inkline.py --benchmark --patterns contour,maze --no-startup --dpi 150
+python3 inkline.py --benchmark --bulk               # also class sets, 40-page booklets and worksheet packs
+python3 inkline.py --benchmark --only-bulk          # only those (about 1-2 minutes at --runs 3)
 ```
 
 No window is shown. It times:
@@ -23,15 +25,19 @@ No window is shown. It times:
 - **photo: _style_:** six photo styles on a made-up 2000 × 1500 picture (a gradient, a soft circle and noise), on a
   Letter page, with the conversion cache cleared each run.
 - **booklet:** a 30-page sudoku booklet as one PDF.
+- with `--bulk`, the big jobs in [Bulk work](#bulk-work) below: class sets, 40-page booklets, worksheet packs, and
+  contour and spot split into their Python and their Qt time.
 
-Each item is the median of `--runs` runs (3 by default), in seconds. The code is `inkapp/benchmark.py`.
+Each item is the median of `--runs` runs (3 by default), in seconds. Puzzles remembered from an earlier run are
+forgotten before each run, so every run makes them afresh. The code is `inkapp/benchmark.py`.
 
 ## In CI
 
 `.github/workflows/benchmark.yml` runs the benchmark on ubuntu-latest (x86-64), ubuntu-24.04-arm, windows-latest and
 macos-15, by hand (Actions → Benchmark → Run workflow) and on every push to main that changes `inkengine/`. Each
 machine's JSON is kept as an artifact `benchmark-<os>` for 30 days, and the run's summary page shows one table with
-every machine side by side (`packaging/benchmark_summary.py`).
+every machine side by side (`packaging/benchmark_summary.py`). Every run includes `--bulk`; the bulk items get a
+second table of their own ("Bulk work"), left out of the first table's total.
 
 Android isn't timed in CI. To time it by hand: install the Android build on a phone, and with a stopwatch time
 three times each from tapping the icon to the first preview, saving a contour page as PNG, and saving a photo in the
@@ -130,8 +136,8 @@ Most of Inkline's import time is numpy (0.05 s, used by the engine everywhere) a
 
 ## The Rust module
 
-`rust/inkline_fast` is a small Rust module (PyO3, built with maturin) with the slowest loops of the photo styles
-and one of contour's:
+`rust/inkline_fast` is a small Rust module (PyO3, built with maturin) with the slowest loops of the photo styles,
+one of contour's and sudoku's solution counter:
 
 | function | what it does | used by |
 |---|---|---|
@@ -142,9 +148,11 @@ and one of contour's:
 | `despeckle` | clearing away black blobs too small to colour | photo: line |
 | `chamfer` | the two passes of a region's distance map | photo: cbn, page: spot |
 | `contour_level` | marching squares for one contour level | page: contour |
+| `sudoku_count` | how many solutions a sudoku has, up to a limit (only the count matters) | sudoku (see Bulk work) |
 
-`inkengine/photo.py`, `cbn.py` and `patterns/contour.py` use it when `import inkline_fast` works, and otherwise run
-the Python code. The output is identical, not just close: the Rust does the same operations in the same order with
+`inkengine/photo.py`, `cbn.py`, `patterns/contour.py` and `patterns/sudoku.py` use it when `import inkline_fast`
+works, and otherwise run the Python code. The output is identical, not just close (sudoku's counter only has to give
+the same count, and does): the Rust does the same operations in the same order with
 the same 32-bit rounding (and calls the same C library `sin` as Python's `math.sin`), so every dot, line, region and
 pixel is the same, and so is every PNG, PDF and SVG. `tests/test_inkline_fast.py` compares both paths on several
 seeds and sizes (odd sizes, one-pixel strips, holes in the picture, inverted tones): each function's numbers, every
@@ -243,6 +251,119 @@ Not shipped, and why:
   the same pages, slower photos. (An Arch user can still `pip install` the module from `rust/inkline_fast`.)
 - **Running from source** uses it if it's installed (`packaging/build_fast.py --install`).
 
+## Bulk work
+
+One page of a puzzle is quick; what a teacher waits for is 30 of them. `--bulk` times the big jobs as Print and Save
+PDF make them (`inkapp/jobs.py`), each item three ways where it makes sense:
+
+- **class set: 30 _puzzle_ c5 / c10:** 30 copies, "each its own design", of sudoku, kakuro, nonogram, logic grid,
+  crossword (its built-in theme), word search and maze, at complexity 5 and 10: as one PDF (`job(state, copies=30,
+  vary=True)` written onto a `QPdfWriter`); **unpainted**, the same 30 pages drawn on a canvas that keeps paths and
+  measures text but paints nothing (the Python: making each puzzle and laying it out); and the **preview of one
+  copy** (`render_view` with a class set, showing copy 8).
+- **booklet: 40 mixed puzzles c10 + answers / 40 sudoku c10 + answers:** a cover, 40 pages (the seven puzzles in
+  turn, or all sudoku) and the answer pages, as PDF and unpainted.
+- **pack: ages 4-6 / 7-9 / 10+:** a worksheet pack (`inkengine/pack.py`, the animals theme) as PDF and unpainted.
+- **split: contour / spot:** the page's Python (unpainted) and the rest, Qt's painting and the PNG, worked out as the
+  whole PNG page's time less the Python's.
+
+The PDF's time less the unpainted time is Qt's painting and PDF writing.
+
+### Where the time went
+
+cProfile of each class set at complexity 10 (the summaries are kept with this work, not in the repository):
+
+| job | Python (unpainted) | where |
+|---|---:|---|
+| 30 kakuro c10 | 5.8 s of 6.7 s | 99% in the uniqueness search (`_Puzzle.count_from`): 808 searches (27 a puzzle, as starters are added and taken back), 617,000 guesses, 6.9 million times working out a square's digits from its runs |
+| 30 sudoku c10 | nearly all of 1.8 s | 93% in `count_solutions`: 1,592 searches, 196,000 guesses, each scanning all 81 cells for the one with fewest candidates |
+| 30 logic c10 | 0.85 s of 1.0 s | 70% in `deduce` (2,210 calls, 2.3 million `Grid.get`); most of the rest measuring the clues' words to wrap them (a `QFont` made for each measure) |
+| 30 maze c10 | 0.5 s of 1.0 s | the walk (`_carve`) and path building; the PDF's painting is the rest. In the preview, one `drawPath` of every wall takes 0.3-0.5 s |
+| 30 nonogram c10 | 0.34 s of 0.49 s | the line solver that checks the clues give one picture |
+| 30 crossword c10 | 0.28 s of 0.34 s | fitting the words (`layout`, `_fits`) |
+| 30 word search c10 | 0.05 s of 0.36 s | Qt drawing the letters |
+
+The 40-page mixed booklet (6.9 s) was mostly its kakuro and sudoku pages, made twice: once for the page and again for
+the answer page. A pack of any age takes 0.05-0.15 s. Contour's Python is 0.07 s of its page and spot's 0.07-0.09 s
+(with the Rust module): the rest, 0.6-0.7 s and 0.4-0.5 s, is Qt's painting and the PNG (0.22 s of PNG alone). PDF
+writing itself (`newPage`, the file) is a few hundredths of a second per job. py-spy, sampling without
+cProfile's overhead, put the same share in the searches (98% of kakuro's samples, 94% of sudoku's).
+
+### What changed
+
+Every change makes exactly the same puzzles: the same seed gives the same puzzle, and the random numbers drawn after
+it are the same, so saved projects look as they did. `tests/test_puzzle_speed.py` checks digests of what the makers
+gave in 6.5.0 over runs of seeds at every complexity (kakuro, sudoku with and without the Rust module, logic and
+`deduce` on many clue lists).
+
+- **Kakuro's search** keeps each run's possible digits up to date as squares are filled, so a square's digits are two
+  masks ANDed instead of two cached lookups and a bit count, every time it's looked at. The search visits the same
+  squares in the same order (it must: see below), counts the same guesses and finds the same fillings: about 3.5×
+  faster.
+- **Sudoku's solution counter** only has to give the count, so it's free to search however is quickest: it scans only
+  the cells still empty and stops at a cell with one candidate (about 3× faster in Python), and with the Rust module
+  `inkline_fast.sudoku_count` counts instead (about 40× faster than 6.5.0). `tests/test_inkline_fast.py` compares the
+  two on about 1,000 grids (puzzles as they're made, emptied ones with many answers, clashing givens, none possible).
+- **Logic's `deduce`** applies the same rules in the same order to the grid's lists directly (no `Grid.get`/`set`
+  per box, no lists of lines built each pass): about 2.5× faster.
+- **A puzzle made again is remembered** (`rng.remembered` on `make_kakuro`, `make_sudoku` and logic's
+  `make_puzzle`): the last 64 are kept under the random function's state when they were made, so an answer page, or
+  the preview drawn again after a change that doesn't touch the puzzle, gets a copy of the same puzzle and leaves the
+  random function where making it would have. This halves booklets and class sets with answers. The benchmark forgets
+  them before each run.
+
+### Results
+
+The same container, alternating 6.5.0 and now, while other work was running on it (load 5-10 on 4 CPUs): each
+figure is the lower of two rounds' medians of 3, in seconds. Items nothing changed moved by up to ±30% between runs,
+so read small differences as noise.
+
+| item | 6.5.0 | now, Python only | now, with Rust | faster |
+|---|---:|---:|---:|---:|
+| class set: 30 kakuro c10 (PDF) | 6.71 | 1.60 | 1.69 | 4.0× |
+| class set: 30 kakuro c10, unpainted | 5.79 | 1.51 | 1.71 | 3.4× |
+| class set: 30 kakuro c5 (PDF) | 0.45 | 0.19 | 0.18 | 2.5× |
+| class set: 30 sudoku c10 (PDF) | 1.83 | 0.62 | 0.08 | 22× |
+| class set: 30 sudoku c10, unpainted | 2.03 | 0.52 | 0.05 | 40× |
+| class set: 30 sudoku c5 (PDF) | 0.26 | 0.11 | 0.08 | 3.4× |
+| class set: 30 logic c10 (PDF) | 1.00 | 0.57 | 0.47 | 2.1× |
+| class set: 30 logic c10, unpainted | 0.85 | 0.46 | 0.36 | 2.4× |
+| class set: 30 logic c5 (PDF) | 0.41 | 0.27 | 0.28 | 1.5× |
+| class set: 30 maze c10 (PDF) | 0.97 | 0.86 | 0.70 | (unchanged) |
+| class set: 30 nonogram c10 (PDF) | 0.49 | 0.45 | 0.42 | (unchanged) |
+| class set: 30 word search c10 (PDF) | 0.36 | 0.32 | 0.29 | (unchanged) |
+| class set: 30 crossword c10 (PDF) | 0.34 | 0.27 | 0.32 | (unchanged) |
+| class set: maze c10, preview of one copy | 0.33 | 0.29 | 0.28 | (unchanged) |
+| class set: any other, preview of one copy | 0.03-0.08 | 0.03-0.06 | 0.03-0.05 | |
+| booklet: 40 mixed puzzles c10 + answers (PDF) | 6.90 | 1.68 | 1.60 | 4.3× |
+| booklet: 40 sudoku c10 + answers (PDF) | 0.93 | 0.38 | 0.25 | 3.7× |
+| pack: ages 4-6 / 7-9 / 10+ (PDF) | 0.05 / 0.07 / 0.14 | 0.05 / 0.09 / 0.14 | 0.06 / 0.07 / 0.10 | (unchanged) |
+| split: contour, Python / Qt painting + PNG | 0.07 / 0.74 | 0.07 / 0.61 | 0.06 / 0.58 | (unchanged) |
+| split: spot, Python / Qt painting + PNG | 0.07 / 0.47 | 0.08 / 0.40 | 0.09 / 0.36 | (unchanged) |
+
+(Measured first under a heavier load, 6.5.0's 30 kakuros at complexity 10 took 10.9 s and the mixed booklet 10.2 s.)
+
+### What was left, and why
+
+- **Kakuro in Rust: not without changing every kakuro.** The search picks the open square with the fewest digits,
+  and on a tie the first one in the order Python's `set` happens to hold them, an order that follows the set's hash
+  table as squares are taken out and put back. Rust can't follow that order, and any other order finds other fillings
+  first and counts guesses differently (a search gives up after 20,000), so other starters get printed: every saved
+  kakuro would come out different. If 8.0 is willing to change kakuro puzzles once, a search with a fixed order (say,
+  the first square in reading order) in Rust, with a Python fallback that keeps the same order, would make the
+  hardest class set take a few hundredths of a second instead of 1.6 s, and would make kakuro depend on nothing
+  about Python's sets. Until then 30 of the hardest take 1.6 s, which seems acceptable.
+- **Maze, nonogram, crossword and word search** take under 1 s for 30 copies at complexity 10, and much of that is
+  Qt drawing lines and letters, which Rust wouldn't touch.
+- **The maze preview at complexity 10** (0.3-0.5 s) is one `drawPath` of every wall: the outer wall is a polyline,
+  so the walls don't take `QtCanvas.stroke`'s faster `drawLines` path. Drawing it in two parts would shade the
+  antialiased pixels where walls meet the outer wall differently, and change the drawing calls the recordings check;
+  left. A PDF isn't affected.
+- **Measuring text** (`Canvas.measure_text` makes a `QFont` and `QFontMetricsF` for every word) is the rest of a logic
+  grid's time and some of the word pages'; a cache of metrics per font would help, but it's shared drawing code
+  that the text-wrapping work is changing, so it's left for after that.
+- **Contour and spot** spend 0.07 s each in Python now; the rest is Qt's painting and the PNG.
+
 ## Recommendation for 8.0
 
 - **Don't rewrite the engine in Rust.** Patterns are already fast in Python; where they're slow, the time is in Qt's
@@ -253,6 +374,9 @@ Not shipped, and why:
   both give the same output. What's left in the photo pages is mostly Qt painting and PNG encoding.
 - **Look at Qt painting for engrave and truchet.** Stipple's 2.2 s of path filling is now 0.2 s (above); engrave's
   0.65 s and truchet's 0.44 s are still one `fillPath`/`drawPath` each.
+- **Bulk work** (class sets, booklets with answers): the slow part was Python searches proving puzzles unique, now
+  2-40× faster without changing a puzzle (Bulk work, above). The one left is kakuro's search (1.6 s for 30 of the
+  hardest); moving it to Rust means changing every kakuro once, a decision for a major version.
 - **Shipping the module** is done for every package with its own Python, Android included (above).
 - **Start-up**: profiled and roughly halved (Start-up, above), then each pattern's options built when first wanted
   (about 0.14 s less again). What's left is Qt polishing about 650 widgets.
