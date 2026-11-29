@@ -22,6 +22,8 @@ Medan det finns osparat arbete håller Inkline en kopia i sin inställningsmapp,
 - **Börja om (standard)** ställer tillbaka alla alternativ till hur Inkline startar.
 - För att behålla dina egna skriver du ett namn i **Namn för nuvarande inställningar** och trycker på **Spara**. Den hamnar under **— Sparade —**; välj den och tryck på **Ta bort** för att ta bort den.
 
+![Panelen Förinställningar](img/presets.png)
+
 Förinställningar sparar inställningar, inte foton eller namn. Ett arbetsbladspakets val av dagar sparas också med dina förinställningar.
 
 För att ge en sparad förinställning till någon annan väljer du den och trycker på **Dela…** (se nedan).

@@ -8,7 +8,9 @@ De balk links kiest waar je aan werkt:
 - **Foto**: een foto die een zwart-witpagina wordt.
 - **Boekje**, **Poster** en **Afdrukken**: meer opties voor wat je hebt gemaakt: veel pagina's, één grote poster, en het papier en de exemplaren.
 
-Ctrl+1 tot Ctrl+5 kiezen ze met het toetsenbord. Elke pagina bewaart haar opties in onderdelen die elkaar afwisselen: open je er één, dan gaan de andere dicht, zodat de pagina past zonder te scrollen.
+![De zijbalk: Maken en Foto, dan Boekje, Poster en Afdrukken](img/rail.png)
+
+Ctrl+1 tot Ctrl+5 kiezen ze met het toetsenbord. Elke pagina bewaart haar opties in onderdelen die elkaar afwisselen: open je er één, dan gaan de andere dicht, zodat de pagina past zonder te scrollen. Het kleine ? rechts van de kop van een onderdeel opent deze handleiding bij het stuk erover.
 
 De werkbalk boven het voorbeeld heeft **Voorinstellingen**, **Nieuw ontwerp**, **Meer ontwerpen…**, de knoppen om **PDF**, **PNG** en **SVG** op te slaan, en **Afdrukken…**. Een kort bericht onder het voorbeeld zegt wat er net is gebeurd.
 
@@ -20,6 +22,8 @@ De werkbalk boven het voorbeeld heeft **Voorinstellingen**, **Nieuw ontwerp**, *
 4. Vind je het ontwerp niet mooi? **Nieuw ontwerp** (Ctrl+N) maakt een ander. **Meer ontwerpen…** (Ctrl+Shift+M) toont er zes om uit te kiezen.
 5. Open **Paginatekst** om een **Titel** of een naamregel toe te voegen.
 6. **Afdrukken…** (Ctrl+P) drukt het af, en **PDF** (Ctrl+E) slaat het op.
+
+![Maken: de galerij met soorten, de lijst Soort met Alle soorten…, en Leeftijd](img/gallery.png)
 
 Elke wijziging kun je ongedaan maken: **Bewerken → Ongedaan maken** (Ctrl+Z), of **Bewerken → Geschiedenis…** om meerdere stappen tegelijk terug te gaan.
 

@@ -22,6 +22,8 @@ Finché c'è lavoro non salvato, Inkline ne tiene una copia nella sua cartella d
 - **Ricomincia da zero (predefinite)** riporta tutte le opzioni a come inizia Inkline.
 - Per conservare le tue, scrivi un nome in **Nome per le impostazioni attuali** e premi **Salva**. Compare in **— Salvate —**; sceglila e premi **Elimina** per toglierla.
 
+![Il pannello Preimpostazioni](img/presets.png)
+
 Le preimpostazioni conservano impostazioni, non foto né nomi. Anche i giorni scelti per le schede della settimana si conservano con loro.
 
 Per dare a qualcun altro una preimpostazione salvata, sceglila e premi **Condividi…** (vedi sotto).

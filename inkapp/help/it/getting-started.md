@@ -8,7 +8,9 @@ La barra a sinistra sceglie su cosa lavori:
 - **Foto**: una foto trasformata in una pagina in bianco e nero.
 - **Libretto**, **Poster** e **Stampa**: altre opzioni per quello che hai creato: tante pagine, un poster grande, la carta e le copie.
 
-Da Ctrl+1 a Ctrl+5 le scelgono con la tastiera. Ogni pagina tiene le sue opzioni in sezioni che si alternano: aprirne una chiude le altre, così la pagina sta tutta senza scorrere.
+![La barra laterale: Crea e Foto, poi Libretto, Poster e Stampa](img/rail.png)
+
+Da Ctrl+1 a Ctrl+5 le scelgono con la tastiera. Ogni pagina tiene le sue opzioni in sezioni che si alternano: aprirne una chiude le altre, così la pagina sta tutta senza scorrere. Il piccolo ? a destra del titolo di una sezione apre questa guida alla parte che ne parla.
 
 La barra degli strumenti sopra l'anteprima ha **Preimpostazioni**, **Nuovo disegno**, **Altri disegni…**, i pulsanti per salvare **PDF**, **PNG** e **SVG**, e **Stampa…**. Un breve messaggio sotto l'anteprima dice cosa è appena successo.
 
@@ -20,6 +22,8 @@ La barra degli strumenti sopra l'anteprima ha **Preimpostazioni**, **Nuovo diseg
 4. Il disegno non ti piace? **Nuovo disegno** (Ctrl+N) ne crea un altro. **Altri disegni…** (Ctrl+Shift+M) ne mostra sei tra cui scegliere.
 5. Apri **Testo della pagina** per aggiungere un **Titolo** o una riga per il nome.
 6. **Stampa…** (Ctrl+P) lo stampa, e **PDF** (Ctrl+E) lo salva.
+
+![Crea: la galleria dei modelli, l'elenco Modello con Tutti i modelli…, ed Età](img/gallery.png)
 
 Ogni modifica si può annullare: **Modifica → Annulla** (Ctrl+Z), o **Modifica → Cronologia…** per tornare indietro di più passi in una volta.
 

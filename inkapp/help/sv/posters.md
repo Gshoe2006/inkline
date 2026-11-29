@@ -8,6 +8,8 @@ Skriv ut vilket mönster eller foto som helst stort, över flera vanliga pappers
 4. Välj ett **Överlapp**: ¼ tum, ½ tum eller inget. Överlappet är en remsa som skrivs ut på båda intilliggande ark, för att passa ihop dem och limma över.
 5. **Skriv ut…** eller spara en **PDF**.
 
+![Affisch: Skriv ut stort, över flera ark, med Ark och Överlapp](img/poster.png)
+
 Varje ark är märkt (A1, A2…) med skärmärken. Klipp längs märkena, passa sedan ihop intilliggande ark med hjälp av den gemensamma överlappsremsan, och tejpa eller limma dem från baksidan.
 
 ## Bra att veta

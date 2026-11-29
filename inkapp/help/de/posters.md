@@ -8,6 +8,8 @@ Drucke ein Design oder Foto groß, über mehrere Blätter normales Papier, für 
 4. Wähle eine **Überlappung**: ¼ in, ½ in oder keine. Die Überlappung ist ein Streifen, der auf beide Nachbarblätter gedruckt wird, zum Ausrichten und Überkleben.
 5. **Drucken…** oder ein **PDF** speichern.
 
+![Poster: Groß drucken, über mehrere Blätter, mit Blätter und Überlappung](img/poster.png)
+
 Jedes Blatt ist beschriftet (A1, A2…) und hat Schnittmarken. Schneide an den Marken entlang, richte die Nachbarblätter am gemeinsamen Streifen aus, und klebe sie von hinten mit Klebeband oder Kleber zusammen.
 
 ## Gut zu wissen

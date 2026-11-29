@@ -8,6 +8,8 @@ Activa **Diseño para pantalla táctil** en **Editar → Configuración… → A
 
 En una ventana más estrecha que una tableta pequeña, Inkline muestra una sola columna con una barra abajo: **Crear**, **Foto**, **Cuadernillo**, **Póster**, **Imprimir** y **Vista previa**. Las opciones y la vista previa se turnan: toca **Vista previa** para ver la página, y el nombre de una página para volver a sus opciones.
 
+![La disposición para pantallas táctiles en un móvil: una columna, con las páginas abajo](img/touch.png)
+
 En una pantalla táctil no hay barra de menús: el botón **Menú** de la barra de herramientas contiene los menús Archivo, Editar, Ver y Ayuda, y en el móvil también **Ajustes guardados**.
 
 ## Tabletas en horizontal

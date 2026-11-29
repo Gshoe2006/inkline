@@ -13,6 +13,8 @@ Pasa las páginas con las flechas bajo las opciones, o con ← y →. **Nuevo di
 
 **Editar las páginas una a una** enumera las páginas, cada una con una imagen pequeña, para que cada página tenga su propio diseño, opciones y complejidad: una sopa de letras de animales, la siguiente con tus propias palabras.
 
+![Cuadernillo: la lista de páginas, cada una con su imagen y sus botones](img/page-list.png)
+
 - **Añadir página** añade una como la última, con un diseño nuevo.
 - Haz doble clic en una página, o elígela y pulsa **Cambiar esta página**, para cambiarla con los controles de Crear; **‹ Volver a la lista de páginas** regresa.
 - Arrastra una página para moverla. Con la lista seleccionada, Alt+↑ y Alt+↓ la mueven, Ctrl+D la duplica y Supr la quita.

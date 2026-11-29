@@ -13,6 +13,8 @@ Blader met de pijlen onder de opties, of met ← en →. **Nieuw ontwerp voor de
 
 **Pagina's een voor een bewerken** zet de pagina's in een lijst, elk met een klein plaatje, zodat elke pagina een eigen soort, opties en moeilijkheid kan hebben: een woordzoeker met dieren, de volgende met je eigen woorden.
 
+![Boekje: de lijst met pagina's, elk met een plaatje en knoppen](img/page-list.png)
+
 - **Pagina toevoegen** voegt er een toe zoals de laatste, met een nieuw ontwerp.
 - Dubbelklik op een pagina, of kies hem en druk op **Deze pagina wijzigen**, om hem met de knoppen van Maken te veranderen; **‹ Terug naar de paginalijst** gaat terug.
 - Sleep een pagina om hem te verplaatsen. Heeft de lijst de focus, dan verplaatsen Alt+↑ en Alt+↓ hem, verdubbelt Ctrl+D hem en haalt Del hem weg.

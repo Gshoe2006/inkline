@@ -22,6 +22,8 @@ While there's unsaved work, Inkline keeps a copy in its settings folder, at most
 - **Start fresh (defaults)** sets every option back to how Inkline starts.
 - To keep your own, type a name in **Name for current settings** and press **Save**. It appears under **— Saved —**; choose it and press **Delete** to remove it.
 
+![The Presets panel](img/presets.png)
+
 Presets keep settings, not photos or names. A worksheet pack's choice of days is kept with your presets too.
 
 To give a saved preset to someone else, choose it and press **Share…** (see below).

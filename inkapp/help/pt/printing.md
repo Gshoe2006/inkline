@@ -12,6 +12,8 @@ Escolha **Imprimir** na barra e abra **Papel**:
 - **Papel creme na tela e nos PDFs (a impressão continua em papel branco)**: um tom mais suave para os olhos.
 - **Imprimir ou salvar só**: em um livreto ou livro de fotos, digite as páginas que você quer, como `3-5, 8, capa` ou `respostas`. Deixe vazio para todas. Não fica guardado, para que uma reimpressão não encurte uma impressão seguinte sem você perceber.
 
+![Imprimir: a seção Papel](img/paper.png)
+
 Isso vale para o desenho aberto agora. **Editar → Configurações…** escolhe o papel com que os projetos novos começam; **Usar neste desenho** aplica esse papel ao desenho aberto agora.
 
 ## As bordas da sua impressora

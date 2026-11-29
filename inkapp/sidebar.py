@@ -20,7 +20,7 @@ from inkengine.patterns import (NAMES, WRITES_NAME, bingo, clock, coords, drawre
 from . import jobs, theme, thumbs
 from .jobs import MAX_COPIES
 from .state import BUILTIN_PRESETS
-from .layout import RAIL, Fold, Gallery, Popup, Rail, one_open, recent_patterns
+from .layout import RAIL, Fold, Gallery, HelpButton, Popup, Rail, one_open, recent_patterns
 from .widgets import (Hint, OptionRow, Pager, Pair, Section, SubOptions, button, check, combo, label, line_edit,
                       slider_row)
 
@@ -137,6 +137,7 @@ class Sidebar(QFrame):
     class_list_delete = Signal(str)
     class_set_changed = Signal()      # Copies, Names or their switches changed (a project keeps them)
     copy_step = Signal(int)           # the class set's copy pager: -1 / +1
+    guide_wanted = Signal(str, str)   # a section's "?": the user guide at (page, heading)
     photo_selected = Signal(int)
     photo_moved = Signal(int, int)
     photo_removed = Signal(int)
@@ -192,6 +193,10 @@ class Sidebar(QFrame):
         self.brand = self._brand(version)
         self.col = self._page_cols["make"]
         self._build()
+        # every section's "?" (and Presets'): the user guide at the page and heading about it
+        self.help_buttons = [f.help for f in self.findChildren(Fold) if f.help is not None] + [self.presets_help]
+        for b in self.help_buttons:
+            b.wanted.connect(self.guide_wanted)
         for col in self._page_cols.values():
             col.addStretch(1)
         self._scroll, self._column = self._scrolls["make"], self._columns["make"]
@@ -490,7 +495,10 @@ class Sidebar(QFrame):
         self.preset_share_btn.setEnabled(False)
         # the list the panel's width, its buttons under it: beside them, "Choose a preset…" was cut short in every
         # language once touch made the buttons larger (as the Worksheet pack's days: a list the whole width)
-        sec.add(self.preset)
+        # the panel has no heading (its button says Presets): its "?" at the list's right, as Delete sits beside the
+        # saved class lists
+        self.presets_help = HelpButton(tr("Presets"), "projects-and-presets", "presets")
+        sec.add(_row(self.preset, self.presets_help))
         sec.add(_tools(self.preset_share_btn, self.preset_del))
         self.preset_name = line_edit(placeholder="Name for current settings", max_length=40)
         self.preset_name.setAccessibleName(tr("Preset name"))
@@ -520,7 +528,7 @@ class Sidebar(QFrame):
         self.all_patterns_btn = button("All patterns…", "mini", "Every pattern as a picture, by kind, with a search box")
         self.all_patterns_btn.clicked.connect(self.open_all_patterns)
         # every page holds its options in folds that take turns (one open at a time), so each page fits on the screen
-        design_fold = sec = Fold("Design", open_=True)
+        design_fold = sec = Fold("Design", open_=True, guide=("patterns", ""))
         self.design_note = sec.add(Hint())   # which booklet page the section edits, when it's built page by page
         self.gen = self._combo("gen", pattern_options())
         describe_patterns(self.gen)
@@ -583,7 +591,7 @@ class Sidebar(QFrame):
         mk.addWidget(sec)
 
         # Make one up: Booklet
-        pack_fold = sec = Fold("Worksheet pack")
+        pack_fold = sec = Fold("Worksheet pack", guide=("booklets-and-worksheet-packs", "a-week-of-worksheets"))
         # a week of worksheets in one go: the theme (or this week's spelling words), then Make
         self.pack_theme = self._combo("pack_theme", list(pack.THEME_NAMES.items()))
         sec.add(OptionRow("Theme", self.pack_theme))
@@ -606,7 +614,7 @@ class Sidebar(QFrame):
         self.pack_btn.clicked.connect(self.pack_make)
         sec.add(_tools(self.pack_btn))
         self.pack_hint = sec.add(Hint())
-        book_fold = sec = Fold("Booklet", open_=True)
+        book_fold = sec = Fold("Booklet", open_=True, guide=("booklets-and-worksheet-packs", ""))
         sec.add(self._check("booklet", "Make a multi-page booklet"))
         self.book_opts = SubOptions()
         self.pages_row = self.book_opts.add(self._slider("pages", "Design pages", 2, 40))
@@ -688,7 +696,7 @@ class Sidebar(QFrame):
         self.col.addWidget(self.make_panel)
 
         # Convert a photo
-        self.photo_panel = Fold("Photo", open_=True)
+        self.photo_panel = Fold("Photo", open_=True, guide=("photos", ""))
         drop = QFrame()
         drop.setObjectName("drop")
         dl = QVBoxLayout(drop)
@@ -782,14 +790,14 @@ class Sidebar(QFrame):
 
         # Page text: what's written on the page, so on Create (or Photo, with a photo: sync() moves it there); it takes
         # turns with Design, or with Photo
-        self.text_section = sec = Fold("Page text")
+        self.text_section = sec = Fold("Page text", guide=("getting-started", "your-first-page"))
         sec.add(OptionRow("Title", self._text("title", "e.g. Rainy Day Mazes", 60)))
         self.name_line_check = sec.add(self._check("name_line", 'Add a "Name ______" line'))
         sec.add(self._check("easy_read", "Easier to read: a clearer font, with letters and words spaced wider"))
         self.col.addWidget(sec)
 
         # Poster
-        poster_fold = sec = Fold("Poster", open_=True)
+        poster_fold = sec = Fold("Poster", open_=True, guide=("posters", ""))
         sec.add(self._check("poster", "Print it big, across several sheets"))
         self.poster_opts = SubOptions()
         self.poster_opts.add(Pair(OptionRow("Sheets", self._combo("grid", GRID_OPTIONS)),
@@ -803,7 +811,7 @@ class Sidebar(QFrame):
         # Paper
         # the paper for the design open now (Edit → Settings has what new projects start with); the printer test page
         # is under View → Printer test page, with its hint here while it's shown
-        paper = sec = Fold("Paper", open_=True)
+        paper = sec = Fold("Paper", open_=True, guide=("printing", "paper"))
         self.fold_check = self._check("fold", "Fold-and-staple book (2 pages per sheet)")
         self.fold_hint = Hint()
         sec.add(self.fold_check, self.fold_hint)
@@ -816,7 +824,7 @@ class Sidebar(QFrame):
         self.only_hint = sec.add(Hint())
         # Print and Save PDF of a single page: how many (a class set), each with a new design or alike; not a
         # setting either, so it's never remembered
-        copies_fold = sec = Fold("Copies and names")
+        copies_fold = sec = Fold("Copies and names", guide=("class-sets-and-copies", ""))
         self.copies = line_edit(placeholder="1", max_length=3)
         self.copies.setValidator(_CopiesValidator(self.copies))
         self.copies.setAccessibleName(tr("Copies to print or save"))

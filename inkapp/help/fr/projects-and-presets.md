@@ -22,6 +22,8 @@ Tant qu'il y a du travail non enregistré, Inkline en garde une copie dans son d
 - **Repartir de zéro (par défaut)** remet toutes les options comme au démarrage d'Inkline.
 - Pour garder les tiens, tape un nom dans **Nom de ces réglages** et appuie sur **Enregistrer**. Il apparaît sous **— Enregistrés —** ; choisis-le et appuie sur **Supprimer** pour l'effacer.
 
+![Le panneau Préréglages](img/presets.png)
+
 Les préréglages gardent des réglages, pas des photos ni des prénoms. Le choix des jours des fiches de la semaine est gardé avec eux aussi.
 
 Pour donner un préréglage enregistré à quelqu'un d'autre, choisis-le et appuie sur **Partager…** (voir plus bas).

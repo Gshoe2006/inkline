@@ -8,6 +8,8 @@ Imprime cualquier diseño o foto en grande, en varias hojas de papel normal, par
 4. Elige un **Solapamiento**: ¼ in, ½ in o ninguno. El solapamiento es una franja que se imprime en las dos hojas vecinas, para alinearlas y pegar encima.
 5. **Imprimir…** o guarda un **PDF**.
 
+![Póster: Imprimirlo en grande, en varias hojas, con Hojas y Solapamiento](img/poster.png)
+
 Cada hoja lleva una etiqueta (A1, A2…) y marcas de corte. Corta por las marcas, alinea las hojas vecinas con la franja que comparten, y únelas por detrás con cinta o pegamento.
 
 ## Conviene saber

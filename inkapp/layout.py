@@ -6,6 +6,8 @@
   take turns, one open at a time, so a page fits without scrolling.
 - Gallery: the patterns used last as pictures, to choose one by sight (the Pattern list under it has them all).
 - Popup: a toolbar button whose panel holds real controls (Presets).
+- HelpButton: the small "?" at the right of a fold's heading (and beside Presets' list): the user guide at the page
+  and heading about that section.
 - Touch screens (theme.TOUCH): BottomBar, the rail's entries along the bottom of a phone-width window, with Preview
   (the options page and the preview take turns there); MenuButton, the menu bar's menus in the toolbar, as Android
   has no menu bar.
@@ -147,11 +149,32 @@ class MenuButton(QToolButton):
         self.setMenu(self.panel)
 
 
+class HelpButton(QToolButton):
+    """A small "?" for a section: wanted(page, anchor) asks for the user guide at that page and heading (guide.anchors).
+    A circle in the heading's muted colour, as quiet as the fold's own arrow, at a finger's size with touch (its
+    margin is part of what can be tapped); with the desktop's style, a plain raised-on-hover tool button. Reached
+    with Tab, after the heading it belongs to (as the heading itself is), never by a click."""
+    wanted = Signal(str, str)
+
+    def __init__(self, section, page, anchor=""):
+        super().__init__()
+        self.setObjectName("sectionHelp")
+        self.page, self.anchor = page, anchor
+        self.setText("?")
+        self.setAccessibleName(tr("Help: {section}").format(section=section))
+        self.setToolTip(tr("Read about this in the user guide"))
+        self.setAutoRaise(True)
+        self.setFocusPolicy(Qt.FocusPolicy.TabFocus)
+        self.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.clicked.connect(lambda: self.wanted.emit(self.page, self.anchor))
+
+
 class Fold(QWidget):
-    """A section that opens and closes (its heading is the button). Same .add() as widgets.Section."""
+    """A section that opens and closes (its heading is the button). Same .add() as widgets.Section. With guide=(page,
+    anchor), a HelpButton (.help) at the heading's right opens the user guide there."""
     opened = Signal()
 
-    def __init__(self, title, open_=False):
+    def __init__(self, title, open_=False, guide=None):
         super().__init__()
         outer = QVBoxLayout(self)
         outer.setContentsMargins(0, 0, 0, 0)
@@ -167,7 +190,16 @@ class Fold(QWidget):
         self.head.setCursor(Qt.CursorShape.PointingHandCursor)
         self.head.setSizePolicy(self.head.sizePolicy().horizontalPolicy().Expanding,
                                 self.head.sizePolicy().verticalPolicy())
-        outer.addWidget(self.head)
+        self.help = HelpButton(self.title, *guide) if guide else None
+        if self.help is None:
+            outer.addWidget(self.head)
+        else:
+            top = QHBoxLayout()
+            top.setContentsMargins(0, 0, 0, 0)
+            top.setSpacing(theme.PAIR_GAP)
+            top.addWidget(self.head, 1)
+            top.addWidget(self.help, 0, Qt.AlignmentFlag.AlignVCenter)
+            outer.addLayout(top)
         self.body = QWidget()
         lay = QVBoxLayout(self.body)
         lay.setContentsMargins(0, 0, 0, 0)

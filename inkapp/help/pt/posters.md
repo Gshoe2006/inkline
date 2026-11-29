@@ -8,6 +8,8 @@ Imprima qualquer desenho ou foto em tamanho grande, em várias folhas de papel c
 4. Escolha uma **Sobreposição**: ¼ in, ½ in ou nenhuma. A sobreposição é uma faixa impressa nas duas folhas vizinhas, para alinhá-las e colar por cima.
 5. **Imprimir…** ou salve um **PDF**.
 
+![Pôster: Imprimir em tamanho grande, em várias folhas, com Folhas e Sobreposição](img/poster.png)
+
 Cada folha tem uma etiqueta (A1, A2…) e marcas de corte. Corte nas marcas, alinhe as folhas vizinhas pela faixa em comum e junte-as por trás com fita ou cola.
 
 ## Bom saber

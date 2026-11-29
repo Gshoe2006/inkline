@@ -8,7 +8,9 @@ Listen till vänster väljer vad du arbetar med:
 - **Foto**: ett foto som görs om till en svartvit sida.
 - **Häfte**, **Affisch** och **Skriv ut**: fler alternativ för det du har gjort: många sidor, en stor affisch, och papper och kopior.
 
-Ctrl+1 till Ctrl+5 väljer dem från tangentbordet. Varje sida har sina alternativ i avsnitt som öppnas i tur och ordning: när ett öppnas stängs de andra, så sidan får plats utan att scrolla.
+![Sidofältet: Skapa och Foto, sedan Häfte, Affisch och Skriv ut](img/rail.png)
+
+Ctrl+1 till Ctrl+5 väljer dem från tangentbordet. Varje sida har sina alternativ i avsnitt som öppnas i tur och ordning: när ett öppnas stängs de andra, så sidan får plats utan att scrolla. Det lilla ? till höger om ett avsnitts rubrik öppnar den här guiden vid delen om det.
 
 Verktygsfältet ovanför förhandsvisningen har **Förinställningar**, **Nytt mönster**, **Fler mönster…**, att spara som **PDF**, **PNG** och **SVG**, och **Skriv ut…**. Ett kort meddelande under förhandsvisningen säger vad som just hände.
 
@@ -20,6 +22,8 @@ Verktygsfältet ovanför förhandsvisningen har **Förinställningar**, **Nytt m
 4. Gillar du inte mönstret? **Nytt mönster** (Ctrl+N) gör ett annat. **Fler mönster…** (Ctrl+Shift+M) visar sex att välja mellan.
 5. Öppna **Sidtext** för att lägga till en **Rubrik** eller en namnrad.
 6. **Skriv ut…** (Ctrl+P) skriver ut den, och **PDF** (Ctrl+E) sparar den.
+
+![Skapa: galleriet med mönster, listan Mönster med Alla mönster…, och Ålder](img/gallery.png)
 
 Varje ändring kan ångras: **Redigera → Ångra** (Ctrl+Z), eller **Redigera → Historik…** för att gå tillbaka flera steg på en gång.
 

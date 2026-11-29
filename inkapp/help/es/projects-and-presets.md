@@ -22,6 +22,8 @@ Mientras hay trabajo sin guardar, Inkline guarda una copia en su carpeta de ajus
 - **Empezar de cero (valores iniciales)** devuelve todas las opciones a como empieza Inkline.
 - Para guardar los tuyos, escribe un nombre en **Nombre de estos ajustes** y pulsa **Guardar**. Aparece en **— Guardados —**; elígelo y pulsa **Borrar** para quitarlo.
 
+![El panel Ajustes guardados](img/presets.png)
+
 Los ajustes guardados guardan opciones, no fotos ni nombres. Los días elegidos para las fichas de la semana también se guardan con ellos.
 
 Para dar a otra persona unos ajustes guardados, elígelos y pulsa **Compartir…** (mira más abajo).

@@ -10,6 +10,8 @@ Type how many in **Copies** (up to 100). **A new design on each copy** gives eve
 
 Type the children's names in **Names**, separated by commas: Inkline makes one copy for each name and writes it on the copy's Name line (the name line turns on by itself). On a booklet, each name goes on its cover and Name lines too.
 
+![Print: Copies and names, with a class's names typed](img/copies.png)
+
 **Save names as a list…** keeps the names to use again; choose a saved list from **Saved lists…** next time, or **Delete** it.
 
 Look through the copies with the arrows under the options: the preview shows each copy's design and name.

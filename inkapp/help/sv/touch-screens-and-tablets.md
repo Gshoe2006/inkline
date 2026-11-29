@@ -8,6 +8,8 @@ Slå på **Pekskärmslayout** under **Redigera → Inställningar… → Utseend
 
 I ett fönster som är smalare än en liten surfplatta visar Inkline en kolumn med ett fält längst ner: **Skapa**, **Foto**, **Häfte**, **Affisch**, **Skriv ut** och **Förhandsvisning**. Alternativen och förhandsvisningen visas i tur och ordning: tryck på **Förhandsvisning** för att se sidan, och på en sidas namn för att komma tillbaka till dess alternativ.
 
+![Pekskärmslayouten på en telefon: en kolumn, med sidorna längst ner](img/touch.png)
+
 Det finns ingen menyrad på en pekskärm: knappen **Meny** i verktygsfältet har menyerna Arkiv, Redigera, Visa och Hjälp, och på en mobil även **Förinställningar**.
 
 ## Surfplattor som hålls på bredden

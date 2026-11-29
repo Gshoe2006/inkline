@@ -12,6 +12,8 @@ Wähle **Drucken** in der Leiste und öffne **Papier**:
 - **Cremefarbenes Papier am Bildschirm und in PDFs (beim Drucken bleibt es weiß)**: ein augenfreundlicher Farbton.
 - **Nur drucken/speichern**: Bei einem Heft oder Fotobuch tippst du die gewünschten Seiten ein, etwa `3-5, 8, Deckblatt` oder `Lösungen`. Leer bleibt es für alle Seiten. Es wird nicht gemerkt, damit ein Nachdruck einen späteren Druck nicht unbemerkt kürzt.
 
+![Drucken: der Abschnitt Papier](img/paper.png)
+
 Das gilt für das gerade offene Design. **Bearbeiten → Einstellungen…** stellt das Papier ein, mit dem neue Projekte beginnen; **Für dieses Design verwenden** überträgt es auf das gerade offene Design.
 
 ## Die Ränder deines Druckers

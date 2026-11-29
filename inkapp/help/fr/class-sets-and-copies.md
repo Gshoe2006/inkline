@@ -10,6 +10,8 @@ Tape le nombre voulu dans **Exemplaires** (jusqu'à 100). **Un nouveau dessin pa
 
 Tape les prénoms des enfants dans **Prénoms**, séparés par des virgules : Inkline crée un exemplaire par prénom et l'écrit sur sa ligne pour le prénom (qui s'active toute seule). Dans un livret, chaque prénom va aussi sur sa couverture et ses lignes pour le prénom.
 
+![Imprimer : Exemplaires et prénoms, avec les prénoms d'une classe saisis](img/copies.png)
+
 **Enregistrer comme liste…** garde les prénoms pour plus tard ; la fois suivante, choisis une liste dans **Listes enregistrées…**, ou **Supprimer** pour l'effacer.
 
 Parcours les exemplaires avec les flèches sous les options : l'aperçu montre le dessin et le prénom de chacun.

@@ -13,6 +13,8 @@ Przewracaj strony strzałkami pod opcjami albo klawiszami ← i →. **Nowy wzó
 
 **Edytuj strony pojedynczo** wyświetla listę stron, każdą z małym obrazkiem, więc każda strona może mieć własny wzór, opcje i trudność: jedna wykreślanka ze zwierzętami, następna z twoimi słowami.
 
+![Książeczka: lista stron, każda z obrazkiem i przyciskami](img/page-list.png)
+
 - **Dodaj stronę** dodaje stronę taką jak ostatnia, z nowym wzorem.
 - Kliknij stronę dwukrotnie albo zaznacz ją i naciśnij **Zmień tę stronę**, żeby zmienić ją opcjami z sekcji Twórz; **‹ Wróć do listy stron** wraca do listy.
 - Przeciągnij stronę, żeby ją przesunąć. Gdy lista jest aktywna, Alt+↑ i Alt+↓ ją przesuwają, Ctrl+D ją powiela, a Delete ją usuwa.

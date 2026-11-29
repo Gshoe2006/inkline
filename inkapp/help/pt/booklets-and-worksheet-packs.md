@@ -13,6 +13,8 @@ Passe as páginas com as setas abaixo das opções, ou com ← e →. **Novo des
 
 **Editar as páginas uma a uma** lista as páginas, cada uma com uma imagem pequena, para que cada página tenha o próprio modelo, opções e complexidade: um caça-palavras de animais, o seguinte com as suas próprias palavras.
 
+![Livreto: a lista de páginas, cada uma com a sua imagem e os seus botões](img/page-list.png)
+
 - **Adicionar página** acrescenta uma como a última, com um desenho novo.
 - Clique duas vezes em uma página, ou escolha a página e aperte **Mudar esta página**, para mudá-la com os controles de Criar; **‹ Voltar à lista de páginas** volta.
 - Arraste uma página para movê-la. Com a lista selecionada, Alt+↑ e Alt+↓ a movem, Ctrl+D a duplica e Del a remove.

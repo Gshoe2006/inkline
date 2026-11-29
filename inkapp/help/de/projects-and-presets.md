@@ -22,6 +22,8 @@ Solange es ungespeicherte Arbeit gibt, hebt Inkline eine Kopie in seinem Einstel
 - **Neu beginnen (Standard)** stellt alle Optionen so ein, wie Inkline beginnt.
 - Um eigene aufzuheben, tippe einen Namen unter **Name für die aktuellen Einstellungen** ein und drücke **Speichern**. Sie erscheint unter **— Gespeichert —**; wähle sie und drücke **Löschen**, um sie zu entfernen.
 
+![Das Feld Vorlagen](img/presets.png)
+
 Vorlagen heben Einstellungen auf, keine Fotos und keine Namen. Die gewählten Tage eines Übungspakets werden auch mit ihnen aufgehoben.
 
 Um eine gespeicherte Vorlage weiterzugeben, wähle sie und drücke **Weitergeben…** (siehe unten).

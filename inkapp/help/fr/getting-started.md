@@ -8,7 +8,9 @@ La barre à gauche choisit ce sur quoi tu travailles :
 - **Photo** : une photo transformée en page noir et blanc.
 - **Livret**, **Affiche** et **Imprimer** : plus d'options pour ce que tu as créé : beaucoup de pages, une grande affiche, le papier et les exemplaires.
 
-Ctrl+1 à Ctrl+5 les choisissent au clavier. Chaque page range ses options dans des sections qui se relaient : en ouvrir une ferme les autres, pour que la page tienne sans défiler.
+![La barre latérale : Créer et Photo, puis Livret, Affiche et Imprimer](img/rail.png)
+
+Ctrl+1 à Ctrl+5 les choisissent au clavier. Chaque page range ses options dans des sections qui se relaient : en ouvrir une ferme les autres, pour que la page tienne sans défiler. Le petit ? à droite du titre d'une section ouvre ce guide à la partie qui en parle.
 
 La barre d'outils au-dessus de l'aperçu contient **Préréglages**, **Nouveau dessin**, **Plus de dessins…**, les enregistrements **PDF**, **PNG** et **SVG**, et **Imprimer…**. Un court message sous l'aperçu dit ce qui vient de se passer.
 
@@ -20,6 +22,8 @@ La barre d'outils au-dessus de l'aperçu contient **Préréglages**, **Nouveau d
 4. Le dessin ne te plaît pas ? **Nouveau dessin** (Ctrl+N) en crée un autre. **Plus de dessins…** (Ctrl+Shift+M) en montre six au choix.
 5. Ouvre **Texte de la page** pour ajouter un **Titre** ou une ligne pour le prénom.
 6. **Imprimer…** (Ctrl+P) l'imprime, et **PDF** (Ctrl+E) l'enregistre.
+
+![Créer : la galerie de modèles, la liste Modèle avec Tous les modèles…, et Âge](img/gallery.png)
 
 Chaque changement peut être annulé : **Édition → Annuler** (Ctrl+Z), ou **Édition → Historique…** pour revenir de plusieurs étapes d'un coup.
 

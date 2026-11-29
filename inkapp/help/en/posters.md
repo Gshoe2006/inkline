@@ -8,6 +8,8 @@ Print any design or photo big, across several sheets of ordinary paper, for a wa
 4. Choose an **Overlap**: ¼ in, ½ in or none. The overlap is a strip printed on both neighbouring sheets, to line them up and glue over.
 5. **Print…** or save a **PDF**.
 
+![Poster: Print it big, across several sheets, with Sheets and Overlap](img/poster.png)
+
 Each sheet is labelled (A1, A2…) with trim marks. Cut along the marks, then line up neighbouring sheets using the shared overlap strip, and tape or glue them from the back.
 
 ## Good to know

@@ -8,7 +8,9 @@ The rail on the left chooses what you're working on:
 - **Photo**: a photo turned into a black & white page.
 - **Booklet**, **Poster** and **Print**: more options for what you've made: many pages, one big poster, and the paper and copies.
 
-Ctrl+1 to Ctrl+5 choose them from the keyboard. Each page holds its options in sections that take turns: opening one closes the others, so the page fits without scrolling.
+![The rail: Create and Photo, then Booklet, Poster and Print](img/rail.png)
+
+Ctrl+1 to Ctrl+5 choose them from the keyboard. Each page holds its options in sections that take turns: opening one closes the others, so the page fits without scrolling. The small ? at the right of a section's heading opens this guide at the part about it.
 
 The toolbar over the preview has **Presets**, **New design**, **More designs…**, the **PDF**, **PNG** and **SVG** saves, and **Print…**. A short message under the preview says what just happened.
 
@@ -20,6 +22,8 @@ The toolbar over the preview has **Presets**, **New design**, **More designs…*
 4. Don't like the design? **New design** (Ctrl+N) makes another. **More designs…** (Ctrl+Shift+M) shows six to choose from.
 5. Open **Page text** to add a **Title** or a name line.
 6. **Print…** (Ctrl+P) prints it, and **PDF** (Ctrl+E) saves it.
+
+![Create: the gallery of patterns, the Pattern list with All patterns…, and Age](img/gallery.png)
 
 Every change can be undone: **Edit → Undo** (Ctrl+Z), or **Edit → History…** to go back several steps at once.
 

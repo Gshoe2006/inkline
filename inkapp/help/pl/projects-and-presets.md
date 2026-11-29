@@ -22,6 +22,8 @@ Gdy jest niezapisana praca, Inkline trzyma jej kopię w swoim folderze ustawień
 - **Zacznij od nowa (domyślne)** przywraca każdą opcję do stanu, w jakim Inkline startuje.
 - Żeby zachować własne ustawienia, wpisz nazwę w polu **Nazwa dla obecnych ustawień** i naciśnij **Zapisz**. Pojawią się w **— Zapisane —**; wybierz je i naciśnij **Usuń**, żeby je usunąć.
 
+![Panel Zestawy](img/presets.png)
+
 Zestawy zachowują ustawienia, a nie zdjęcia ani imiona. Wybór dni w pakiecie kart pracy też jest zapisywany razem z twoimi zestawami.
 
 Żeby dać zapisany zestaw komuś innemu, wybierz go i naciśnij **Udostępnij…** (zobacz niżej).

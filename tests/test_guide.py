@@ -385,6 +385,220 @@ def test_every_control_has_a_name_for_a_screen_reader(win):
         assert w.accessibleName(), w
 
 
+# --- headings, pictures and each section's "?" -------------------------------------------------------------------
+
+PICTURE_BUDGET = 60 * 1024        # bytes, each (packaging/screenshots.py's GUIDE_BUDGET)
+PICTURES_BUDGET = 2 * 1024 * 1024  # bytes, every language's together
+
+
+def test_headings_are_named_by_their_english_slug():
+    assert guide.slug("Your printer's edges") == "your-printers-edges"
+    assert guide.anchors("printing")[:3] == ["printing", "paper", "your-printers-edges"]
+    for page in guide.PAGES:
+        names = guide.anchors(page)
+        assert len(names) == len(set(names)), page   # each heading can be told apart
+
+
+@pytest.mark.parametrize("code", ["en"] + TRANSLATED)
+def test_every_picture_is_there_in_that_language_and_small(code):
+    """The same pictures at the same places in every language, each in that language's own folder (its window's
+    words), each under the budget, drawn at twice the pixels (even sizes)."""
+    from PySide6.QtGui import QImage
+    for page in guide.PAGES:
+        names = guide.images(guide.page_text(page, code))
+        assert names == guide.images(guide.page_text(page, "en")), (code, page)
+        for name in names:
+            path = os.path.join(guide.HELP, code, *name.split("/"))
+            assert name.startswith("img/") and name.endswith(".png") and os.path.isfile(path), (code, page, name)
+            assert guide.image_path(name, code) == path
+            assert os.path.getsize(path) <= PICTURE_BUDGET, (code, name, os.path.getsize(path))
+            img = QImage(path)
+            assert not img.isNull() and img.width() % 2 == 0 and img.height() % 2 == 0, (code, name)
+            assert img.width() // guide.PICTURE_SCALE <= 420, (code, name)   # a narrow part of the window
+
+
+def test_every_picture_is_used_and_all_of_them_are_modest():
+    total = 0
+    for code in ["en"] + TRANSLATED:
+        folder = os.path.join(guide.HELP, code, "img")
+        used = {n for page in guide.PAGES for n in guide.images(guide.page_text(page, code))}
+        files = {f"img/{f}" for f in os.listdir(folder)}
+        assert files == used, code   # no picture left behind when a page stops using it
+        total += sum(os.path.getsize(os.path.join(folder, f)) for f in os.listdir(folder))
+    assert total <= PICTURES_BUDGET, total
+
+
+def test_a_picture_not_made_for_a_language_is_the_english_one(tmp_path, monkeypatch):
+    for code in ("en", "xx"):
+        (tmp_path / code / "img").mkdir(parents=True)
+    (tmp_path / "en" / "img" / "rail.png").write_bytes(b"png")
+    monkeypatch.setattr(guide, "HELP", str(tmp_path))
+    assert guide.image_path("img/rail.png", "xx") == str(tmp_path / "en" / "img" / "rail.png")
+    assert guide.image_path("../en/img/rail.png", "xx") is None and guide.image_path("img/none.png", "xx") is None
+
+
+def _picture_formats(view):
+    doc, out = view.document(), []
+    block = doc.begin()
+    while block.isValid():
+        it = block.begin()
+        while not it.atEnd():
+            fmt = it.fragment().charFormat()
+            if fmt.isImageFormat():
+                out.append(fmt.toImageFormat())
+            it += 1
+        block = block.next()
+    return out
+
+
+def test_pictures_are_shown_at_half_their_pixels_and_never_wider_than_the_page(win):
+    g = win.show_guide("getting-started")
+    QApplication.processEvents()
+    pics = _picture_formats(g.view)
+    assert [p.name() for p in pics] == guide.images(guide.page_text("getting-started"))
+    rail = g.view.picture("img/rail.png")
+    assert not rail.isNull() and rail.devicePixelRatio() == guide.PICTURE_SCALE
+    assert pics[0].width() == rail.width() / guide.PICTURE_SCALE   # narrow: its own size
+    g.resize(360, 600)   # narrower than the gallery's picture
+    g.split.setSizes([80, 280])
+    QApplication.processEvents()
+    room = g.view.viewport().width()
+    for p in _picture_formats(g.view):
+        img = g.view.picture(p.name())
+        assert p.width() <= room and abs(p.height() / p.width() - img.height() / img.width()) < 0.02, p.name()
+    g.set_one_column(False)
+
+
+def test_a_link_to_a_heading_scrolls_there_in_any_language(win):
+    g = win.show_guide("index")
+    g.resize(820, 400)
+    from PySide6.QtCore import QUrl
+    g._link(QUrl("printing.md#the-printer-test-page"))
+    QApplication.processEvents()
+    assert g.page == "printing" and g.anchor == "the-printer-test-page"
+    assert g.view.verticalScrollBar().value() > 0
+    i18n.set_language("fr")
+    try:
+        f = guide.GuideDialog(win)
+        f.resize(820, 400)
+        f.open_page("printing", "the-printer-test-page")
+        QApplication.processEvents()
+        assert f.view.verticalScrollBar().value() > 0
+        top = f.view.cursorForPosition(f.view.viewport().rect().topLeft() + __import__("PySide6.QtCore", fromlist=["QPoint"]).QPoint(10, 10))
+        assert "test" in top.block().text().lower()   # « La page de test de l'imprimante »
+        f.close()
+    finally:
+        i18n.set_language("en")
+
+
+# each section's "?" and where it opens the guide (a heading's slug, or "" for the page's top)
+HELP_FOR = {"Design": ("patterns", ""), "Worksheet pack": ("booklets-and-worksheet-packs", "a-week-of-worksheets"),
+            "Booklet": ("booklets-and-worksheet-packs", ""), "Photo": ("photos", ""),
+            "Page text": ("getting-started", "your-first-page"), "Poster": ("posters", ""),
+            "Paper": ("printing", "paper"), "Copies and names": ("class-sets-and-copies", ""),
+            "Presets": ("projects-and-presets", "presets")}
+
+
+def test_every_section_has_a_help_button_to_its_page_and_heading(win):
+    from inkapp.layout import Fold
+    folds = {f.title: f for f in win.sidebar.findChildren(Fold)}
+    assert set(folds) | {"Presets"} == set(HELP_FOR)
+    buttons = {b.accessibleName(): b for b in win.sidebar.help_buttons}
+    assert set(buttons) == {f"Help: {s}" for s in HELP_FOR}
+    for section, (page, anchor) in HELP_FOR.items():
+        b = buttons[f"Help: {section}"]
+        assert (b.page, b.anchor) == (page, anchor) and (not anchor or anchor in guide.anchors(page)), section
+        assert b.text() == "?" and b.toolTip() == "Read about this in the user guide"
+        b.click()
+        QApplication.processEvents()
+        assert win._guide.page == page and win._guide.anchor == anchor, section
+    win._guide.close()
+
+
+def test_a_help_button_opens_the_heading_in_view(win):
+    folds = {f.title: f for f in win.sidebar.findChildren(__import__("inkapp.layout", fromlist=["Fold"]).Fold)}
+    win.sidebar.show_page("print")
+    folds["Paper"].help.click()
+    g = win._guide
+    g.resize(820, 300)
+    g.open_page("printing", "paper")
+    QApplication.processEvents()
+    top = g.view.cursorForPosition(g.view.viewport().rect().topLeft() + __import__("PySide6.QtCore", fromlist=["QPoint"]).QPoint(10, 10))
+    assert top.block().text() == "Paper"
+
+
+def test_help_buttons_sit_at_their_headings_right_and_follow_tab_after_them(win):
+    from PySide6.QtCore import Qt
+    for f in [f for f in win.sidebar.findChildren(__import__("inkapp.layout", fromlist=["Fold"]).Fold)]:
+        assert f.help.focusPolicy() == Qt.FocusPolicy.TabFocus   # as the heading: the keyboard's, not a click's
+        assert f.head.nextInFocusChain() is f.help, f.title
+    win.sidebar.show_page("print")
+    QApplication.processEvents()
+    paper = win.sidebar.folds["paper"]
+    head, helper = paper.head, paper.help
+    assert helper.geometry().left() >= head.geometry().right()
+    assert abs(helper.geometry().center().y() - head.geometry().center().y()) <= 2
+
+
+@pytest.mark.parametrize("name", ["light", "dark", "contrast"])
+def test_help_buttons_are_small_and_a_fingers_size_with_touch(win, name):
+    win.set_theme(name)
+    win.sidebar.show_page("print")
+    QApplication.processEvents()
+    b = win.sidebar.folds["paper"].help
+    assert 16 <= b.width() <= 24 and b.height() == b.width()
+    assert f"QToolButton#sectionHelp {{ background: transparent; border: 1px solid {theme.THEMES[name].line}" in \
+        QApplication.instance().styleSheet()
+    win.set_touch(True, save=False)
+    QApplication.processEvents()
+    assert b.width() >= theme.TOUCH_TARGET and b.height() >= theme.TOUCH_TARGET
+    win.set_touch(False, save=False)
+
+
+def test_help_buttons_with_the_desktops_style(win):
+    theme.remember_desktop(QApplication.instance())
+    win.sidebar.show_page("print")
+    try:
+        theme.use_desktop(QApplication.instance(), True)
+        QApplication.processEvents()
+        b = win.sidebar.folds["paper"].help
+        assert b.autoRaise() and b.isVisible() and b.width() >= 16
+        b.click()
+        assert win._guide.page == "printing"
+    finally:
+        theme.use_desktop(QApplication.instance(), False)
+
+
+def test_help_buttons_are_named_in_the_language(win):
+    from inkapp.layout import Fold, HelpButton
+    i18n.set_language("de")
+    try:
+        f = Fold("Paper", guide=("printing", "paper"))
+        assert f.help.accessibleName() == "Hilfe: Papier" and f.help.toolTip() == "Mehr dazu im Benutzerhandbuch"
+        assert HelpButton("Vorlagen", "projects-and-presets").accessibleName() == "Hilfe: Vorlagen"
+    finally:
+        i18n.set_language("en")
+
+
+def test_the_pictures_come_out_the_same_each_time(tmp_path):
+    """packaging/screenshots.py guide makes the same picture twice, byte for byte; with Inkline's font (Inter), the
+    one in the guide."""
+    import subprocess
+    import sys
+    from PySide6.QtGui import QFontDatabase, QImage
+    outs = []
+    for run in ("a", "b"):
+        out = tmp_path / run
+        subprocess.run([sys.executable, os.path.join(ROOT, "packaging", "screenshots.py"), "guide", "en", "rail",
+                        "presets", "--out", str(out)], check=True, capture_output=True, timeout=300)
+        outs.append({n: (out / "en" / "img" / n).read_bytes() for n in ("rail.png", "presets.png")})
+    assert outs[0] == outs[1]
+    if "Inter" in QFontDatabase.families():
+        for n in ("rail.png", "presets.png"):
+            made, kept = QImage(str(tmp_path / "a" / "en" / "img" / n)), QImage(os.path.join(guide.HELP, "en", "img", n))
+            assert made.size() == kept.size(), n
+
+
 # --- the review site and the packages ----------------------------------------------------------------------------
 
 def test_each_translated_page_is_on_the_review_sheet_and_needs_review():
@@ -410,6 +624,7 @@ def test_the_guide_ships_in_every_package():
     assert "inkapp/help" in read("packaging", "macos", "build.py")
     for script in (("packaging", "arch", "PKGBUILD"), ("packaging", "stores", "make_manifests.py")):
         assert "-o -name '*.md'" in read(*script), script   # installs inkapp's files by extension
+        assert "-o -name '*.png'" in read(*script), script  # the guide's pictures
     # these copy the whole inkapp folder, the guide with it
     assert "cp -r inkengine inkapp" in read("packaging", "debian", "build-deb.sh")
     assert "cp -r inkengine inkapp" in read("packaging", "rpm", "build-rpm.sh")
@@ -419,7 +634,7 @@ def test_the_guide_ships_in_every_package():
     assert 'PKGS="inkengine inkapp"' in read("packaging", "build.sh")   # the .run
     assert '"$TMP/inkapp"' in read("packaging", "installer-stub.sh")
     exts = re.search(r'DATA_EXTS = "([^"]+)"', read("packaging", "android", "deploy.py")).group(1).split(",")
-    assert "md" in exts   # Android packs the data files by extension
+    assert "md" in exts and "png" in exts   # Android packs the data files by extension: the pages and pictures
 
 
 def test_the_android_app_folder_has_the_guide():
@@ -432,5 +647,6 @@ def test_the_android_app_folder_has_the_guide():
     try:
         for code in ["en"] + TRANSLATED:
             assert os.path.exists(os.path.join(app, "inkapp", "help", code, "index.md")), code
+            assert os.path.exists(os.path.join(app, "inkapp", "help", code, "img", "rail.png")), code
     finally:
         shutil.rmtree(os.path.join(ROOT, "build", "android"), ignore_errors=True)

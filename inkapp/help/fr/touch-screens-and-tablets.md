@@ -8,6 +8,8 @@ Active **Disposition pour écran tactile** dans **Édition → Paramètres… �
 
 Dans une fenêtre plus étroite qu'une petite tablette, Inkline montre une seule colonne avec une barre en bas : **Créer**, **Photo**, **Livret**, **Affiche**, **Imprimer** et **Aperçu**. Les options et l'aperçu se relaient : touche **Aperçu** pour voir la page, et le nom d'une page pour revenir à ses options.
 
+![La disposition pour écran tactile sur un téléphone : une colonne, avec les pages en bas](img/touch.png)
+
 Il n'y a pas de barre de menus sur un écran tactile : le bouton **Menu** de la barre d'outils contient les menus Fichier, Édition, Affichage et Aide, et sur un téléphone **Préréglages** aussi.
 
 ## Tablettes à l'horizontale

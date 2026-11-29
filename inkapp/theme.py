@@ -216,6 +216,9 @@ QPushButton#newDesign:focus {{ padding: 9px 13px; }}
 QPushButton[role="mini"] {{ font-size: 13px; padding: 10px 12px; }}
 QPushButton[role="mini"]:focus {{ padding: 9px 11px; }}
 QToolButton#foldHead {{ font-size: 12px; padding: 10px 0; }}
+QToolButton#sectionHelp {{ font-size: 13px; border-radius: 12px; margin: {(h - 24) // 2}px; min-width: 22px; max-width: 22px;
+  min-height: 22px; max-height: 22px; }}
+QToolButton#sectionHelp:focus {{ min-width: 20px; max-width: 20px; min-height: 20px; max-height: 20px; }}
 QToolButton#railButton {{ font-size: 13px; min-height: {h}px; }}
 QToolButton#bottomButton {{ background: transparent; border: 0; border-top: 3px solid transparent; color: {t.muted};
   font-size: 13px; font-weight: 600; min-height: {h}px; padding: 2px 4px; }}
@@ -280,6 +283,11 @@ QToolButton#foldHead {{ background: transparent; border: 0; color: {t.muted}; fo
   letter-spacing: 1px; padding: 2px 0; text-align: left; }}
 QToolButton#foldHead:hover {{ color: {t.ink}; }}
 QToolButton#foldHead:focus {{ color: {t.accent}; text-decoration: underline; }}
+QToolButton#sectionHelp {{ background: transparent; border: 1px solid {t.line}; border-radius: 9px; color: {t.muted};
+  font-size: 11px; font-weight: 700; padding: 0; min-width: 16px; max-width: 16px; min-height: 16px; max-height: 16px; }}
+QToolButton#sectionHelp:hover {{ border-color: {t.accent}; color: {t.ink}; }}
+QToolButton#sectionHelp:focus {{ border: 2px solid {t.accent}; color: {t.accent}; min-width: 14px; max-width: 14px;
+  min-height: 14px; max-height: 14px; }}
 QFrame#tourCard {{ background: {t.panel}; border: 1px solid {t.accent}; border-radius: 10px; }}
 QFrame#tourOutline {{ background: transparent; border: 3px solid {t.accent}; border-radius: 10px; }}
 QLabel#tourTitle {{ font-family: {head}; font-size: 16px; font-weight: 700; }}

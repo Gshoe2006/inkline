@@ -8,6 +8,8 @@ Ligue **Layout para tela sensível ao toque** em **Editar → Configurações…
 
 Em uma janela mais estreita que um tablet pequeno, o Inkline mostra uma só coluna com uma barra embaixo: **Criar**, **Foto**, **Livreto**, **Pôster**, **Imprimir** e **Visualização**. As opções e a visualização se revezam: toque em **Visualização** para ver a página, e no nome de uma página para voltar às opções dela.
 
+![O layout para tela sensível ao toque num celular: uma coluna, com as páginas embaixo](img/touch.png)
+
 Em uma tela sensível ao toque não há barra de menus: o botão **Menu** da barra de ferramentas tem os menus Arquivo, Editar, Exibir e Ajuda, e no celular também **Predefinições**.
 
 ## Tablets na horizontal

@@ -272,6 +272,7 @@ class Window(QMainWindow):
         for a, b in zip(tab, tab[1:]):
             QWidget.setTabOrder(a, b)
         self.sidebar.page_shown.connect(self._page_shown)
+        self.sidebar.guide_wanted.connect(lambda page, anchor: self.show_guide(page, anchor))
         self.sidebar.synced.connect(self._match_bottom)
         self._narrow = False   # built wide, above
         self.turns = None      # the options page and the preview, taking turns (phone width)
@@ -2222,16 +2223,16 @@ class Window(QMainWindow):
         if g is not None:
             g.set_one_column(theme.TOUCH["on"] and self._narrow)
 
-    def show_guide(self, page=None):
-        """Help → User guide (at its contents), or F1: at the page about the rail's page shown. One guide window,
-        beside this one, as History is; on a phone it fills the window."""
+    def show_guide(self, page=None, anchor=""):
+        """Help → User guide (at its contents), or F1: at the page about the rail's page shown; a section's "?": at
+        its page and heading. One guide window, beside this one, as History is; on a phone it fills the window."""
         from . import guide
         if page is None:
             page = guide.CONTEXT.get(self.sidebar.page_key(), "index")
         if getattr(self, "_guide", None) is None:
             self._guide = guide.GuideDialog(self)
         self._fit_guide()
-        self._guide.open_page(page)
+        self._guide.open_page(page, anchor)
         return self._guide
 
     def show_history(self):

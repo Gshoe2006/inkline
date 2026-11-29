@@ -10,6 +10,8 @@ Tippe unter **Exemplare** ein, wie viele (bis zu 100). **Jedes Exemplar mit neue
 
 Tippe die Namen der Kinder unter **Namen** ein, durch Kommas getrennt: Inkline macht ein Exemplar pro Name und schreibt ihn auf die Namenszeile (die sich von selbst einschaltet). Bei einem Heft kommt jeder Name auch aufs Deckblatt und auf die Namenszeilen.
 
+![Drucken: Exemplare und Namen, mit den Namen einer Klasse](img/copies.png)
+
 **Namen als Liste speichern…** hebt die Namen für später auf; beim nächsten Mal wählst du eine Liste unter **Gespeicherte Listen…**, oder **Löschen** entfernt sie.
 
 Blättere mit den Pfeilen unter den Optionen durch die Exemplare: Die Vorschau zeigt das Design und den Namen jedes Exemplars.

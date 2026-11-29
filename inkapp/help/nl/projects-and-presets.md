@@ -22,6 +22,8 @@ Zolang er niet-opgeslagen werk is, bewaart Inkline een kopie in zijn map met ins
 - **Opnieuw beginnen (standaard)** zet alle opties terug zoals Inkline begint.
 - Om je eigen te bewaren, typ je een naam bij **Naam voor de huidige instellingen** en druk je op **Opslaan**. Hij verschijnt onder **— Opgeslagen —**; kies hem en druk op **Verwijderen** om hem weg te halen.
 
+![Het paneel Voorinstellingen](img/presets.png)
+
 Voorinstellingen bewaren instellingen, geen foto's of namen. De gekozen dagen van een werkbladpakket worden er ook mee bewaard.
 
 Om een opgeslagen voorinstelling aan iemand anders te geven, kies je die en druk je op **Delen…** (zie hieronder).

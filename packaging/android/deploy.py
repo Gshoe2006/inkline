@@ -40,7 +40,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 JAVA = os.path.join(HERE, "java")   # Print's Java side
 ANDROID_API = "36"   # targetSdk: Google Play's floor for new apps and updates rises each August (docs/publishing.md)
 MIN_API = "28"       # Qt 6.12's minimum (Android 9); python-for-android builds with the NDK at this API too
-DATA_EXTS = "json,ttf,svg,md,txt,inklinetemplate"
+DATA_EXTS = "json,ttf,svg,md,txt,inklinetemplate,png"   # png: the user guide's pictures
 REQUIREMENTS = "python3,shiboken6,PySide6,numpy,pyjnius,inkline_fast"
 FAST_PLACEHOLDER = "INKLINE_ANDROID = None"
 
@@ -51,7 +51,7 @@ def inkline_settings(version, numeric_version, icons=None, exts="py", api=ANDROI
     out = [
         ("requirements", REQUIREMENTS),
         ("android.add_src", JAVA),
-        ("source.include_exts", f"{exts},{DATA_EXTS}"),
+        ("source.include_exts", ",".join(dict.fromkeys(f"{exts},{DATA_EXTS}".split(",")))),   # each once
         ("source.include_patterns", "VERSION,LICENSE"),
         ("title", "Inkline"),
         ("package.name", "inkline"),

@@ -22,6 +22,8 @@ Enquanto há trabalho não salvo, o Inkline guarda uma cópia na pasta de config
 - **Começar do zero (padrão)** volta todas as opções ao jeito como o Inkline começa.
 - Para guardar as suas, digite um nome em **Nome para estas configurações** e aperte **Salvar**. Ela aparece em **— Salvas —**; escolha e aperte **Excluir** para apagar.
 
+![O painel Predefinições](img/presets.png)
+
 As predefinições guardam configurações, não fotos nem nomes. Os dias escolhidos para as atividades da semana também ficam guardados com elas.
 
 Para dar uma predefinição salva a outra pessoa, escolha-a e toque em **Compartilhar…** (veja abaixo).

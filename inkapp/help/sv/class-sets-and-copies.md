@@ -10,6 +10,8 @@ Skriv hur många i **Kopior** (upp till 100). **Ett nytt mönster på varje kopi
 
 Skriv barnens namn i **Namn**, åtskilda med kommatecken: Inkline gör en kopia för varje namn och skriver det på kopians namnrad (namnraden slås på av sig själv). I ett häfte hamnar varje namn också på omslaget och namnraderna.
 
+![Skriv ut: Kopior och namn, med en klass namn inskrivna](img/copies.png)
+
 **Spara namnen som en lista…** behåller namnen för att använda dem igen; välj en sparad lista under **Sparade listor…** nästa gång, eller **Ta bort** den.
 
 Bläddra bland kopiorna med pilarna under alternativen: förhandsvisningen visar varje kopias mönster och namn.

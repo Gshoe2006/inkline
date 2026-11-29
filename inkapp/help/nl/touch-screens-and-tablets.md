@@ -8,6 +8,8 @@ Zet **Indeling voor aanraakscherm** aan bij **Bewerken → Instellingen… → W
 
 In een venster dat smaller is dan een kleine tablet, toont Inkline één kolom met een balk onderaan: **Maken**, **Foto**, **Boekje**, **Poster**, **Afdrukken** en **Voorbeeld**. De opties en het voorbeeld wisselen elkaar af: tik op **Voorbeeld** om de pagina te zien, en op de naam van een pagina om terug te gaan naar de opties.
 
+![De indeling voor aanraakschermen op een telefoon: één kolom, met de pagina's onderaan](img/touch.png)
+
 Op een aanraakscherm is er geen menubalk: de knop **Menu** in de werkbalk bevat de menu's Bestand, Bewerken, Beeld en Help, en op een telefoon ook **Voorinstellingen**.
 
 ## Tablets liggend

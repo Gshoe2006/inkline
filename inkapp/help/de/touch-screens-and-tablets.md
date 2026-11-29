@@ -8,6 +8,8 @@ Schalte **Touchscreen-Layout** unter **Bearbeiten → Einstellungen… → Darst
 
 In einem Fenster, das schmaler ist als ein kleines Tablet, zeigt Inkline eine einzige Spalte mit einer Leiste unten: **Gestalten**, **Foto**, **Heft**, **Poster**, **Drucken** und **Vorschau**. Optionen und Vorschau wechseln sich ab: Tippe auf **Vorschau**, um die Seite zu sehen, und auf den Namen einer Seite, um zu ihren Optionen zurückzukehren.
 
+![Die Touchscreen-Ansicht auf einem Handy: eine Spalte, die Seiten unten](img/touch.png)
+
 Auf einem Touchscreen gibt es keine Menüleiste: Der Knopf **Menü** in der Werkzeugleiste enthält die Menüs Datei, Bearbeiten, Ansicht und Hilfe, und auf dem Handy auch **Vorlagen**.
 
 ## Tablets im Querformat

@@ -3,6 +3,14 @@
 
     python3 packaging/screenshots.py                  every scene, into docs/screenshots/ (same names: links work)
     python3 packaging/screenshots.py OUT [SCENE ...]  into the folder OUT, only the scenes named
+    python3 packaging/screenshots.py guide [LANG ...] [PICTURE ...] [--out DIR]
+                                                      the user guide's pictures, in every language (or those named)
+
+The guide's pictures (GUIDE_SCENES) are small and focused: one part of the window (the rail, the gallery, a section),
+cut out at its own size (each 2× pixel is drawn at half size in the guide), with a 1 px border of the light theme's
+line colour (so it stands out on the guide's dark themes too), into inkapp/help/<code>/img/<name>.png, each in that
+language (the window's words as the page names them), each under GUIDE_BUDGET bytes. The app's icon is in none of
+them (it may change). They come out the same, byte for byte, each time (tests/test_guide.py checks).
 
 The window is built offscreen (no display needed), with fresh settings in a temporary folder (so no first-start
 question, tour or What's new), in English, at 1280 × 820 (the tablet at 1366 × 1024), in the light theme and
@@ -197,12 +205,169 @@ def tablet(w):
     design(w, gen="maze", maze_shape="heart", complexity=4, seed=31)
 
 
+# --- the user guide's pictures: (name, what it shows) -> (the widget, the part of it) --------------------------------
+
+GUIDE_BUDGET = 60 * 1024     # bytes: each guide picture at most
+GUIDE_COLOURS = 64           # a part of the window is a few flat colours and text: 64 look as 256 do, smaller
+PHONE = (400, 720)           # the touch picture's window: a phone held upright
+
+
+def column_part(w, page, last, first=None, pad=10):
+    """The options page's column, from its top (or from first) to under last: (widget, rect)."""
+    from PySide6.QtCore import QRect
+    w.sidebar.show_page(page)
+    col = w.sidebar._columns[page]
+    wait(0.3)
+    top = 0 if first is None else max(0, first.mapTo(col, first.rect().topLeft()).y() - pad)
+    bottom = last.mapTo(col, last.rect().bottomLeft()).y() + pad
+    return col, QRect(0, top, col.width(), bottom - top)
+
+
+def g_rail(w):
+    """The rail: Create and Photo, then Booklet, Poster and Print."""
+    from PySide6.QtCore import QRect
+    rail = w.sidebar.rail
+    return rail, QRect(0, 0, rail.width(), rail.buttons["print"].geometry().bottom() + 12)
+
+
+def g_gallery(w):
+    """Create: the gallery of the patterns used last, the Pattern list with All patterns…, and Age."""
+    design(w, gen="mandala", seed=4321)
+    return column_part(w, "make", w.sidebar.age)
+
+
+def g_page_list(w):
+    """Booklet, page by page: the page list, each page with its picture."""
+    design(w, page="booklet", gen="maze", booklet=True, pages=3, mix=True, seed=12)
+    w.sidebar.pages_edit.emit(True)
+    w.sidebar.show_page("booklet")
+    settle(w, 1.5)
+    return column_part(w, "booklet", w.sidebar.page_change_btn, first=w.sidebar.book_folds["booklet"].head)
+
+
+def g_copies(w):
+    """Print → Copies and names, with a class's names typed."""
+    design(w, page="print", gen="maths", age="7-9", seed=5)
+    w.sidebar.folds["copies"].set_open(True)
+    w.sidebar.copies_names.setText(NAMES)
+    w.sidebar.copies_names.setCursorPosition(0)
+    w.schedule()
+    settle(w, 0.5)
+    return column_part(w, "print", w.sidebar.copies_answers, first=w.sidebar.folds["copies"].head)
+
+
+def g_paper(w):
+    """Print → Paper: size, orientation, margin and resolution."""
+    design(w, page="print", gen="mandala", seed=4321)
+    return column_part(w, "print", w.sidebar.folds["paper"].body)
+
+
+def g_poster(w):
+    """Poster: Print it big, with the sheets and their overlap."""
+    design(w, page="poster", gen="flow", seed=77, poster=True, grid="2x2")
+    return column_part(w, "poster", w.sidebar.poster_opts)
+
+
+def g_presets(w):
+    """The toolbar's Presets panel, open (without the focus ring on its list)."""
+    from PySide6.QtCore import QRect
+    design(w, gen="mandala", seed=4321)
+    w.sidebar.presets_btn.open()
+    wait(0.4)
+    frame = w.sidebar.presets_btn.frame
+    frame.setFocus()
+    wait(0.2)
+    return frame, QRect(0, 0, frame.width(), frame.height())
+
+
+def g_touch(w):
+    """The touch-screen layout on a phone: one column, the rail's pages along the bottom, the menus in the toolbar."""
+    from PySide6.QtCore import QRect
+    design(w, gen="maze", maze_shape="heart", complexity=4, seed=31)   # drawn while the preview is in view
+    w.set_touch(True, save=False)
+    w.resize(*PHONE)   # one column: the options shown, the preview taking turns with them (it never settles there)
+    wait(1.0)
+    return w, QRect(0, 0, w.width(), w.height())
+
+
+GUIDE_SCENES = {"rail": g_rail, "gallery": g_gallery, "page-list": g_page_list, "copies": g_copies,
+                "paper": g_paper, "poster": g_poster, "presets": g_presets, "touch": g_touch}
+
+
+def save_guide(widget, rect, path):
+    """The part of the widget, with a 1 px border (2 px at twice the pixels), as a small PNG: (width, height, bytes)."""
+    import subprocess
+    from PySide6.QtGui import QPen
+    pix = widget.grab(rect)
+    p = QPainter(pix)
+    p.setPen(QPen(QColor(theme.LIGHT.line), 1))
+    p.drawRect(0, 0, rect.width() - 1, rect.height() - 1)   # in the widget's units: 1 is 2 pixels
+    p.end()
+    pix.save(path, "PNG")
+    try:
+        from PIL import Image
+        with Image.open(path) as im:
+            im.load()
+            small = im.convert("RGB").quantize(GUIDE_COLOURS, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+        small.save(path, optimize=True)
+    except ImportError:
+        pass
+    try:
+        subprocess.run(["optipng", "-quiet", "-o5", "-strip", "all", path], check=False)
+    except OSError:
+        pass   # optipng isn't installed: the PNG as it is
+    return pix.width(), pix.height(), os.path.getsize(path)
+
+
+def guide_pictures(langs, names=None, out=None):
+    """The guide's pictures in each language, into inkapp/help/<code>/img/ (or out/<code>/img/)."""
+    names = names or list(GUIDE_SCENES)
+    total = 0
+    for code in langs:
+        i18n.set_language(code)
+        folder = os.path.join(out or os.path.join(ROOT, "inkapp", "help"), code, "img")
+        os.makedirs(folder, exist_ok=True)
+        for name in names:
+            theme.CHOSEN["name"] = "light"
+            theme.TOUCH["on"] = False
+            theme.apply(app)
+            w = window()
+            widget, rect = GUIDE_SCENES[name](w)
+            wd, ht, size = save_guide(widget, rect, os.path.join(folder, name + ".png"))
+            total += size
+            print(f"{code}/img/{name}.png  {wd}×{ht}  {size / 1024:.1f} KB" +
+                  (f"  (over {GUIDE_BUDGET // 1024} KB)" if size > GUIDE_BUDGET else ""))
+            w.sidebar.presets_btn.close()
+            w.close()
+            w.deleteLater()
+            wait(0.1)
+            gcguard.collect()
+    i18n.set_language("en")
+    print(f"total {total / 1024:.0f} KB")
+
+
 SCENES = {"colouring-page": colouring_page, "spot-the-difference": spot_the_difference,
           "photo-halftone": photo_halftone, "worksheet-pack": worksheet_pack, "all-patterns": all_patterns,
           "poster": poster, "names": names, "dark-theme": dark_theme, "tablet": tablet}
 
 
 def main(argv):
+    if argv[:1] == ["guide"]:
+        args = argv[1:]
+        out = None
+        if "--out" in args:   # elsewhere than inkapp/help (the test that it comes out the same each time)
+            at = args.index("--out")
+            out, args = args[at + 1], args[:at] + args[at + 2:]
+        langs = [a for a in args if a in i18n.LANGUAGES] or list(i18n.LANGUAGES)
+        names = [a for a in args if a in GUIDE_SCENES]
+        if len(langs) > 1:   # each language in a process of its own: a closed window lingers, and would be restyled
+            import subprocess  # with every later one (each language slower than the last)
+            for code in langs:
+                subprocess.run([sys.executable, os.path.abspath(__file__), "guide", code, *names] +
+                               (["--out", out] if out else []), check=True)
+            return
+        guide_pictures(langs, names or None, out)
+        return
     out = argv[0] if argv else OUT
     chosen = argv[1:] or list(SCENES)
     unknown = [s for s in chosen if s not in SCENES]
