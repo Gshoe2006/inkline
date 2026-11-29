@@ -14,6 +14,7 @@ from dataclasses import replace
 from .box import Box
 from .page import PAGE_ONLY, PAPER, Geometry, PageSpec, draw_page, has_answer, js_round, page_settings, pattern_name
 from .patterns import NAMES
+from .arrange import first_gen, has_answers
 from .i18n import tr
 
 # The order a mixed booklet cycles through. Name pages stay out: a booklet shouldn't repeat one word.
@@ -54,12 +55,13 @@ def book_pages(s):
     n, c, title, mix, ramp = s.pages, s.complexity, s.title.strip(), s.mix, s.ramp
     pages, designs = [], []
     for i, p in enumerate(s.page_list or []):   # built page by page: each page brings its own settings
-        gen = p.get("gen", s.gen)
+        layout = p.get("layout") or []   # a page arranged by hand: its boxes (arrange.py)
+        gen = first_gen(layout, p.get("gen", s.gen))
         gen = gen if gen in NAMES else s.gen
-        opts = {k: v for k, v in p.items() if k not in ("gen", "seed", "complexity") + PAGE_ONLY}
+        opts = {k: v for k, v in p.items() if k not in ("gen", "seed", "complexity", "layout") + PAGE_ONLY}
         designs.append(PageSpec(kind="design", idx=i, gen=gen, seed=int(p.get("seed", s.seed)) & 0xFFFFFFFF,
                                 c=max(1, min(10, int(p.get("complexity", c)))), title=title, name=s.name_line,
-                                label=f"{tr(pattern_name(gen, s, opts))} {i + 1}", opts=opts))
+                                label=f"{tr(pattern_name(gen, s, opts))} {i + 1}", opts=opts, layout=list(layout)))
     months = calendar_months(s, 0 if s.page_list or mix else n)
     for i in range(0 if s.page_list else n):
         gen = GENS[i % len(GENS)] if mix else s.gen
@@ -79,12 +81,22 @@ def book_pages(s):
                               art_seed=_page_seed(s, "cover", (s.seed ^ 0x5BD1E995) & 0xFFFFFFFF)))
     pages.extend(designs)
     # puzzles, and colour by number (a shaded answer); a page built page by page can leave its answer out
-    puzzles = [d for d in designs if has_answer(d.gen, page_settings(s, d))]
+    puzzles = [d for d in designs if (has_answers(d, s) if d.layout else has_answer(d.gen, page_settings(s, d)))]
     if s.page_list:
         puzzles = [d for d in puzzles if s.page_list[d.idx].get("answer", True) is not False]
     if s.key:
-        for i in range(0, len(puzzles), 4):
-            pages.append(PageSpec(kind="answers", header=True, title=tr("Answers"), items=puzzles[i:i + 4]))
+        # four answers to a page; a page arranged by hand has an answer page of its own, its answers where they are
+        # on it (the answers keep the pages' order)
+        run = []
+        for d in puzzles + [None]:
+            if d is None or d.layout:
+                for i in range(0, len(run), 4):
+                    pages.append(PageSpec(kind="answers", header=True, title=tr("Answers"), items=run[i:i + 4]))
+                run = []
+                if d is not None:
+                    pages.append(PageSpec(kind="answers", title=tr("Answers"), items=[d], layout=list(d.layout)))
+            else:
+                run.append(d)
     no = 1
     for p in pages:
         if p.kind != "cover" and s.page_nums:

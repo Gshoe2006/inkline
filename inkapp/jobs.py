@@ -17,7 +17,9 @@ except ImportError:   # iOS: Qt has no printing there (Print hands a PDF to iOS'
 
 from inkengine import book, output, poster
 from inkengine.canvas import QtCanvas
-from inkengine.page import PANELS, PageSpec, backs_page, draw_page, geometry, has_answer, panel_specs, single_page
+from inkengine.arrange import has_answers
+from inkengine.page import (PANELS, PageSpec, backs_page, draw_page, geometry, has_answer, layout_answer_page, panel_specs,
+                            single_page)
 from inkengine.testpage import draw_test_page
 from inkengine.i18n import tr
 
@@ -239,10 +241,13 @@ def job(state, only="", copies=1, vary=False, answers=False, names=(), answer_bo
         solved = [replace(d, key_label=tr("Caller's sheet for every card") if every else
                           tr("Caller's sheet for {level}").format(level=_level_label(lv)))
                   for d, lv in zip(firsts, kinds)]
-    if PANELS.get(s.sheet, 1) > 1:   # a sheet of several designs: an answer for each puzzle on it
-        solved = [p for d in solved for p in panel_specs(g, d, s) if has_answer(p.gen, s)]
-    keys = [PageSpec(kind="answers", header=True, title=tr("Answers"), items=solved[k:k + 4])
-            for k in range(0, len(solved), 4)]
+    if spec.layout:   # a page arranged by hand: each copy's answers where its puzzles are on it
+        keys = [layout_answer_page(d) for d in solved if has_answers(d, s)]
+    else:
+        if PANELS.get(s.sheet, 1) > 1:   # a sheet of several designs: an answer for each puzzle on it
+            solved = [p for d in solved for p in panel_specs(g, d, s) if has_answer(p.gen, s)]
+        keys = [PageSpec(kind="answers", header=True, title=tr("Answers"), items=solved[k:k + 4])
+                for k in range(0, len(solved), 4)]
     pages = designs + keys
     return Job(name + "-with-answers", "copies", len(pages), s.orient, g,
                lambda ctx, i: draw_page(ctx, g, pages[i], s), answers=len(keys))
@@ -252,7 +257,7 @@ def card_backs(s):
     """Whether a single page prints with a page of card backs after it: memory cards with Card backs on, one design
     on the sheet."""
     return (s.mode == "make" and s.gen == "memory" and bool(getattr(s, "memory_backs", False))
-            and PANELS.get(s.sheet, 1) == 1 and not s.booklet and not s.poster and not s.testpage)
+            and PANELS.get(s.sheet, 1) == 1 and s.sheet != "free" and not s.booklet and not s.poster and not s.testpage)
 
 
 def _levels(levels, names):

@@ -24,9 +24,9 @@ from inkengine.photo import Photo
 EXT = "inkline"
 FILTER = "Inkline projects (*.inkline)"
 FORMAT = 2          # bumped only if an older Inkline would read a newer file wrongly
-# Format 2 (7.0): a class set's names can carry each child's own level ("Ava (4-6), Ben"), which an older Inkline would
-# print as part of the name. Only a file whose class set has a level is written as format 2; any other is still
-# format 1, so an older Inkline keeps opening it.
+# Format 2 (7.0): a class set's names can carry each child's own level ("Ava (4-6), Ben"), or a page is arranged by
+# hand; an older Inkline would print the level as part of the name, or open the page as something else. Only such a
+# file is written as format 2; any other is still format 1, so an older Inkline keeps opening it.
 LEVELS_FORMAT = 2
 
 
@@ -78,13 +78,28 @@ def _image(text):
 def to_json(state, version="dev", extra=None):
     s = replace(state.settings, testpage=False)   # the printer test page is a look at the printer, not part of the work
     return {
-        "app": "Inkline", "format": file_format(extra), "version": version,
+        "app": "Inkline", "format": file_format(s, extra), "version": version,
         "settings": s.to_dict(),
         "photos": [{"name": p.name, "png": _packed(p), "rot": p.rot, "zoom": p.zoom, "panx": p.panx, "pany": p.pany,
                     "neutral": p.neutral} for p in state.photos],
         "sel": state.sel, "bookSel": state.book_sel,
         **(extra or {}),
     }
+
+
+def uses_layouts(s):
+    """Whether any page is arranged by hand (arrange.py): what an Inkline before 7.0 can't read."""
+    return bool(s.layout) or any(p.get("layout") for p in s.page_list or [])
+
+
+def file_format(s, extra=None):
+    """The format a file is written in: 1 (what every Inkline reads) unless a page is arranged by hand or the class
+    set (extra) gives a child their own level, which an older Inkline would read as something else; then 2, which it
+    refuses with a reason."""
+    from .classset import has_levels
+    cs = (extra or {}).get("classSet")
+    levels = isinstance(cs, dict) and has_levels(cs.get("names", ""))
+    return FORMAT if uses_layouts(s) or levels else 1
 
 
 def save(path, state, version="dev", extra=None):
@@ -146,13 +161,6 @@ def _from_json(data):
     sel = int(_num(data.get("sel"), 0, 0, max(0, len(photos) - 1)))
     book_sel = int(_num(data.get("bookSel"), 0, 0, max(0, len(s.page_list) - 1)))
     return Project(replace(s, testpage=False), photos, sel, book_sel, skipped, class_set(data.get("classSet")))
-
-
-def file_format(extra):
-    """The format a project is written in: LEVELS_FORMAT when its class set gives a child their own level, else 1."""
-    from .classset import has_levels
-    cs = (extra or {}).get("classSet")
-    return LEVELS_FORMAT if isinstance(cs, dict) and has_levels(cs.get("names", "")) else 1
 
 
 def class_set(v):

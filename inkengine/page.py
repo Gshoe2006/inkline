@@ -56,7 +56,7 @@ def _choices():
         STYLES = None
     return {"gen": set(NAMES), "paper": set(PAPER), "orient": {"portrait", "landscape"}, "maze_shape": set(maze.SHAPE_NAMES),
             "spot_base": set(spot.BASES), "ws_theme": set(words.THEME_NAMES) | {"custom"}, "name_bg": set(name.BACKGROUNDS),
-            "age": {"any", "4-6", "7-9", "10+"}, "sheet": set(SHEETS), "maths_kind": set(maths.KINDS), "clock_task": set(clock.TASKS), "frac_kind": set(fractions.KINDS), "ruled_kind": set(ruled.KINDS), "reward_kind": set(reward.KINDS), "bingo_kind": set(bingo.KINDS), "early_kind": set(early.KINDS), "bingo_theme": set(words.THEME_NAMES) | {"custom"}, "money": set(money.CURRENCIES), "pack_theme": set(pack.THEME_NAMES), "trace_source": set(trace.SOURCES), "trace_style": set(trace.LETTERS), "trace_hand": set(trace.HANDS), "cross_theme": set(crossword.THEME_NAMES),
+            "age": {"any", "4-6", "7-9", "10+"}, "sheet": set(SHEETS) | {"free"}, "maths_kind": set(maths.KINDS), "clock_task": set(clock.TASKS), "frac_kind": set(fractions.KINDS), "ruled_kind": set(ruled.KINDS), "reward_kind": set(reward.KINDS), "bingo_kind": set(bingo.KINDS), "early_kind": set(early.KINDS), "bingo_theme": set(words.THEME_NAMES) | {"custom"}, "money": set(money.CURRENCIES), "pack_theme": set(pack.THEME_NAMES), "trace_source": set(trace.SOURCES), "trace_style": set(trace.LETTERS), "trace_hand": set(trace.HANDS), "cross_theme": set(crossword.THEME_NAMES),
             "crypto_code": set(cryptogram.KINDS), "crypto_source": set(cryptogram.SOURCES), "ladder_kind": set(ladder.KINDS),
             "cal_kind": set(planner.KINDS), "cal_art": set(planner.BACKGROUNDS), "cal_start": set(planner.WEEK_STARTS),
             "scramble_kind": set(scramble.KINDS), "speed_count": set(dict(speed.COUNTS)), "speed_order": set(speed.ORDERS),
@@ -162,8 +162,10 @@ class Settings:
     trace_text: str = ""         # handwriting: your own words, for trace_source "words"
     cross_theme: str = "animals" # crossword: a theme from patterns.crossword.THEMES, or "custom"
     cross_words: str = ""        # crossword: your own "word: clue" lines, for cross_theme "custom"
-    sheet: str = "one"           # several designs on one sheet: SHEETS (one, halves, sides, banner, quarters)
+    sheet: str = "one"           # several designs on one sheet: SHEETS (one, halves, sides, banner, quarters), or
+                                 # "free": the page as arranged in layout
     panel_gens: str = "words,maze,dots"   # the other designs on the sheet, in order (the first is gen)
+    layout: list = field(default_factory=list)   # sheet "free": the page's boxes (arrange.py), as shares of the page
     # booklets (book.py)
     booklet: bool = False        # several pages: cover, designs, answers
     pages: int = 10              # design pages, 2..40
@@ -219,6 +221,9 @@ class Settings:
                           if s is not None and (pk == "cover" or str(pk).isdigit())}
             elif k == "page_list" and isinstance(v, list):
                 out[k] = [clean_page(p, types, choices) for p in v[:40] if isinstance(p, dict)]
+            elif k == "layout":
+                from .arrange import clean_layout
+                out[k] = clean_layout(v, types, choices)
             elif k in types:
                 v = _coerce(v, types[k])   # 2.x's form stores everything as text: "5", "0.25", "true"
                 out[k] = None if v is None else _allowed(k, v, choices)
@@ -241,7 +246,7 @@ PAGE_KEYS = ("gen", "seed", "complexity", "cbn", "cbn_colours", "cbn_maths", "ma
 
 
 # Page-only keys: not settings of their own (nothing at the top level mirrors them). "answer": False leaves
-# that page's solution off the answer pages.
+# that page's solution off the answer pages. (A page arranged by hand also keeps its "layout": clean_page.)
 PAGE_ONLY = ("answer",)
 
 
@@ -282,6 +287,11 @@ def clean_page(p, types=None, choices=None):
         v = v if isinstance(v, bool) else {"true": True, "false": False}.get(str(v).strip().lower())
         if v is not None:
             out["answer"] = v
+    if "layout" in p:   # a page arranged by hand (arrange.py): its boxes
+        from .arrange import clean_layout
+        items = clean_layout(p["layout"], types, choices)
+        if items:
+            out["layout"] = items
     return out
 
 
@@ -334,18 +344,25 @@ class PageSpec:
     stamp: str = ""              # design: a small note in the bottom margin ("Copy 7"), leaving the design as it is
     filled_name: str = ""        # written on the "Name ____" line (a class set with a name on each copy)
     panel_box: object = None     # one of several designs on a sheet: its place on the page (a Box)
+    layout: list = field(default_factory=list)    # design: a page arranged by hand (arrange.py); answers: its page's
 
     def __post_init__(self):
         if self.kind == "design" and self.gen in WRITES_NAME:
             self.name = False   # it writes the name (a class set's too, filled_name) on its own line
         if self.header is None:
-            self.header = self.kind == "answers" or (self.kind in ("design", "photo") and bool(self.title or self.name))
+            # a page arranged by hand has its title and Name line where they were put, as items of its own
+            self.header = not self.layout and (self.kind == "answers" or (self.kind in ("design", "photo")
+                                                                        and bool(self.title or self.name)))
 
 
 def single_page(s, photo=None):
     """The page the settings describe: a design, or with s.mode "convert" the photo."""
     if s.mode == "convert":
         return PageSpec(kind="photo", photo=photo, title=s.title.strip(), name=s.name_line)
+    if s.sheet == "free" and s.layout:   # arranged by hand
+        from .arrange import first_gen
+        return PageSpec(kind="design", gen=first_gen(s.layout, s.gen), seed=s.seed, c=s.complexity, title=s.title.strip(),
+                        name=s.name_line, layout=list(s.layout))
     return PageSpec(kind="design", gen=s.gen, seed=s.seed, c=s.complexity, title=s.title.strip(), name=s.name_line)
 
 
@@ -356,7 +373,9 @@ PANELS = {"one": 1, "halves": 2, "sides": 2, "quarters": 4, "banner": 3}
 
 def sheet_gens(s):
     """The patterns on the sheet, in order: the Design section's, then panel_gens (unknown ones skipped,
-    missing ones taken from the defaults)."""
+    missing ones taken from the defaults). A page arranged by hand: its designs' patterns."""
+    if s.sheet == "free" and s.layout:
+        return [it.get("gen") or s.gen for it in s.layout if it.get("kind") == "design"]
     n = PANELS.get(s.sheet, 1)
     rest = [x.strip() for x in (s.panel_gens or "").split(",") if x.strip() in GENERATORS]
     defaults = ["words", "maze", "dots"]
@@ -421,6 +440,30 @@ def design_box(g, spec, s, frame=None):
     return b.inset(s.weight * g.dpi / 150 * 7.6 * g.scale) if frame else b
 
 
+def name_line(ctx, g, lx, y, right, fs, filled=""):
+    """ "Name ____" from lx to right on baseline y (fs: the title's size), with filled written on the line."""
+    ctx.save()
+    ctx.fill_style, ctx.text_baseline, ctx.text_align = "#000", "alphabetic", "left"
+    ctx.set_font(fs * 0.75, 400)
+    label = tr("Name")
+    ctx.fill_text(label, lx, y)
+    ctx.line_width = g.dpi / 150
+    ctx.begin_path()
+    ctx.move_to(lx + ctx.measure_text(label) + fs * 0.3, y + 2)
+    ctx.line_to(right, y + 2)
+    ctx.stroke()
+    if filled:   # written on the line, as if by hand: a smaller size to fit, then narrower
+        nx = lx + ctx.measure_text(label) + fs * 0.6
+        room = max(1, right - nx)
+        size = fs * 0.85
+        ctx.set_font(size, 600)
+        wide = ctx.measure_text(filled)
+        if wide > room:
+            ctx.set_font(max(fs * 0.45, size * room / wide), 600)
+        ctx.fill_text(filled, nx, y - fs * 0.05, room)
+    ctx.restore()
+
+
 def draw_bands(ctx, g, spec):
     """Title, "Name ____" line, small label and page number."""
     b, fs = g.box, g.dpi * 0.22 * g.scale
@@ -432,23 +475,7 @@ def draw_bands(ctx, g, spec):
             ctx.set_font(fs, 700)
             ctx.fill_text(spec.title, b.x, y, b.w * (0.55 if spec.name else 1))
         if spec.name:
-            ctx.set_font(fs * 0.75, 400)
-            lx, label = b.x + b.w * 0.6, tr("Name")
-            ctx.fill_text(label, lx, y)
-            ctx.line_width = g.dpi / 150
-            ctx.begin_path()
-            ctx.move_to(lx + ctx.measure_text(label) + fs * 0.3, y + 2)
-            ctx.line_to(b.x + b.w, y + 2)
-            ctx.stroke()
-            if spec.filled_name:   # written on the line, as if by hand: a smaller size to fit, then narrower
-                nx = lx + ctx.measure_text(label) + fs * 0.6
-                room = max(1, b.x + b.w - nx)
-                size = fs * 0.85
-                ctx.set_font(size, 600)
-                wide = ctx.measure_text(spec.filled_name)
-                if wide > room:
-                    ctx.set_font(max(fs * 0.45, size * room / wide), 600)
-                ctx.fill_text(spec.filled_name, nx, y - fs * 0.05, room)
+            name_line(ctx, g, b.x + b.w * 0.6, y, b.x + b.w, fs, spec.filled_name)
         if spec.label:
             ctx.set_font(fs * 0.6, 400)
             ctx.fill_style = "#555"
@@ -468,6 +495,36 @@ def draw_design(ctx, g, box, gen, seed, c, s, lw, **opts):
     if gen not in GENERATORS:
         raise ValueError(f"{gen!r} isn't ported to the Python engine yet (have: {', '.join(GENERATORS)})")
     return GENERATORS[gen](ctx, box, mulberry32(seed), c, s, lw=lw, seed=seed, dpi=g.dpi, **opts)
+
+
+def draw_answer(ctx, g, slot, d, sd, lw):
+    """A puzzle's solution drawn into slot (d: its page, or its place on a sheet, as drawn; sd: its settings)."""
+    from . import cbn
+    if cbn.is_cbn_design(d.gen, sd):   # shaded by number
+        cbn.draw_answer(ctx, g, slot, d, sd, lw)
+    elif d.gen == "maze":   # same grid as the puzzle page, so it's the same maze
+        grid = maze.grid_size(item_box(g, d, sd), d.c, sd.maze_shape, sd.maze_word)
+        draw_design(ctx, g, slot, "maze", d.seed, d.c, sd, ctx.line_width, grid=grid, solve=True)
+    elif d.gen == "spot":   # the puzzle page's own picture and changes, scaled into the slot
+        src = item_box(g, d, sd)
+        k = min(slot.w / src.w, slot.h / src.h)
+        ctx.save()
+        ctx.translate(slot.x + (slot.w - src.w * k) / 2 - src.x * k, slot.y + (slot.h - src.h * k) / 2 - src.y * k)
+        ctx.transform(k, 0, 0, k, 0, 0)
+        draw_design(ctx, g, src, "spot", d.seed, d.c, sd, lw, solve=True, line=ctx.line_width / k)
+        ctx.restore()
+    elif d.gen in ("speed", "phonics", "blanks"):   # the sheet itself, scaled into the slot: the same columns, the answers in them
+        src = item_box(g, d, sd)
+        k = min(slot.w / src.w, slot.h / src.h)
+        ctx.save()
+        ctx.translate(slot.x + (slot.w - src.w * k) / 2 - src.x * k, slot.y + (slot.h - src.h * k) / 2 - src.y * k)
+        ctx.transform(k, 0, 0, k, 0, 0)
+        draw_design(ctx, g, src, d.gen, d.seed, d.c, sd, lw, solve=True)
+        ctx.restore()
+    elif d.gen == "dots":   # same seed draws the same shape, finished
+        draw_design(ctx, g, slot, "dots", d.seed, d.c, sd, ctx.line_width, connect=True)
+    elif d.gen in HAS_ANSWER:
+        draw_design(ctx, g, slot, d.gen, d.seed, d.c, sd, lw, solve=True)
 
 
 def draw_page(ctx, g, spec, s, keep=False):
@@ -509,6 +566,12 @@ def draw_page(ctx, g, spec, s, keep=False):
                Box(g.W - front.x - front.w, front.y, front.w, front.h))
         return draw_design(ctx, g, box, spec.gen, spec.seed, spec.c, s, lw, backs=True, flip="rows" if landscape else "cols")
     draw_bands(ctx, g, spec)
+    if spec.kind == "design" and spec.layout:   # arranged by hand: each item in its box
+        from .arrange import draw_layout
+        return draw_layout(ctx, g, spec, s, lw)
+    if spec.kind == "answers" and spec.layout:   # the answers of a page arranged by hand, in its boxes
+        from .arrange import draw_layout_answers
+        return draw_layout_answers(ctx, g, spec, s, lw)
     if spec.kind == "design":
         s = page_settings(s, spec)   # a page built page by page draws with its own pattern settings
         box = design_box(g, spec, s)
@@ -563,32 +626,7 @@ def draw_page(ctx, g, spec, s, keep=False):
             ctx.restore()
             ctx.line_width = max(1, lw * 0.45)
             slot = Box(cell.x, cell.y + fs * 1.6, cell.w, cell.h - fs * 1.6).inset(fs * 0.6)
-            from . import cbn
-            if cbn.is_cbn_design(d.gen, sd):   # shaded by number
-                cbn.draw_answer(ctx, g, slot, d, sd, lw)
-            elif d.gen == "maze":   # same grid as the puzzle page, so it's the same maze
-                grid = maze.grid_size(item_box(g, d, sd), d.c, sd.maze_shape, sd.maze_word)
-                draw_design(ctx, g, slot, "maze", d.seed, d.c, sd, ctx.line_width, grid=grid, solve=True)
-            elif d.gen == "spot":   # the puzzle page's own picture and changes, scaled into the slot
-                src = item_box(g, d, sd)
-                k = min(slot.w / src.w, slot.h / src.h)
-                ctx.save()
-                ctx.translate(slot.x + (slot.w - src.w * k) / 2 - src.x * k, slot.y + (slot.h - src.h * k) / 2 - src.y * k)
-                ctx.transform(k, 0, 0, k, 0, 0)
-                draw_design(ctx, g, src, "spot", d.seed, d.c, sd, lw, solve=True, line=ctx.line_width / k)
-                ctx.restore()
-            elif d.gen in ("speed", "phonics", "blanks"):   # the sheet itself, scaled into the slot: the same columns, the answers in them
-                src = item_box(g, d, sd)
-                k = min(slot.w / src.w, slot.h / src.h)
-                ctx.save()
-                ctx.translate(slot.x + (slot.w - src.w * k) / 2 - src.x * k, slot.y + (slot.h - src.h * k) / 2 - src.y * k)
-                ctx.transform(k, 0, 0, k, 0, 0)
-                draw_design(ctx, g, src, d.gen, d.seed, d.c, sd, lw, solve=True)
-                ctx.restore()
-            elif d.gen == "dots":   # same seed draws the same shape, finished
-                draw_design(ctx, g, slot, "dots", d.seed, d.c, sd, ctx.line_width, connect=True)
-            elif d.gen in HAS_ANSWER:
-                draw_design(ctx, g, slot, d.gen, d.seed, d.c, sd, lw, solve=True)
+            draw_answer(ctx, g, slot, d, sd, lw)
         return None
     if spec.kind == "cover":
         b, fs = g.box, g.dpi * 0.5
@@ -633,8 +671,15 @@ def backs_page(spec):
     return replace(spec, kind="backs", stamp="", page_no=0)
 
 
+def layout_answer_page(spec, title=None):
+    """The answer page of a page arranged by hand: its puzzles' answers where they are on it."""
+    return PageSpec(kind="answers", title=title or tr("Answers"), items=[spec], layout=list(spec.layout))
+
+
 def answer_page(specs, title=None):
-    """An answer page for up to four puzzle pages."""
+    """An answer page for up to four puzzle pages (one page arranged by hand: its own answer page)."""
+    if specs and specs[0].layout:
+        return layout_answer_page(specs[0], title)
     items = [d for d in specs if d.gen in HAS_ANSWER][:4]
     for d in items:
         d.label = d.label or tr(pattern_name(d.gen, None, d.opts))

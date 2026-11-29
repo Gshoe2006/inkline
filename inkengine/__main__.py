@@ -255,7 +255,7 @@ def main(argv=None):
         if not a.out.lower().endswith(".pdf"):
             ap.error("--answers needs a .pdf output (the answer is a second page)")
         puzzle = single_page(s)
-        key = answer_page([PageSpec(gen=puzzle.gen, seed=puzzle.seed, c=puzzle.c, title=puzzle.title,
+        key = answer_page([puzzle]) if puzzle.layout else answer_page([PageSpec(gen=puzzle.gen, seed=puzzle.seed, c=puzzle.c, title=puzzle.title,
                                     name=puzzle.name, label=f"{pattern_name(s.gen, s)} {s.seed}")])
         output.write_pdf(a.out, s, [puzzle, key])
     else:

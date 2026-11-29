@@ -79,7 +79,7 @@ def test_a_project_keeps_settings_pages_and_photos_with_their_crops(tmp_path):
     assert a.image.size() == st.photos[0].image.size() and a.image.pixelColor(5, 5) == QColor("#468")
     assert b.image.pixelColor(0, 0) == QColor("#000")
     data = json.load(open(path, encoding="utf-8"))
-    assert data["app"] == "Inkline" and data["format"] == 1 and data["version"] == "4.0.0"
+    assert data["app"] == "Inkline" and data["format"] == 1 and data["version"] == "4.0.0"   # no page arranged by hand
     assert project.title(path) == "book"
 
 

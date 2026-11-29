@@ -189,10 +189,10 @@ def test_unknown_and_left_out_keys_are_skipped(tmp_path):
 
 def test_a_template_from_a_newer_inkline_says_so(tmp_path):
     with pytest.raises(template.TemplateError) as e:
-        template.load(_file(tmp_path, {**_good(), "format": 2, "version": "9.0.0"}))
+        template.load(_file(tmp_path, {**_good(), "format": 3, "version": "9.0.0"}))
     assert e.value.text() == "was made by a newer Inkline (9.0.0). Update Inkline to import it"
     with pytest.raises(template.TemplateError) as e:
-        template.load(_file(tmp_path, {**_good(), "format": 2, "version": {"x": 1}}))
+        template.load(_file(tmp_path, {**_good(), "format": 3, "version": {"x": 1}}))
     assert e.value.text() == "was made by a newer Inkline. Update Inkline to import it"
     assert template.load(_file(tmp_path, {**_good(), "version": "9.0.0"})).settings["gen"] == "maze"   # same format
 
