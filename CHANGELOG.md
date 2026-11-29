@@ -6,6 +6,76 @@ To release a new version, add a section headed `## <version>` (the same text as 
 pull request that bumps `VERSION`. When it merges, `.github/workflows/release.yml` builds the packages
 and publishes a GitHub Release with that section as its notes.
 
+## 6.5.0 - 2026-11-29
+
+Inkline 6.5 has a built-in user guide, lets teachers share their designs as templates, and speaks Polish and Swedish.
+
+### What's new
+
+- **User guide.** **Help → User guide** (F1) opens short, task-based pages on everything Inkline does, in every language Inkline speaks, with search and links between pages. It works offline. F1 opens the page for where you are: Create, Photo, Booklet, Poster or Print.
+- **Share templates.** **File → Export template…** saves a design, a booklet with its pages or a worksheet pack as a small `.inklinetemplate` file to share; **File → Import template…** (or opening or dropping the file) brings one in, with Undo, and can add it to Presets. Saved presets can be shared from the Presets list with **Share…**. A template leaves out your photos, class names, names typed on name pages and paper size; a project keeps everything.
+- **Polish and Swedish.** Every word on screen, word lists, sayings, reading passages and logic puzzles in both languages, with their own letters in the puzzles, money in złoty and kronor, weeks starting on Monday and a Polish joined-up handwriting style. Both are marked for review by native speakers: suggestions are welcome on the translation review site.
+- **Shorter option names.** Options side by side no longer cut off their choices (for example **Week starts on: By language**); the fuller wording is in each choice's tooltip. The worksheet pack's days now each take a full row.
+- **Class names on sticker charts.** Names typed for a class set now go on sticker charts and certificates whether or not the Name line is on.
+- **New screenshots** in the README.
+- **Command line:** `--lang` makes a page in another language, e.g. `python3 -m inkengine crossword --lang pl -o crossword.png`.
+
+### Fixed
+
+- A sticker chart or certificate with class names showed the child's name twice.
+- The German worksheet pack hint wrote the age in lower case.
+- On Mac, `.inkline` project files now open in Inkline from the Finder.
+- In Dutch, presets are now called "Voorinstellingen", so they're no longer confused with templates.
+
+### Upgrading
+
+Nothing changes in what Inkline needs. Your presets, settings, projects, recent files and printer carry over. If you have 5.6 or later, Inkline offers this update itself (**Help → Check for updates…**); otherwise, install it as below.
+
+**Windows**
+Run `inkline-6.5.0-windows-setup.exe`, or unzip `inkline-6.5.0-windows-portable.zip` and run `Inkline\Inkline.exe`.
+
+**macOS**
+Open `inkline-6.5.0-macos.dmg` and drag Inkline to Applications. It isn't signed by Apple yet, so the first time, Control-click Inkline and choose **Open**.
+
+**Debian / Ubuntu / Linux Mint / Pop!_OS / Raspberry Pi OS**
+```sh
+sudo apt install ./inkline_6.5.0-1_amd64.deb     # or _arm64.deb on ARM64
+```
+
+**Fedora / openSUSE**
+```sh
+sudo dnf install ./inkline-6.5.0-1.x86_64.rpm    # or .aarch64.rpm; openSUSE: sudo zypper install --allow-unsigned-rpm …
+```
+
+**Arch / CachyOS / Manjaro**
+```sh
+sudo pacman -U inkline-6.5.0-1-any.pkg.tar.zst
+```
+
+**Snap**
+```sh
+sudo snap install --dangerous ./inkline_6.5.0_amd64.snap   # or _arm64.snap
+```
+
+**Any distro, nothing installed**
+```sh
+chmod +x inkline-6.5.0-x86_64.AppImage && ./inkline-6.5.0-x86_64.AppImage   # or -aarch64.AppImage
+```
+
+**Any other distro**
+```sh
+sh inkline-6.5.0.run            # or --system for every user
+```
+
+**Flatpak**
+```sh
+flatpak install --user inkline-6.5.0.flatpak
+```
+
+### Found a problem?
+
+Please open an issue saying what you did, what you expected, and what happened. Include your system (distro, Windows or macOS version), and the printer if it's about printing.
+
 ## 6.4.0 - 2026-11-28
 
 Inkline 6.4 is tidier and quicker to find your way around: clearer controls, every page fitting without scrolling, a list of keyboard shortcuts, and a window that opens faster again. Photo styles on Android are faster too.

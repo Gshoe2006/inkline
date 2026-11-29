@@ -9,7 +9,7 @@ import re
 from dataclasses import dataclass, field, fields, replace
 
 from .box import Box
-from .patterns import GENERATORS, HAS_ANSWER, NAMES
+from .patterns import GENERATORS, HAS_ANSWER, NAMES, WRITES_NAME
 from .patterns import maze
 from .rng import mulberry32
 from .i18n import tr
@@ -144,7 +144,7 @@ class Settings:
     trace_text: str = ""         # handwriting: your own words, for trace_source "words"
     cross_theme: str = "animals" # crossword: a theme from patterns.crossword.THEMES, or "custom"
     cross_words: str = ""        # crossword: your own "word: clue" lines, for cross_theme "custom"
-    sheet: str = "one"           # several designs on one sheet: SHEETS (one, halves, sides, quarters, banner)
+    sheet: str = "one"           # several designs on one sheet: SHEETS (one, halves, sides, banner, quarters)
     panel_gens: str = "words,maze,dots"   # the other designs on the sheet, in order (the first is gen)
     # booklets (book.py)
     booklet: bool = False        # several pages: cover, designs, answers
@@ -312,6 +312,8 @@ class PageSpec:
     panel_box: object = None     # one of several designs on a sheet: its place on the page (a Box)
 
     def __post_init__(self):
+        if self.kind == "design" and self.gen in WRITES_NAME:
+            self.name = False   # it writes the name (a class set's too, filled_name) on its own line
         if self.header is None:
             self.header = self.kind == "answers" or (self.kind in ("design", "photo") and bool(self.title or self.name))
 
@@ -323,8 +325,8 @@ def single_page(s, photo=None):
     return PageSpec(kind="design", gen=s.gen, seed=s.seed, c=s.complexity, title=s.title.strip(), name=s.name_line)
 
 
-SHEETS = {"one": "One design", "halves": "Two, one above the other", "sides": "Two, side by side",
-          "quarters": "Four", "banner": "One wide, two below"}
+# short enough for half the sidebar (Age beside it): the longer wording is each one's tooltip (inkapp.widgets.OPTION_TIPS)
+SHEETS = {"one": "One design", "halves": "Two, stacked", "sides": "Two, in a row", "banner": "Three", "quarters": "Four"}
 PANELS = {"one": 1, "halves": 2, "sides": 2, "quarters": 4, "banner": 3}
 
 

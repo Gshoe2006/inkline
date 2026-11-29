@@ -54,6 +54,28 @@ def win(tmp_path, monkeypatch):
     w.deleteLater()
 
 
+def test_the_pack_hint_and_message_keep_german_nouns_capitalised(tmp_path, monkeypatch):
+    monkeypatch.setenv("INKLINE_CONFIG_DIR", str(tmp_path))
+    i18n.set_language("de")
+    try:
+        from inkapp.window import Window
+        w = Window("5.1.0", remember=False)
+        w.show()
+        settle(w)
+        w.state.update(age="7-9")
+        w.sidebar.load()
+        QApplication.processEvents()
+        hint = w.sidebar.pack_hint.text()
+        assert "7–9 Jahren" in hint and "jahre" not in hint, hint
+        w.sidebar.pack_btn.click()
+        settle(w)
+        status = w.sidebar.status.text()
+        assert "7–9 Jahren" in status and "jahre" not in status and "Tiere" in status, status
+        w.close()
+    finally:
+        i18n.set_language("en")
+
+
 def test_the_preset_makes_the_pack_for_the_age_chosen_and_undoes_in_one_step(win):
     win.state.update(age="4-6")
     win.sidebar.load()
@@ -63,7 +85,7 @@ def test_the_preset_makes_the_pack_for_the_age_chosen_and_undoes_in_one_step(win
     s = win.state.settings
     assert [p["gen"] for p in s.page_list] == list(pack.DAYS) and s.age == "4-6" and s.booklet
     assert win.history.undoText() == f"“{PRESET}”"
-    assert "ages 4–6" in win.sidebar.status.text() and "animals" in win.sidebar.status.text()
+    assert "ages 4–6" in win.sidebar.status.text() and "Animals" in win.sidebar.status.text()
     assert not win.sidebar.shown(win.sidebar.pack_words_row)
     assert win.sidebar.page_list.count() == 5   # the page list shows the five pages to change
     win.history.undo()
@@ -116,7 +138,7 @@ def test_the_booklet_section_makes_a_pack_from_its_own_controls(win):
     sb.pack_words.setText("rain, cloud, thunder")
     sb.pack_words.editingFinished.emit()
     QApplication.processEvents()
-    assert sb.pack_btn.isEnabled() and "missing letters" in sb.pack_hint.text() and "10 and up" in sb.pack_hint.text()
+    assert sb.pack_btn.isEnabled() and "missing letters" in sb.pack_hint.text() and "ages 10+" in sb.pack_hint.text()
     sb.pack_btn.click()
     settle(win)
     s = win.state.settings

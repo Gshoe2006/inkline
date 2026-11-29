@@ -15,7 +15,8 @@ from itertools import accumulate
 
 from PySide6.QtCore import QEvent, QObject, QSize, Qt, Signal
 from PySide6.QtGui import QAction, QIcon, QPixmap
-from PySide6.QtWidgets import QFrame, QGridLayout, QHBoxLayout, QMenu, QScrollArea, QToolButton, QVBoxLayout, QWidget
+from PySide6.QtWidgets import (QComboBox, QFrame, QGridLayout, QHBoxLayout, QMenu, QScrollArea, QStyle,
+                               QStyleOptionComboBox, QToolButton, QVBoxLayout, QWidget)
 
 from inkengine.i18n import tr
 
@@ -393,6 +394,20 @@ def recent_patterns(used, known):
     return out[:GALLERY]
 
 
+def fit_first_entries(panel):
+    """Each list in a panel (that has room to grow, as a popup has) at least as wide as its first entry ("Choose a
+    preset…"), in the font it has now (a touch screen's is larger): never shown cut short."""
+    for c in panel.findChildren(QComboBox):
+        if not c.count():
+            continue
+        c.ensurePolished()
+        opt = QStyleOptionComboBox()
+        c.initStyleOption(opt)
+        fm = c.fontMetrics()
+        text = QSize(fm.horizontalAdvance(c.itemText(0)) + 4, fm.height())   # Qt elides a pixel or two early
+        c.setMinimumWidth(c.style().sizeFromContents(QStyle.ContentsType.CT_ComboBox, opt, text, c).width())
+
+
 class Popup(QToolButton):
     """A toolbar button that opens a panel of real controls under it (Presets). The panel is a popup window of its
     own, so Tab moves through its controls and Escape or a click outside closes it."""
@@ -418,6 +433,10 @@ class Popup(QToolButton):
         """Show the panel under the button (or under another widget: the Menu button, on a phone), kept on the
         screen, with the focus on its first control."""
         under = under or self
+        fit_first_entries(self.panel)
+        self.frame.ensurePolished()   # touch switched on since it was last shown: measured in the look it has now
+        self.frame.layout().invalidate()
+        self.frame.layout().activate()
         self.frame.adjustSize()
         pos = under.mapToGlobal(under.rect().bottomLeft())
         screen = under.screen().availableGeometry() if under.screen() else None

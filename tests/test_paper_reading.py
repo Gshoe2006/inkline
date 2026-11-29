@@ -56,6 +56,39 @@ def test_a_certificate_carries_the_name_and_reason_or_lines_for_them():
     assert "Ben" not in _texts(blank) and "Kindness" not in _texts(blank)
 
 
+@pytest.mark.parametrize("kind", ["chart", "certificate"])
+@pytest.mark.parametrize("names", [[], ["Ana", "Ben"]])
+def test_a_reward_asks_for_the_name_once_on_a_page_and_in_a_booklet(kind, names):
+    """A sticker chart and a certificate write the name on a line of their own: the page's "Name ____" line (turned
+    on by typing names for a class set) isn't drawn as well, on a single page or a booklet's pages. A maze keeps it."""
+    from inkapp import jobs
+    from inkapp.state import State
+    from inkengine import book
+    from inkengine.page import PageSpec
+    own = 1 if kind == "chart" else 0   # the chart's own "Name" label (a certificate says "This certificate is for")
+    for booklet in (False, True):
+        s = Settings(gen="reward", reward_kind=kind, dpi=30, name_line=True, booklet=booklet, pages=2, cover=False,
+                     key=False, title="Super week")
+        j = jobs.job(State(s), names=names)
+        for i in range(j.count):
+            ctx = RecordingCanvas()
+            j.draw(ctx, i)
+            texts = _texts(ctx)
+            assert texts.count("Name") == own, (booklet, i, texts)
+            for n in names:
+                assert texts.count(n) <= 1, (booklet, i, texts)
+            if names and not booklet:
+                assert names[i] in texts
+            assert "Super week" in texts   # the title band stays
+        if booklet:
+            assert all(not p.name for p in book.book_pages(s) if p.kind == "design")
+    assert PageSpec(kind="design", gen="maze", name=True).name and PageSpec(kind="design", gen="maze", name=True).header
+    maze = RecordingCanvas()
+    draw_page(maze, geometry(Settings(dpi=30)), single_page(Settings(gen="maze", dpi=30, name_line=True)),
+              Settings(gen="maze", dpi=30, name_line=True))
+    assert _texts(maze).count("Name") == 1
+
+
 def test_names_put_each_childs_name_on_their_certificate():
     from inkapp import jobs
     from inkapp.state import State
@@ -78,7 +111,7 @@ def test_names_put_each_childs_name_on_their_certificate():
     assert seen == ["Ana", "Ben"]
 
 
-@pytest.mark.parametrize("lang", ["en", "es", "fr", "pt", "de", "it", "nl"])
+@pytest.mark.parametrize("lang", ["en", "es", "fr", "pt", "de", "it", "nl", "pl", "sv"])
 def test_every_language_has_the_passages_and_their_answers_are_sound(lang):
     path = os.path.join(ROOT, "inkengine", "reading", f"{lang}.json")
     data = json.load(open(path, encoding="utf-8"))
@@ -113,7 +146,7 @@ def test_a_long_passage_shrinks_to_fit_the_page():
     assert out["size"] < small["size"]
 
 
-@pytest.mark.parametrize("lang", ["en", "es", "fr", "pt", "de", "it", "nl"])
+@pytest.mark.parametrize("lang", ["en", "es", "fr", "pt", "de", "it", "nl", "pl", "sv"])
 def test_sight_words_in_every_language_and_a_sight_word_week(lang):
     i18n.set_language(lang)
     try:

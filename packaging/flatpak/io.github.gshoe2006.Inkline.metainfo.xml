@@ -22,6 +22,7 @@
   <launchable type="desktop-id">io.github.gshoe2006.Inkline.desktop</launchable>
   <provides>
     <mediatype>application/x-inkline-project</mediatype>
+    <mediatype>application/x-inkline-template</mediatype>
   </provides>
   <url type="homepage">https://github.com/Gshoe2006/inkline</url>
   <url type="bugtracker">https://github.com/Gshoe2006/inkline/issues</url>
@@ -47,9 +48,22 @@
       <caption>A photo turned into halftone dots</caption>
       <image>https://raw.githubusercontent.com/Gshoe2006/inkline/main/docs/screenshots/photo-halftone.png</image>
     </screenshot>
+    <screenshot>
+      <caption>A week of worksheets for a class, with answer pages</caption>
+      <image>https://raw.githubusercontent.com/Gshoe2006/inkline/main/docs/screenshots/worksheet-pack.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Every pattern, by kind, to choose from</caption>
+      <image>https://raw.githubusercontent.com/Gshoe2006/inkline/main/docs/screenshots/all-patterns.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>A calendar to colour, in the dark theme</caption>
+      <image>https://raw.githubusercontent.com/Gshoe2006/inkline/main/docs/screenshots/dark-theme.png</image>
+    </screenshot>
   </screenshots>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="6.5.0" date="2026-11-29"/>
     <release version="6.4.0" date="2026-11-28"/>
     <release version="6.3.0" date="2026-11-28"/>
     <release version="6.2.0" date="2026-11-27"/>

@@ -46,11 +46,13 @@ except ImportError:
     inkline_fast = None
 
 STYLES = ["fs", "atkinson", "bayer", "halftone", "engrave", "stipple", "cbn", "nono", "threshold", "line", "dots"]
+# the Style list's entries; colour by number's and dot-to-dot's longer wording is their tooltip there, as it's longer
+# than the list (inkapp.widgets.OPTION_TIPS)
 STYLE_NAMES = {"fs": "Dither: smooth (Floyd–Steinberg)", "atkinson": "Dither: crisp (Atkinson)",
                "bayer": "Dither: pattern (ordered)", "halftone": "Halftone dots", "engrave": "Engraving lines",
-               "stipple": "Stippling dots", "cbn": "Colour by number (with a crayon key)",
+               "stipple": "Stippling dots", "cbn": "Colour by number",
                "nono": "Nonogram puzzle (picture logic)", "threshold": "Solid black & white",
-               "line": "Line drawing (colouring page)", "dots": "Dot-to-dot (numbered dots round the outline)"}
+               "line": "Line drawing (colouring page)", "dots": "Dot-to-dot"}
 VECTOR_STYLES = {"engrave", "stipple", "nono", "cbn", "dots"}   # drawn as shapes, so they save as real vector SVG
 
 

@@ -1,0 +1,38 @@
+# Drucken
+
+**Drucken…** (Ctrl+P) öffnet den Druckdialog deines Systems. **PDF** (Ctrl+E), **PNG** (Ctrl+Shift+E) und **SVG** speichern stattdessen eine Datei, in echter Papiergröße. Während ein Druck oder eine Datei gezeichnet wird, hält **Abbrechen** oder Esc ihn an.
+
+## Papier
+
+Wähle **Drucken** in der Leiste und öffne **Papier**:
+
+- **Format**: US-Letter oder A4. **Ausrichtung**: Hochformat oder Querformat.
+- **Rand**: der weiße Rand um das Design, von ¼ in bis 1 in.
+- **Auflösung**: **150 dpi** ist schneller; **300 dpi** ist schärfer.
+- **Cremefarbenes Papier am Bildschirm und in PDFs (beim Drucken bleibt es weiß)**: ein augenfreundlicher Farbton.
+- **Nur drucken/speichern**: Bei einem Heft oder Fotobuch tippst du die gewünschten Seiten ein, etwa `3-5, 8, Deckblatt` oder `Lösungen`. Leer bleibt es für alle Seiten. Es wird nicht gemerkt, damit ein Nachdruck einen späteren Druck nicht unbemerkt kürzt.
+
+Das gilt für das gerade offene Design. **Bearbeiten → Einstellungen…** stellt das Papier ein, mit dem neue Projekte beginnen; **Für dieses Design verwenden** überträgt es auf das gerade offene Design.
+
+## Die Ränder deines Druckers
+
+Die meisten Drucker drucken nicht bis an den Papierrand. Wähle deinen Drucker unter **Bearbeiten → Einstellungen… → Drucken → Drucker**: Die Vorschau schraffiert dann den Rand, den er nicht erreicht, und wenn das Design hineinragt, sagt **Papier** es und nennt den **Rand**, der breit genug ist.
+
+## Beidseitiger Druck
+
+Inkline bittet den Drucker um beidseitigen Druck, wenn eine Seite es braucht:
+
+- Ein **Falzheft (2 Seiten pro Blatt)**: an der kurzen Kante gewendet.
+- **Memo-Karten** mit **Kartenrückseiten**: an der langen Kante gewendet, damit jede Rückseite hinter ihrer Karte liegt.
+
+Kann dein Drucker nicht beidseitig drucken, drucke die ungeraden Blätter, leg den Stapel wieder ein und drucke die geraden.
+
+## Die Drucker-Testseite
+
+**Ansicht → Drucker-Testseite** zeigt eine Seite mit Quadraten und Linealen in echter Größe, Randmarken, allen Rasterstilen und Punktgrößen, und allen Linienstärken. Drucke sie mit 100 % („Tatsächliche Größe“) und miss die Quadrate mit einem Lineal nach: Stimmt die Größe nicht, schalte „An Seite anpassen“ oder „Skalieren“ im Druckdialog aus. Wähle sie noch einmal, um zu deinem Design zurückzukehren.
+
+## Stattdessen speichern
+
+**Bearbeiten → Einstellungen… → Speichern** wählt, was Ctrl+E speichert: PDF, PNG oder SVG. SVG speichert entworfene Designs als echte Vektorlinien für Inkscape, Schneideplotter und Laserschneider.
+
+Siehe auch: [Hilfe bei Problemen](troubleshooting.md), [Poster](posters.md), [Klassensätze und Exemplare](class-sets-and-copies.md).

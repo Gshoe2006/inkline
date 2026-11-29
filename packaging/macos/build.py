@@ -23,6 +23,7 @@ notarization credentials). Without it the app is signed ad hoc, so the first tim
 """
 
 import os
+import plistlib
 import shutil
 import subprocess
 import sys
@@ -46,6 +47,25 @@ def dmg_name(arch, version):
 def version():
     with open(os.path.join(ROOT, "VERSION"), encoding="utf-8") as f:
         return f.read().strip()
+
+
+# The files Inkline opens from the Finder, as the Linux packages register them (inkline-mime.xml): projects and
+# templates. Inkline declares both types itself (they're its own), with the app's icon; the Finder sends a file
+# opened to the running app, which opens a project or asks to import a template (inkapp.window.FileOpener).
+FILE_TYPES = [("inkline", "Inkline project", "project"), ("inklinetemplate", "Inkline template", "template")]
+
+
+def document_types(info):
+    """Info.plist's dict with Inkline's file types added: the types it declares, and that it opens them."""
+    out = dict(info)
+    out["UTExportedTypeDeclarations"] = [
+        {"UTTypeIdentifier": f"{BUNDLE_ID}.{kind}", "UTTypeDescription": name,
+         "UTTypeConformsTo": ["public.json", "public.data"],
+         "UTTypeTagSpecification": {"public.filename-extension": [ext]}} for ext, name, kind in FILE_TYPES]
+    out["CFBundleDocumentTypes"] = [
+        {"CFBundleTypeName": name, "CFBundleTypeRole": "Editor" if kind == "project" else "Viewer",
+         "LSHandlerRank": "Owner", "LSItemContentTypes": [f"{BUNDLE_ID}.{kind}"]} for _ext, name, kind in FILE_TYPES]
+    return out
 
 
 ICON_SIZES = [(16, "16x16"), (32, "16x16@2x"), (32, "32x32"), (64, "32x32@2x"), (128, "128x128"),
@@ -86,6 +106,7 @@ def app(arch="arm64"):
     data = [f"{os.path.join(ROOT, name)}:." for name in ("VERSION", "CHANGELOG.md", "inkline.svg", "LICENSE")]
     for sub in ("locale", "reading", "fonts"):   # translations, reading passages, handwriting and reading fonts
         data.append(f"{os.path.join(ROOT, 'inkengine', sub)}:inkengine/{sub}")
+    data.append(f"{os.path.join(ROOT, 'inkapp', 'help')}:inkapp/help")   # Help → User guide
     cmd = [sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean", "--windowed", "--name", "Inkline",
            "--icon", icns, "--osx-bundle-identifier", BUNDLE_ID, "--target-arch", ARCHES[arch][0],
            "--distpath", DIST, "--workpath", BUILD, "--specpath", BUILD,
@@ -104,6 +125,10 @@ def app(arch="arm64"):
                        ("NSHighResolutionCapable", "true"), ("LSMinimumSystemVersion", MIN_MACOS)):
         kind = "-bool" if value == "true" else "-string"
         subprocess.run(["defaults", "write", plist, key, kind, value], check=True)
+    with open(plist, "rb") as f:
+        info = plistlib.load(f)
+    with open(plist, "wb") as f:
+        plistlib.dump(document_types(info), f)
     identity, keychain = signing()   # after editing Info.plist, which changes what the signature covers
     if identity:
         sign.sign_app(bundle, identity, keychain)

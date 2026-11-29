@@ -712,3 +712,48 @@ def test_the_answer_book_switch_shows_for_booklet_class_sets(win):
     _set(win, key=False)
     assert not sb.shown(sb.copies_answer_book)
     assert win._job(State(win.state.settings)).answers == 0
+
+
+def test_class_names_reach_a_sticker_chart_without_the_name_line(win):
+    """A sticker chart or certificate writes each child's name on its own line, so class names reach it with the
+    page's Name line off; that check box (which would do nothing there) is hidden, and typing names leaves it alone."""
+    from inkapp import classset
+    from inkengine.patterns import reward
+    sb = win.sidebar
+    _set(win, gen="reward", name_line=False)
+    assert sb.name_line_check.isHidden()
+    sb.copies_names.setText("Ana, Ben")
+    assert not win.state.settings.name_line                                # not turned on behind a hidden box
+    assert sb.copies_names_list() == ["Ana", "Ben"] and not sb.copies.isEnabled()
+    assert not sb.copies_hint.text().startswith("To write the names")
+    seen = []
+    real = reward.draw
+    reward.draw = lambda *a, **k: seen.append(k.get("filled_name")) or real(*a, **k)
+    try:
+        from inkengine import patterns
+        patterns.GENERATORS["reward"], keep = reward.draw, patterns.GENERATORS["reward"]
+        try:
+            j = jobs.job(win.state, names=sb.copies_names_list())
+            for i in range(j.count):
+                from inkengine.canvas import RecordingCanvas
+                j.draw(RecordingCanvas(), i)
+        finally:
+            patterns.GENERATORS["reward"] = keep
+    finally:
+        reward.draw = real
+    assert j.count == 2 and seen == ["Ana", "Ben"]
+    # a booklet's other pages need the Name line, so a booklet with a sticker chart page asks for it as before
+    s = replace(win.state.settings, booklet=True, page_list=[{"gen": "reward"}, {"gen": "maze"}])
+    assert not classset.takes_names(s) and not classset.writes_names(s)
+    # another pattern: the names typed on the sticker chart now need the page's Name line, which turns on by itself
+    _set(win, gen="maze")
+    spin_events()
+    assert not sb.name_line_check.isHidden() and win.state.settings.name_line
+    assert sb.copies_names_list() == ["Ana", "Ben"]
+
+
+def spin_events():
+    import time
+    end = time.time() + 0.2
+    while time.time() < end:
+        QApplication.processEvents()

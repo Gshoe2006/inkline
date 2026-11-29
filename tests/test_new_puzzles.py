@@ -17,7 +17,7 @@ from inkengine.patterns import GENERATORS, HAS_ANSWER, NAMES, cryptogram, ladder
 from inkengine.rng import mulberry32
 
 NEW = ("logic", "cryptogram", "ladder", "calendar")
-LANGS = ["en", "es", "fr", "pt", "de", "it", "nl"]
+LANGS = ["en", "es", "fr", "pt", "de", "it", "nl", "pl", "sv"]
 
 
 @pytest.fixture(autouse=True)
@@ -85,7 +85,8 @@ def test_logic_clues_are_sentences_in_each_language(lang):
         for clue in p["clues"]:
             text = logic.sentence(p, clue)
             assert text[0].isupper() and text.endswith(".") and "{" not in text
-            assert p["items"][clue[3]][clue[4]][1] in text
+            item = p["items"][clue[3]][clue[4]]   # Polish "does not" clues use the item's other form
+            assert (item[2] if not clue[0] and len(item) > 2 else item[1]) in text
     ctx = RecordingCanvas()
     out = logic.draw(ctx, Box(0, 0, 2400, 3000), mulberry32(3), 5, Settings(), dpi=300)
     assert i18n.tr(logic.INSTRUCTIONS).split()[0] in " ".join(_texts(ctx)) and out["clues"] == len(out["sentences"])
@@ -257,6 +258,10 @@ def test_the_week_starts_as_the_language_does():
     assert planner.first_weekday(Settings(paper="letter")) == 0
     i18n.set_language("pt")
     assert planner.first_weekday(Settings(paper="a4")) == 6
+    for lang in ("pl", "sv"):   # Monday, on either paper
+        i18n.set_language(lang)
+        assert planner.first_weekday(Settings(paper="letter")) == planner.first_weekday(Settings(paper="a4")) == 0
+        assert planner.day_names(0, short=True)[0] == {"pl": "Pn", "sv": "Mån"}[lang]
 
 
 @pytest.mark.parametrize("lang", ["en", "fr", "de"])

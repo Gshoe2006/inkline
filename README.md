@@ -1,12 +1,16 @@
 # Inkline
 
-A desktop app for Linux and Windows that converts photos to, or generates, black & white images for printing.
+A desktop app for Linux, Windows and macOS that converts photos to, or generates, black & white images for printing.
+
+![Inkline making a mandala colouring page: the rail on the left, the gallery of patterns and the options, and the page as it will print](docs/screenshots/colouring-page.png)
+
+More screenshots: [a week's worksheet pack](docs/screenshots/worksheet-pack.png), [all the patterns](docs/screenshots/all-patterns.png), [spot the difference](docs/screenshots/spot-the-difference.png), [a photo in halftone dots](docs/screenshots/photo-halftone.png), [a poster across four sheets](docs/screenshots/poster.png), [a maths drill for each child in a class](docs/screenshots/names.png), [the dark theme](docs/screenshots/dark-theme.png) and [the touch-screen layout on a tablet](docs/screenshots/tablet.png). They're made by `python3 packaging/screenshots.py`.
 
 - **Make one up:** mandala colouring pages, mazes (rectangular, or shaped like a heart, star, fish, house or any word or name), dot-to-dots, sudoku and nonograms (each with exactly one solution), spot the difference (two copies of a mandala, woven tiles or contours, 5 to 10 changes to find), kakuro (cross sums, with a few starter numbers and exactly one solution), word search (themes or your own words, each word hidden exactly once), name pages in bubble letters, woven tiles, topographic contours, flow lines; mandalas, woven tiles, contours and name pages can also be colour-by-number, with repeated spaces sharing a number, a crayon key, and shaded answer pages in booklets.
 - **Convert a photo:** Floyd–Steinberg, Atkinson and ordered dithering, halftone dots, engraving lines and stippling dots (both also save as SVG), solid black & white, a line drawing (colouring page), colour by number (regions of similar colour, each numbered, with a key naming the crayon to use; also saves as SVG), a nonogram puzzle that reveals the photo (always solvable by logic alone), or a dot-to-dot of the photo's main outline (20–150 numbered dots, with the joined-up answer), with rotate, zoom and pan to crop.
 - **Photo books:** turn several photos into one colouring-book PDF, one page each with its own crop, plus an optional cover, title, name line and page numbers.
 - **Fold-and-staple books:** booklets and photo books can print two half-size pages per side, double-sided, so the sheets fold and staple into a real little book in page order.
-- **Worksheet packs:** *Booklet → Worksheet pack* makes a booklet of five worksheets, one for each school day, set for the age chosen under *Age*, with a cover, name line and answer pages. On a theme (animals, food, space, ocean, weather or sports) it's a maths drill, handwriting, a crossword, a word search and a maze; on this week's spelling words (or a week of sight words) it's a spelling week: look, say, cover, write, check on Monday, a word search, missing letters, a crossword whose clues are the words' letters mixed up, and Friday's spelling test. With *Paper → Copies* or *Names* it makes a pack for every child, and the answers can go in one teacher's book. Choose each day's sheet yourself (Monday to Friday, from maths, early maths, handwriting, puzzles, clocks, reading, bingo and more); the week you choose is kept with your presets.
+- **Worksheet packs:** *Booklet → Worksheet pack* makes a booklet of five worksheets, one for each school day, set for the age chosen under *Age*, with a cover, name line and answer pages. On a theme (animals, food, space, ocean, weather or sports) it's a maths drill, handwriting, a crossword, a word search and a maze; on this week's spelling words (or a week of sight words) it's a spelling week: look, say, cover, write, check on Monday, a word search, missing letters, a crossword whose clues are the words' letters mixed up, and Friday's spelling test. With *Print → Copies and names* it makes a pack for every child, and the answers can go in one teacher's book. Choose each day's sheet yourself (Monday to Friday, from maths, early maths, handwriting, puzzles, clocks, reading, bingo and more); the week you choose is kept with your presets.
 - **Classroom worksheets:** maths drills (adding, taking away, times tables, number bonds, sharing, missing numbers, money), fractions of shapes, number lines and times grids, telling the time (clock faces to read, or to draw the hands on), symmetry (shade the mirror half), handwriting to trace, crosswords, unscramble sheets, spelling tests and reading comprehension (an original passage for the age with questions), each with an answer page. Word searches, crosswords and worksheet packs have seasonal themes (autumn, Halloween, winter, spring, summer) as well as animals, food, space, ocean, weather and sports, and word searches, unscramble sheets, spelling tests and worksheet packs can use sight words for three stages of early reading.
 - **Classroom paper and rewards:** squared, dot and isometric grid paper, lined paper, handwriting lines and music staves at any spacing; sticker charts and certificates, with each child's name from *Print → Copies and names*.
 - **Easier to read:** *Page text → Easier to read* (on Create, or Photo) sets the worksheets' text in Atkinson Hyperlegible (made for readers with low vision, and recommended for dyslexia), with letters and words spaced wider; *Paper → Cream paper* tints the page on screen and in PDFs, while Print still uses white paper.
@@ -15,15 +19,16 @@ A desktop app for Linux and Windows that converts photos to, or generates, black
 - **Logic puzzles, cryptograms and word ladders:** grid logic puzzles (who has which pet, colour, fruit or sport: 3, 4 or 5 of each, with just enough clues for one answer), cryptograms (a saying, or your own text, with each letter as a number or a symbol and a few letters given in the key) and word ladders (change one letter at a time, every step a real word), each with an answer page and words in every language Inkline speaks.
 - **Spelling, speed tests and drawing:** look, say, cover, write, check sheets (fold along the line to cover the words), unscramble sheets with mixed-up or missing letters, times-table speed tests (25, 50 or 100 facts from the tables you choose, mixed up or in order, times, sharing or both, a time and score box and a progress chart to colour in, with an answer page) and draw what you read (sentences for each age, or your own, each over a box to draw in).
 - **Coordinates and memory cards:** plot the points to draw a picture (a house, a star, a cat… on a 0–10 grid, or in four quadrants for older children, joined up on the answer page), Battleships grids for two players, and memory cards to cut out (pictures, words and pictures, numbers and dots, or your own pairs, 8 to 24 a page) with an optional page of card backs that lands behind each card when printed double-sided.
-- **Calendars and planners:** a month calendar for any month (next month to start with), weeks starting on Monday or Sunday, or a weekly planner with lines for each day, with a mandala, woven tiles, flow lines or contours to colour above it.
+- **Calendars and planners:** a month calendar for any month (next month to start with), weeks starting on Monday, on Sunday or as usual for the language, or a weekly planner with lines for each day, with a mandala, woven tiles, flow lines or contours to colour above it.
 - **Booklets:** turn any pattern (or every pattern but name pages, mixed) into a multi-page PDF with a cover, a title and name line, page numbers, difficulty that ramps up page by page, a *New design for this page* button to swap any single page (answers follow), and answer pages for mazes, dot-to-dots, sudoku, word search, nonograms, spot the difference and kakuro. Or build a booklet page by page: *Edit pages one by one* lists its pages, each with a small picture and its own pattern, options and complexity (so each word search page can have its own words, and each name page its own name), to add, drag into order, duplicate (with a new design) or remove.
 - **Projects:** *File → Save project* (Ctrl+S) keeps everything you're making in one `.inkline` file, with the photos inside it, so it opens again later or on another computer even if the original pictures have moved. *File → Open project…* (Ctrl+Shift+O) and *Open recent project* bring it back; the window title shows the project's name and whether it has unsaved changes. Installed from a package, project files get their own icon in your file manager and open in Inkline with a double-click; `python3 inkline.py book.inkline` does the same from a terminal. If Inkline closes unexpectedly, the next start offers to bring back the work you hadn't saved: while there's unsaved work, a copy is kept in the settings folder at most once a minute.
+- **Templates to share:** *File → Export template…* saves the design as a small `.inklinetemplate` file to give to another teacher; see [Sharing templates](#sharing-templates).
 - **Presets:** twenty-seven built-in starting points (start fresh, a week's worksheet pack, colouring page, name page, maze worksheet, maze booklet, name maze, word search booklet, sudoku booklet, nonogram booklet, dot-to-dot booklet, spot the difference booklet, logic puzzle booklet, times-table speed test, memory cards with backs, Battleships, kakuro booklet, calendar for next month, colour-by-number mandala, halftone photo, engraved photo, stippled photo, colour-by-number photo, photo dot-to-dot, photo nonogram, photo colouring page, wall poster) plus your own saved settings.
 - **Picks up where you left off:** settings and the current design are restored on the next start (*Presets → Start fresh* resets them). Shortcuts: Ctrl+P print, Ctrl+S save project, Ctrl+Shift+S save project as, Ctrl+E save PDF, Ctrl+Shift+E save PNG, Ctrl+O open image, Ctrl+Shift+N new project, Ctrl+Shift+O open project, Ctrl+N new design, Ctrl+Shift+M more designs (six to choose from), Ctrl+Z undo, Ctrl+Shift+Z redo, Ctrl+H undo history, ←/→ booklet pages; **Help → Keyboard shortcuts** lists them all (the footer shows three). Recently opened photos are under *File → Open recent image*.
 - **Printer test page** (*View → Printer test page*): true-size squares and rulers, edge-margin marks, every dither style and dot size, and every line weight, to check your printer at a glance.
 - **Print-ready output:** Letter or A4 at 150/300 dpi, with Print, Save PNG and Save PDF at true paper size. Booklets and photo books can print or save only some pages (*Print → Paper → Print or save only*, e.g. `3-5, 8, cover`). The preview hatches the edge your printer can't reach and warns if the design runs into it.
 - **Posters:** print any design or photo big across 2×1 up to 4×4 sheets, with overlap strips, trim marks and sheet labels (A1, A2…) for assembly.
-- **English, Spanish, French, Portuguese, German, Italian and Dutch:** Inkline uses your system's language, or choose one under *View → Language*. The window and everything printed are translated; word searches, crosswords and handwriting sheets use words and an alphabet in that language.
+- **English, Spanish, French, Portuguese, German, Italian, Dutch, Polish and Swedish:** Inkline uses your system's language, or choose one under *View → Language*. The window and everything printed are translated; word searches, crosswords and handwriting sheets use words and an alphabet in that language (Polish and Swedish puzzles keep their own letters, such as Ł, Ż, Å and Ö), and money sums use that country's money.
 - **SVG export:** generated designs save as true vector lines at real paper size, for Inkscape, Cricut/Silhouette cutting machines and laser cutters.
 
 ## Install
@@ -49,7 +54,7 @@ The ARM64 packages need a system from 2024 or later (glibc 2.39: Ubuntu 24.04, D
 
 The `.snap` file isn't from the Snap Store yet, so it's installed with `--dangerous` (not checked by the Store) and doesn't update by itself: Inkline says when there's a new one. The portable `.zip` keeps your settings in your user profile, like the installed app; to update it, Help → Check for updates downloads the new `.zip` for you to unzip in place of the old folder.
 
-The Windows installer isn't signed yet, so Windows SmartScreen may warn that it's from an unknown publisher: choose **More info → Run anyway**. It adds Inkline to the Start menu, opens `.inkline` projects with a double-click, and uninstalls from Settings → Apps. Settings are kept in `%APPDATA%\Inkline`.
+The Windows installer isn't signed yet, so Windows SmartScreen may warn that it's from an unknown publisher: choose **More info → Run anyway**. It adds Inkline to the Start menu, opens `.inkline` projects and `.inklinetemplate` templates with a double-click, and uninstalls from Settings → Apps. Settings are kept in `%APPDATA%\Inkline`.
 
 The macOS app isn't signed with an Apple Developer ID or notarized yet, so the first time you open it macOS says it can't check it: Control-click Inkline in Applications and choose **Open** (or open it from System Settings → Privacy & Security → **Open Anyway**). `inkline-<version>-macos.dmg` holds one app for both Apple silicon and Intel Macs (and is the one Help → Check for updates installs); the `-arm64` and `-intel` disk images are smaller, each for one kind of Mac. Help → Check for updates installs a newer version in place of the app, and checking while Inkline is closed uses a launchd agent of your own (`~/Library/LaunchAgents/io.github.gshoe2006.Inkline.update.plist`); its notification has no button, so Inkline offers the update when you next open it.
 
@@ -61,9 +66,43 @@ Since 6.0 the options come a page at a time. The rail on the left chooses what y
 
 The first time 6.0 opens, a short tour points at the rail, the gallery, the toolbar, the sections and Settings in turn (Back, Next, Skip, or Escape); **Help → Tour of the window** shows it again.
 
+**Help → User guide** opens Inkline's guide in a window beside it: short pages on getting started, every pattern, photos, booklets and worksheet packs, class sets, posters, printing, projects and presets, touch screens, the keyboard and accessibility, languages and troubleshooting, with a search box and links between them. **F1** opens the page about the rail's page you're on (Create, Photo, Booklet, Poster or Print). It works offline, follows the theme, and is in every language Inkline speaks (a page not yet translated shows in English). The pages are Markdown files in `inkapp/help/<language>/`, and the [review pages](https://gshoe2006.github.io/inkline/) list them for native speakers to check.
+
 To look closer at the page, pinch the preview (a touch screen or a trackpad), use **Ctrl+wheel**, or **View → Zoom in** / **Zoom out** (Ctrl++ and Ctrl+-). While it's zoomed, drag it (one finger, or the mouse) to look round; a double tap, a double click or **View → Whole page** (Ctrl+0) shows the whole page again. The zoom only changes the view: what's printed stays the same, and with a photo open the wheel still zooms the photo.
 
 With the touch-screen layout (always on Android, or **Edit → Settings → Appearance**), a window narrower than 1000 px shows one column with a bottom bar; a tablet held sideways keeps the rail, gives the page the window's height and the options the room beside it, and shows **More designs…** in the toolbar when there's room.
+
+## Sharing templates
+
+A **project** (`.inkline`) is your own work, kept whole: its photos, the class set's names, everything. A **template**
+(`.inklinetemplate`) is a starting point to share: how the page is made, and nothing personal.
+
+- **File → Export template…** asks for a name and an optional short description, then where to save the file. It
+  holds the design's settings, a booklet's own pages (one by one, each with its pattern, options and words) or a
+  worksheet pack's five days, the title, word lists and spelling words.
+- Left out, always: photos, the class set (copies and names), the name or word typed for name pages and name mazes,
+  the paper size, orientation, margin and resolution (the one who imports it keeps their own), file names and paths,
+  and recent files.
+- **Presets → Share…** exports one of your saved presets the same way, without opening it first.
+- **File → Import template…**, dropping a template on the window, or double-clicking it in the file manager asks
+  first, showing its name, description and what it is. Importing replaces the design and the booklet's pages; your
+  photos, class names and paper stay as they are, and **Edit → Undo** takes it back. Tick **Add to Presets** to keep
+  it under Presets → Saved too.
+- A template is read as untrusted: Inkline only opens JSON files up to 512 KB, checks every setting against what it
+  allows (its type, range, choices and length), skips settings it doesn't know, and refuses a file that's damaged,
+  uses a pattern it doesn't have, or comes from a newer Inkline whose templates it can't read, saying why.
+
+A template is JSON, so it can be read, and checked, in any text editor:
+
+```json
+{
+ "app": "Inkline", "kind": "template", "format": 1, "version": "6.4.0",
+ "name": "Puzzle week", "description": "Five puzzles with answers",
+ "what": "booklet",
+ "settings": {"gen": "maze", "booklet": true, "cover": true, "key": true, "title": "Puzzle week", "...": "...",
+              "page_list": [{"gen": "maze", "seed": 11, "complexity": 3}, {"gen": "words", "seed": 12}]}
+}
+```
 
 ## Accessibility
 
@@ -203,10 +242,15 @@ python packaging/windows/build.py         # dist/Inkline/, the -windows-setup.ex
 
 ## Translations
 
-Inkline is in English, Spanish (`es`), French (`fr`), Brazilian Portuguese (`pt`), German (`de`), Italian (`it`) and Dutch (`nl`). Each translation is `inkengine/locale/<code>.json`: the
-English text as written in the code, and its translation. Word search themes, crossword words and clues, and the
-default handwriting words are written in each language in `inkengine/patterns/words.py`, `crossword.py` and
-`trace.py`.
+Inkline is in English, Spanish (`es`), French (`fr`), Brazilian Portuguese (`pt`), German (`de`), Italian (`it`), Dutch (`nl`), Polish (`pl`) and Swedish (`sv`). Each translation is `inkengine/locale/<code>.json`: the
+English text as written in the code, and its translation. Word search themes, crossword words and clues, the logic
+puzzle's names and things, sayings, ladder words and the default handwriting words are written in each language in
+`inkengine/patterns/words.py`, `crossword.py`, `logic.py`, `cryptogram.py`, `ladder.py` and `trace.py`, and the
+reading passages in `inkengine/reading/<code>.json`. Japanese isn't there yet: [docs/japanese-plan.md](docs/japanese-plan.md)
+says what it needs.
+
+To try a page in another language from the command line, add `--lang`: `python3 -m inkengine words --lang pl -o
+words.png`.
 
 **Check a translation.** The translations were written without a native speaker's review, so corrections are
 very welcome: see [docs/translating.md](docs/translating.md) (also *Help → Help translate Inkline…*). Open a
@@ -246,7 +290,7 @@ Which strings a native speaker has checked is kept in `packaging/translations/re
 | `tests/` | Tests for `inkengine/`, with recordings of what Inkline 2.5 drew to match |
 | `inkline.svg`, `icons/` | App icon; regenerate with `python3 packaging/make_icon.py` |
 | `inkline.desktop` | Application menu entry |
-| `inkline-mime.xml` | The `.inkline` project file type, so file managers open projects in Inkline |
+| `inkline-mime.xml` | The `.inkline` project and `.inklinetemplate` template file types, so file managers open them in Inkline |
 | `rust/inkline_fast/` | Optional Rust versions of the slowest photo loops, shipped in most packages and used when installed ([docs/performance.md](docs/performance.md)) |
 | `packaging/` | Build script, Arch PKGBUILD, self-extracting installer stub, release notes script |
 | `CHANGELOG.md` | What changed in each release; each section becomes that release's notes |
@@ -297,4 +341,4 @@ update check, and only after the person using it says yes to it ([Updates](#upda
 
 Inkline is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version (GPL-3.0-or-later). See [LICENSE](LICENSE).
 
-The joined-up handwriting fonts in `inkengine/fonts` are Playwrite GB J, US Trad, US Modern, AU NSW, NZ, IE, CA, ES, MX, FR Trad, BR, PT and DE VA (copyright 2023 The Playwrite Project Authors), under the SIL Open Font License 1.1; see [inkengine/fonts/OFL.txt](inkengine/fonts/OFL.txt).
+The joined-up handwriting fonts in `inkengine/fonts` are Playwrite GB J, US Trad, US Modern, AU NSW, NZ, IE, CA, ES, MX, FR Trad, BR, PT, DE VA, IT Moderna, NL and PL (copyright 2023 The Playwrite Project Authors), under the SIL Open Font License 1.1; see [inkengine/fonts/OFL.txt](inkengine/fonts/OFL.txt).

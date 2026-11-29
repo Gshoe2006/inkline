@@ -18,13 +18,13 @@ columns, "Better wording" and "Comment", for the reviewer to fill in, and the ke
 packaging/translations/apply.py uses to put a better wording in. After the interface, the sheet lists the word
 search themes, the crossword words and clues, the logic puzzle's names and things, the cryptogram's sayings, the
 word ladder's words, the handwriting words, the draw-what-you-read sentences and the memory cards' picture words, which are written in the language rather than translated from
-English, so they're checked too. The CSV is UTF-8 with a byte order mark, so Excel, LibreOffice and Google Sheets
+English, so they're checked too, and then each page of the user guide (Help → User guide, inkapp/help/<code>/), whole. The CSV is UTF-8 with a byte order mark, so Excel, LibreOffice and Google Sheets
 open the accents correctly. The web page needs nothing else (no internet either): open it in any browser, type
 better wordings into it, and copy them into a "Suggest a better translation" issue.
 
 To use a reviewed sheet: python3 packaging/translations/apply.py SHEET.csv (see docs/translating.md). The word
-lists are in inkengine/patterns/words.py, crossword.py, logic.py, cryptogram.py, ladder.py, trace.py, drawread.py and inkengine/pictures.py, and are
-edited by hand; keep every {placeholder} and the & of a menu item.
+lists are in inkengine/patterns/words.py, crossword.py, logic.py, cryptogram.py, ladder.py, trace.py, drawread.py and inkengine/pictures.py, and the
+guide's pages in inkapp/help/<code>/*.md; they are edited by hand; keep every {placeholder} and the & of a menu item.
 """
 
 import csv
@@ -75,8 +75,8 @@ def rows(code):
         if kind == "child":
             out.append(("logic puzzle: names", en, items))
         else:
-            for (word, said), (en_word, en_said) in zip(items, en):
-                out.append((f"logic puzzle: {logic.HEADINGS[kind]}", f"{en_word} ({en_said})", f"{word} ({said})"))
+            for (word, *said), (en_word, en_said) in zip(items, en):   # Polish adds the "does not" clue's form
+                out.append((f"logic puzzle: {logic.HEADINGS[kind]}", f"{en_word} ({en_said})", f"{word} ({' / '.join(said)})"))
     for saying in cryptogram.SAYINGS.get(code, []):
         out.append(("cryptogram: sayings", "", saying))
     out.append(("word ladder: words", "", " ".join(ladder.WORDS.get(code, "").split())))
@@ -90,6 +90,11 @@ def rows(code):
             out.append((f"draw what you read: level {level + 1}", en, text))
     for name, word in pictures.WORDS.get(code, {}).items():
         out.append(("memory cards: picture words", pictures.WORDS["en"][name], word))
+    from inkapp import guide   # Help → User guide: each page translated, as a whole
+    for page in guide.PAGES:
+        path = guide.page_path(page, code)
+        if path and os.path.dirname(path) == os.path.join(guide.HELP, code):
+            out.append((f"help: {page}", guide.page_text(page, "en"), guide.page_text(page, code)))
     return out
 
 
@@ -156,7 +161,7 @@ SITE_URL = "https://gshoe2006.github.io/inkline/"
 ISSUE_URL = "https://github.com/Gshoe2006/inkline/issues/new?template=translation.yml"
 GUIDE_URL = "https://github.com/Gshoe2006/inkline/blob/main/docs/translating.md"
 ENGLISH_NAMES = {"es": "Spanish", "fr": "French", "pt": "Brazilian Portuguese", "de": "German", "it": "Italian",
-                 "nl": "Dutch"}
+                 "nl": "Dutch", "pl": "Polish", "sv": "Swedish"}
 
 
 def index_page(counts, names, commit=None):

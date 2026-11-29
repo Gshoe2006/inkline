@@ -1,0 +1,34 @@
+# Primi passi
+
+## La finestra
+
+La barra a sinistra sceglie su cosa lavori:
+
+- **Crea**: un modello inventato per te, come un mandala, un labirinto o degli esercizi di calcolo.
+- **Foto**: una foto trasformata in una pagina in bianco e nero.
+- **Libretto**, **Poster** e **Stampa**: altre opzioni per quello che hai creato: tante pagine, un poster grande, la carta e le copie.
+
+Da Ctrl+1 a Ctrl+5 le scelgono con la tastiera. Ogni pagina tiene le sue opzioni in sezioni che si alternano: aprirne una chiude le altre, così la pagina sta tutta senza scorrere.
+
+La barra degli strumenti sopra l'anteprima ha **Preimpostazioni**, **Nuovo disegno**, **Altri disegni…**, i pulsanti per salvare **PDF**, **PNG** e **SVG**, e **Stampa…**. Un breve messaggio sotto l'anteprima dice cosa è appena successo.
+
+## La tua prima pagina
+
+1. Scegli **Crea**.
+2. Fai clic su un'immagine della galleria, o scegli dall'elenco **Modello**. **Tutti i modelli…** mostra tutti i modelli come immagini, per tipo, con una casella di ricerca.
+3. Scegli un'**Età**. Regola **Complessità**, **Spessore linea** e le opzioni di conseguenza; poi puoi cambiare tutto.
+4. Il disegno non ti piace? **Nuovo disegno** (Ctrl+N) ne crea un altro. **Altri disegni…** (Ctrl+Shift+M) ne mostra sei tra cui scegliere.
+5. Apri **Testo della pagina** per aggiungere un **Titolo** o una riga per il nome.
+6. **Stampa…** (Ctrl+P) lo stampa, e **PDF** (Ctrl+E) lo salva.
+
+Ogni modifica si può annullare: **Modifica → Annulla** (Ctrl+Z), o **Modifica → Cronologia…** per tornare indietro di più passi in una volta.
+
+## Guardare da vicino
+
+Allarga l'anteprima con due dita, usa Ctrl e la rotellina del mouse, o **Visualizza → Ingrandisci** e **Riduci**. Trascina per guardarti intorno; **Visualizza → Vedi la pagina intera** (Ctrl+0) mostra di nuovo tutta la pagina. Lo zoom cambia solo la vista: la pagina stampata resta uguale.
+
+## La prossima volta
+
+Inkline si riapre con le tue ultime impostazioni e il tuo disegno. **Preimpostazioni → Ricomincia da zero (predefinite)** riporta tutto all'inizio. **Aiuto → Visita guidata della finestra** mostra di nuovo la visita del primo avvio.
+
+Vedi anche: [Modelli](patterns.md), [Stampa](printing.md), [Progetti e preimpostazioni](projects-and-presets.md).

@@ -46,5 +46,9 @@ GENERATORS = {
 
 NAMES = {"contour": "Contours", "dots": "Dot-to-dot", "flow": "Flow lines", "kakuro": "Kakuro", "mandala": "Mandala", "maze": "Maze", "name": "Name page", "nonogram": "Nonogram", "spot": "Spot the difference", "sudoku": "Sudoku", "truchet": "Woven tiles", "words": "Word search", "maths": "Maths drill", "trace": "Handwriting", "crossword": "Crossword", "clock": "Telling the time", "scramble": "Unscramble", "spelltest": "Spelling test", "fractions": "Fractions and number lines", "symmetry": "Symmetry", "ruled": "Graph and lined paper", "reward": "Reward chart", "reading": "Reading comprehension", "bingo": "Bingo", "early": "Early maths", "logic": "Logic puzzle", "cryptogram": "Cryptogram", "ladder": "Word ladder", "calendar": "Calendar", "lscwc": "Look, say, cover, write, check", "speed": "Times-table speed test", "drawread": "Draw what you read", "coords": "Coordinate grid", "memory": "Memory cards"}
 
+# Patterns that write the child's name on a line of their own (a sticker chart's "Name", a certificate's "This
+# certificate is for"): the page's "Name ____" line would ask for it twice, so they go without it.
+WRITES_NAME = {"reward"}
+
 # Puzzles that have a solution to show on answer pages.
 HAS_ANSWER = {"maze", "dots", "sudoku", "words", "nonogram", "spot", "kakuro", "maths", "crossword", "clock", "scramble", "spelltest", "fractions", "symmetry", "reading", "bingo", "early", "logic", "cryptogram", "ladder", "speed", "coords"}

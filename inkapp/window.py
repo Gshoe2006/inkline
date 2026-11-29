@@ -13,11 +13,11 @@ import os
 import time
 from dataclasses import replace
 
-from PySide6.QtCore import QEvent, QMimeData, QTimer, Qt, QUrl, Signal
+from PySide6.QtCore import QEvent, QMimeData, QObject, QTimer, Qt, QUrl, Signal
 from PySide6.QtGui import QAction, QDesktopServices, QGuiApplication, QImage, QKeySequence, QShortcut, QUndoCommand, QUndoStack
 from PySide6.QtPrintSupport import QAbstractPrintDialog, QPrintDialog, QPrinter
-from PySide6.QtWidgets import (QAbstractItemView, QAbstractSlider, QAbstractSpinBox, QApplication, QComboBox, QDialog,
-                               QFileDialog, QHBoxLayout, QInputDialog, QLineEdit, QMainWindow, QMenu, QMenuBar, QMessageBox,
+from PySide6.QtWidgets import (QAbstractItemView, QAbstractSlider, QAbstractSpinBox, QApplication, QCheckBox, QComboBox, QDialog,
+                               QFileDialog, QHBoxLayout, QInputDialog, QLabel, QLineEdit, QMainWindow, QMenu, QMenuBar, QMessageBox,
                                QStackedWidget, QUndoView, QVBoxLayout, QWidget)
 from PySide6.QtGui import QPdfWriter
 
@@ -27,7 +27,7 @@ from inkengine.i18n import tr
 from inkengine.page import PAGE_KEYS, Settings, clean_page, design_box, geometry, single_page
 from inkengine.patterns import NAMES
 
-from . import android_print, config, jobs, project, recovery, settings, theme, update_ui, whatsnew
+from . import android_print, config, jobs, project, recovery, settings, template, theme, update_ui, whatsnew
 from .layout import BottomBar, MenuButton
 from .preview import ZOOM_STEP, Preview
 from .render import PREVIEW_DPI, Renderer, render_view, view
@@ -142,6 +142,21 @@ class _Step(QUndoCommand):
 
     def undo(self):
         self.window._restore_snapshot(self.before)
+
+
+class FileOpener(QObject):
+    """macOS sends a file opened from the Finder (a project or a template) to the running app as an event, not as an
+    argument: it's opened as one named at start would be."""
+
+    def __init__(self, window, parent=None):
+        super().__init__(parent)
+        self.window = window
+
+    def eventFilter(self, obj, e):
+        if e.type() == QEvent.Type.FileOpen and e.file():
+            self.window.open_file(e.file())
+            return True
+        return super().eventFilter(obj, e)
 
 
 class Window(QMainWindow):
@@ -265,6 +280,8 @@ class Window(QMainWindow):
         for i, (key, _text) in enumerate(RAIL):
             sc = QShortcut(QKeySequence(f"Ctrl+{i + 1}"), self)
             sc.activated.connect(lambda k=key: self._rail_key(k))
+        f1 = QShortcut(QKeySequence(Qt.Key.Key_F1), self)
+        f1.activated.connect(lambda: self.show_guide())
         QApplication.instance().installEventFilter(self)
         theme.follow_system(QApplication.instance(), self.preview.page.update)
         if self.state.settings.mode == "convert" and not self.state.photos:
@@ -297,6 +314,7 @@ class Window(QMainWindow):
         sb.preset_chosen.connect(self._apply_preset)
         sb.preset_save.connect(self._save_preset)
         sb.preset_delete.connect(self._delete_preset)
+        sb.preset_share.connect(lambda name: self.export_template(preset=name))
         sb.class_list_save.connect(self._save_class_list)
         sb.class_list_delete.connect(self._delete_class_list)
         sb.fill_class_lists(self.class_lists)
@@ -353,6 +371,10 @@ class Window(QMainWindow):
         self.recent_projects_menu.setEnabled(bool(self.recent_projects))
         act(f, "Sa&ve project", self.save_project, "Ctrl+S")
         act(f, "Save project &as…", self.save_project_as, "Ctrl+Shift+S")
+        f.addSeparator()
+        # templates: a design to share (no photos or names), as a project is the whole work to keep
+        act(f, "&Import template…", lambda: self.import_template())
+        act(f, "Export te&mplate…", lambda: self.export_template())
         f.addSeparator()
         act(f, "&Open image…", lambda: self.open_images(self.state.settings.photobook), "Ctrl+O")
         self.recent_menu = f.addMenu(tr("Open &recent image"))
@@ -430,6 +452,9 @@ class Window(QMainWindow):
         v.setToolTipsVisible(True)
         h = mb.addMenu(tr("&Help"))
         self._top_menus.append(h)
+        # the guide at its contents; F1 (the window's own shortcut, below) opens it at the page for what's shown
+        act(h, "User &guide\tF1", lambda: self.show_guide("index"))
+        h.addSeparator()
         act(h, "&What's new", lambda: self.show_whats_new())
         act(h, "T&our of the window", lambda: self.show_tour())
         act(h, "&Keyboard shortcuts", self.show_shortcuts)
@@ -844,6 +869,7 @@ class Window(QMainWindow):
         if self.state.listing:
             self.sidebar.fill_pages()
         self._arrange(bool(on) and self.width() < theme.ONE_COLUMN_WIDTH)
+        self._fit_guide()
         self._fit_tablet()
         self._fit_toolbar()
         if save and self.remember:
@@ -871,6 +897,8 @@ class Window(QMainWindow):
             narrow = self.width() < theme.ONE_COLUMN_WIDTH
             if narrow != self._narrow:
                 self._arrange(narrow)
+            elif narrow:
+                self._fit_guide()   # one column, a new size: the guide fills the window still
             self._fit_tablet()
             self._fit_toolbar()
 
@@ -923,6 +951,7 @@ class Window(QMainWindow):
         self.setCentralWidget(central)
         self._page_shown(sb.page_key())
         self._match_bottom()
+        self._fit_guide()
         if focused is not None and focused.isVisible():
             focused.setFocus()
 
@@ -1248,6 +1277,135 @@ class Window(QMainWindow):
         self._msg(tr("Saved {name}.").format(name=os.path.basename(path)))
         return True
 
+    def open_file(self, path):
+        """A file named at start, or opened from the file manager (macOS sends it to the running app): a project
+        opens, a template is imported."""
+        if path.lower().endswith("." + template.EXT):
+            return self.import_template(path)
+        return self.open_project(path)
+
+    # --- templates (.inklinetemplate files): a design to share, without photos or names --------------------
+    def export_template(self, preset=None):
+        """File → Export template… (the design open now), or Presets → Share… (a saved preset)."""
+        if preset is not None:
+            values = self.saved_presets.get(preset)
+            if values is None:
+                return False
+            st = State()
+            st.apply_preset(values)
+            s, name = st.settings, preset
+        else:
+            s = self.state.settings
+            name = project.title(self.project_path) if self.project_path else ""
+        d = self._export_dialog(name)
+        if d.exec() != QDialog.DialogCode.Accepted:
+            return False
+        name, description = d.values()
+        filename = "".join("-" if c in '/\\:*?"<>|' else c for c in template.clean_text(name, template.MAX_NAME))
+        path = self._ask_path(tr("Export template"), filename.strip(". ") or tr("Template"), template.EXT, template.FILTER)
+        if not path:
+            return False
+        try:
+            template.save(path, s, name, description, self.version)
+        except (OSError, ValueError):
+            self._msg(tr("Couldn't save {name}. Check that the folder exists and you can write to it.").format(
+                name=os.path.basename(path)))
+            return False
+        self._msg(tr("Exported the template {name}. Photos and names aren't in it.").format(name=os.path.basename(path)))
+        return True
+
+    def _export_dialog(self, name):
+        from .template_dialog import ExportDialog
+        return ExportDialog(self, name)
+
+    def import_template(self, path=None):
+        """File → Import template…, a template dropped on the window or opened from the file manager: its design
+        on the work open now (one undo step), and with Add to Presets, kept as a saved preset too."""
+        if path is None:
+            path, _ = QFileDialog.getOpenFileName(self, tr("Import template"), self.last_dir, tr(template.FILTER))
+            if not path:
+                return False
+        name = os.path.basename(path)
+        if not os.path.isfile(path):
+            self._msg(tr("Couldn't find {name}. It may have been moved or deleted.").format(name=name))
+            return False
+        try:
+            t = template.load(path)
+        except template.TemplateError as why:
+            self._msg(tr("Couldn't import {name}: it {why}.").format(name=name, why=why.text()))
+            return False
+        except OSError:
+            self._msg(tr("Couldn't open {name}. Check that you're allowed to read it.").format(name=name))
+            return False
+        self.last_dir = os.path.dirname(os.path.abspath(path))
+        ok, add = self._confirm_template(t)
+        if not ok:
+            return False
+        self._use_template(t)
+        if add:
+            self._template_preset(t)
+        else:
+            self._msg(tr("Imported “{name}”. Undo takes it back.").format(name=t.name))
+        return True
+
+    def _describe_template(self, t):
+        s = t.settings
+        if s.get("booklet") and s.get("mode", "make") == "make" and not s.get("poster"):
+            n = len(s.get("page_list") or []) or s.get("pages", 10)
+            return (tr("A booklet of {n} pages.") if n != 1 else tr("A booklet of 1 page.")).format(n=n)
+        if s.get("mode") == "convert":
+            return tr("A photo style, for your own photos.")
+        return tr("One design: {pattern}.").format(pattern=tr(NAMES.get(s.get("gen"), s.get("gen", ""))))
+
+    def _confirm_template(self, t):
+        """Ask before importing: (import it, also add it to Presets)."""
+        box = QMessageBox(QMessageBox.Icon.Question, tr("Import template"),
+                          tr("Import “{name}”?").format(name=t.name), QMessageBox.StandardButton.Cancel, self)
+        box.setTextFormat(Qt.TextFormat.PlainText)   # the name and description come from the file: shown as text
+        go = box.addButton(tr("Import"), QMessageBox.ButtonRole.AcceptRole)
+        box.setDefaultButton(go)
+        box.setInformativeText("\n\n".join(x for x in (t.description, self._describe_template(t) + " " + tr(
+            "It replaces the design and the booklet's pages. Your photos, class names and paper stay as they are, "
+            "and Undo takes it back.")) if x))
+        info = box.findChild(QLabel, "qt_msgbox_informativelabel")
+        if info is not None:
+            info.setTextFormat(Qt.TextFormat.PlainText)
+        add = QCheckBox(tr("Add to Presets"))
+        box.setCheckBox(add)
+        box.exec()
+        return box.clickedButton() is go, add.isChecked()
+
+    def _use_template(self, t):
+        st = self.state
+        self._step_name = tr("Import template")   # Edit → Undo Import template
+        st.settings = template.apply(st.settings, t)
+        st.page = st.book_sel = 0
+        st.mirror()
+        self.sidebar.only_pages.clear()
+        self.sidebar.load()
+        self.sidebar.fill_pages()
+        self.act_test.setChecked(False)
+        if st.settings.mode == "convert" and not st.photos:   # a photo style: the sample photo to see it on
+            st.photos = [sample_photo()]
+            self.sidebar.fill_photos()
+        self.schedule()
+        self.remember_soon()
+
+    def _template_preset(self, t):
+        """Add to Presets: the template kept as a saved preset, under its name (numbered if the name is taken)."""
+        name, n = t.name or tr("Template"), 2
+        while name in BUILTIN_PRESETS or name in self.saved_presets:
+            name = f"{t.name} {n}"
+            n += 1
+        nxt = {**self.saved_presets, name: t.preset()}
+        err = config.write("presets.json", nxt, "Presets")
+        if err:
+            self._msg(tr("Imported “{name}”.").format(name=t.name) + " " + err)
+            return
+        self.saved_presets = nxt
+        self.sidebar.fill_presets(nxt, f"s:{name}")
+        self._msg(tr("Imported “{name}” and added it to Presets as “{preset}”.").format(name=t.name, preset=name))
+
     # --- getting work back after Inkline closes unexpectedly -----------------------------------------------
     def _worth_keeping(self):
         """Unsaved work that isn't remembered anywhere else: settings are (last-settings.json), photos and a
@@ -1440,8 +1598,11 @@ class Window(QMainWindow):
         md = e.mimeData()
         files = [u.toLocalFile() for u in md.urls() if u.isLocalFile()]
         projects = [f for f in files if f.lower().endswith("." + project.EXT)]
+        templates = [f for f in files if f.lower().endswith("." + template.EXT)]
         if projects:   # a project dropped on the window opens (only the first, as Open project opens one)
             self.open_project(projects[0])
+        elif templates:   # a template is imported (asked first, as File → Import template asks)
+            self.import_template(templates[0])
         elif files:
             self._load_files(files, self.state.settings.photobook)
         elif md.hasImage():   # an image dragged straight from a browser or another app
@@ -1636,7 +1797,8 @@ class Window(QMainWindow):
         self.sidebar.fill_pages()
         s = self.state.settings
         self._msg(tr("Made a week of worksheets for {age}: {theme}. Change any page in the page list.").format(
-            age=tr(ages.AGES[s.age]).lower(), theme=tr(pack.THEME_NAMES[s.pack_theme]).lower()))
+            age=tr(ages.AGES_IN_TEXT[s.age if s.age in ages.EXTRAS else pack.DEFAULT_AGE]),
+            theme=tr(pack.THEME_NAMES[s.pack_theme])))   # as written: German nouns keep their capitals
         self.schedule()
         self.remember_soon()
 
@@ -2032,6 +2194,25 @@ class Window(QMainWindow):
         """Help → Keyboard shortcuts: every one, from the menus and the window."""
         from .shortcuts import ShortcutsDialog
         ShortcutsDialog(self).exec()
+
+    def _fit_guide(self):
+        """The guide (once opened) in one column filling the window on a phone, else beside it: as touch is switched
+        and the window's width changes, while it's open too."""
+        g = getattr(self, "_guide", None)
+        if g is not None:
+            g.set_one_column(theme.TOUCH["on"] and self._narrow)
+
+    def show_guide(self, page=None):
+        """Help → User guide (at its contents), or F1: at the page about the rail's page shown. One guide window,
+        beside this one, as History is; on a phone it fills the window."""
+        from . import guide
+        if page is None:
+            page = guide.CONTEXT.get(self.sidebar.page_key(), "index")
+        if getattr(self, "_guide", None) is None:
+            self._guide = guide.GuideDialog(self)
+        self._fit_guide()
+        self._guide.open_page(page)
+        return self._guide
 
     def show_history(self):
         """Every undo step in a list beside the window: choosing one goes back (or forward) to it."""

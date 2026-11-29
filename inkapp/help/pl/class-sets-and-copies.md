@@ -1,0 +1,29 @@
+# Komplety dla klasy i kopie
+
+Wydrukuj tę samą stronę dla całej klasy, inną łamigłówkę dla każdego dziecka albo książeczkę z imieniem każdego dziecka. Wybierz **Drukuj** na pasku po lewej i otwórz **Kopie i imiona**.
+
+## Kopie
+
+Wpisz ich liczbę w polu **Kopie** (do 100). **Nowy wzór na każdej kopii** daje każdej kopii własny wzór, więc sąsiedzi nie mogą od siebie odpisywać; odznacz to, jeśli kopie mają być takie same. Pierwsza kopia to wzór, który widzisz.
+
+## Imiona
+
+Wpisz imiona dzieci w polu **Imiona**, oddzielone przecinkami: Inkline robi jedną kopię dla każdego imienia i wpisuje je na linii Imię tej kopii (linia na imię włącza się sama). W książeczce każde imię trafia też na okładkę i linie Imię.
+
+**Zapisz imiona jako listę…** zachowuje imiona do ponownego użycia; następnym razem wybierz zapisaną listę z **Zapisane listy…** albo ją usuń przyciskiem **Usuń**.
+
+Przeglądaj kopie strzałkami pod opcjami: podgląd pokazuje wzór i imię każdej kopii.
+
+## Rozwiązania
+
+- **Strony z rozwiązaniami na końcu**: rozwiązania są po kopiach, każde podpisane imieniem lub numerem swojej kopii.
+- **Strony z rozwiązaniami w osobnej książce dla nauczyciela**: przy komplecie książeczek rozwiązania trafiają do jednej książki dla ciebie, a nie do książeczki każdego dziecka. Każda książeczka ma pasujący numer albo imię.
+
+## Dobrze wiedzieć
+
+- Karty **Bingo** z kopiami są wszystkie różne, a strona z rozwiązaniami to lista prowadzącego.
+- Tabele naklejek i dyplomy z **Tabela nagród** wpisują imię każdego dziecka w swoją własną linię, więc nie potrzebują linii na imię na stronie (jej pole jest ukryte).
+- Kopie i imiona są zapisywane w projekcie, ale nie w twoich ustawieniach, więc komplet dla klasy nie zaskoczy cię następnego dnia.
+- PDF i Drukuj tworzą wszystkie kopie; PNG i SVG zapisują tę pokazaną.
+
+Zobacz też: [Książeczki i pakiety kart pracy](booklets-and-worksheet-packs.md), [Drukowanie](printing.md).

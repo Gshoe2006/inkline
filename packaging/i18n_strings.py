@@ -5,7 +5,8 @@
     python3 packaging/i18n_strings.py es         those inkengine/locale/es.json doesn't translate yet
 
 It finds tr("...") calls, the text given to the widget helpers that translate it themselves (label, button,
-check, Hint, OptionRow, Section, the sidebar's _check/_slider/_text, the window's act, line_edit's placeholder),
+check, Hint, OptionRow, Section, the sidebar's _check/_slider/_text, the window's act, line_edit's placeholder, a
+template's TemplateError reasons),
 the texts of drop-down options, and the option tables those come from (pattern names, themes, kinds of sum, ages,
 layouts, photo styles, crayons, presets, undo step names). tests/test_i18n.py uses it to check a translation is
 complete.
@@ -21,14 +22,15 @@ FOLDERS = ("inkapp", "inkengine")
 # helper: positions of its translated text arguments (and keyword names)
 HELPERS = {"label": ([0], []), "button": ([0, 2], ["tip"]), "check": ([0], []), "Hint": ([0], []), "Fold": ([0], []), "Popup": ([0], []),
            "OptionRow": ([0], []), "Section": ([0], []), "slider_row": ([0], []), "_check": ([1], []),
-           "_slider": ([1], []), "_text": ([1], []), "act": ([1], []), "line_edit": ([1], ["placeholder"]), "tr": ([0], [])}
+           "_slider": ([1], []), "_text": ([1], []), "act": ([1], []), "line_edit": ([1], ["placeholder"]), "tr": ([0], []),
+           "TemplateError": ([0], [])}
 # module-level tables whose texts are shown: their values (dicts), or each tuple's second item (lists of pairs)
-TABLES = {"NAMES", "THEME_NAMES", "KINDS", "TASKS", "CURRENCIES", "LETTERS", "HANDS", "SOURCES", "AGES", "SHEETS", "STYLE_NAMES", "BACKGROUNDS", "SHAPE_NAMES",
+TABLES = {"NAMES", "THEME_NAMES", "KINDS", "TASKS", "CURRENCIES", "LETTERS", "HANDS", "SOURCES", "AGES", "AGES_IN_TEXT", "SHEETS", "STYLE_NAMES", "BACKGROUNDS", "SHAPE_NAMES",
           "BASES", "STEP_NAMES", "GEN_OPTIONS", "GRID_OPTIONS", "MARGINS", "PATTERN_COLOURS", "CRAYONS",
           "BUILTIN_PRESETS", "RAIL", "DAY_NAMES", "TOUR_TITLES", "TOUR_TEXTS", "TOUCH_TEXTS", "GROUP_NAMES", "SCHEDULES", "FORMATS", "PRINTER_DEFAULT", "INSTRUCTIONS", "CBN_PATTERN_NOTE", "IMAGE_FILTER", "FILTER", "MESSAGES",
           "SENTENCES", "NOT_SENTENCES", "WHO_PHRASES", "HEADINGS", "MONTHS", "WEEKDAYS", "SHORT_DAYS", "WEEK_STARTS", "AUTO_DATES", "KEYWORDS",
           "ORDERS", "OPS", "GRID_NAMES", "SHIP_NAMES", "MEMORY_NO_BACKS", "COMPLEXITY_HINTS", "TOUCH_HINTS",
-          "SHORTCUT_EXTRAS", "KEY_NAMES"}
+          "SHORTCUT_EXTRAS", "KEY_NAMES", "OPTION_TIPS"}
 
 
 def _name(func):

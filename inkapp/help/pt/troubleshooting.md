@@ -1,0 +1,39 @@
+# Solução de problemas
+
+## A borda do desenho sai cortada
+
+A sua impressora não alcança a borda do papel. Escolha a impressora em **Editar → Configurações… → Impressão → Impressora**: a visualização hachura a borda que ela não alcança, e **Imprimir → Papel** diz qual **Margem** basta. Escolha essa margem.
+
+## A página sai pequena ou grande demais
+
+Imprima **Exibir → Página de teste da impressora** a 100% e meça os quadrados com uma régua. Se o tamanho estiver errado, escolha "Tamanho real" ou 100% na janela de impressão, e desligue "Ajustar à página" ou "Ajustar ao tamanho". Confira se **Imprimir → Papel → Tamanho** é igual ao papel da impressora: Carta ou A4.
+
+## Um livreto para dobrar e grampear sai fora de ordem
+
+Imprima em frente e verso, virando pela borda curta, e mantenha as folhas na ordem em que saem. Os versos das cartas de memória viram pela borda longa.
+
+## As letras ficam diferentes em outro computador
+
+Labirintos de palavras e páginas de nome usam as fontes instaladas no seu computador, então as letras podem ficar um pouco diferentes de um computador para outro. As fontes de caligrafia e de Mais fácil de ler vêm com o Inkline, e os PDFs levam as fontes que usam, então um PDF fica igual em qualquer lugar.
+
+## Atualizações
+
+Na primeira abertura, o Inkline pergunta se deve procurar atualizações. **Ajuda → Procurar atualizações…** procura agora, e **Ajuda → Procurar atualizações automaticamente** escolhe quando: **Nunca**, **Ao abrir o Inkline**, ou também com o Inkline fechado. Quando há uma versão nova, escolha **Atualizar agora**, **Novidades**, **Mais tarde** ou **Ignorar esta versão**.
+
+- "Não foi possível procurar atualizações": confira a conexão com a internet e tente de novo.
+- Um Flatpak, um Snap ou uma cópia executada a partir do código-fonte é atualizado por eles, não pelo Inkline: ele abre a página da versão.
+- **Ajuda → Novidades** mostra o que mudou nesta versão.
+
+## O Inkline está lento
+
+Livretos, pôsteres e conjuntos para a turma grandes demoram para ser desenhados: uma mensagem mostra o andamento, e **Cancelar** (ou Esc) interrompe. **150 ppp** em **Imprimir → Papel → Resolução** desenha mais rápido.
+
+## As configurações parecem estranhas
+
+**Predefinições → Começar do zero (padrão)** volta todas as opções. **Editar → Configurações…** mostra com o que os projetos novos começam.
+
+## Ainda com problemas?
+
+**Ajuda → Sobre o Inkline** mostra a sua versão. Relate o problema na página do Inkline no GitHub, dizendo a versão e o sistema que você usa.
+
+Veja também: [Impressão](printing.md), [Projetos e predefinições](projects-and-presets.md).

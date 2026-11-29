@@ -7,6 +7,7 @@ from dataclasses import dataclass, field, replace
 
 from inkengine.i18n import tr
 from inkengine.page import has_answer
+from inkengine.patterns import WRITES_NAME
 
 MAX_COPIES = 100
 
@@ -58,6 +59,18 @@ def copies_have_answers(s):
     sheet of several designs with one among them."""
     from inkengine.page import sheet_gens
     return s.mode == "make" and any(has_answer(gen, s) for gen in sheet_gens(s))
+
+
+def writes_names(s):
+    """Whether a single page's design writes each child's name itself, on its own line (a sticker chart, a
+    certificate), so a class set's names reach it without the page's Name line. A booklet's other pages still need
+    the Name line, so a booklet always does."""
+    return s.mode == "make" and not s.booklet and not s.poster and not s.testpage and s.gen in WRITES_NAME
+
+
+def takes_names(s):
+    """Whether a class set's names go on the copies: on the Name line, or on the design's own name line."""
+    return bool(s.name_line) or writes_names(s)
 
 
 def parse_names(text, limit=MAX_COPIES):

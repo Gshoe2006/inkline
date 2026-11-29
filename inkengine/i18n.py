@@ -15,12 +15,14 @@ import re
 import unicodedata
 
 LANGUAGES = {"en": "English", "es": "Español", "fr": "Français", "pt": "Português", "de": "Deutsch", "it": "Italiano",
-             "nl": "Nederlands"}
+             "nl": "Nederlands", "pl": "Polski", "sv": "Svenska"}
 # letters a language's word puzzles keep as they are (others lose their accents: É → E); its alphabet for tracing
-KEEP_LETTERS = {"es": "Ñ"}
+# (Polish and Swedish letters with marks are letters of their own, with their own place in the alphabet)
+KEEP_LETTERS = {"es": "Ñ", "pl": "ĄĆĘŁŃÓŚŹŻ", "sv": "ÅÄÖ"}
 # letters a language's word puzzles write as two (German grids write Ä as AE, as German crosswords do)
 SPELL_OUT = {"de": {"Ä": "AE", "Ö": "OE", "Ü": "UE"}}
-ALPHABETS = {"es": "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ"}
+ALPHABETS = {"es": "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ", "pl": "AĄBCĆDEĘFGHIJKLŁMNŃOÓPRSŚTUWYZŹŻ",   # Polish: no Q, V, X
+             "sv": "ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ"}
 HERE = os.path.dirname(os.path.abspath(__file__))
 LANG = "en"
 MISSING = set()

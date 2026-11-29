@@ -73,7 +73,7 @@ def winget(version, setup_sha):
         f"PackageIdentifier: {pid}\nPackageVersion: {version}\nInstallerType: inno\n"
         "InstallModes:\n  - interactive\n  - silent\n  - silentWithProgress\nUpgradeBehavior: install\n"
         f"ProductCode: {yq(INNO_PRODUCT_CODE)}\n"
-        "FileExtensions:\n  - inkline\n"
+        "FileExtensions:\n  - inkline\n  - inklinetemplate\n"
         f"Installers:\n{installers}"
         f"ManifestType: installer\nManifestVersion: {mv}\n")
     files[f"{pid}.locale.en-US.yaml"] = head.format("defaultLocale") + (
@@ -152,7 +152,7 @@ sha256sums=('{tarball_sha}')
 
 package() {{
   cd "$srcdir/$pkgname-$pkgver"
-  for f in $(find inkengine inkapp -name '*.py' -o -name '*.json' -o -name '*.ttf' -o -name 'OFL*.txt' | grep -v __pycache__); do
+  for f in $(find inkengine inkapp -name '*.py' -o -name '*.json' -o -name '*.ttf' -o -name 'OFL*.txt' -o -name '*.md' | grep -v __pycache__); do
     install -Dm644 "$f" "$pkgdir/usr/share/inkline/$f"
   done
   install -Dm755 inkline.py      "$pkgdir/usr/share/inkline/inkline.py"
@@ -166,6 +166,8 @@ package() {{
   install -Dm644 inkline-mime.xml "$pkgdir/usr/share/mime/packages/inkline.xml"
   install -Dm644 icons/hicolor/scalable/mimetypes/application-x-inkline-project.svg \\
     "$pkgdir/usr/share/icons/hicolor/scalable/mimetypes/application-x-inkline-project.svg"
+  install -Dm644 icons/hicolor/scalable/mimetypes/application-x-inkline-template.svg \\
+    "$pkgdir/usr/share/icons/hicolor/scalable/mimetypes/application-x-inkline-template.svg"
   for png in icons/hicolor/*/apps/inkline.png; do
     install -Dm644 "$png" "$pkgdir/usr/share/${{png#icons/}}"
   done

@@ -22,14 +22,15 @@ LETTERS = {"print": "Print letters", "joined": "Joined-up (cursive)"}
 HANDS = {"auto": "Your language's school style", "gb": "England", "us-trad": "United States (traditional cursive)",
          "us-modern": "United States (modern cursive)", "au": "Australia (New South Wales)", "nz": "New Zealand",
          "ie": "Ireland", "ca": "Canada", "es": "Spain", "mx": "Mexico", "fr": "France", "br": "Brazil",
-         "pt": "Portugal", "de": "Germany", "it": "Italy", "nl": "Netherlands"}
+         "pt": "Portugal", "de": "Germany", "it": "Italy", "nl": "Netherlands", "pl": "Poland"}
 UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 LOWER = UPPER.lower()
 DIGITS = "0123456789"
 DEFAULT_WORDS = {"en": ["cat", "dog", "sun", "tree"], "es": ["gato", "perro", "sol", "árbol"],
                  "fr": ["chat", "chien", "soleil", "arbre"], "pt": ["gato", "bola", "sol", "árvore"],
                  "de": ["Katze", "Hund", "Sonne", "Baum"], "it": ["gatto", "cane", "sole", "albero"],
-                 "nl": ["kat", "hond", "zon", "boom"]}   # Your own words, empty
+                 "nl": ["kat", "hond", "zon", "boom"], "pl": ["kot", "pies", "słońce", "drzewo"],
+                 "sv": ["katt", "hund", "sol", "träd"]}   # Your own words, empty
 
 
 def rows_for(c):
@@ -52,7 +53,7 @@ def lines_to_trace(rnd, c, settings, name=""):
         words = words_from(getattr(settings, "trace_text", "")) or DEFAULT_WORDS.get(i18n.LANG, DEFAULT_WORDS["en"])
         start = pick(rnd, len(words))
         return [words[(start + k) % len(words)] for k in range(n)]
-    upper = i18n.alphabet() if i18n.LANG in i18n.ALPHABETS else UPPER   # the Spanish alphabet has Ñ
+    upper = i18n.alphabet() if i18n.LANG in i18n.ALPHABETS else UPPER   # Spanish has Ñ, Polish Ł, Swedish Å...
     chars = DIGITS if source == "numbers" else upper.lower() if source == "lower" else upper
     start = pick(rnd, len(chars))
     return [chars[(start + k) % len(chars)] for k in range(n)]

@@ -226,7 +226,69 @@ THEMES_NL = {
     "sight3": "altijd weer misschien samen soms eerst later gisteren morgen daarna verder alsjeblieft bedankt echt "
               "natuurlijk iedereen iets niets waarom welke school vriend kinderen moeder vader water stad",
 }
-THEMES_BY_LANGUAGE = {"es": THEMES_ES, "fr": THEMES_FR, "pt": THEMES_PT, "de": THEMES_DE, "it": THEMES_IT, "nl": THEMES_NL}
+# Polish and Swedish: their own letters kept (Ł, Ż, Å, Ö...), as their alphabets have them
+THEMES_PL = {
+    "animals": "kot pies koń tygrys zebra królik małpa żyrafa lew niedźwiedź mysz owca koza kaczka żaba sowa orzeł "
+               "panda koala wydra wielbłąd hipopotam wąż żółw wilk lis jeż krowa świnia zając",
+    "ocean": "fala muszla krab wieloryb rekin koral ośmiornica delfin foka plaża piasek rafa kałamarnica glon "
+             "rozgwiazda meduza homar kotwica łódź perła sól wyspa mewa statek latarnia",
+    "space": "gwiazda księżyc planeta kometa rakieta orbita galaktyka saturn mars wenus ziemia jowisz asteroida "
+             "mgławica kosmita słońce meteor krater astronauta teleskop satelita kosmos",
+    "food": "jabłko chleb ser pizza makaron zupa sałatka banan winogrono mango marchewka ryż miód ciastko babeczka "
+            "brzoskwinia cytryna grzanka masło gruszka śliwka pierogi mleko jajko pomidor",
+    "weather": "deszcz śnieg wiatr chmura burza słońce grzmot mgła grad szron tęcza wietrzyk rosa upał mróz mżawka "
+               "tornado błyskawica ulewa zamieć",
+    "sports": "piłka tenis golf hokej rugby kolarstwo łyżwiarstwo narciarstwo wioślarstwo boks karate surfing "
+              "łucznictwo pływanie judo bieganie koszykówka siatkówka taniec gimnastyka żeglarstwo",
+    "autumn": "jesień liść żołądź kasztan dynia zbiory jabłko wiewiórka jeż grzyb grabie wiatr szalik kalosze "
+              "szkoła ołówek plecak jarzębina orzech sowa mgła kałuża parasol latawiec wrzesień",
+    "halloween": "dynia duch nietoperz czarownica miotła kot przebranie maska cukierek słodycze pająk pajęczyna "
+                 "księżyc sowa lampion kocioł eliksir czarodziej szkielet potwór strach zabawa noc kapelusz zamek wampir",
+    "winter": "śnieg lód zimno szalik rękawiczka czapka kurtka sanki sweter szron ogień kakao kozaki igloo łyżwy "
+              "pingwin sopel prezent gwiazdka świeca koc choinka bałwan grudzień mróz",
+    "spring": "wiosna kwiat tulipan żonkil jagnię kurczątko gniazdo jajko zajączek deszcz kałuża pąk pszczoła motyl "
+              "nasiono ogród trawa konwalia ptak kaczuszka żaba kiełek kwiecień bocian przebiśnieg",
+    "summer": "lato słońce plaża piasek wiadro łopatka muszla fala pływanie lody piknik wakacje kapelusz okulary "
+              "latawiec biwak namiot łódka wyspa morze lemoniada arbuz klapki lipiec truskawka",
+    "sight1": "mama tata dom kot pies oko las ryba woda mleko piłka lalka auto rower brat siostra jest nie tak ten "
+              "ona oni ale dla mały duży",
+    "sight2": "bardzo dobrze teraz dzisiaj wczoraj jutro gdzie kiedy dlaczego dużo mało zawsze często nigdy razem "
+              "może trzeba chcę mogę lubię idę widzę mówię robię jeszcze potem także który",
+    "sight3": "przecież właśnie naprawdę wszystko nikt ktoś coś nic każdy wiele kilka między podczas ponieważ "
+              "dlatego chociaż zamiast szkoła przyjaciel rodzina dzieci miasto rano wieczór pytanie odpowiedź historia",
+}
+THEMES_SV = {
+    "animals": "katt hund häst tiger zebra kanin apa giraff lejon björn mus får get anka groda uggla örn panda koala "
+               "utter kamel flodhäst orm sköldpadda varg räv igelkott ko gris hare älg",
+    "ocean": "våg snäcka krabba val haj korall bläckfisk delfin säl tidvatten sand rev alg sjöstjärna manet hummer "
+             "ankare båt pärla salt ebb strand mås fyr",
+    "space": "stjärna måne planet komet raket bana galax saturnus mars venus jorden jupiter asteroid nebulosa "
+             "rymdvarelse sol meteor krater astronaut teleskop satellit rymden",
+    "food": "äpple bröd ost pizza pasta soppa sallad banan druva mango morot ris honung kaka muffin persika citron "
+            "smör päron plommon mjölk ägg tomat pannkaka kanelbulle",
+    "weather": "regn snö vind moln storm sol åska dimma hagel frost regnbåge bris dagg värme kyla duggregn tornado "
+               "blixt slask halka",
+    "sports": "fotboll tennis golf hockey rugby cykling skridsko skidor rodd boxning karate surfing bågskytte simning "
+              "judo löpning basket innebandy dans gymnastik segling",
+    "autumn": "höst löv ekollon kastanj pumpa skörd äpple ekorre igelkott svamp kratta vind halsduk stövlar skola "
+              "penna ryggsäck lingon nöt uggla dimma vattenpöl paraply drake september",
+    "halloween": "pumpa spöke fladdermus häxa kvast katt dräkt mask godis spindel spindelnät måne uggla lykta kittel "
+                 "trolldryck trollkarl skelett monster läskig fest natt hatt slott vampyr",
+    "winter": "snö is kyla halsduk vante mössa jacka pulka tröja frost eld kakao stövlar igloo skridskor pingvin "
+              "istapp julklapp stjärna ljus filt julgran snögubbe december tomte",
+    "spring": "vår blomma tulpan påsklilja lamm kyckling fågelbo ägg kanin regn vattenpöl knopp bi fjäril frö "
+              "trädgård gräs liljekonvalj fågel ankunge groda grodd april vitsippa",
+    "summer": "sommar sol strand sand hink spade snäcka våg bad glass picknick semester hatt solglasögon drake tält "
+              "båt hav saft vattenmelon jordgubbe midsommar shorts juli",
+    "sight1": "och jag hon han den det men inte mamma pappa hus katt hund bil boll sol röd blå gul stor liten har "
+              "kan ser vill här där",
+    "sight2": "efter igen kunde varje från gav går hade henne honom hur bara vet bor kanske öppna över några stopp "
+              "tack alltid runt eftersom innan bäst båda köpa ringa snabbt första hittade sova",
+    "sight3": "bättre hämta bära städa rita dricka åtta falla långt full växa hålla varm skratta ljus lång mycket "
+              "själv aldrig egen plocka sju visa sex börja tio idag tillsammans försöka snäll",
+}
+THEMES_BY_LANGUAGE = {"es": THEMES_ES, "fr": THEMES_FR, "pt": THEMES_PT, "de": THEMES_DE, "it": THEMES_IT, "nl": THEMES_NL,
+                      "pl": THEMES_PL, "sv": THEMES_SV}
 THEME_NAMES = {"animals": "Animals", "ocean": "Ocean", "space": "Space", "food": "Food", "weather": "Weather",
                "sports": "Sports", "autumn": "Autumn", "halloween": "Halloween", "winter": "Winter", "spring": "Spring",
                "summer": "Summer", "sight1": "Sight words: first", "sight2": "Sight words: next",

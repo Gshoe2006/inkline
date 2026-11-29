@@ -6,7 +6,10 @@ with an age chosen sets that pattern's complexity for the age too. Anything can 
 is only where the settings start.
 """
 
-AGES = {"any": "Any age", "4-6": "Ages 4–6", "7-9": "Ages 7–9", "10+": "Ages 10 and up"}
+AGES = {"any": "Any age", "4-6": "Ages 4–6", "7-9": "Ages 7–9", "10+": "Ages 10+"}
+# an age inside a sentence ("…a maze, for ages 7–9."): its own wording, not AGES lower-cased, which would write a
+# German noun small ("7–9 jahre")
+AGES_IN_TEXT = {"4-6": "ages 4–6", "7-9": "ages 7–9", "10+": "ages 10+"}
 
 # complexity (1..10) for each pattern at each age
 COMPLEXITY = {

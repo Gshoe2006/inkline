@@ -64,6 +64,12 @@ WORDS = {
     "nl": {"house": "huis", "star": "ster", "heart": "hart", "fish": "vis", "boat": "boot", "rocket": "raket",
            "tree": "boom", "cat": "kat", "crown": "kroon", "kite": "vlieger", "cup": "kopje", "car": "auto",
            "umbrella": "paraplu", "apple": "appel", "gem": "edelsteen", "butterfly": "vlinder"},
+    "pl": {"house": "dom", "star": "gwiazda", "heart": "serce", "fish": "ryba", "boat": "łódka", "rocket": "rakieta",
+           "tree": "choinka", "cat": "kot", "crown": "korona", "kite": "latawiec", "cup": "kubek", "car": "auto",
+           "umbrella": "parasol", "apple": "jabłko", "gem": "klejnot", "butterfly": "motyl"},
+    "sv": {"house": "hus", "star": "stjärna", "heart": "hjärta", "fish": "fisk", "boat": "båt", "rocket": "raket",
+           "tree": "gran", "cat": "katt", "crown": "krona", "kite": "drake", "cup": "kopp", "car": "bil",
+           "umbrella": "paraply", "apple": "äpple", "gem": "ädelsten", "butterfly": "fjäril"},
 }
 
 

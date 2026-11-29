@@ -15,7 +15,18 @@ Start Inkline from the package you're testing, not from the source checkout, unl
       different from it. Ctrl+1 to Ctrl+5 do the same. The arrow keys on the rail don't change the mode.
 - [ ] **Gallery:** the six pictures appear within a few seconds; clicking one changes the pattern and the picture
       stays where it is. All patterns… shows every pattern; typing "maze" or "colouring" narrows it.
-- [ ] **Presets:** Presets ▾ opens a panel; Tab reaches the list, Delete, the name field and Save; Escape closes it.
+- [ ] **Presets:** Presets ▾ opens a panel; Tab reaches the list, Share…, Delete, the name field and Save; Escape
+      closes it. Share… and Delete are only enabled on a saved preset.
+- [ ] **Templates:** build a booklet page by page with a name page (type a child's name) and a word search with
+      your own words; add a photo and names under Print → Copies and names. File → Export template…: the dialog says
+      what's left out; the file opens in a text editor and has no name, photo, path or paper size in it. On another
+      computer (or after Presets → Start fresh), drop the file on the window: the question shows its name and
+      description; Import puts the pages back, the photo and paper stay, Edit → Undo takes it back. Import it again
+      with Add to Presets ticked: it's under Presets → Saved. Presets → Share… on that saved preset exports it again.
+      Change `"complexity"` in the file to `99`: importing it says it has a setting this Inkline can't use.
+- [ ] **Template file type:** from each package you have (the .deb, .rpm, .run, Flatpak, Windows installer and the
+      macOS app), a `.inklinetemplate` file shows its own icon (a dashed page; Windows and macOS: Inkline's icon) and
+      a double-click opens Inkline asking to import it; a `.inkline` project still opens as a project.
 - [ ] **Booklet built page by page:** double-click a page: its design opens on the Booklet page; ‹ Back to page list
       goes back; Create also brings the controls back.
 - [ ] **Desktop style:** View → Use my desktop's style (the Arch package or the .run installer): the preview's

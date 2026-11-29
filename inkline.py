@@ -6,6 +6,7 @@ everything with Qt and Python.
 
     python3 inkline.py                     the app
     python3 inkline.py FILE.inkline        the app, with that project open
+    python3 inkline.py FILE.inklinetemplate   the app, asking to import that template
     python3 inkline.py --selftest DIR      headless check: writes every kind of output into DIR
     python3 inkline.py --version           prints the version
     python3 inkline.py --benchmark [OUT.json] [--runs N]   no window: times start-up, every pattern, photo styles and a
@@ -33,9 +34,10 @@ def app_version():
 
 
 def startup_project(args):
-    """The project to open at start: the first .inkline file named (a double-click in the file manager runs
-    `inkline FILE`), or None."""
-    return next((a for a in args if a.lower().endswith(".inkline") and not a.startswith("-")), None)
+    """The file to open at start: the first .inkline project or .inklinetemplate template named (a double-click in
+    the file manager runs `inkline FILE`), or None."""
+    return next((a for a in args if a.lower().endswith((".inkline", ".inklinetemplate")) and not a.startswith("-")),
+                None)
 
 
 def main():
@@ -90,6 +92,8 @@ def main():
     theme.apply(app)
     win = Window(app_version())
     win.show()
+    from inkapp.window import FileOpener
+    app.installEventFilter(FileOpener(win, app))   # macOS: a file opened from the Finder comes as an event
     if os.environ.get("INKLINE_PRINT_TEST") == "1":   # the Android build's CI check: Print, once the window is up
         from PySide6.QtCore import QTimer               # (set before the first start's questions, which wait)
         QTimer.singleShot(8000, win.print_)
@@ -100,7 +104,7 @@ def main():
         win.offer_tour()               # the first start of 6.0: a short tour of the window
         win.updates.at_start()   # ask once whether to check for updates; then at most once a day, in the background
     if path and not recovered:   # recovered work isn't put aside for the project named: it can be opened next
-        win.open_project(path)
+        win.open_file(path)
     if "--update" in sys.argv[1:]:   # from the update notification's button
         win.updates.check(asked=True)
     sys.exit(app.exec())

@@ -14,7 +14,7 @@ from PySide6.QtWidgets import (QStackedWidget, QAbstractItemView, QFrame, QHBoxL
 from inkengine import ages, book, cbn, pack, photo
 from inkengine.i18n import tr
 from inkengine.page import PAGE_KEYS, PANELS, SHEETS, has_answer, pattern_name, sheet_gens
-from inkengine.patterns import (NAMES, bingo, clock, coords, drawread, early, crossword, cryptogram, fractions, ladder, lscwc, memory, planner,
+from inkengine.patterns import (NAMES, WRITES_NAME, bingo, clock, coords, drawread, early, crossword, cryptogram, fractions, ladder, lscwc, memory, planner,
                                 reward, ruled, maths, maze, money, name, scramble, speed, spot, trace, words)
 
 from . import jobs, theme, thumbs
@@ -132,6 +132,7 @@ class Sidebar(QFrame):
     preset_chosen = Signal(str, str)   # ("b" built-in or "s" saved, name)
     preset_save = Signal(str)
     preset_delete = Signal(str)
+    preset_share = Signal(str)          # a saved preset, to export as a template
     class_list_save = Signal(str)     # Paper → Names: save the names as a list (the one chosen, to update it)
     class_list_delete = Signal(str)
     class_set_changed = Signal()      # Copies, Names or their switches changed (a project keeps them)
@@ -273,7 +274,7 @@ class Sidebar(QFrame):
         lay.addWidget(self.brand)
         lay.addSpacing(theme.PAD_X)
         self.presets_btn = Popup("Presets", self.presets_panel)
-        self.presets_btn.setToolTip(tr("Apply, save or delete a preset"))
+        self.presets_btn.setToolTip(tr("Apply, save, share or delete a preset"))
         lay.addWidget(self.presets_btn)
         lay.addWidget(self.new_design)
         lay.addWidget(self.more_btn)
@@ -484,13 +485,20 @@ class Sidebar(QFrame):
         self.preset.setAccessibleName(tr("Apply a preset"))
         self.preset_del = button("Delete")
         self.preset_del.setEnabled(False)
-        sec.add(_row(self.preset, self.preset_del))
+        # a saved preset as a template file, to give to someone else (File → Export template… for what's open)
+        self.preset_share_btn = button("Share…", tip="Export this saved preset as a template file to give to others")
+        self.preset_share_btn.setEnabled(False)
+        # the list the panel's width, its buttons under it: beside them, "Choose a preset…" was cut short in every
+        # language once touch made the buttons larger (as the Worksheet pack's days: a list the whole width)
+        sec.add(self.preset)
+        sec.add(_tools(self.preset_share_btn, self.preset_del))
         self.preset_name = line_edit(placeholder="Name for current settings", max_length=40)
         self.preset_name.setAccessibleName(tr("Preset name"))
         save = button("Save")
         sec.add(_row(self.preset_name, save))
         self.preset.activated.connect(self._preset_picked)
         self.preset_del.clicked.connect(lambda: self.preset_delete.emit(self.preset.value()[2:]))
+        self.preset_share_btn.clicked.connect(lambda: self.preset_share.emit(self.preset.value()[2:]))
         save.clicked.connect(lambda: self.preset_save.emit(self.preset_name.text().strip()))
         self.preset_name.returnPressed.connect(save.click)
         self.presets_panel = sec   # in the toolbar's Presets panel, whose button says Presets: no heading of its own
@@ -588,10 +596,11 @@ class Sidebar(QFrame):
             c.setAccessibleName(tr(DAY_NAMES[d]))
             c.currentIndexChanged.connect(lambda _i: self._pack_day_chosen())
             self.pack_day_combos.append(c)
+        # one under another, the whole width: a worksheet's name ("Fractions and number lines") doesn't fit in half
         rows = [OptionRow(DAY_NAMES[d], self.pack_day_combos[d]) for d in range(5)]
         self.pack_days_reset = button("Usual days", "mini", "The theme's usual sheets for each day")
         self.pack_days_reset.clicked.connect(self._pack_days_usual)
-        sec.add(Pair(rows[0], rows[1]), Pair(rows[2], rows[3]), Pair(rows[4], _bottom(self.pack_days_reset)))
+        sec.add(*rows, _tools(self.pack_days_reset))
         self.pack_btn = button("Make a week of worksheets", "mini",
                                "Five worksheets with answers, set for the age under Age (Undo brings back what you had)")
         self.pack_btn.clicked.connect(self.pack_make)
@@ -775,7 +784,7 @@ class Sidebar(QFrame):
         # turns with Design, or with Photo
         self.text_section = sec = Fold("Page text")
         sec.add(OptionRow("Title", self._text("title", "e.g. Rainy Day Mazes", 60)))
-        sec.add(self._check("name_line", 'Add a "Name ______" line'))
+        self.name_line_check = sec.add(self._check("name_line", 'Add a "Name ______" line'))
         sec.add(self._check("easy_read", "Easier to read: a clearer font, with letters and words spaced wider"))
         self.col.addWidget(sec)
 
@@ -818,6 +827,7 @@ class Sidebar(QFrame):
         self.copies_names.setAccessibleName(tr("Names: one copy for each, written on its Name line"))
         # the first names typed turn the Name line on, once for each project (set_class_set starts again)
         self._had_names, self._auto_name_line, self._name_line_done = False, True, False
+        self._names_were_own = False   # names typed on a sticker chart (its own line): another pattern turns the line on
         self.copies_names.textChanged.connect(lambda _t: (self._names_typed(), self.sync(), self.class_set_changed.emit()))
         self.copies_names_row = sec.add(OptionRow("Names", self.copies_names))
         # class lists kept in the settings folder (class-lists.json), to use again
@@ -865,7 +875,7 @@ class Sidebar(QFrame):
         sec.add(Pair(OptionRow("Size", self._combo("paper", [("letter", "Letter"), ("a4", "A4")])),
                      OptionRow("Orientation", self._combo("orient", [("portrait", "Portrait"), ("landscape", "Landscape")]))))
         sec.add(Pair(OptionRow("Margin", self._combo("margin", MARGINS)),
-                     OptionRow("Resolution", self._combo("dpi", [(150, "150 dpi (draft)"), (300, "300 dpi")]))))
+                     OptionRow("Resolution", self._combo("dpi", [(150, "150 dpi"), (300, "300 dpi")]))))
         sec.add(self._check("cream", "Cream paper on screen and in PDFs (Print still uses white paper)"))
         self.margin_hint = sec.add(Hint())   # the printer can't reach that far in: set_margin_warning()
         self.margin_hint.setVisible(False)
@@ -1244,8 +1254,9 @@ class Sidebar(QFrame):
         return cs if cs.active else None   # one name is a class set too: it goes on the page
 
     def copies_names_list(self):
-        """The names typed for a class set: they replace Copies, but only with the Name line on."""
-        return jobs.parse_names(self.copies_names.text()) if self.state.settings.name_line else []
+        """The names typed for a class set: they replace Copies, but only with somewhere to write them (the Name
+        line, or a sticker chart's own)."""
+        return jobs.parse_names(self.copies_names.text()) if jobs.takes_names(self.state.settings) else []
 
     def copies_count(self):
         """The copies asked for: 1 when the field is empty or not a number, at most MAX_COPIES."""
@@ -1293,7 +1304,7 @@ class Sidebar(QFrame):
         signal.connect(on_change)
 
     def _combo(self, key, options):
-        c = combo(options)
+        c = combo(options, key=key)
         self._bind(key, c, c.value, c.set_value, c.currentIndexChanged)
         return c
 
@@ -1349,11 +1360,13 @@ class Sidebar(QFrame):
                 c.addItem(n, f"s:{n}")
         c.setCurrentIndex(max(0, c.findData(selected)))
         self.preset_del.setEnabled(selected.startswith("s:"))
+        self.preset_share_btn.setEnabled(selected.startswith("s:"))
         self._loading = False
 
     def _preset_picked(self, _i):
         v = self.preset.value() or ""
         self.preset_del.setEnabled(v.startswith("s:"))
+        self.preset_share_btn.setEnabled(v.startswith("s:"))
         if v:
             self.preset_chosen.emit(v[0], v[2:])
 
@@ -1580,6 +1593,11 @@ class Sidebar(QFrame):
         self.complexity_hint.setText(tr(hint) if hint else "")
         self.complexity_hint.setVisible(bool(hint))
         self.age_hint.setVisible(s.age != "any")
+        # a sticker chart or certificate has its own Name line (class names go there): the page's would do nothing
+        own_line = make and not s.booklet and s.gen in WRITES_NAME
+        self.name_line_check.setVisible(not own_line)
+        if not own_line and self._names_were_own and not s.name_line and self._auto_name_line and not self._name_line_done:
+            QTimer.singleShot(0, self, self._names_typed)   # names typed on a sticker chart: now they need the line
         sheet_ok = make and not s.booklet and not s.poster and not s.testpage   # single designs only
         self.sheet_row.setVisible(sheet_ok)
         n_panels = PANELS.get(s.sheet, 1) if sheet_ok else 1
@@ -1604,7 +1622,7 @@ class Sidebar(QFrame):
         if pack.chosen_days(s.pack_days):   # the teacher's own week: say which sheets, in order
             what = tr("This week: {days}, for {age}.").replace("{days}", ", ".join(
                 tr(pack.day_name(g, self._pack_spelling(s))) for g in pack.chosen_days(s.pack_days)))   # as written (German nouns keep capitals)
-        self.pack_hint.setText(what.format(age=tr(ages.AGES[s.age if s.age in ages.EXTRAS else pack.DEFAULT_AGE]).lower())
+        self.pack_hint.setText(what.format(age=tr(ages.AGES_IN_TEXT[s.age if s.age in ages.EXTRAS else pack.DEFAULT_AGE]))
                                if ready else tr("Type this week's spelling words to make the pack."))
         self.pack_btn.setEnabled(ready)
         cbn_ok = s.gen in cbn.CBN_GENS or mix_book   # the patterns colour by number works on
@@ -1821,8 +1839,9 @@ class Sidebar(QFrame):
         (once for the project: turned off again, even after the names are cleared and typed again, the hint says how
         to turn it back on)."""
         typed = bool(jobs.parse_names(self.copies_names.text()))
-        if typed and not self._had_names and self._auto_name_line and not self._name_line_done \
-                and not self.state.settings.name_line:
+        own_line = jobs.writes_names(self.state.settings)   # a sticker chart's: the names go there
+        if typed and (not self._had_names or self._names_were_own) and self._auto_name_line \
+                and not self._name_line_done and not self.state.settings.name_line and not own_line:
             self._name_line_done = True
             self.state.update(name_line=True)
             control, write = self._binds["name_line"]
@@ -1832,6 +1851,7 @@ class Sidebar(QFrame):
             self.changed.emit("name_line")
             self.notice.emit(tr('Turned on Add a "Name ______" line, so each name is written on its page.'))
         self._had_names = typed
+        self._names_were_own = typed and own_line
 
 
 class _CopiesValidator(QIntValidator):
@@ -1997,16 +2017,6 @@ def _fit_rows(lst, row_h, most):
     lst.setFixedHeight(min(most, max(1, lst.count()) * (h + 4) + 4 + 2 * lst.frameWidth()))
 
 
-def _bottom(widget):
-    """A widget at the foot of its cell, level with the controls beside it (a button next to a labelled list)."""
-    w = QWidget()
-    lay = QVBoxLayout(w)
-    lay.setContentsMargins(0, 0, 0, 0)
-    lay.addStretch(1)
-    lay.addWidget(widget, 0, Qt.AlignmentFlag.AlignLeft)
-    return w
-
-
 def _tools(*buttons):
     """Mini buttons side by side, from the left."""
     w = QWidget()
@@ -2019,7 +2029,7 @@ def _tools(*buttons):
     return w
 
 
-def _row(first, second, stretch_first=False):
+def _row(first, second, *more, stretch_first=False):
     w = QWidget()
     lay = QHBoxLayout(w)
     lay.setContentsMargins(0, 0, 0, 0)
@@ -2027,5 +2037,6 @@ def _row(first, second, stretch_first=False):
     if isinstance(first, QLabel):   # a label beside a button wraps rather than widening the sidebar (a longer
         first.setWordWrap(True)     # language, or a desktop font wider than Inkline's)
     lay.addWidget(first, 1)
-    lay.addWidget(second, 0)
+    for b in (second, *more):
+        lay.addWidget(b, 0)
     return w

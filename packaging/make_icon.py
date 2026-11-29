@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generates Inkline's app icon (inkline.svg), the PNG sizes desktops use (icons/hicolor/NxN/apps), and the icon
-file managers show for a project file (icons/hicolor/scalable/mimetypes/application-x-inkline-project.svg).
+file managers show for a project file (icons/hicolor/scalable/mimetypes/application-x-inkline-project.svg) and for a
+template (application-x-inkline-template.svg).
 
 Run from anywhere: python3 packaging/make_icon.py   (PNG export needs rsvg-convert, from librsvg)
 """
@@ -112,6 +113,20 @@ PROJECT = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" widt
 '''
 
 
+# A template: the project's sheet drawn as an outline to fill in (a dashed edge, the emblem in outline), so it reads
+# as a starting point rather than finished work.
+TEMPLATE = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Inkline template</title>
+  <path d="M60,20 H170 L210,60 V226 a10,10 0 0 1 -10,10 H60 a10,10 0 0 1 -10,-10 V30 a10,10 0 0 1 10,-10 Z" fill="#000" opacity=".12" transform="translate(2 4)"/>
+  <path d="M60,20 H170 L210,60 V226 a10,10 0 0 1 -10,10 H60 a10,10 0 0 1 -10,-10 V30 a10,10 0 0 1 10,-10 Z" fill="{PAPER}" stroke="#9aa3ad" stroke-width="4" stroke-dasharray="14 8"/>
+  <path d="M170,20 V50 a10,10 0 0 0 10,10 H210 Z" fill="{FOLD}" stroke="#9aa3ad" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="130" cy="130" r="52" fill="none" stroke="{INK}" stroke-width="12" stroke-dasharray="18 10"/>
+  <path d="M130,102 A28,28 0 0 1 130,158" fill="none" stroke="{INK}" stroke-width="12"/>
+  <path d="M84,206 H176" stroke="{CYAN}" stroke-width="10" stroke-linecap="round" stroke-dasharray="16 12"/>
+</svg>
+'''
+
+
 def main():
     svg_path = os.path.join(ROOT, "inkline.svg")
     with open(svg_path, "w") as f:
@@ -122,6 +137,10 @@ def main():
     with open(project_path, "w") as f:
         f.write(PROJECT)
     print("wrote", project_path)
+    template_path = os.path.join(os.path.dirname(project_path), "application-x-inkline-template.svg")
+    with open(template_path, "w") as f:
+        f.write(TEMPLATE)
+    print("wrote", template_path)
     if not shutil.which("rsvg-convert"):
         print("rsvg-convert not found, skipped PNG sizes")
         return

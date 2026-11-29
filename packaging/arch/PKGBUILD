@@ -11,7 +11,7 @@ source=('inkline.py' 'inkline.svg' 'inkline.desktop' 'inkline-mime.xml' 'VERSION
 sha256sums=()
 
 package() {
-  for f in $(find inkengine inkapp -name '*.py' -o -name '*.gz' -o -name '*.json' -o -name '*.ttf' -o -name 'OFL*.txt' | grep -v __pycache__); do
+  for f in $(find inkengine inkapp -name '*.py' -o -name '*.gz' -o -name '*.json' -o -name '*.ttf' -o -name 'OFL*.txt' -o -name '*.md' | grep -v __pycache__); do
     install -Dm644 "$f" "$pkgdir/usr/share/inkline/$f"
   done
   install -Dm755 inkline.py      "$pkgdir/usr/share/inkline/inkline.py"
@@ -22,9 +22,11 @@ package() {
   install -Dm644 LICENSE         "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 inkline.svg     "$pkgdir/usr/share/icons/hicolor/scalable/apps/inkline.svg"
   install -Dm644 inkline.desktop "$pkgdir/usr/share/applications/inkline.desktop"
-  install -Dm644 inkline-mime.xml "$pkgdir/usr/share/mime/packages/inkline.xml"   # .inkline projects (pacman's hook updates the database)
+  install -Dm644 inkline-mime.xml "$pkgdir/usr/share/mime/packages/inkline.xml"   # .inkline projects and .inklinetemplate templates (pacman's hook updates the database)
   install -Dm644 hicolor/scalable/mimetypes/application-x-inkline-project.svg \
     "$pkgdir/usr/share/icons/hicolor/scalable/mimetypes/application-x-inkline-project.svg"
+  install -Dm644 hicolor/scalable/mimetypes/application-x-inkline-template.svg \
+    "$pkgdir/usr/share/icons/hicolor/scalable/mimetypes/application-x-inkline-template.svg"
   for png in hicolor/*/apps/inkline.png; do
     install -Dm644 "$png" "$pkgdir/usr/share/icons/$png"
   done
