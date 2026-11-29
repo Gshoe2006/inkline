@@ -1,0 +1,409 @@
+{
+ "app": "Inkline",
+ "kind": "gallery",
+ "format": 1,
+ "templates": [
+  {
+   "id": "spelling-week",
+   "name": "Spelling week",
+   "description": "Five days of sight-word practice, ending with a spelling test.",
+   "author": "Inkline",
+   "languages": [
+    "en",
+    "es",
+    "fr",
+    "pt",
+    "de",
+    "it",
+    "nl",
+    "pl",
+    "sv",
+    "ja"
+   ],
+   "age": "7-9",
+   "tags": [
+    "spelling",
+    "words",
+    "week"
+   ],
+   "what": "booklet",
+   "pages": 5,
+   "file": "templates/spelling-week.inklinetemplate",
+   "sha256": "c543b71accaa966a3dea6ec5e70b125d2e37c7f30aea88516ed955f87cc7e6e5",
+   "size": 3017,
+   "preview": "previews/spelling-week.png",
+   "preview_sha256": "18d04da05d7383275609ff6406e3d80360c51d55da10b1ec0eb00a2697a0c02c",
+   "preview_size": 3770
+  },
+  {
+   "id": "puzzle-booklet",
+   "name": "Puzzle booklet",
+   "description": "Mazes, sudoku, word searches and more, with answer pages.",
+   "author": "Inkline",
+   "languages": [
+    "en",
+    "es",
+    "fr",
+    "pt",
+    "de",
+    "it",
+    "nl",
+    "pl",
+    "sv",
+    "ja"
+   ],
+   "age": "any",
+   "tags": [
+    "puzzles",
+    "mazes",
+    "sudoku"
+   ],
+   "what": "booklet",
+   "pages": 8,
+   "file": "templates/puzzle-booklet.inklinetemplate",
+   "sha256": "88b54dc44c58d8aefe2c00c59104a03de329d631c47ccd0b61ae1741f1281cdf",
+   "size": 3172,
+   "preview": "previews/puzzle-booklet.png",
+   "preview_sha256": "b1ecc2c63512afa2e611c27ef545fdbae65dbb67195e20e2efe13b732120cf75",
+   "preview_size": 7254
+  },
+  {
+   "id": "maths-practice",
+   "name": "Maths practice pack",
+   "description": "Sums, times tables, clocks and fractions, with answers.",
+   "author": "Inkline",
+   "languages": [
+    "en",
+    "es",
+    "fr",
+    "pt",
+    "de",
+    "it",
+    "nl",
+    "pl",
+    "sv",
+    "ja"
+   ],
+   "age": "7-9",
+   "tags": [
+    "maths",
+    "times tables",
+    "clocks"
+   ],
+   "what": "booklet",
+   "pages": 6,
+   "file": "templates/maths-practice.inklinetemplate",
+   "sha256": "afc83f38391fbdad6e7ffaccbea64f2770c7ebf59d151aef95f684857cc5d408",
+   "size": 3085,
+   "preview": "previews/maths-practice.png",
+   "preview_sha256": "12e43f1742da8db2d04a0e6b6fcf10fbc2ff60ba5ca180676a2aa97bd17d5370",
+   "preview_size": 2490
+  },
+  {
+   "id": "sticker-charts",
+   "name": "Sticker charts for a class",
+   "description": "A sticker chart for each child: add their names in Copies and names.",
+   "author": "Inkline",
+   "languages": [
+    "en",
+    "es",
+    "fr",
+    "pt",
+    "de",
+    "it",
+    "nl",
+    "pl",
+    "sv",
+    "ja"
+   ],
+   "age": "any",
+   "tags": [
+    "rewards",
+    "class"
+   ],
+   "what": "design",
+   "pages": 1,
+   "file": "templates/sticker-charts.inklinetemplate",
+   "sha256": "ba362460620c289ff9f2f3778efd20ab12db2d78f4a801f048179a8a0167897a",
+   "size": 2499,
+   "preview": "previews/sticker-charts.png",
+   "preview_sha256": "1ff5b2316b01d1b95eda73af0605c11a52978853f9462d88e40fa5a186c99c21",
+   "preview_size": 7042
+  },
+  {
+   "id": "calendar-to-colour",
+   "name": "Calendar to colour",
+   "description": "A year of months from next month, each with a mandala to colour.",
+   "author": "Inkline",
+   "languages": [
+    "en",
+    "es",
+    "fr",
+    "pt",
+    "de",
+    "it",
+    "nl",
+    "pl",
+    "sv",
+    "ja"
+   ],
+   "age": "any",
+   "tags": [
+    "calendar",
+    "colouring"
+   ],
+   "what": "design",
+   "pages": 1,
+   "file": "templates/calendar-to-colour.inklinetemplate",
+   "sha256": "8087f50da7a26176c717d20e04b93f3e07bf4f48f04c5cb81e5844bbccd92d91",
+   "size": 2491,
+   "preview": "previews/calendar-to-colour.png",
+   "preview_sha256": "5968b0e807019161ebda11d3a399358f53a21fb965e3c1fd363033eea222ed03",
+   "preview_size": 5267
+  },
+  {
+   "id": "handwriting",
+   "name": "Handwriting practice",
+   "description": "Capital and small letters, numbers, words and joined-up writing.",
+   "author": "Inkline",
+   "languages": [
+    "en",
+    "es",
+    "fr",
+    "pt",
+    "de",
+    "it",
+    "nl",
+    "pl",
+    "sv",
+    "ja"
+   ],
+   "age": "any",
+   "tags": [
+    "handwriting",
+    "letters"
+   ],
+   "what": "booklet",
+   "pages": 6,
+   "file": "templates/handwriting.inklinetemplate",
+   "sha256": "67fd2e2cf302053c7fe80f990145b842ca6aa4695e3a16ef376e083bb3d9a974",
+   "size": 3132,
+   "preview": "previews/handwriting.png",
+   "preview_sha256": "3fe266e1bfeb4464e625755a1d6b08d5fac23288b78b07a737dc9b57a3d1ea0e",
+   "preview_size": 4874
+  },
+  {
+   "id": "reading-pack",
+   "name": "Reading comprehension pack",
+   "description": "Short stories with questions, then pictures to draw.",
+   "author": "Inkline",
+   "languages": [
+    "en",
+    "es",
+    "fr",
+    "pt",
+    "de",
+    "it",
+    "nl",
+    "pl",
+    "sv",
+    "ja"
+   ],
+   "age": "any",
+   "tags": [
+    "reading",
+    "stories"
+   ],
+   "what": "booklet",
+   "pages": 5,
+   "file": "templates/reading-pack.inklinetemplate",
+   "sha256": "16603db05f70db2eb35246f8b22b61ef21453b4d78934301975370a08a7139b9",
+   "size": 2862,
+   "preview": "previews/reading-pack.png",
+   "preview_sha256": "1a45bab5e74b01857ef9338a17b8d3794e9e04151b77ee2f7068b0f5ac628787",
+   "preview_size": 5323
+  },
+  {
+   "id": "colouring-booklet",
+   "name": "Rainy-day colouring booklet",
+   "description": "Mandalas, woven tiles, flow lines and colour by number.",
+   "author": "Inkline",
+   "languages": [
+    "en",
+    "es",
+    "fr",
+    "pt",
+    "de",
+    "it",
+    "nl",
+    "pl",
+    "sv",
+    "ja"
+   ],
+   "age": "any",
+   "tags": [
+    "colouring",
+    "mandala"
+   ],
+   "what": "booklet",
+   "pages": 8,
+   "file": "templates/colouring-booklet.inklinetemplate",
+   "sha256": "30c282fdb9181ecdb7826f2f56fc3d1f2030f12f0e226b478cdcac02692336bf",
+   "size": 3167,
+   "preview": "previews/colouring-booklet.png",
+   "preview_sha256": "ca884cd7d87d9ed6f099f485dcd1183de86f5bab442cfb0125288ed63114b426",
+   "preview_size": 9171
+  },
+  {
+   "id": "logic-and-codes",
+   "name": "Logic and code-breaking",
+   "description": "Logic grids, secret codes and word ladders, with answers.",
+   "author": "Inkline",
+   "languages": [
+    "en",
+    "es",
+    "fr",
+    "pt",
+    "de",
+    "it",
+    "nl",
+    "pl",
+    "sv",
+    "ja"
+   ],
+   "age": "10+",
+   "tags": [
+    "logic",
+    "codes",
+    "puzzles"
+   ],
+   "what": "booklet",
+   "pages": 6,
+   "file": "templates/logic-and-codes.inklinetemplate",
+   "sha256": "fe1ac0307ff3ff90cc24f4fc141bb10321909ce7928847d05539c59a36afd792",
+   "size": 3116,
+   "preview": "previews/logic-and-codes.png",
+   "preview_sha256": "b2edbacd112b913caec99d858f5cd2e9b91d9c7baca0f76950259861bf51cd72",
+   "preview_size": 4484
+  },
+  {
+   "id": "early-maths",
+   "name": "Early maths with pictures",
+   "description": "Ten frames, number bonds, counting and dot-to-dot.",
+   "author": "Inkline",
+   "languages": [
+    "en",
+    "es",
+    "fr",
+    "pt",
+    "de",
+    "it",
+    "nl",
+    "pl",
+    "sv",
+    "ja"
+   ],
+   "age": "4-6",
+   "tags": [
+    "maths",
+    "counting",
+    "early years"
+   ],
+   "what": "booklet",
+   "pages": 6,
+   "file": "templates/early-maths.inklinetemplate",
+   "sha256": "01a728279511c98cb329daafbe8ff73221dc97cfd491013f1dda444df56e139d",
+   "size": 3061,
+   "preview": "previews/early-maths.png",
+   "preview_sha256": "aab267c9b7000661661e28e045ff12917387328613e13e4d46ba6d9b0776846f",
+   "preview_size": 3001
+  },
+  {
+   "id": "halloween-booklet",
+   "name": "Halloween puzzle booklet",
+   "description": "Spooky word search, crossword, bingo, mazes and a mandala to colour, with answers.",
+   "author": "",
+   "languages": [
+    "en",
+    "es",
+    "fr",
+    "pt",
+    "de",
+    "it",
+    "nl",
+    "pl",
+    "sv",
+    "ja"
+   ],
+   "age": "7-9",
+   "tags": [
+    "halloween",
+    "autumn",
+    "puzzles"
+   ],
+   "what": "booklet",
+   "pages": 7,
+   "file": "templates/halloween-booklet.inklinetemplate",
+   "sha256": "5bf59203f149234d04b37947b1b7e4ba492f5c4b93abc843b7590fd5c4d8a17d",
+   "size": 3146,
+   "preview": "previews/halloween-booklet.png",
+   "preview_sha256": "8f40250d341c92480a8a8e770ce6d3e3ffb6e9f7cee11a4b128a992fdbcec712",
+   "preview_size": 4922
+  },
+  {
+   "id": "semaine-orthographe",
+   "name": "Semaine d'orthographe",
+   "description": "Cinq jours de mots du quotidien : lire, chercher, compléter, écrire, puis une dictée.",
+   "author": "",
+   "languages": [
+    "fr"
+   ],
+   "age": "7-9",
+   "tags": [
+    "orthographe",
+    "spelling",
+    "dictée"
+   ],
+   "what": "booklet",
+   "pages": 5,
+   "file": "templates/semaine-orthographe.inklinetemplate",
+   "sha256": "429f59a8ebb50a6c61fca9f48b8e980c5ae55fc77a6bac56e4652ad4e2bc5357",
+   "size": 3419,
+   "preview": "previews/semaine-orthographe.png",
+   "preview_sha256": "946431cb5d5b4c04f3bd559a0a0bb65fe69b00ef0ca86a3549afebdbd7a2ed6e",
+   "preview_size": 4497
+  },
+  {
+   "id": "times-tables-week",
+   "name": "Times tables week",
+   "description": "A table a day with a speed test, then a mixed test on Friday, with answers.",
+   "author": "",
+   "languages": [
+    "en",
+    "es",
+    "fr",
+    "pt",
+    "de",
+    "it",
+    "nl",
+    "pl",
+    "sv",
+    "ja"
+   ],
+   "age": "7-9",
+   "tags": [
+    "maths",
+    "times tables",
+    "week"
+   ],
+   "what": "booklet",
+   "pages": 5,
+   "file": "templates/times-tables-week.inklinetemplate",
+   "sha256": "dde5a172f1dcc97e6b65eb4386780f34f0f3f0bbc9c4de59c31d4a577e9a69c6",
+   "size": 3097,
+   "preview": "previews/times-tables-week.png",
+   "preview_sha256": "b4ffcf930c6f364ab00502db7c5a63f94d2eae3d876ff869f17074fa00d9bb11",
+   "preview_size": 3205
+  }
+ ]
+}

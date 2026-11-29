@@ -97,7 +97,9 @@ It prints, or saves PDF, PNG or SVG.
 - `--env=QT_QPA_PLATFORMTHEME=xdgdesktopportal`: file dialogs go through the desktop's portal, so no
   filesystem access is requested.
 - No network permission. The app's update check is opt-in and, in a Flatpak, only points to the release
-  page; without network access it simply finds nothing, and Flathub keeps the app up to date.
+  page; without network access it simply finds nothing, and Flathub keeps the app up to date. The shared
+  template gallery (opt-in too) knows it's in a Flatpak and says it isn't available there, rather than ask for
+  the network.
 - `flatpak-builder-lint` passes for the manifest and the AppStream file.
 ```
 

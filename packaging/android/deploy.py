@@ -73,6 +73,17 @@ def inkline_settings(version, numeric_version, icons=None, exts="py", api=ANDROI
     return out
 
 
+INTERNET = "android.permission.INTERNET"
+
+
+def with_internet(permissions):
+    """The tool's android.permissions (from the Qt modules used) with INTERNET, which the update check and the shared
+    template gallery need (a normal permission: granted at install, never asked), declared rather than left to
+    python-for-android's defaults. Nothing else is added."""
+    have = [p.strip() for p in (permissions or "").split(",") if p.strip()]
+    return ", ".join(have + ([INTERNET] if INTERNET not in have else []))
+
+
 def trim(recipe):
     """Append prune.py to the PySide6 recipe, before the line that makes the recipe object."""
     with open(recipe, encoding="utf-8") as f:
@@ -148,6 +159,8 @@ def main(argv):
         for key, value in inkline_settings(ours.version, ours.numeric_version, icon_paths(ours.icons), exts,
                                            ours.target_api):
             self.set_value("app", key, value, raise_warning=False)
+        perms = self.get_value("app", "android.permissions", ignore_fail=True) or ""
+        self.set_value("app", "android.permissions", with_internet(perms), raise_warning=False)
         self.update_config()
         made.append(self)
 
