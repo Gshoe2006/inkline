@@ -33,6 +33,12 @@ SC_FAMILIES = ["Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", "Source
 KR_FAMILIES = ["Noto Sans CJK KR", "Noto Sans KR", "Source Han Sans KR", "Source Han Sans K", "Apple SD Gothic Neo",
                "Malgun Gothic", "NanumGothic", "Nanum Gothic", "NanumBarunGothic", "UnDotum", "Baekmuk Gulim"]
 
+# Arabic and Hebrew: Inkline's own Noto Naskh Arabic (the Naskh style children learn to read in) and Noto Sans Hebrew,
+# subset to their scripts' blocks, so they have no Latin letters and can't change how Latin text looks. After the Latin
+# fonts here; in Arabic and Hebrew make_font() puts them before DejaVu Sans, whose own Arabic and Hebrew would otherwise
+# win on Linux.
+RTL_FAMILIES = ["Noto Naskh Arabic", "Noto Sans Hebrew"]
+
 
 def cjk_families(lang="ja"):
     """The East Asian fonts in the order a language wants them: its own first (Chinese text gets Chinese shapes,
@@ -49,9 +55,9 @@ def cjk_families(lang="ja"):
 
 
 def families(lang="ja"):
-    """Every family a page's text is drawn with, in order: the Latin fonts, then the East Asian ones as the language
-    wants them, then the generic fallback."""
-    return LATIN_FAMILIES + cjk_families(lang) + ["sans-serif"]
+    """Every family a page's text is drawn with, in order: the Latin fonts, Inkline's Arabic and Hebrew ones, then the
+    East Asian ones as the language wants them, then the generic fallback."""
+    return LATIN_FAMILIES + RTL_FAMILIES + cjk_families(lang) + ["sans-serif"]
 
 
 FONT_FAMILIES = families()
@@ -212,6 +218,38 @@ def japanese_family():
 _FAMILIES = {}   # Chinese's and Korean's lists of families (families()), once made
 
 
+RTL_FILES = ("NotoNaskhArabic-Regular.ttf", "NotoNaskhArabic-Bold.ttf", "NotoSansHebrew-Regular.ttf",
+             "NotoSansHebrew-Bold.ttf")
+# handwriting for tracing: Playpen Sans (TypeTogether, made for teaching children), in Arabic a rounded hand-written
+# Naskh, in Hebrew the cursive script Israeli children learn to write
+RTL_HANDS = {"ar": "PlaypenSansArabic-Regular.ttf", "he": "PlaypenSansHebrew-Regular.ttf"}
+
+
+def rtl_hand_family(lang):
+    """The handwriting font for tracing in Arabic or Hebrew, registered; "" for other languages or if it couldn't be
+    loaded (the sheet is then in print)."""
+    ensure_app()
+    return _register(f"{lang}-hand", (RTL_HANDS[lang],)) if lang in RTL_HANDS else ""
+
+
+def font_families(lang=None):
+    """The families a language's page text is drawn with: FONT_FAMILIES, except that Chinese and Korean put their own
+    East Asian fonts first (families()), and Arabic and Hebrew put Inkline's Arabic and Hebrew fonts before DejaVu Sans
+    (which has Arabic and Hebrew letters of its own). The Latin fonts come first, in the same order, in every one."""
+    from . import i18n
+    lang = lang or i18n.LANG
+    if lang in ("zh", "ko"):
+        if lang not in _FAMILIES:
+            _FAMILIES[lang] = families(lang)
+        return _FAMILIES[lang]
+    fams = FONT_FAMILIES
+    if lang in i18n.RTL and "DejaVu Sans" in fams:
+        rest = [f for f in fams if f not in RTL_FAMILIES]
+        k = rest.index("DejaVu Sans")
+        fams = rest[:k] + [f for f in RTL_FAMILIES if f in fams] + rest[k:]
+    return fams
+
+
 def make_font(size, weight=400, family="", easy=False):
     """A QFont at a pixel size and CSS weight (400 regular, 700 bold, 900 black); family first if given. easy: the
     clearer font with wider letter and word spacing (Page text → Easier to read), unless a family is asked for
@@ -219,13 +257,11 @@ def make_font(size, weight=400, family="", easy=False):
     ensure_app()
     if "ko" not in _registered:   # Inkline's East Asian fonts, for any Japanese, Chinese or Korean text on the page
         register_cjk()
-    from . import i18n
-    lang = i18n.LANG
-    if lang in ("zh", "ko") and lang not in _FAMILIES:
-        _FAMILIES[lang] = families(lang)
+    if "rtl" not in _registered:   # and its Arabic and Hebrew ones
+        _register("rtl", RTL_FILES)
     font = QFont()
     first = [family] if family else ([easy_family()] if easy and easy_family() and easy_covers() else [])
-    font.setFamilies(first + _FAMILIES.get(lang, FONT_FAMILIES))   # (Chinese and Korean put their own fonts first)
+    font.setFamilies(first + font_families())   # (in the order the language wants them)
     font.setPixelSize(max(1, round(size)))
     font.setWeight(QFont.Weight(max(100, min(900, int(weight)))))
     if easy and not family:

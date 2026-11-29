@@ -131,10 +131,11 @@ class Tour(QFrame):
         self.outline.show()
         self.outline.raise_()
         self.resize(CARD_W, self.layout().totalHeightForWidth(CARD_W))   # as tall as its wrapped text
+        rtl = w.isRightToLeft()   # Arabic, Hebrew: the window's mirrored, so the card goes on the other side
         if r.height() > r.width() * 1.2:   # a column (the rail, the options): beside it
-            x, y = r.right() + 16, r.top() + 40
+            x, y = (r.left() - 16 - self.width() if rtl else r.right() + 16), r.top() + 40
         else:                              # a row (the toolbar, the menu) or the gallery: under it
-            x, y = r.left() + 24, r.bottom() + 16
+            x, y = (r.right() - 24 - self.width() if rtl else r.left() + 24), r.bottom() + 16
         x = max(8, min(x, w.width() - self.width() - 8))
         y = max(8, min(y, w.height() - self.height() - 8))
         self.move(x, y)

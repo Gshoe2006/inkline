@@ -184,7 +184,7 @@ class Fold(QWidget):
         self.head.setObjectName("foldHead")
         self.head.setCheckable(True)
         self.head.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
-        self.head.setArrowType(Qt.ArrowType.DownArrow if open_ else Qt.ArrowType.RightArrow)
+        self.head.setArrowType(Qt.ArrowType.DownArrow if open_ else closed_arrow())
         self.head.setText(self.title.upper())   # as Section's legend
         self.head.setAccessibleName(self.title)
         self.head.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -223,16 +223,23 @@ class Fold(QWidget):
 
     def _toggled(self, on):
         self.body.setVisible(on)
-        self.head.setArrowType(Qt.ArrowType.DownArrow if on else Qt.ArrowType.RightArrow)
+        self.head.setArrowType(Qt.ArrowType.DownArrow if on else closed_arrow())
         if on:
             self.opened.emit()
+
+
+def closed_arrow():
+    """A closed fold's arrow: pointing the way text reads (left in Arabic and Hebrew: Qt doesn't turn arrows round)."""
+    return Qt.ArrowType.LeftArrow if theme.is_rtl() else Qt.ArrowType.RightArrow
 
 
 class ArrowKeys(QObject):
     """The keyboard in a grid of picture buttons (the gallery's patterns): the arrow keys move to the nearest one that
     way, as they're laid out on the screen (so a search that hides some, or a row that's short, still works), and
     Enter or Return chooses the one focused, as a click does. Up from the top row goes to `above`, if given (All
-    patterns' search box); `scroll` is scrolled to keep the focused button in view."""
+    patterns' search box); `scroll` is scrolled to keep the focused button in view. Right to left (Arabic, Hebrew),
+    the grid is mirrored and the keys still go the way they point on the screen: ← to the next picture in reading
+    order, → back towards the first, which is the top right one."""
 
     DIRS = {Qt.Key.Key_Left: (-1, 0), Qt.Key.Key_Right: (1, 0), Qt.Key.Key_Up: (0, -1), Qt.Key.Key_Down: (0, 1)}
 
@@ -262,10 +269,11 @@ class ArrowKeys(QObject):
         return self._scroll
 
     def first(self):
-        """The first button shown, in reading order (the top left one)."""
+        """The first button shown, in reading order (the top left one; the top right one right to left)."""
         shown = [b for b in self.buttons if b.isVisibleTo(b.window()) and b.isEnabled()]
+        side = -1 if theme.is_rtl() else 1
         return min(shown, key=lambda b: (b.mapTo(b.window(), b.rect().topLeft()).y(),
-                                         b.mapTo(b.window(), b.rect().topLeft()).x()), default=None)
+                                         side * b.mapTo(b.window(), b.rect().center()).x()), default=None)
 
     def eventFilter(self, obj, e):
         if obj is self.above and e.type() == QEvent.Type.KeyPress and e.key() == Qt.Key.Key_Down:
@@ -485,6 +493,9 @@ class Popup(QToolButton):
         self.frame.layout().activate()
         self.frame.adjustSize()
         pos = under.mapToGlobal(under.rect().bottomLeft())
+        if theme.is_rtl():   # right to left: its right edge under the button's
+            pos = under.mapToGlobal(under.rect().bottomRight())
+            pos.setX(pos.x() - self.frame.width() + 1)
         screen = under.screen().availableGeometry() if under.screen() else None
         if screen is not None:
             pos.setX(max(screen.left(), min(pos.x(), screen.right() - self.frame.width())))

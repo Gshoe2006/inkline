@@ -28,6 +28,27 @@ NO_START = set("、。，．・：；？！ー～…‥゛゜ヽヾゝゞ々〻�
 NO_END = set("「『（［｛〔〈《【〘〖〝‘“｟«([{")
 
 
+# letters of the scripts written from right to left (Hebrew, Arabic, Syriac, Thaana, N'Ko and their presentation forms)
+# (and the right-to-left marks; not the Eastern Arabic digits and separators, which keep a sum left to right)
+_RTL = re.compile("[\u0590-\u065f\u066d-\u08ff\ufb1d-\ufdff\ufe70-\ufefc\u200f\u061c]")
+
+
+_ISOLATED = re.compile("\u2066[^\u2069]*\u2069")   # a left-to-right isolate (i18n.ltr): its letters don't count
+
+
+def has_rtl(text):
+    """Whether text has any Hebrew or Arabic letter in it (laid out right to left or not)."""
+    return bool(_RTL.search(text or ""))
+
+
+def is_rtl(text):
+    """Whether a line is laid out from right to left: it has Hebrew or Arabic letters in it, outside any left-to-right
+    isolate. (A line with none, such as "3 + 4 = 7", an English word or a sum of riyals each isolated by i18n.ltr(),
+    keeps left to right, and numbers and Latin words inside a right-to-left line keep their own order: Qt's bidi
+    algorithm does that once the line's direction is known.)"""
+    return bool(_RTL.search(_ISOLATED.sub("", text or "")))
+
+
 def has_cjk(text):
     """Whether text has any character that's laid out one by one (Japanese, Chinese)."""
     return bool(_CJK.search(text or ""))

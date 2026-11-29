@@ -54,5 +54,14 @@ NAMES = {"contour": "Contours", "dots": "Dot-to-dot", "flow": "Flow lines", "kak
 # certificate is for"): the page's "Name ____" line would ask for it twice, so they go without it.
 WRITES_NAME = {"reward"}
 
+# Pages made of lines of text, laid out from the right in languages written from right to left (Arabic, Hebrew):
+# draw_design() draws them mirrored, each piece of text the right way round in its mirrored place, so text columns,
+# numbered lines and word lists start at the right, a crossword's across answers and a cryptogram's letters run from
+# right to left, calendars and charts put their first column on the right and handwriting rows start at the right.
+# Everything else stays as it is: maths (sums, number lines, clocks, coordinates and money keep left to right, as
+# Hebrew writes them and as Arabic does with Western digits; docs/rtl-notes.md), pictures and puzzles with no direction.
+RTL_MIRRORED = {"reading", "logic", "crossword", "words", "drawread", "phonics", "blanks", "wordday", "spelltest",
+                "lscwc", "trace", "scramble", "cryptogram", "ladder", "calendar", "reward"}
+
 # Puzzles that have a solution to show on answer pages.
 HAS_ANSWER = {"maze", "dots", "sudoku", "words", "nonogram", "spot", "kakuro", "maths", "crossword", "clock", "scramble", "spelltest", "fractions", "symmetry", "reading", "bingo", "early", "logic", "cryptogram", "ladder", "speed", "coords", "bonds", "phonics", "blanks"}

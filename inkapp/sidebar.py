@@ -13,7 +13,7 @@ from PySide6.QtWidgets import (QStackedWidget, QAbstractItemView, QFrame, QHBoxL
 
 from inkengine import ages, arrange, book, cbn, i18n, pack, photo
 from inkengine.i18n import tr
-from inkengine.page import PAGE_KEYS, PANELS, SHEETS, has_answer, pattern_name, sheet_gens
+from inkengine.page import DIGITS, PAGE_KEYS, PANELS, SHEETS, has_answer, pattern_name, sheet_gens
 from inkengine.patterns import (NAMES, WRITES_NAME, blanks, bonds, bingo, clock, coords, drawread, early, crossword, cryptogram, fractions, ladder, lscwc, memory, phonics, planner,
                                 reward, ruled, maths, maze, money, name, scramble, speed, spot, trace, wordday, words)
 
@@ -879,6 +879,9 @@ class Sidebar(QFrame):
         sec.add(OptionRow("Title", self._text("title", "e.g. Rainy Day Mazes", 60)))
         self.name_line_check = sec.add(self._check("name_line", 'Add a "Name ______" line'))
         sec.add(self._check("easy_read", "Easier to read: a clearer font, with letters and words spaced wider"))
+        # Arabic only: the digits numbers are printed in (Western 123, or the Eastern Arabic ١٢٣ many schools teach)
+        self.digits_row = sec.add(OptionRow("Digits", self._combo("digits", list(DIGITS.items()))))
+        self.digits_row.setVisible(i18n.LANG == "ar")
         self.col.addWidget(sec)
 
         # Poster

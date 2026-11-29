@@ -78,13 +78,33 @@ TOUCH = {"on": False}
 def _families(fams):
     """A CSS font-family list; in Japanese, Chinese and Korean, with the language's fonts (Inkline's own Noto Sans JP,
     SC or KR among them, registered here) before the generic fallback, so the window's text has a font wherever it
-    runs."""
+    runs; in Arabic and Hebrew, with Inkline's Noto Naskh Arabic and Noto Sans Hebrew (they have no Latin letters, so
+    Latin text keeps its font)."""
     from inkengine import i18n
     if i18n.LANG in ("ja", "zh", "ko"):
         from inkengine import qt
         qt.cjk_family(i18n.LANG)
         fams = fams[:-1] + qt.cjk_families(i18n.LANG) + fams[-1:]
+    elif i18n.is_rtl():
+        from inkengine import qt
+        qt.make_font(10)   # (registers them)
+        fams = fams[:-1] + qt.RTL_FAMILIES + fams[-1:]
     return ", ".join(f'"{f}"' if " " in f else f for f in fams)
+
+
+def apply_direction(app):
+    """The application's layout direction for its language: right to left in Arabic and Hebrew (Qt mirrors every
+    layout, and the few places Inkline draws or places things itself ask is_rtl()), left to right otherwise."""
+    from inkengine import i18n
+    want = Qt.LayoutDirection.RightToLeft if i18n.is_rtl() else Qt.LayoutDirection.LeftToRight
+    if app is not None and app.layoutDirection() != want:
+        app.setLayoutDirection(want)
+
+
+def is_rtl():
+    """Whether the window is laid out right to left (Arabic, Hebrew)."""
+    app = QGuiApplication.instance()
+    return app is not None and app.layoutDirection() == Qt.LayoutDirection.RightToLeft
 
 
 def is_dark():

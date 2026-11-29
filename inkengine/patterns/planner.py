@@ -4,8 +4,10 @@ day with lines to write on), with a picture to colour above it if you like.
 The month is chosen in the sidebar, or "Next month" (worked out when the page is drawn); a month with "The next
 one" as its year is the next time that month comes round, this month counting as next. The dates come from Python's
 calendar module. Weeks start on Monday (Chinese calendars too), or on Sunday for English on Letter paper, for
-Portuguese, Japanese and Korean (as American, Brazilian, Japanese and Korean calendars do), unless Week starts on says
-otherwise. Month and day names are in the current language.
+Portuguese, Japanese, Korean and Hebrew (as American, Brazilian, Japanese, Korean and Israeli calendars do), or on
+Saturday for Arabic (as calendars in Egypt and most of the Gulf do; Morocco, Algeria and Tunisia start on Monday: Week
+starts on chooses), unless Week starts on says otherwise. In Arabic and Hebrew the week runs from right to left
+(page.py draws the calendar mirrored, its text the right way round). Month and day names are in the current language.
 
 The picture is one of the colouring patterns (a mandala, woven tiles, flow lines or contours) drawn with this page's
 seed. It takes about a third of the page, so it's drawn at about a third of the page's complexity: a picture that small
@@ -24,7 +26,7 @@ KINDS = {"month": "Month calendar", "week": "Weekly planner"}
 # short enough for half the sidebar (Picture beside Week starts on): the longer wording is each one's tooltip
 # (inkapp.widgets.OPTION_TIPS)
 BACKGROUNDS = {"mandala": "Mandala", "truchet": "Tiles", "flow": "Flow", "contour": "Contour", "none": "No picture"}
-WEEK_STARTS = {"auto": "By language", "mon": "Mon", "sun": "Sun"}   # (Russian "Понедельник" is too long for half the sidebar)
+WEEK_STARTS = {"auto": "By language", "mon": "Mon", "sat": "Sat", "sun": "Sun"}   # (Russian "Понедельник" is too long for half the sidebar)
 MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
           "November", "December")
 WEEKDAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
@@ -67,13 +69,13 @@ def month_shown(settings, now=None):
 
 
 def first_weekday(settings):
-    """0 when weeks start on Monday, 6 on Sunday."""
+    """0 when weeks start on Monday, 5 on Saturday, 6 on Sunday."""
     start = getattr(settings, "cal_start", "auto")
-    if start == "mon":
-        return 0
-    if start == "sun":
-        return 6
-    sunday = i18n.LANG in ("pt", "ja", "ko") or (i18n.LANG == "en" and getattr(settings, "paper", "letter") == "letter")
+    if start in ("mon", "sat", "sun"):
+        return {"mon": 0, "sat": 5, "sun": 6}[start]
+    if i18n.LANG == "ar":
+        return 5
+    sunday = i18n.LANG in ("pt", "ja", "ko", "he") or (i18n.LANG == "en" and getattr(settings, "paper", "letter") == "letter")
     return 6 if sunday else 0
 
 

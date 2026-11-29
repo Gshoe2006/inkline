@@ -10,7 +10,8 @@ from dataclasses import dataclass, field, fields, replace
 
 from . import engine as puzzle_engine
 from .box import Box
-from .patterns import GENERATORS, HAS_ANSWER, NAMES, WRITES_NAME
+from . import i18n
+from .patterns import GENERATORS, HAS_ANSWER, NAMES, RTL_MIRRORED, WRITES_NAME
 from .patterns import maze
 from .rng import mulberry32
 from .i18n import tr
@@ -65,7 +66,7 @@ def _choices():
             "bonds_to": set(bonds.RANGES), "bonds_missing": set(bonds.MISSING), "bonds_style": set(bonds.DRAWN),
             "bonds_count": set(dict(bonds.COUNTS)), "phonics_stage": set(phonics.STAGES_NAMES),
             "phonics_task": set(phonics.TASKS), "wotd_boxes": set(wordday.BOXES), "blanks_source": set(blanks.SOURCES),
-            "blanks_count": set(dict(blanks.COUNTS)),
+            "blanks_count": set(dict(blanks.COUNTS)), "digits": set(DIGITS),
             "grid": set(poster.GRIDS), "mode": {"make", "convert"}, "fit": {"contain", "cover"},
             **({"style": set(STYLES)} if STYLES else {})}
 
@@ -110,6 +111,7 @@ class Settings:
     pack_theme: str = "animals"  # worksheet pack (pack.py): a theme from pack.THEME_NAMES, or "spelling"
     pack_words: str = ""         # worksheet pack: this week's spelling words, for pack_theme "spelling"
     easy_read: bool = False      # Page text → Easier to read: Atkinson Hyperlegible, letters and words spaced wider
+    digits: str = "western"      # Page text → Digits, in Arabic: DIGITS (western 0-9, or eastern Arabic ٠-٩)
     cream: bool = False          # Paper → Cream paper for screens and PDFs (Print always sends white)
     pack_days: str = ""          # worksheet pack: the five days' sheets ("maths,trace,..."), or "" for the usual ones
     money: str = "auto"          # maths drill money sums: patterns.money.CURRENCIES (auto, GBP, EUR, USD)
@@ -127,7 +129,7 @@ class Settings:
     cal_kind: str = "month"      # calendar: patterns.planner.KINDS (month, week)
     cal_month: int = 0           # calendar: 1-12, or 0 for next month
     cal_year: int = 0            # calendar: the year, or 0 for the next time cal_month comes round
-    cal_start: str = "auto"      # calendar: the first day of the week (auto, mon, sun)
+    cal_start: str = "auto"      # calendar: the first day of the week (auto, mon, sat, sun)
     cal_art: str = "mandala"     # calendar: the picture above it (patterns.planner.BACKGROUNDS)
     scramble_kind: str = "mixed" # unscramble: patterns.scramble.KINDS (mixed-up letters, or missing letters)
     speed_count: int = 50        # times-table speed test: how many facts (patterns.speed.COUNTS: 25, 50, 100)
@@ -370,6 +372,11 @@ def single_page(s, photo=None):
     return PageSpec(kind="design", gen=s.gen, seed=s.seed, c=s.complexity, title=s.title.strip(), name=s.name_line)
 
 
+# Page text → Digits (shown in Arabic only): the digits numbers are printed in. Western digits are what Arabic is printed
+# with in Morocco, Algeria and Tunisia and on most screens; Eastern Arabic digits are what schools in Egypt, the Levant,
+# Iraq and the Gulf teach, so the choice is the teacher's (docs/rtl-notes.md)
+DIGITS = {"western": "Western (123)", "eastern": "Eastern Arabic (١٢٣)"}
+
 # short enough for half the sidebar (Age beside it): the longer wording is each one's tooltip (inkapp.widgets.OPTION_TIPS)
 SHEETS = {"one": "One design", "halves": "Two, stacked", "sides": "Two, in a row", "banner": "Three", "quarters": "Four"}
 PANELS = {"one": 1, "halves": 2, "sides": 2, "quarters": 4, "banner": 3}
@@ -415,7 +422,10 @@ def panel_specs(g, spec, s):
         return []   # (a single page only: not a booklet's pages, nor a poster)
     box = design_box(g, spec, s)
     out = []
-    for k, (gen, b) in enumerate(zip(sheet_gens(s), sheet_boxes(box, s.sheet, g.dpi * 0.3))):
+    boxes = sheet_boxes(box, s.sheet, g.dpi * 0.3)
+    if i18n.is_rtl():   # right to left: the first design on the right
+        boxes = [Box(2 * box.x + box.w - b.x - b.w, b.y, b.w, b.h) for b in boxes]
+    for k, (gen, b) in enumerate(zip(sheet_gens(s), boxes)):
         out.append(replace(spec, gen=gen, seed=(spec.seed + k * 7919) & 0xFFFFFFFF, header=False, page_no=0,
                            title="", name=False, stamp="", panel_box=b, label=tr(pattern_name(gen, s)),
                            key_label=f"{spec.key_label} · {tr(pattern_name(gen, s))}" if spec.key_label else ""))
@@ -470,6 +480,8 @@ def draw_bands(ctx, g, spec):
     """Title, "Name ____" line, small label and page number."""
     b, fs = g.box, g.dpi * 0.22 * g.scale
     ctx.save()
+    if i18n.is_rtl():   # right to left: the title on the right, "Name ____" on the left, the stamp at the left
+        ctx.mirror(b.x + b.w / 2)
     ctx.fill_style, ctx.text_baseline, ctx.text_align = "#000", "alphabetic", "left"
     if spec.header:
         y = b.y + fs
@@ -496,6 +508,13 @@ def draw_bands(ctx, g, spec):
 def draw_design(ctx, g, box, gen, seed, c, s, lw, **opts):
     if gen not in GENERATORS:
         raise ValueError(f"{gen!r} isn't ported to the Python engine yet (have: {', '.join(GENERATORS)})")
+    if gen in RTL_MIRRORED and i18n.is_rtl():   # lines of text, laid out from the right (text itself isn't mirrored)
+        ctx.save()
+        ctx.mirror(box.x + box.w / 2)
+        try:
+            return GENERATORS[gen](ctx, box, mulberry32(seed), c, s, lw=lw, seed=seed, dpi=g.dpi, **opts)
+        finally:
+            ctx.restore()
     return GENERATORS[gen](ctx, box, mulberry32(seed), c, s, lw=lw, seed=seed, dpi=g.dpi, **opts)
 
 
@@ -533,6 +552,8 @@ def draw_page(ctx, g, spec, s, keep=False):
     """Draw one page on a white sheet. Returns what the generator reports (e.g. a maze's grid).
     keep=True draws onto what's there (a poster sheet's window onto the whole poster)."""
     ctx.easy_read = bool(getattr(s, "easy_read", False))
+    # Arabic pages in the digits Page text → Digits chose (western 0-9 unless it says eastern ٠-٩)
+    ctx.eastern_digits = i18n.LANG == "ar" and getattr(s, "digits", "western") == "eastern"
     if not keep:   # white paper, or cream for screens and PDFs (Print sends white: jobs.for_printer)
         ctx.fill_style = CREAM if getattr(s, "cream", False) else "#fff"
         ctx.fill_rect(0, 0, g.W, g.H)
@@ -619,12 +640,13 @@ def draw_page(ctx, g, spec, s, keep=False):
         cw, ch = (area.w - gap) / 2, (area.h - gap) / 2
         for k, d in enumerate(spec.items):
             sd = page_settings(s, d)   # each puzzle with its own page's settings
-            cell = Box(area.x + (k % 2) * (cw + gap), area.y + (k // 2) * (ch + gap), cw, ch)
+            col = 1 - k % 2 if i18n.is_rtl() else k % 2   # right to left: the first answer at the top right
+            cell = Box(area.x + col * (cw + gap), area.y + (k // 2) * (ch + gap), cw, ch)
             ctx.save()
             ctx.set_font(fs, 600)
-            ctx.fill_style, ctx.text_align = "#000", "left"
+            ctx.fill_style, ctx.text_align = "#000", "right" if i18n.is_rtl() else "left"
             name = d.key_label or (tr("{label} · page {n}").format(label=d.label, n=d.page_no) if d.page_no else d.label)
-            ctx.fill_text(name, cell.x, cell.y + fs)
+            ctx.fill_text(name, cell.x + cell.w if i18n.is_rtl() else cell.x, cell.y + fs)
             ctx.restore()
             ctx.line_width = max(1, lw * 0.45)
             slot = Box(cell.x, cell.y + fs * 1.6, cell.w, cell.h - fs * 1.6).inset(fs * 0.6)

@@ -25,6 +25,12 @@ KanjiVG for the kanji of school years 1 and 2, Make Me a Hanzi for the hanzi; in
 squares building it up a stroke at a time, then grey copies to write over and empty squares. Complexity 1-5 practises
 the first year's kanji, 6-10 both years'.
 
+Arabic and Hebrew rows start at the right (page.py draws the sheet mirrored, the writing the right way round): the
+model, then copies to trace leftwards. Capital letters are the alphabet's letters; small letters are, in Arabic,
+each letter's shapes at the start, middle and end of a word (ب بـ ـبـ ـب), and in Hebrew the alphabet with the five
+final letters in their places. Print letters are in the page's Naskh or Hebrew font; joined-up is Playpen Sans
+(inkengine/fonts): a hand-written Naskh, and the cursive script Israeli children learn to write.
+
 In Japanese and Chinese, Writing direction "Down" turns the squares into columns, right to left (縦書き).
 """
 
@@ -60,7 +66,8 @@ DEFAULT_WORDS = {"en": ["cat", "dog", "sun", "tree"], "es": ["gato", "perro", "s
                  "nl": ["kat", "hond", "zon", "boom"], "pl": ["kot", "pies", "słońce", "drzewo"],
                  "sv": ["katt", "hund", "sol", "träd"], "ja": ["ねこ", "いぬ", "はな", "やま"],
                  "uk": ["кіт", "пес", "сонце", "дерево"], "ru": ["кот", "пёс", "солнце", "дерево"],
-                 "zh": ["大人", "小鸟", "山水", "日月"], "ko": ["나무", "바다", "하늘", "가방"]}   # Your own words, empty
+                 "zh": ["大人", "小鸟", "山水", "日月"], "ko": ["나무", "바다", "하늘", "가방"],
+                 "ar": ["قطة", "كلب", "شمس", "شجرة"], "he": ["חתול", "כלב", "שמש", "עץ"]}   # Your own words, empty
 # Japanese kanji practice: the kanji of school years 1 (80) and 2 (160), in the order of the Ministry's list (あいうえお
 # order of their readings); stroke order from KanjiVG (inkengine/fonts/kanji-strokes.json.gz)
 KANJI_GRADES = ("一右雨円王音下火花貝学気九休玉金空月犬見五口校左三山子四糸字耳七車手十出女小上森人水正生青夕石赤千川先早草"
@@ -76,6 +83,8 @@ HANZI = ("一二三十木禾上下土个八入大天人火文六七儿九无口�
          "光金石竹虫立百千美高远近多男女去在有是的这很都要想做给起过还跑跳唱歌画玩喜欢笑哭吗呢爷奶哥姐弟妹狗猫鸭虾树叶苗菜饭"
          "面茶汤桃冰热冷亮黑绿黄蓝色声音明朝夜岁爱吧问答身体服鞋帽球步船机路桥城村农园秋夏川海洋沙鸡兔虎象熊猪蛋肉糖笔纸桌椅"
          "窗床灯包钱元角分点钟号周期快乐新旧")
+HEBREW_WITH_FINALS = "אבגדהוזחטיכךלמםנןסעפףצץקרשת"
+_ARABIC_NON_JOINING = "اأإآدذرزوؤء"   # letters that never join to the letter after them
 
 
 def rows_for(c):
@@ -116,6 +125,10 @@ def lines_to_trace(rnd, c, settings, name=""):
     if i18n.LANG == "ja":   # the 46 plain hiragana (あ to ん), or the same in katakana
         upper = upper[:46]
         lower = "".join(chr(ord(ch) + 0x60) for ch in upper)
+    elif i18n.LANG == "ar":   # small letters: each letter's shapes alone, at the start, in the middle, at the end
+        upper, lower = list(upper), [arabic_forms(ch) for ch in upper]
+    elif i18n.LANG == "he":   # small letters: the alphabet with its final letters (כ ך, מ ם...)
+        lower = HEBREW_WITH_FINALS
     else:
         lower = upper.lower()
     chars = DIGITS if source == "numbers" else lower if source == "lower" else upper
@@ -159,9 +172,23 @@ def in_squares(texts, settings=None):
     return i18n.LANG == "ja" or not all(re.fullmatch(r"[A-Za-z\u00c0-\u024f' .-]+", t) for t in texts)
 
 
+def arabic_forms(ch):
+    """An Arabic letter's shapes, alone, then starting, in the middle of and ending a word (joined with tatweel):
+    "ب بـ ـبـ ـب". Letters that don't join to the next (ا د ر و...) have two: "د ـد"."""
+    if ch in _ARABIC_NON_JOINING:
+        return f"{ch} ـ{ch}"
+    return f"{ch} {ch}ـ ـ{ch}ـ ـ{ch}"
+
+
 def font_for(settings):
     """(family, weight) the sheet is written in: Inkline's print letters, or the language's joined-up
-    handwriting font (Playwrite), which has one weight (print letters where it has no letters for the language)."""
+    handwriting font (Playwrite; Playpen Sans in Arabic and Hebrew), which has one weight (print letters where it has
+    no letters for the language)."""
+    if getattr(settings, "trace_style", "print") == "joined" and i18n.is_rtl():
+        from ..qt import rtl_hand_family
+        family = rtl_hand_family(i18n.LANG)
+        if family:
+            return family, 400
     if getattr(settings, "trace_style", "print") == "joined" and joined_possible():
         from ..qt import joined_family
         family = joined_family(i18n.LANG, getattr(settings, "trace_hand", "auto"))
@@ -173,16 +200,22 @@ def font_for(settings):
 PRINT_LINES = (0.72, 0.52, 0.2)   # print letters: ascender line, x-height and descender line, in font sizes
 
 
+# letters to measure the lines by: (tall letters, letters with neither, letters with tails)
+GUIDE_LETTERS = {"ar": ("ألطظك", "سصمهـ", "رزنيجعق"), "he": ("ל", "אבגדהמשת", "קךןףץ")}
+
+
 def guide_lines(family, weight):
     """(ascender, x-height, descender) for the handwriting lines, in font sizes: print letters' own, or measured
-    from a joined-up font (whose loops reach much higher and lower: the French school style's twice as far)."""
-    if not family:
+    from a joined-up font (whose loops reach much higher and lower: the French school style's twice as far), or
+    from the Arabic or Hebrew letters (Hebrew letters hang between the middle and base lines, ל above, ק ך ן below)."""
+    if not family and i18n.LANG not in GUIDE_LETTERS:
         return PRINT_LINES
     from PySide6.QtGui import QFontMetricsF
     from ..qt import make_font
     m = QFontMetricsF(make_font(100, weight, family))
-    return (-m.tightBoundingRect("bdfhklt").top() / 100, -m.tightBoundingRect("xnmuvw").top() / 100,
-            m.tightBoundingRect("gjpqy").bottom() / 100)
+    tall, short, tails = GUIDE_LETTERS.get(i18n.LANG, ("bdfhklt", "xnmuvw", "gjpqy"))
+    return (-m.tightBoundingRect(tall).top() / 100, -m.tightBoundingRect(short).top() / 100,
+            m.tightBoundingRect(tails).bottom() / 100)
 
 
 def _square(ctx, x, y, cell, lw):

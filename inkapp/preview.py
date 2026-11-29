@@ -434,9 +434,9 @@ class Preview(QWidget):
         self._fit_info()
 
     def _place_busy(self):
-        """The "rendering…" pill at the light table's top right."""
+        """The "rendering…" pill at the light table's top right (top left, right to left)."""
         self.busy.fit()
-        self.busy.move(self._stage.width() - self.busy.width() - 34, 34)
+        self.busy.move(34 if self.isRightToLeft() else self._stage.width() - self.busy.width() - 34, 34)
 
     def set_pad(self, px):
         """The light table's margin round the page (narrower on a touch screen: theme.TOUCH_STAGE_PAD)."""

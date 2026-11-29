@@ -185,6 +185,10 @@ class GuideView(QTextBrowser):
     def __init__(self):
         super().__init__()
         self._pictures = {}   # name → QImage, at PICTURE_SCALE
+        if theme.is_rtl():   # Arabic, Hebrew: every paragraph from the right, a line of keys ("Ctrl+P") too
+            opt = self.document().defaultTextOption()
+            opt.setTextDirection(Qt.LayoutDirection.RightToLeft)
+            self.document().setDefaultTextOption(opt)
 
     def picture(self, name):
         if name not in self._pictures:

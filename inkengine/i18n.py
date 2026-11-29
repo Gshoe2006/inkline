@@ -16,7 +16,7 @@ import unicodedata
 
 LANGUAGES = {"en": "English", "es": "Español", "fr": "Français", "pt": "Português", "de": "Deutsch", "it": "Italiano",
              "nl": "Nederlands", "pl": "Polski", "sv": "Svenska", "ja": "日本語", "uk": "Українська", "ru": "Русский",
-             "zh": "简体中文", "ko": "한국어"}
+             "zh": "简体中文", "ko": "한국어", "ar": "العربية", "he": "עברית"}
 # letters a language's word puzzles keep as they are (others lose their accents: É → E); its alphabet for tracing
 # (Polish and Swedish letters with marks are letters of their own, with their own place in the alphabet)
 KEEP_LETTERS = {"es": "Ñ", "pl": "ĄĆĘŁŃÓŚŹŻ", "sv": "ÅÄÖ",
@@ -35,19 +35,32 @@ ALPHABETS = {"es": "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ", "pl": "AĄBCĆDEĘFGHIJKLŁMN
              "ru": "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ",
              # Japanese: the hiragana in gojūon order (あいうえお...), then those with dakuten and handakuten
              "ja": "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん"
-                   "がぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽ"}
+                   "がぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽ",
+             # Arabic: the 28 letters in the order children learn them (alif, ba, ta, tha...)
+             "ar": "ابتثجحخدذرزسشصضطظعغفقكلمنهوي",
+             # Hebrew: the 22 letters, alef to tav (the five final forms are the same letters)
+             "he": "אבגדהוזחטיכלמנסעפצקרשת"}
+# Arabic puzzles write one letter a square, unjoined (as Arabic word searches and crosswords do), without the short
+# vowel marks or the stretching tatweel; the hamza and alif forms, ta marbuta and alif maqsura stay as written.
+# Hebrew puzzles write each letter in its usual form, the final forms too (ך ם ן ף ץ as כ מ נ פ צ, as Hebrew
+# crosswords do, a square being the end of one word and the middle of another), without vowel points.
+_ARABIC_LETTERS = "ءآأؤإئابةتثجحخدذرزسشصضطظعغفقكلمنهوىي"
+_HEBREW_FINALS = str.maketrans("ךםןףץ", "כמנפצ")
 # Japanese puzzles write every word in full-size hiragana, one kana a square (as Japanese crosswords do): katakana
 # become hiragana (パンダ → ぱんだ), small kana full size (きって → きつて), the long-vowel mark is left out
 _SMALL_KANA = str.maketrans("ぁぃぅぇぉっゃゅょゎゕゖ", "あいうえおつやゆよわかけ")
 # languages a native speaker has checked throughout (packaging/translations/review.json says so; a test keeps
 # this in step with it): Help → Help translate Inkline names the others
 CHECKED = ()
+# languages written from right to left: the window is mirrored, and so are pages made of lines of text
+RTL = ("ar", "he")
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
 def join_list(items):
-    """Items one after another as the language lists them: "a, b, c", in Japanese and Chinese "a、b、c"."""
-    return ("、" if LANG in ("ja", "zh") else ", ").join(items)
+    """Items one after another as the language lists them: "a, b, c", in Japanese and Chinese "a、b、c", in Arabic
+    "a، b، c"."""
+    return {"ja": "、", "zh": "、", "ar": "، "}.get(LANG, ", ").join(items)
 
 LANG = "en"
 MISSING = set()
@@ -64,6 +77,23 @@ def catalog(code):
         return {k: v for k, v in data.items() if isinstance(k, str) and isinstance(v, str) and v}
     except (OSError, ValueError):
         return {}
+
+
+def is_rtl(code=None):
+    """Whether a language (the current one if none is given) is written from right to left."""
+    return (LANG if code is None else code) in RTL
+
+
+def ltr(text):
+    """Text that reads left to right whatever is around it (a point (5, 10), a sum 3 + 4 = 7): in Arabic and Hebrew
+    wrapped in a left-to-right isolate, so a right-to-left line doesn't turn it round into (10 ,5); else as it is."""
+    return f"\u2066{text}\u2069" if is_rtl() and text else text
+
+
+def rtl_start():
+    """A right-to-left mark in Arabic and Hebrew, "" otherwise: put before a line with no Arabic or Hebrew letters in
+    it (a list's indented second line) so it's still laid out from the right, as the line before it."""
+    return "\u200f" if is_rtl() else ""
 
 
 def needs_review():
@@ -121,11 +151,16 @@ SQUARE_LETTERS = {"zh": HANZI, "ko": HANGUL}
 def grid_letters(word):
     """A word as puzzle letters in the current language: capitals A-Z, accents off (café → CAFE, œuf → OEUF),
     the language's own letters kept (Spanish NIÑO), anything else left out. In Japanese, full-size hiragana
-    (kana()); in Chinese its hanzi, in Korean its hangul syllables; or the capitals of a word in Latin letters."""
+    (kana()); in Chinese its hanzi, in Korean its hangul syllables; Arabic and Hebrew, their letters one by one
+    (without vowel marks; Hebrew final letters in their usual form); or the capitals of a word in Latin letters."""
     if LANG == "ja" and kana(word):
         return kana(word)
     if LANG in SQUARE_LETTERS and SQUARE_LETTERS[LANG].search(word or ""):
         return "".join(SQUARE_LETTERS[LANG].findall(word))
+    if LANG == "ar" and re.search(f"[{_ARABIC_LETTERS}]", word or ""):
+        return re.sub(f"[^{_ARABIC_LETTERS}]", "", unicodedata.normalize("NFC", word))
+    if LANG == "he" and re.search("[א-ת]", word or ""):
+        return re.sub("[^א-ת]", "", unicodedata.normalize("NFC", word)).translate(_HEBREW_FINALS)
     keep = KEEP_LETTERS.get(LANG, "")
     w = unicodedata.normalize("NFC", (word or "").upper()).replace("Œ", "OE").replace("Æ", "AE").replace("ß", "SS")
     for letter, two in SPELL_OUT.get(LANG, {}).items():

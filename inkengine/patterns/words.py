@@ -401,11 +401,15 @@ def level(c):
     return {"size": 8 + int(math.floor((c - 1) * 8 / 9 + 0.5)), "count": 5 + c, "dirs": DIRS[:n]}
 
 
-_SHOWN = {}   # Japanese: a word as the grid has it (full-size hiragana) → as it's written (きつて → きって)
+# a word as the grid has it → as it's written: Japanese full-size hiragana (きつて → きって), Hebrew letters in their
+# usual form (שלומ → שלום), Arabic letters without their marks
+_SHOWN = {}
+WRITTEN_AS_IS = ("ja", "ar", "he")   # languages whose list shows the words as written, not as the grid has them
 
 
 def shown(w):
-    """A grid word as the list to find writes it: as it was written in Japanese (small kana small), else as it is."""
+    """A grid word as the list to find writes it: as it was written in Japanese (small kana small), Arabic (joined
+    up) and Hebrew (final letters), else as it is."""
     return _SHOWN.get(w, w)
 
 
@@ -413,6 +417,11 @@ def clean_word(w):
     if i18n.LANG == "ja":   # full-size hiragana (katakana too); the list shows the word as written
         out = i18n.grid_letters(w)
         if out and i18n.kana(w) == out:
+            _SHOWN[out] = w.strip()
+        return out
+    if i18n.LANG in WRITTEN_AS_IS:   # Arabic and Hebrew: a letter a square; the list shows the word as written
+        out = i18n.grid_letters(w)
+        if out and not re.search("[A-Z]", out):
             _SHOWN[out] = w.strip()
         return out
     if i18n.LANG != "en":   # accents off, the language's own letters kept (Spanish NIÑO, not NINO)
