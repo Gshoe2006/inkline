@@ -123,7 +123,10 @@ def key_tip(with_key, name, standard):
     keys = QKeySequence.keyBindings(standard)
     if not keys:
         return name
-    return with_key.format(key=keys[0].toString(QKeySequence.SequenceFormat.NativeText))
+    key = keys[0].toString(QKeySequence.SequenceFormat.NativeText)
+    # arrows as the guide pages and Keyboard shortcuts write them, not the key's English name
+    key = key.replace("Left", "←").replace("Right", "→")
+    return with_key.format(key=key)
 
 
 class GuideDialog(QDialog):

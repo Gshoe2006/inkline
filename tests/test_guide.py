@@ -357,12 +357,13 @@ def test_back_and_forward_tooltips_name_this_computers_keys(win):
     g = win.show_guide("index")
     for b, std, word in ((g.back_btn, QKeySequence.StandardKey.Back, "Back"),
                          (g.forward_btn, QKeySequence.StandardKey.Forward, "Forward")):
-        key = QKeySequence.keyBindings(std)[0].toString(QKeySequence.SequenceFormat.NativeText)
+        key = QKeySequence.keyBindings(std)[0].toString(QKeySequence.SequenceFormat.NativeText).replace("Left", "←").replace("Right", "→")
         assert b.toolTip() == f"{word} ({key})"
+        assert "Left" not in b.toolTip() and "Right" not in b.toolTip()   # arrows, as the guide writes them
     i18n.set_language("de")
     try:
         g = guide.GuideDialog(win)
-        key = QKeySequence.keyBindings(QKeySequence.StandardKey.Back)[0].toString(QKeySequence.SequenceFormat.NativeText)
+        key = QKeySequence.keyBindings(QKeySequence.StandardKey.Back)[0].toString(QKeySequence.SequenceFormat.NativeText).replace("Left", "←").replace("Right", "→")
         assert g.back_btn.toolTip() == f"Zurück ({key})"
     finally:
         i18n.set_language("en")
