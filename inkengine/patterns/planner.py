@@ -23,7 +23,7 @@ KINDS = {"month": "Month calendar", "week": "Weekly planner"}
 # short enough for half the sidebar (Picture beside Week starts on): the longer wording is each one's tooltip
 # (inkapp.widgets.OPTION_TIPS)
 BACKGROUNDS = {"mandala": "Mandala", "truchet": "Tiles", "flow": "Flow", "contour": "Contour", "none": "No picture"}
-WEEK_STARTS = {"auto": "By language", "mon": "Monday", "sun": "Sunday"}
+WEEK_STARTS = {"auto": "By language", "mon": "Mon", "sun": "Sun"}   # (Russian "Понедельник" is too long for half the sidebar)
 MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
           "November", "December")
 WEEKDAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")

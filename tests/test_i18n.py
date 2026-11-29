@@ -19,7 +19,8 @@ TRANSLATED = [code for code in i18n.LANGUAGES if code != "en"]
 # a few words each window shows in its language: the File menu, and Copies
 SAMPLES = {"es": ("&Archivo", "Copias"), "fr": ("&Fichier", "Exemplaires"), "pt": ("&Arquivo", "Cópias"),
            "de": ("&Datei", "Exemplare"), "it": ("&File", "Copie"), "nl": ("&Bestand", "Exemplaren"),
-           "pl": ("&Plik", "Kopie"), "sv": ("&Arkiv", "Kopior"), "ja": ("ファイル(&F)", "部数")}
+           "pl": ("&Plik", "Kopie"), "sv": ("&Arkiv", "Kopior"), "ja": ("ファイル(&F)", "部数"),
+           "uk": ("&Файл", "Копії"), "ru": ("&Файл", "Копии")}
 
 
 @pytest.fixture
@@ -37,7 +38,7 @@ def language(request):
 
 
 def test_every_language_has_a_file_and_samples():
-    assert TRANSLATED == ["es", "fr", "pt", "de", "it", "nl", "pl", "sv", "ja"]
+    assert TRANSLATED == ["es", "fr", "pt", "de", "it", "nl", "pl", "sv", "ja", "uk", "ru"]
     for code in TRANSLATED:
         assert os.path.isfile(os.path.join(ROOT, "inkengine", "locale", f"{code}.json")) and code in SAMPLES
 
@@ -61,6 +62,8 @@ def test_choosing_a_language():
     assert i18n.system_language("it_IT") == "it" and i18n.system_language("nl_BE") == "nl"
     assert i18n.system_language("pl_PL") == "pl" and i18n.system_language("sv_SE") == i18n.system_language("sv-FI") == "sv"
     assert i18n.system_language("ja_JP") == i18n.system_language("ja") == "ja" and i18n.system_language("") == "en"
+    assert i18n.system_language("uk_UA") == i18n.system_language("uk") == "uk"
+    assert i18n.system_language("ru_RU") == i18n.system_language("ru-UA") == "ru"
     i18n.set_language("xx")
     assert i18n.LANG == "en" and i18n.tr("Name") == "Name"
     i18n.set_language("es")
@@ -315,9 +318,10 @@ def test_view_language_remembers_the_choice(tmp_path, monkeypatch):
     w = Window("5.0.0", remember=False)
     w.show()
     try:
-        assert set(w.lang_actions) == {"en", "es", "fr", "pt", "de", "it", "nl", "pl", "sv", "ja"} and w.lang_actions["en"].isChecked()
+        assert set(w.lang_actions) == {"en", "es", "fr", "pt", "de", "it", "nl", "pl", "sv", "ja", "uk", "ru"} and w.lang_actions["en"].isChecked()
         assert w.lang_actions["pl"].text() == "Polski" and w.lang_actions["sv"].text() == "Svenska"
         assert w.lang_actions["ja"].text() == "日本語"
+        assert w.lang_actions["uk"].text() == "Українська" and w.lang_actions["ru"].text() == "Русский"
         assert w.lang_actions["es"].text() == "Español" and w.lang_actions["fr"].text() == "Français"
         w.lang_actions["es"].trigger()
         assert config.read("preferences.json")["language"] == "es"

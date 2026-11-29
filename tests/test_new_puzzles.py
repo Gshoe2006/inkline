@@ -17,7 +17,7 @@ from inkengine.patterns import GENERATORS, HAS_ANSWER, NAMES, cryptogram, ladder
 from inkengine.rng import mulberry32
 
 NEW = ("logic", "cryptogram", "ladder", "calendar")
-LANGS = ["en", "es", "fr", "pt", "de", "it", "nl", "pl", "sv", "ja"]
+LANGS = ["en", "es", "fr", "pt", "de", "it", "nl", "pl", "sv", "ja", "uk", "ru"]
 
 
 @pytest.fixture(autouse=True)
