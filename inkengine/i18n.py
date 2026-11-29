@@ -15,14 +15,23 @@ import re
 import unicodedata
 
 LANGUAGES = {"en": "English", "es": "Español", "fr": "Français", "pt": "Português", "de": "Deutsch", "it": "Italiano",
-             "nl": "Nederlands", "pl": "Polski", "sv": "Svenska", "ja": "日本語"}
+             "nl": "Nederlands", "pl": "Polski", "sv": "Svenska", "ja": "日本語", "uk": "Українська", "ru": "Русский"}
 # letters a language's word puzzles keep as they are (others lose their accents: É → E); its alphabet for tracing
 # (Polish and Swedish letters with marks are letters of their own, with their own place in the alphabet)
-KEEP_LETTERS = {"es": "Ñ", "pl": "ĄĆĘŁŃÓŚŹŻ", "sv": "ÅÄÖ"}
-# letters a language's word puzzles write as two (German grids write Ä as AE, as German crosswords do)
-SPELL_OUT = {"de": {"Ä": "AE", "Ö": "OE", "Ü": "UE"}}
+KEEP_LETTERS = {"es": "Ñ", "pl": "ĄĆĘŁŃÓŚŹŻ", "sv": "ÅÄÖ",
+                # Ukrainian and Russian: the whole Cyrillic alphabet (Latin letters are left out of their puzzles)
+                "uk": "АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯ", "ru": "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ"}
+# languages written in Cyrillic: their puzzles keep only their own letters
+CYRILLIC = ("uk", "ru")
+# letters a language's word puzzles write differently: German grids write Ä as AE (as German crosswords do), Russian
+# ones Ё as Е (as Russian crosswords and word searches do)
+SPELL_OUT = {"de": {"Ä": "AE", "Ö": "OE", "Ü": "UE"}, "ru": {"Ё": "Е"}}
 ALPHABETS = {"es": "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ", "pl": "AĄBCĆDEĘFGHIJKLŁMNŃOÓPRSŚTUWYZŹŻ",   # Polish: no Q, V, X
              "sv": "ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ",
+             # Ukrainian: 33 letters (the apostrophe of м'ясо isn't a letter: grids leave it out, word lists keep it)
+             "uk": "АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯ",
+             # Russian: 33 letters, Ё among them for tracing (puzzles write it Е: grid_alphabet())
+             "ru": "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ",
              # Japanese: the hiragana in gojūon order (あいうえお...), then those with dakuten and handakuten
              "ja": "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん"
                    "がぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽ"}
@@ -102,6 +111,8 @@ def grid_letters(word):
     w = unicodedata.normalize("NFC", (word or "").upper()).replace("Œ", "OE").replace("Æ", "AE").replace("ß", "SS")
     for letter, two in SPELL_OUT.get(LANG, {}).items():
         w = w.replace(letter, two)
+    if LANG in CYRILLIC:   # their own letters only: Ukrainian м'ясо → МЯСО, Russian ёжик → ЕЖИК
+        return "".join(ch for ch in w if ch in keep)
     out = "".join(ch if ch in keep else unicodedata.normalize("NFKD", ch).encode("ascii", "ignore").decode("ascii")
                   for ch in w)
     return re.sub(f"[^A-Z{keep}]", "", out)
@@ -110,3 +121,9 @@ def grid_letters(word):
 def alphabet():
     """The capital letters of the current language's alphabet, in order."""
     return ALPHABETS.get(LANG, "ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+
+
+def grid_alphabet():
+    """The letters puzzle grids and codes are made of: the alphabet without those its puzzles write as others
+    (Russian Ё, written Е)."""
+    return "".join(ch for ch in alphabet() if ch not in SPELL_OUT.get(LANG, {}))

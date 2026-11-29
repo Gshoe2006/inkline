@@ -28,6 +28,8 @@ body:
         - Polski (Polish)
         - Svenska (Swedish)
         - 日本語 (Japanese)
+        - Українська (Ukrainian)
+        - Русский (Russian)
     validations:
       required: true
   - type: input

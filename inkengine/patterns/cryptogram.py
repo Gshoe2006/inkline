@@ -82,6 +82,17 @@ SAYINGS = {
            "Böcker är dörrar till nya världar.", "Enighet ger styrka.", "Den som söker, han finner.",
            "Efter regn kommer solsken.", "Många bäckar små gör en stor å.", "Borta bra men hemma bäst.",
            "Det finns inget dåligt väder, bara dåliga kläder.", "Vänlighet är ett språk som alla förstår."],
+    "uk": ["Будь добрим.", "Мрій сміливо.", "Ніколи не здавайся.", "Повторення — мати навчання.",
+           "Тихше їдеш — далі будеш.", "Кожен день — новий початок.", "Краще пізно, ніж ніколи.",
+           "Усмішка — подарунок для кожного.", "Книжки — це двері до нових світів.", "У єдності сила.",
+           "Хто шукає, той знаходить.", "Без праці нема колачів.", "Діло майстра величає.", "Друзі пізнаються в біді.",
+           "Не кажи гоп, поки не перескочиш.", "Доброта — мова, яку розуміє кожен."],
+    "ru": ["Будь добрым.", "Мечтай смело.", "Никогда не сдавайся.", "Повторение — мать учения.",
+           "Тише едешь — дальше будешь.", "Каждый день — новое начало.", "Лучше поздно, чем никогда.",
+           "Улыбка — подарок для каждого.", "Книги — это двери в новые миры.", "В единстве сила.",
+           "Кто ищет, тот всегда найдёт.", "Без труда не выловишь и рыбку из пруда.", "Делу время, потехе час.",
+           "Друзья познаются в беде.", "Не откладывай на завтра то, что можно сделать сегодня.",
+           "Доброта — язык, который понимает каждый."],
     # Japanese: in hiragana with a space between phrases (as children's books write), old sayings (ことわざ) and
     # Inkline's own, without small kana where it can be helped (puzzle letters write them full size)
     "ja": ["やさしく しよう。", "ゆめは おおきく。", "あきらめないで。", "ねこに こばん。", "いそがば まわれ。",
@@ -94,7 +105,9 @@ SAYINGS = {
 
 def _alphabet():
     """The language's alphabet, then any of A-Z it leaves out (Polish has no Q, V or X, but your own text might)."""
-    alpha = i18n.alphabet()
+    alpha = i18n.grid_alphabet()
+    if i18n.LANG in i18n.CYRILLIC:   # Ukrainian and Russian: their own letters only (Russian Ё is coded as Е)
+        return alpha
     return alpha + "".join(ch for ch in "ABCDEFGHIJKLMNOPQRSTUVWXYZ" if ch not in alpha)
 
 
@@ -103,6 +116,8 @@ def letters_of(ch):
     anything that isn't a letter."""
     if i18n.LANG == "ja" and i18n.kana(ch):   # Japanese: each kana a letter (katakana written as hiragana)
         return i18n.kana(ch)
+    if i18n.LANG in i18n.CYRILLIC:   # a Cyrillic letter (Russian ё as Е); Latin letters are printed as they are
+        return i18n.grid_letters(ch) if ch.isalpha() else ""
     keep = i18n.KEEP_LETTERS.get(i18n.LANG, "")
     up = unicodedata.normalize("NFC", ch.upper()).replace("Œ", "OE").replace("Æ", "AE").replace("ß", "SS").replace("ẞ", "SS")
     out = "".join(c if c in keep else unicodedata.normalize("NFKD", c).encode("ascii", "ignore").decode("ascii") for c in up)

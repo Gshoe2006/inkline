@@ -12,6 +12,10 @@ Japanese is practised in squares instead (マス目), one character to a square 
 each row has the text once in ink, then in light grey to write over, then empty squares to write it alone. Capital
 and small letters are hiragana and katakana there, in Klee One (inkengine/fonts: kana in the shapes Japanese schools
 teach), and a word's kana go one to a square.
+
+Ukrainian and Russian are traced in print letters: the joined-up fonts (Playwrite) have no Cyrillic, and there's no
+freely licensed font of the joined letters Ukrainian and Russian schools teach (прописи), so "Joined-up" says so in
+the sidebar (note()) and the sheet stays in print.
 """
 
 import re
@@ -35,7 +39,8 @@ DEFAULT_WORDS = {"en": ["cat", "dog", "sun", "tree"], "es": ["gato", "perro", "s
                  "fr": ["chat", "chien", "soleil", "arbre"], "pt": ["gato", "bola", "sol", "árvore"],
                  "de": ["Katze", "Hund", "Sonne", "Baum"], "it": ["gatto", "cane", "sole", "albero"],
                  "nl": ["kat", "hond", "zon", "boom"], "pl": ["kot", "pies", "słońce", "drzewo"],
-                 "sv": ["katt", "hund", "sol", "träd"], "ja": ["ねこ", "いぬ", "はな", "やま"]}   # Your own words, empty
+                 "sv": ["katt", "hund", "sol", "träd"], "ja": ["ねこ", "いぬ", "はな", "やま"],
+                 "uk": ["кіт", "пес", "сонце", "дерево"], "ru": ["кот", "пёс", "солнце", "дерево"]}   # Your own words, empty
 
 
 def rows_for(c):
@@ -69,10 +74,22 @@ def lines_to_trace(rnd, c, settings, name=""):
     return [chars[(start + k) % len(chars)] for k in range(n)]
 
 
+def joined_possible():
+    """Whether the current language can be written joined up (Playwrite has no Cyrillic)."""
+    return i18n.LANG not in i18n.CYRILLIC
+
+
+def note(settings):
+    """What the sidebar says when joined-up writing was asked for in a language it can't write, else ""."""
+    if getattr(settings, "trace_style", "print") == "joined" and not joined_possible():
+        return tr("Joined-up handwriting has no Cyrillic letters yet, so this sheet is in print letters.")
+    return ""
+
+
 def font_for(settings):
     """(family, weight) the sheet is written in: Inkline's print letters, or the language's joined-up
-    handwriting font (Playwrite), which has one weight."""
-    if getattr(settings, "trace_style", "print") == "joined":
+    handwriting font (Playwrite), which has one weight (print letters where it has no letters for the language)."""
+    if getattr(settings, "trace_style", "print") == "joined" and joined_possible():
         from ..qt import joined_family
         family = joined_family(i18n.LANG, getattr(settings, "trace_hand", "auto"))
         if family:

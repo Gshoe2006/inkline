@@ -42,7 +42,7 @@
     python3 -m inkengine wordday --day-word enormous -o word.pdf    (word of the day)
     python3 -m inkengine blanks --blank-words "jump, happy; The [dog] barked." --answers -o gaps.pdf
     python3 -m inkengine testpage -o test.pdf    (printer test page)
-    python3 -m inkengine crossword --lang pl --answers -o krzyzowka.pdf    (in Polish: --lang es, fr, pt, de, it, nl, pl, sv, ja)
+    python3 -m inkengine crossword --lang pl --answers -o krzyzowka.pdf    (in Polish: --lang es, fr, pt, de, it, nl, pl, sv, ja, uk, ru)
 """
 
 import argparse

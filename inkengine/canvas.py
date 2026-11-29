@@ -564,9 +564,9 @@ class SvgCanvas(Canvas):
         if max_width and self.measure_text(text) > max_width:
             squeeze = f' textLength="{fx(max_width)}" lengthAdjust="spacingAndGlyphs"'
         easy = self.easy_read and not s.font_family
-        first = [s.font_family] if s.font_family else (["Atkinson Hyperlegible"] if easy else [])
+        from .qt import EASY_LETTERS, EASY_WORDS, easy_covers
+        first = [s.font_family] if s.font_family else (["Atkinson Hyperlegible"] if easy and easy_covers() else [])
         family = ", ".join(f"'{f}'" if " " in f else f for f in first + FONT_FAMILIES)
-        from .qt import EASY_LETTERS, EASY_WORDS
         spacing = (f' letter-spacing="{fx(s.font_size * (EASY_LETTERS - 100) / 100)}" '
                    f'word-spacing="{fx(s.font_size * EASY_WORDS)}"' if easy else "")
         self.out.append(f'<text x="{fx(x)}" y="{fx(y)}" font-family="{family}" font-size="{fx(s.font_size)}" '

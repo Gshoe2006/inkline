@@ -1336,9 +1336,10 @@ class Sidebar(QFrame):
     def _sync_trace(self, s):
         self.trace_text_row.setVisible(s.trace_source == "words")
         self.trace_hand_row.setVisible(s.trace_style == "joined")
-        self.trace_hint.setVisible(s.trace_source == "name")
-        self.trace_hint.setText(tr("Traces each child's name from Print → Copies and names, or else the name page's text.")
-                                if s.trace_source == "name" else "")
+        hints = ([tr("Traces each child's name from Print → Copies and names, or else the name page's text.")]
+                 if s.trace_source == "name" else []) + ([trace.note(s)] if trace.note(s) else [])
+        self.trace_hint.setVisible(bool(hints))
+        self.trace_hint.setText(" ".join(hints))
 
     def copies_typed(self):
         """The number in the Copies field, or None when it's empty."""

@@ -14,8 +14,8 @@ The page has the grid (the children down the side, then the third thing under th
 logic puzzles have it) and the numbered clues. The answer page ticks the grid and lists who has what.
 
 Words are written in each language, as the word search's themes are: each item has the short word for the grid
-and the words a clue uses (with "the" or "den" or "au" as that language needs, and in Polish a second form for the
-"does not" clues, whose case differs); the sentences are translated.
+and the words a clue uses (with "the" or "den" or "au" as that language needs, and in Polish and Ukrainian a second
+form for the "does not" clues, whose case differs); the sentences are translated.
 """
 
 from .. import i18n, linebreak, rng
@@ -141,6 +141,36 @@ WORDS = {
                   ("vindruvor", "vindruvor"), ("körsbär", "körsbär"), ("plommon", "plommon")],
         "sport": [("tennis", "tennis"), ("fotboll", "fotboll"), ("basket", "basket"), ("golf", "golf"),
                   ("innebandy", "innebandy"), ("badminton", "badminton")],
+    },
+    # Ukrainian, as Polish: "має" takes the accusative but "не має" the genitive (має собаку, не має собаки), and so
+    # does "не їсть" (не їсть груші); colours are said "ходить у червоному" (wears red) and sports "грає в теніс",
+    # which don't change. Names are in the nominative only.
+    "uk": {
+        "child": "Оля Тарас Соломія Богдан Марічка Остап Ярина Назар Христина Андрій",
+        "pet": [("собака", "собаку", "собаки"), ("кіт", "кота", "кота"), ("кролик", "кролика", "кролика"),
+                ("рибка", "рибку", "рибки"), ("папуга", "папугу", "папуги"), ("хом'як", "хом'яка", "хом'яка"),
+                ("черепаха", "черепаху", "черепахи")],
+        "colour": [("червоний", "червоному"), ("синій", "синьому"), ("зелений", "зеленому"), ("жовтий", "жовтому"),
+                   ("фіолетовий", "фіолетовому"), ("помаранчевий", "помаранчевому")],
+        "fruit": [("яблуко", "яблуко", "яблука"), ("банан", "банан", "банана"), ("груша", "грушу", "груші"),
+                  ("апельсин", "апельсин", "апельсина"), ("виноград", "виноград", "винограду"),
+                  ("черешні", "черешні", "черешень"), ("слива", "сливу", "сливи")],
+        "sport": [("теніс", "теніс"), ("футбол", "футбол"), ("баскетбол", "баскетбол"), ("гольф", "гольф"),
+                  ("хокей", "хокей"), ("бадмінтон", "бадмінтон")],
+    },
+    # Russian: names stay in the nominative ("Маша держит дома собаку", as Russian logic puzzles say it, rather than
+    # "у Маши есть", which would need every name in the genitive); after "не" a definite thing keeps the accusative
+    # (не держит дома кошку, не ест грушу), as modern Russian has it. Colours "ходит в красном", sports "играет в".
+    "ru": {
+        "child": "Маша Ваня Аня Миша Катя Петя Даша Саша Оля Лёва",
+        "pet": [("собака", "собаку"), ("кошка", "кошку"), ("кролик", "кролика"), ("рыбка", "рыбку"),
+                ("попугай", "попугая"), ("хомяк", "хомяка"), ("черепаха", "черепаху")],
+        "colour": [("красный", "красном"), ("синий", "синем"), ("зелёный", "зелёном"), ("жёлтый", "жёлтом"),
+                   ("фиолетовый", "фиолетовом"), ("оранжевый", "оранжевом")],
+        "fruit": [("яблоко", "яблоко"), ("банан", "банан"), ("груша", "грушу"), ("апельсин", "апельсин"),
+                  ("виноград", "виноград"), ("черешня", "черешню"), ("слива", "сливу")],
+        "sport": [("теннис", "теннис"), ("футбол", "футбол"), ("баскетбол", "баскетбол"), ("гольф", "гольф"),
+                  ("хоккей", "хоккей"), ("бадминтон", "бадминтон")],
     },
     # Japanese: the clue sentences are templates ending in particles ({x}を かっています), so nothing changes form;
     # colours are said as they describe clothes (あかい ふく), names are in hiragana

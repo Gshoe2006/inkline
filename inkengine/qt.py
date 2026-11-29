@@ -91,6 +91,22 @@ def easy_family():
     return _registered["easy"]
 
 
+def easy_covers(lang=None):
+    """Whether the clearer font has the letters of a language (the current one if not given): Atkinson Hyperlegible
+    has no Cyrillic, so Ukrainian and Russian pages keep the usual font (with the wider spacing) rather than mixing
+    two fonts in one word."""
+    from PySide6.QtGui import QRawFont
+    from . import i18n
+    lang = lang or i18n.LANG
+    if ("easy-covers", lang) not in _registered:
+        family = easy_family()
+        sample = i18n.ALPHABETS.get(lang, "ABC") if lang != "ja" else "ABC"   # (kana come from the Japanese font)
+        raw = QRawFont.fromFont(QFont(family)) if family else None
+        _registered[("easy-covers", lang)] = bool(raw and raw.isValid() and raw.familyName() == family and
+                                                  all(raw.supportsCharacter(ord(ch)) for ch in sample))
+    return _registered[("easy-covers", lang)]
+
+
 JAPANESE_FILES = ("NotoSansJP-Regular.ttf", "NotoSansJP-Bold.ttf")
 JAPANESE_HAND = "KleeOne-Regular.ttf"   # kana in a pen-written school style, for handwriting sheets
 
@@ -138,7 +154,7 @@ def make_font(size, weight=400, family="", easy=False):
     if "ja" not in _registered:   # Inkline's Japanese font, for any Japanese text on the page
         _register("ja", JAPANESE_FILES)
     font = QFont()
-    first = [family] if family else ([easy_family()] if easy and easy_family() else [])
+    first = [family] if family else ([easy_family()] if easy and easy_family() and easy_covers() else [])
     font.setFamilies(first + FONT_FAMILIES)
     font.setPixelSize(max(1, round(size)))
     font.setWeight(QFont.Weight(max(100, min(900, int(weight)))))
