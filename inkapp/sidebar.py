@@ -11,7 +11,7 @@ from PySide6.QtGui import QAction, QIntValidator, QKeySequence, QPixmap, QShortc
 from PySide6.QtWidgets import (QStackedWidget, QAbstractItemView, QFrame, QHBoxLayout, QLabel, QListWidget, QListWidgetItem,
                                QProgressBar, QScrollArea, QVBoxLayout, QWidget)
 
-from inkengine import ages, book, cbn, pack, photo
+from inkengine import ages, book, cbn, i18n, pack, photo
 from inkengine.i18n import tr
 from inkengine.page import PAGE_KEYS, PANELS, SHEETS, has_answer, pattern_name, sheet_gens
 from inkengine.patterns import (NAMES, WRITES_NAME, blanks, bonds, bingo, clock, coords, drawread, early, crossword, cryptogram, fractions, ladder, lscwc, memory, phonics, planner,
@@ -1233,7 +1233,7 @@ class Sidebar(QFrame):
 
     def _sync_phonics(self, s):
         sounds = phonics.stage_sounds(phonics.stage_for(s.complexity, s))
-        self.phonics_note.setText(tr("Sounds: {list}").format(list=", ".join(sounds)))
+        self.phonics_note.setText(tr("Sounds: {list}").format(list=i18n.join_list(sounds)))
 
     def _sync_blanks(self, s):
         self.blanks_text_row.setVisible(s.blanks_source == "custom")

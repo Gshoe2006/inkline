@@ -93,7 +93,10 @@ def main():
     if i18n.LANG != "en":   # Qt's own words too (Save and Cancel buttons, a text field's right-click menu)
         from PySide6.QtCore import QLibraryInfo, QTranslator
         qt_words = QTranslator(app)
-        if qt_words.load(f"qtbase_{i18n.LANG}", QLibraryInfo.path(QLibraryInfo.LibraryPath.TranslationsPath)):
+        where = QLibraryInfo.path(QLibraryInfo.LibraryPath.TranslationsPath)
+        # Qt ships Portuguese only as Brazilian Portuguese (qtbase_pt_BR)
+        names = [f"qtbase_{i18n.LANG}"] + (["qtbase_pt_BR"] if i18n.LANG == "pt" else [])
+        if any(qt_words.load(name, where) for name in names):
             app.installTranslator(qt_words)
     if "--check-updates" in sys.argv[1:]:
         from inkapp import update_check

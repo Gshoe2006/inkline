@@ -33,6 +33,12 @@ _SMALL_KANA = str.maketrans("ぁぃぅぇぉっゃゅょゎゕゖ", "あいう�
 # this in step with it): Help → Help translate Inkline names the others
 CHECKED = ()
 HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def join_list(items):
+    """Items one after another as the language lists them: "a, b, c", in Japanese "a、b、c"."""
+    return ("、" if LANG == "ja" else ", ").join(items)
+
 LANG = "en"
 MISSING = set()
 _catalog = {}

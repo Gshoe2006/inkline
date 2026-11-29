@@ -2289,9 +2289,9 @@ class Window(QMainWindow):
         """Which languages still need a native speaker's check, then the review site in the browser: the page for
         Inkline's language when it's one of them, else the list of languages."""
         waiting = i18n.needs_review()
-        box = QMessageBox(QMessageBox.Icon.Information, tr("Help translate Inkline"), (
+        box = QMessageBox(QMessageBox.Icon.Question, tr("Help translate Inkline"), (
             tr("No native speaker has checked Inkline's translations into these languages yet: {languages}.").format(
-                languages=", ".join(i18n.LANGUAGES[c] for c in waiting))
+                languages=i18n.join_list(i18n.LANGUAGES[c] for c in waiting))
             if waiting else tr("Every translation has been checked by a native speaker.")),
             QMessageBox.StandardButton.Cancel, self)
         box.setInformativeText(tr("The review pages show each translation beside the English, with a box to change "

@@ -81,6 +81,9 @@ class StarterCard(QToolButton):
         words.setSpacing(theme.LABEL_GAP)
         self.name = label_as(starter.name)
         self.name.setObjectName("starterName")
+        bold = self.name.font()
+        bold.setBold(True)   # also with the desktop's style, which has no stylesheet to make it bold
+        self.name.setFont(bold)
         self.name.setWordWrap(True)
         self.description = label_as(starter.description, "hint")
         self.description.setWordWrap(True)
@@ -128,9 +131,8 @@ class StartersDialog(QDialog):
         super().__init__(parent)
         self.setWindowTitle(tr("Starter templates"))
         self.setObjectName("starterTemplates")
-        lay = QVBoxLayout(self)
+        lay = QVBoxLayout(self)   # spaced like All patterns (the layout's own spacing)
         lay.setContentsMargins(theme.PAD_X, theme.PAD_X, theme.PAD_X, theme.PAD_X)
-        lay.setSpacing(theme.SECTION_GAP)
         lay.addWidget(Hint("It replaces the design and the booklet's pages. Your photos, class names and paper stay "
                            "as they are, and Undo takes it back."))
         self.search = QLineEdit()
