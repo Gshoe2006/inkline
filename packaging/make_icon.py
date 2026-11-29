@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generates Inkline's app icon (inkline.svg), the PNG sizes desktops use (icons/hicolor/NxN/apps), and the icon
-file managers show for a project file (icons/hicolor/scalable/mimetypes/application-x-inkline-project.svg) and for a
-template (application-x-inkline-template.svg).
+file managers show for a project file (icons/hicolor/scalable/mimetypes/application-x-inkline-project.svg), for a
+template (application-x-inkline-template.svg) and for a word list (application-x-inkline-words.svg).
 
 With --ios OUTDIR it draws the iPhone and iPad app icon instead: OUTDIR/AppIcon.appiconset (every size Xcode's asset
 catalog has a slot for, and its Contents.json), for packaging/ios/build.py. iOS rounds the corners itself and
@@ -153,6 +153,30 @@ def ios_svg(small=False):
 '''
 
 
+# A word list: the project's sheet with the app's tile small at the top and lines of words under it, in ink, so it
+# reads as a list of words to share.
+WORDS_BADGE = squircle(70, 44, 64)
+WORDS = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Inkline word list</title>
+  <defs>
+    {_defs("w")}
+  </defs>
+  <path d="{PAGE}" fill="#000" opacity=".18" transform="translate(2 4)"/>
+  <path d="{PAGE}" fill="{PAPER}" stroke="{EDGE}" stroke-width="4"/>
+  <path d="{CORNER}" fill="{FOLD}" stroke="{EDGE}" stroke-width="4" stroke-linejoin="round"/>
+  <path d="{WORDS_BADGE}" fill="url(#wfill)"/>
+  <g transform="translate(70 44) scale(.25)">
+  {mark(True, "w")}
+  </g>
+  <g fill="{INK}">
+    <rect x="72" y="134" width="104" height="14" rx="7"/>
+    <rect x="72" y="164" width="78" height="14" rx="7"/>
+    <rect x="72" y="194" width="116" height="14" rx="7"/>
+  </g>
+</svg>
+'''
+
+
 IOS_SVG = ios_svg()
 IOS_SMALL = ios_svg(small=True)
 # Xcode's AppIcon slots: (idiom, size in points, scale). 1024 px is the App Store's (ios-marketing).
@@ -236,6 +260,7 @@ def main():
     mime = os.path.join(ROOT, "icons", "hicolor", "scalable", "mimetypes")
     _write(os.path.join(mime, "application-x-inkline-project.svg"), PROJECT)
     _write(os.path.join(mime, "application-x-inkline-template.svg"), TEMPLATE)
+    _write(os.path.join(mime, "application-x-inkline-words.svg"), WORDS)
     small_path = os.path.join(ROOT, "icons", "inkline-small.svg")   # simplified drawing, legible at 16-32 px
     _write(small_path, SMALL)
     if not shutil.which("rsvg-convert"):

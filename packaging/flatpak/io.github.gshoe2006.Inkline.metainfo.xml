@@ -23,6 +23,7 @@
   <provides>
     <mediatype>application/x-inkline-project</mediatype>
     <mediatype>application/x-inkline-template</mediatype>
+    <mediatype>application/x-inkline-words</mediatype>
   </provides>
   <url type="homepage">https://github.com/Gshoe2006/inkline</url>
   <url type="bugtracker">https://github.com/Gshoe2006/inkline/issues</url>

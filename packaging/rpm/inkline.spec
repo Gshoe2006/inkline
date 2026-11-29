@@ -79,3 +79,4 @@ find /usr/share/inkline /usr/lib/inkline -name __pycache__ -type d -prune -exec 
 /usr/share/icons/hicolor/scalable/apps/inkline.svg
 /usr/share/icons/hicolor/scalable/mimetypes/application-x-inkline-project.svg
 /usr/share/icons/hicolor/scalable/mimetypes/application-x-inkline-template.svg
+/usr/share/icons/hicolor/scalable/mimetypes/application-x-inkline-words.svg

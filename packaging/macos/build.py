@@ -49,10 +49,12 @@ def version():
         return f.read().strip()
 
 
-# The files Inkline opens from the Finder, as the Linux packages register them (inkline-mime.xml): projects and
-# templates. Inkline declares both types itself (they're its own), with the app's icon; the Finder sends a file
-# opened to the running app, which opens a project or asks to import a template (inkapp.window.FileOpener).
-FILE_TYPES = [("inkline", "Inkline project", "project"), ("inklinetemplate", "Inkline template", "template")]
+# The files Inkline opens from the Finder, as the Linux packages register them (inkline-mime.xml): projects,
+# templates and word lists. Inkline declares the types itself (they're its own), with the app's icon; the Finder sends
+# a file opened to the running app, which opens a project, asks to import a template or adds a word list to My word
+# lists (inkapp.window.FileOpener).
+FILE_TYPES = [("inkline", "Inkline project", "project"), ("inklinetemplate", "Inkline template", "template"),
+              ("inklinewords", "Inkline word list", "words")]
 
 
 def document_types(info):

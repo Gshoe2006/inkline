@@ -65,6 +65,11 @@ Root: HKA; Subkey: "Software\Classes\.inklinetemplate"; ValueType: string; Value
 Root: HKA; Subkey: "Software\Classes\Inkline.Template"; ValueType: string; ValueName: ""; ValueData: "Inkline template"; Flags: uninsdeletekey
 Root: HKA; Subkey: "Software\Classes\Inkline.Template\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\Inkline.exe,0"
 Root: HKA; Subkey: "Software\Classes\Inkline.Template\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\Inkline.exe"" ""%1"""
+; .inklinewords word lists too: a double-click adds the list to My word lists
+Root: HKA; Subkey: "Software\Classes\.inklinewords"; ValueType: string; ValueName: ""; ValueData: "Inkline.Words"; Flags: uninsdeletevalue
+Root: HKA; Subkey: "Software\Classes\Inkline.Words"; ValueType: string; ValueName: ""; ValueData: "Inkline word list"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\Inkline.Words\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\Inkline.exe,0"
+Root: HKA; Subkey: "Software\Classes\Inkline.Words\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\Inkline.exe"" ""%1"""
 
 [UninstallRun]
 ; the update check Help -> Check for updates automatically set up, if any (none there is fine)

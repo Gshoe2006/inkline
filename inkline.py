@@ -34,10 +34,10 @@ def app_version():
 
 
 def startup_project(args):
-    """The file to open at start: the first .inkline project or .inklinetemplate template named (a double-click in
-    the file manager runs `inkline FILE`), or None."""
-    return next((a for a in args if a.lower().endswith((".inkline", ".inklinetemplate")) and not a.startswith("-")),
-                None)
+    """The file to open at start: the first .inkline project, .inklinetemplate template or .inklinewords word list
+    named (a double-click in the file manager runs `inkline FILE`), or None."""
+    return next((a for a in args if a.lower().endswith((".inkline", ".inklinetemplate", ".inklinewords"))
+                 and not a.startswith("-")), None)
 
 
 def window_icon(QIcon, svg):

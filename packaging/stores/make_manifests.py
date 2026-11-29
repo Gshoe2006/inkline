@@ -73,7 +73,7 @@ def winget(version, setup_sha):
         f"PackageIdentifier: {pid}\nPackageVersion: {version}\nInstallerType: inno\n"
         "InstallModes:\n  - interactive\n  - silent\n  - silentWithProgress\nUpgradeBehavior: install\n"
         f"ProductCode: {yq(INNO_PRODUCT_CODE)}\n"
-        "FileExtensions:\n  - inkline\n  - inklinetemplate\n"
+        "FileExtensions:\n  - inkline\n  - inklinetemplate\n  - inklinewords\n"
         f"Installers:\n{installers}"
         f"ManifestType: installer\nManifestVersion: {mv}\n")
     files[f"{pid}.locale.en-US.yaml"] = head.format("defaultLocale") + (
@@ -168,6 +168,8 @@ package() {{
     "$pkgdir/usr/share/icons/hicolor/scalable/mimetypes/application-x-inkline-project.svg"
   install -Dm644 icons/hicolor/scalable/mimetypes/application-x-inkline-template.svg \\
     "$pkgdir/usr/share/icons/hicolor/scalable/mimetypes/application-x-inkline-template.svg"
+  install -Dm644 icons/hicolor/scalable/mimetypes/application-x-inkline-words.svg \\
+    "$pkgdir/usr/share/icons/hicolor/scalable/mimetypes/application-x-inkline-words.svg"
   for png in icons/hicolor/*/apps/inkline.png; do
     install -Dm644 "$png" "$pkgdir/usr/share/${{png#icons/}}"
   done
