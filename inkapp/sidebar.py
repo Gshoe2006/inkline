@@ -9,7 +9,7 @@ Photo ("Convert a photo"), then Page text, Poster and Paper.
 from PySide6.QtCore import QEvent, QPoint, QSize, Qt, QTimer, Signal
 from PySide6.QtGui import QAction, QIntValidator, QKeySequence, QPixmap, QShortcut
 from PySide6.QtWidgets import (QStackedWidget, QAbstractItemView, QFrame, QHBoxLayout, QLabel, QListWidget, QListWidgetItem,
-                               QProgressBar, QScrollArea, QVBoxLayout, QWidget)
+                               QMenu, QProgressBar, QScrollArea, QVBoxLayout, QWidget)
 
 from inkengine import ages, book, cbn, i18n, pack, photo
 from inkengine.i18n import tr
@@ -146,6 +146,9 @@ class Sidebar(QFrame):
     class_set_changed = Signal()      # Copies, Names or their switches changed (a project keeps them)
     class_levels_wanted = Signal()    # Paper → Names → Names and levels…: the table of names and their levels
     copy_step = Signal(int)           # the class set's copy pager: -1 / +1
+    word_list_insert = Signal(str, str)   # a words field's Word lists menu: (the setting, the saved list to put in)
+    word_list_save = Signal(str)          # ... Save these words as a list… (the setting)
+    word_lists_manage = Signal()          # ... My word lists…
     guide_wanted = Signal(str, str)   # a section's "?": the user guide at (page, heading)
     photo_selected = Signal(int)
     photo_moved = Signal(int, int)
@@ -170,6 +173,8 @@ class Sidebar(QFrame):
     def __init__(self, state, version):
         super().__init__()
         self.state = state
+        self.word_lists = {}          # My word lists, by name (the window keeps them): for the Word lists menus
+        self.word_list_buttons = {}   # the setting a words field writes -> its Word lists button
         self.setObjectName("sidebar")
         self.setFixedWidth(theme.SIDEBAR_WIDTH)
         self.least = theme.SIDEBAR_WIDTH   # the narrowest it gets (wider on a tablet: the window's _fit_tablet)
@@ -606,6 +611,7 @@ class Sidebar(QFrame):
         sec.add(OptionRow("Theme", self.pack_theme))
         self.pack_words = self._text("pack_words", "e.g. because, friend, said, which", 600)
         self.pack_words_row = sec.add(OptionRow("Spelling words", self.pack_words))
+        self._word_lists_button(self.pack_words_row, "pack_words")
         # the week's five sheets: the usual ones for the theme, or the teacher's choice (pack_days)
         self.pack_day_combos = []
         for d in range(5):
@@ -916,6 +922,7 @@ class Sidebar(QFrame):
         self.words_opts.add(OptionRow("Words from", self.ws_theme))
         self.ws_words = self._text("ws_words", "e.g. mum, dad, grandma, pizza", 300)
         self.ws_words_row = self.words_opts.add(OptionRow("Your words", self.ws_words))
+        self._word_lists_button(self.ws_words_row, "ws_words")
         self.ws_note = self.words_opts.add(Hint())
 
     def _panel_maze(self):
@@ -975,6 +982,7 @@ class Sidebar(QFrame):
         self.bingo_theme_row = self.bingo_opts.add(OptionRow("Words from", self.bingo_theme))
         self.bingo_words = self._text("bingo_words", "e.g. cat, dog, sun, hat, pen", 600)
         self.bingo_words_row = self.bingo_opts.add(OptionRow("Your words", self.bingo_words))
+        self._word_lists_button(self.bingo_words_row, "bingo_words")
         self.bingo_note = self.bingo_opts.add(Hint())
         self.bingo_opts.add(Hint("With copies or names under Print → Copies and names, every card is different; "
                                  "Answer pages adds the caller's sheet."))
@@ -1048,6 +1056,7 @@ class Sidebar(QFrame):
         self.memory_opts.add(OptionRow("Cards", self.memory_kind))
         self.memory_words = self._text("memory_words", "e.g. cat: chat; dog: chien", memory.MAX_TEXT)
         self.memory_words_row = self.memory_opts.add(OptionRow("Your pairs", self.memory_words))
+        self._word_lists_button(self.memory_words_row, "memory_words")
         self.memory_note = self.memory_opts.add(Hint())
         self.memory_backs_check = self.memory_opts.add(self._check("memory_backs", "Card backs (a second page, to "
                                                                                     "print on the back)"))
@@ -1087,6 +1096,7 @@ class Sidebar(QFrame):
         self.blanks_opts.add(OptionRow("Sentences", self.blanks_source))
         self.blanks_text = self._text("blanks_text", "e.g. jump, happy; The [dog] barked.", blanks.MAX_TEXT)
         self.blanks_text_row = self.blanks_opts.add(OptionRow("Your words", self.blanks_text))
+        self._word_lists_button(self.blanks_text_row, "blanks_text")
         self.blanks_count_row = self.blanks_opts.add(OptionRow("How many", self.blanks_count))
         self.blanks_bank_check = self.blanks_opts.add(self._check("blanks_bank", "A word bank to choose from"))
         self.blanks_note = self.blanks_opts.add(Hint())
@@ -1106,6 +1116,7 @@ class Sidebar(QFrame):
         self.trace_hand_row = self.trace_opts.add(OptionRow("Style", self.trace_hand))
         self.trace_text = self._text("trace_text", "e.g. cat, dog, sun, my name", 300)
         self.trace_text_row = self.trace_opts.add(OptionRow("Your words", self.trace_text))
+        self._word_lists_button(self.trace_text_row, "trace_text")
         self.trace_hint = self.trace_opts.add(Hint())
 
     def _panel_cross(self):
@@ -1114,6 +1125,7 @@ class Sidebar(QFrame):
         self.cross_opts.add(OptionRow("Words from", self.cross_theme))
         self.cross_words = self._text("cross_words", "e.g. cat: Says miaow; sun: Our nearest star", 2000)
         self.cross_words_row = self.cross_opts.add(OptionRow("Your words and clues", self.cross_words))
+        self._word_lists_button(self.cross_words_row, "cross_words")
         self.cross_words_hint = self.cross_opts.add(Hint("Each as word: clue, separated by ; (a word without a clue gets ?)."))
         self.cross_note = self.cross_opts.add(Hint())
 
@@ -1264,6 +1276,36 @@ class Sidebar(QFrame):
             return int(self.copies.text())
         except ValueError:
             return None
+
+    # --- My word lists: a Word lists menu on each words field ---------------------------------------------------
+    def _word_lists_button(self, row, key):
+        """A Word lists menu on a words field's row, on its top line at the right (as All patterns… sits on the
+        Pattern row's): a saved list to put in, Save these words as a list…, and My word lists…."""
+        b = button("Word lists", "mini", "Put in one of your saved word lists, or save these words as one")
+        b.setText(tr("Word lists") + "  ▾")   # as the toolbar's menus (Presets, Menu)
+        b.setAccessibleName(tr("Word lists"))
+        menu = QMenu(b)
+        menu.aboutToShow.connect(lambda m=menu, k=key: self._fill_word_lists_menu(m, k))
+        b.setMenu(menu)
+        row.layout().itemAt(0).layout().addWidget(b, 0, Qt.AlignmentFlag.AlignBottom)
+        self.word_list_buttons[key] = b
+        return b
+
+    def _fill_word_lists_menu(self, menu, key):
+        menu.clear()
+        if not self.word_lists:
+            none = menu.addAction(tr("No saved word lists yet"))
+            none.setEnabled(False)
+        for name in sorted(self.word_lists, key=str.lower):
+            a = menu.addAction(name.replace("&", "&&"))
+            a.triggered.connect(lambda _c=False, n=name: self.word_list_insert.emit(key, n))
+        menu.addSeparator()
+        menu.addAction(tr("Save these words as a list…"), lambda: self.word_list_save.emit(key))
+        menu.addAction(tr("My word lists…"), self.word_lists_manage.emit)
+
+    def word_field(self, key):
+        """The text field a words setting is typed in (building its pattern's options if need be)."""
+        return getattr(self, key)   # each is called after its setting
 
     def fill_class_lists(self, lists, selected=""):
         """The saved class lists in the drop-down, by name; selected: the one to show chosen."""

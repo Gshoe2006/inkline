@@ -234,8 +234,8 @@ QSlider::groove:horizontal {{ height: 6px; border-radius: 3px; }}
 QSlider::handle:horizontal {{ width: 24px; height: 24px; margin: -9px 0; border-radius: 12px; }}
 QScrollBar:vertical {{ width: 12px; }}
 QMenu::item {{ padding: 12px 24px; }}
-QListWidget#helpContents {{ font-size: 14px; }}
-QListWidget#helpContents::item {{ padding: 10px; min-height: {h - 2 * 10 - 2}px; }}
+QListWidget#helpContents, QListWidget#wordListNames {{ font-size: 14px; }}
+QListWidget#helpContents::item, QListWidget#wordListNames::item {{ padding: 10px; min-height: {h - 2 * 10 - 2}px; }}
 """
 
 
@@ -333,6 +333,10 @@ QLabel[role="label"]:disabled, QCheckBox:disabled, QLabel[role="value"]:disabled
 QSlider::sub-page:horizontal:disabled, QSlider::handle:horizontal:disabled {{ background: {t.off}; }}
 QPushButton[role="mini"] {{ font-size: 12px; padding: 3px 8px; }}
 QPushButton[role="mini"]:focus {{ padding: 2px 7px; }}
+QPushButton[role="mini"]::menu-indicator {{ image: none; width: 0; }}
+QPlainTextEdit {{ font-size: 13px; background: {t.field}; border: 1px solid {t.line}; border-radius: 6px; padding: 4px 6px; }}
+QPlainTextEdit:focus {{ border: 2px solid {t.accent}; padding: 3px 5px; }}
+QPlainTextEdit:disabled {{ background: {t.panel}; color: {t.off}; border-color: {t.line}; }}
 QPushButton#newDesign {{ padding: 7px 14px; }}
 QPushButton#newDesign:focus {{ padding: 6px 13px; }}
 QComboBox QAbstractItemView {{ background: {t.panel}; border: 1px solid {t.line}; selection-background-color: {t.accent};
@@ -344,14 +348,14 @@ QProgressBar {{ background: {t.field}; border: 0; border-radius: 3px; max-height
 QProgressBar::chunk {{ background: {t.accent}; border-radius: 3px; }}
 
 
-QListWidget#photoList, QListWidget#pageList, QListWidget#helpContents {{ background: {t.panel}; border: 2px solid transparent; border-radius: 6px;
+QListWidget#photoList, QListWidget#pageList, QListWidget#helpContents, QListWidget#wordListNames {{ background: {t.panel}; border: 2px solid transparent; border-radius: 6px;
   font-size: 12px; }}
-QListWidget#photoList:focus, QListWidget#pageList:focus, QListWidget#helpContents:focus {{ border-color: {t.accent}; }}
-QListWidget#photoList::item, QListWidget#pageList::item, QListWidget#helpContents::item {{ border: 1px solid {t.line}; border-radius: 6px; padding: 4px; margin-bottom: 4px; }}
-QListWidget#helpContents {{ font-size: 13px; }}
-QListWidget#helpContents::item {{ padding: 6px 8px; }}
+QListWidget#photoList:focus, QListWidget#pageList:focus, QListWidget#helpContents:focus, QListWidget#wordListNames:focus {{ border-color: {t.accent}; }}
+QListWidget#photoList::item, QListWidget#pageList::item, QListWidget#helpContents::item, QListWidget#wordListNames::item {{ border: 1px solid {t.line}; border-radius: 6px; padding: 4px; margin-bottom: 4px; }}
+QListWidget#helpContents, QListWidget#wordListNames {{ font-size: 13px; }}
+QListWidget#helpContents::item, QListWidget#wordListNames::item {{ padding: 6px 8px; }}
 QListWidget#photoList::item:selected, QListWidget#pageList::item:selected,
-QListWidget#helpContents::item:selected {{ border-color: {t.accent}; background: {t.field}; color: {t.ink}; }}
+QListWidget#helpContents::item:selected, QListWidget#wordListNames::item:selected {{ border-color: {t.accent}; background: {t.field}; color: {t.ink}; }}
 QFrame#drop {{ border: 2px dashed {t.line}; border-radius: 8px; }}
 QLabel#dropText {{ color: {t.muted}; font-size: 13px; }}
 QLabel#dropText[named="true"] {{ color: {t.ink}; font-weight: 600; }}

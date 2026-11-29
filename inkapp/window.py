@@ -31,7 +31,8 @@ from inkengine.i18n import tr
 from inkengine.page import PAGE_KEYS, Settings, clean_page, design_box, geometry, single_page
 from inkengine.patterns import NAMES
 
-from . import android_print, classset, config, ios_print, jobs, project, recovery, settings, template, theme, update_ui, whatsnew
+from . import (android_print, classset, config, ios_print, jobs, project, recovery, settings, template, theme,
+               update_ui, whatsnew, wordlists)
 from .layout import BottomBar, MenuButton
 from .preview import ZOOM_STEP, Preview
 from .render import PREVIEW_DPI, Renderer, render_view, view
@@ -188,6 +189,7 @@ class Window(QMainWindow):
         self.state = State()
         self.saved_presets = config.read("presets.json")
         self.class_lists = classset.read_class_lists(config.read("class-lists.json"))   # their levels too
+        self.word_lists = wordlists.read_store(config.read(wordlists.FILE))   # My word lists: {name: [(word, clue)]}
         self._saved_class_set = project.class_set({})   # what the open project's file holds
         # the printer last chosen in the Print dialog ("" is the system's default): its dead edges are shown
         printers = config.read("printer.json") if remember else {}
@@ -333,6 +335,10 @@ class Window(QMainWindow):
         sb.class_list_save.connect(self._save_class_list)
         sb.class_list_delete.connect(self._delete_class_list)
         sb.class_levels_wanted.connect(self.edit_class_levels)
+        sb.word_list_insert.connect(self.insert_word_list)
+        sb.word_list_save.connect(self.save_word_list)
+        sb.word_lists_manage.connect(lambda: self.show_word_lists())
+        sb.word_lists = self.word_lists
         sb.fill_class_lists(self.class_lists)
         sb.class_set_changed.connect(self._class_set_changed)
         sb.copy_step.connect(self.step_copy)
@@ -424,6 +430,7 @@ class Window(QMainWindow):
         act(e, "&Paste\tCtrl+V", self.paste)
         e.addSeparator()
         act(e, "&History…", self.show_history, "Ctrl+H")
+        act(e, "My &word lists…", lambda: self.show_word_lists())
         e.addSeparator()
         act(e, "&Settings…", self.show_settings, "Ctrl+,")
         v = mb.addMenu(tr("&View"))
@@ -1304,6 +1311,8 @@ class Window(QMainWindow):
         opens, a template is imported."""
         if path.lower().endswith("." + template.EXT):
             return self.import_template(path)
+        if path.lower().endswith("." + wordlists.EXT):
+            return self.import_word_list(path)
         return self.open_project(path)
 
     # --- templates (.inklinetemplate files): a design to share, without photos or names --------------------
@@ -1635,7 +1644,11 @@ class Window(QMainWindow):
         files = [u.toLocalFile() for u in md.urls() if u.isLocalFile()]
         projects = [f for f in files if f.lower().endswith("." + project.EXT)]
         templates = [f for f in files if f.lower().endswith("." + template.EXT)]
-        if projects:   # a project dropped on the window opens (only the first, as Open project opens one)
+        word_files = [f for f in files if f.lower().endswith("." + wordlists.EXT)]
+        if word_files and not projects and not templates:   # word lists go into My word lists, each of them
+            for f in word_files:
+                self.import_word_list(f)
+        elif projects:   # a project dropped on the window opens (only the first, as Open project opens one)
             self.open_project(projects[0])
         elif templates:   # a template is imported (asked first, as File → Import template asks)
             self.import_template(templates[0])
@@ -1893,6 +1906,121 @@ class Window(QMainWindow):
         finally:
             self._class_levels = None
             d.deleteLater()
+
+    # --- My word lists (word-lists.json, and .inklinewords files to share) ------------------------------------
+    def set_word_lists(self, lists, what=None):
+        """Keep My word lists as they are now: in word-lists.json, and in every Word lists menu. True when kept;
+        with what, the status line says so."""
+        err = config.write(wordlists.FILE, wordlists.store_json(lists), "Word lists")
+        if err:
+            self._msg(err)
+            return False
+        self.word_lists = dict(lists)
+        self.sidebar.word_lists = self.word_lists
+        if what:
+            self._msg(what)
+        return True
+
+    def insert_word_list(self, key, name):
+        """A words field's Word lists menu → a saved list: its words in the field (each with its clue where the field
+        takes clues), in place of what was typed (Undo takes it back)."""
+        words = self.word_lists.get(name)
+        if not words:
+            return False
+        field = self.sidebar.word_field(key)
+        text, left_out = wordlists.text_for(words, key, field.maxLength())
+        field.setText(text)
+        self._msg((tr("Put in the list “{name}”.") if not left_out else
+                   tr("Put in the list “{name}”. {n} words didn't fit in the field.")).format(name=name, n=left_out))
+        return True
+
+    def save_word_list(self, key):
+        """A words field's Word lists menu → Save these words as a list…: the words typed, kept under a name."""
+        field = self.sidebar.word_field(key)
+        words = wordlists.words_from_text(field.text(), key)
+        if not words:
+            self._msg(tr("Type the words first, then save them as a list."))
+            field.setFocus()
+            return False
+        name, ok = QInputDialog.getText(self, tr("Save word list"), tr("Name for this list:"))
+        name = wordlists.clean_name(name)
+        if not ok or not name:
+            return False
+        existed = name in self.word_lists
+        if not existed and len(self.word_lists) >= wordlists.MAX_LISTS:
+            self._msg(tr("You have {n} word lists, the most Inkline keeps. Delete one under Edit → My word lists first.")
+                      .format(n=wordlists.MAX_LISTS))
+            return False
+        return self.set_word_lists({**self.word_lists, name: words},
+                                   (tr("Updated the list “{name}”.") if existed else
+                                    tr("Saved the list “{name}”.")).format(name=name))
+
+    def show_word_lists(self, select=""):
+        """Edit → My word lists… (and each Word lists menu): every saved list, to rename, change, delete, import or
+        export."""
+        from .wordlists_dialog import WordListsDialog
+        d = WordListsDialog(self, select)
+        self._word_lists_dialog = d
+        try:
+            d.exec()
+        finally:
+            d.flush()
+            self._word_lists_dialog = None
+            d.deleteLater()
+
+    def import_word_list(self, path=None, parent=None):
+        """A word list file (.inklinewords), from My word lists → Import…, dropped on the window or opened from the
+        file manager: kept in My word lists (as "Name (2)" when a list already has its name). The new list's name,
+        or None."""
+        if path is None:
+            path, _ = QFileDialog.getOpenFileName(parent or self, tr("Import word list"), self.last_dir,
+                                                  tr(wordlists.FILTER))
+            if not path:
+                return None
+        name = os.path.basename(path)
+        if not os.path.isfile(path):
+            self._msg(tr("Couldn't find {name}. It may have been moved or deleted.").format(name=name))
+            return None
+        try:
+            wl = wordlists.load(path)
+        except wordlists.WordListError as why:
+            self._msg(tr("Couldn't import {name}: it {why}.").format(name=name, why=why.text()))
+            return None
+        except OSError:
+            self._msg(tr("Couldn't open {name}. Check that you're allowed to read it.").format(name=name))
+            return None
+        self.last_dir = os.path.dirname(os.path.abspath(path))
+        if len(self.word_lists) >= wordlists.MAX_LISTS:
+            self._msg(tr("You have {n} word lists, the most Inkline keeps. Delete one under Edit → My word lists first.")
+                      .format(n=wordlists.MAX_LISTS))
+            return None
+        list_name = wordlists.free_name(wl.name or tr("Word list"), self.word_lists)
+        ok = self.set_word_lists({**self.word_lists, list_name: wl.words},
+                                 tr("Imported the word list “{name}” into My word lists.").format(name=list_name))
+        return list_name if ok else None
+
+    def export_word_list(self, name, parent=None):
+        """My word lists → Export…: a saved list as a small file to give another teacher."""
+        words = self.word_lists.get(name)
+        if not words:
+            return False
+        filename = "".join("-" if c in '/\\:*?"<>|' else c for c in name).strip(". ") or tr("Word list")
+        path, _ = QFileDialog.getSaveFileName(parent or self, tr("Export word list"),
+                                              os.path.join(self.last_dir, f"{filename}.{wordlists.EXT}"),
+                                              tr(wordlists.FILTER))
+        if not path:
+            return False
+        if not path.lower().endswith("." + wordlists.EXT):
+            path += "." + wordlists.EXT
+        self.last_dir = os.path.dirname(path)
+        try:
+            wordlists.save(path, wordlists.WordList(name, words), self.version)
+        except (OSError, ValueError):
+            self._msg(tr("Couldn't save {name}. Check that the folder exists and you can write to it.").format(
+                name=os.path.basename(path)))
+            return False
+        self._msg(tr("Exported the word list {name}.").format(name=os.path.basename(path)))
+        return True
 
     def _delete_class_list(self, name):
         if name not in self.class_lists:
