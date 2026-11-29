@@ -34,6 +34,10 @@ Los cuadernillos, pósteres y juegos para la clase grandes tardan en dibujarse: 
 
 **Ajustes guardados → Empezar de cero (valores iniciales)** devuelve todas las opciones. **Editar → Configuración…** muestra con qué empiezan los proyectos nuevos.
 
+## Pasatiempos de proyectos antiguos
+
+Los proyectos, plantillas y ajustes guardados con Inkline 6.6 o anterior muestran exactamente los mismos pasatiempos de siempre. Inkline 7.0 crea los kakuros de una forma algo distinta: después de **Nuevo diseño**, los kakuros de un proyecto antiguo se crean de la nueva forma, con otros números iniciales. Todos los demás pasatiempos se crean como antes.
+
 ## ¿Sigues atascado?
 
 **Ayuda → Acerca de Inkline** muestra tu versión. Informa del problema en la página de Inkline en GitHub, y di qué versión y qué sistema usas.

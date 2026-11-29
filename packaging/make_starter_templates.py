@@ -21,6 +21,7 @@ sys.path.insert(0, ROOT)
 
 from inkapp import starters, template  # noqa: E402
 from inkapp.state import BUILTIN_PRESETS  # noqa: E402
+from inkengine.engine import CURRENT as ENGINE  # noqa: E402
 from inkengine.page import Settings  # noqa: E402
 
 SEED = 20261201
@@ -100,8 +101,8 @@ SETTINGS = {
 
 
 def settings(key):
-    """A starter's settings: the defaults, a fixed design number, and its own."""
-    return Settings.from_dict({**BUILTIN_PRESETS["Start fresh (defaults)"], "seed": SEED, **SETTINGS[key]})
+    """A starter's settings: the defaults, a fixed design number (made by today's puzzle engine), and its own."""
+    return Settings.from_dict({**BUILTIN_PRESETS["Start fresh (defaults)"], "seed": SEED, "engine": ENGINE, **SETTINGS[key]})
 
 
 def version():

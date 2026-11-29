@@ -18,9 +18,14 @@ and the words a clue uses (with "the" or "den" or "au" as that language needs, a
 "does not" clues, whose case differs); the sentences are translated.
 """
 
-from .. import i18n, linebreak
+from .. import i18n, linebreak, rng
+from ..fast import fn as _fast
 from ..i18n import tr
 from ..rng import pick, remembered
+
+# optional, from the Rust module (rust/inkline_fast, logic.rs): the answer and the clue search of make_puzzle, step for
+# step as the Python (the same deduce, the same random numbers); None when it isn't installed, or is an older build
+_fast_search = _fast("logic_search")
 
 # the sentences for each kind of thing: saying it, saying not, and "the child who ..." to start a sentence
 SENTENCES = {"pet": "{who} has {x}.", "colour": "{who} wears {x}.", "fruit": "{who} eats {x}.", "sport": "{who} plays {x}.",
@@ -308,6 +313,12 @@ def make_puzzle(rnd, c):
     kinds = ("child",) + tuple(things)
     names = _shuffle(words["child"].split(), rnd)[:n]
     items = [[(nm, nm) for nm in names]] + [_shuffle(list(words[k]), rnd)[:n] for k in things]
+    st = rng.state(rnd)
+    if _fast_search is not None and st is not None and type(c) is int:   # the rest in Rust: the same answer and clues
+        st, a, b, clues = _fast_search(st, n, c)
+        rng.set_state(rnd, st)
+        return {"kinds": kinds, "items": items, "answer": [(i, a[i], b[i]) for i in range(n)],
+                "clues": [tuple(q) for q in clues]}
     a, b = _shuffle(list(range(n)), rnd), _shuffle(list(range(n)), rnd)
     answer = [(i, a[i], b[i]) for i in range(n)]
     owner = {0: list(range(n)), 1: [a.index(j) for j in range(n)], 2: [b.index(j) for j in range(n)]}   # whose item j is

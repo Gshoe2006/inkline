@@ -34,6 +34,10 @@ Große Hefte, Poster und Klassensätze brauchen Zeit zum Zeichnen: Eine Meldung 
 
 **Vorlagen → Neu beginnen (Standard)** stellt alle Optionen zurück. **Bearbeiten → Einstellungen…** zeigt, womit neue Projekte beginnen.
 
+## Rätsel aus älteren Projekten
+
+Projekte, Vorlagen und Einstellungen, die mit Inkline 6.6 oder älter gespeichert wurden, zeigen genau die Rätsel, die sie immer gezeigt haben. Inkline 7.0 erstellt Kakuros etwas anders: Nach **Neues Design** entstehen die Kakuros eines älteren Projekts auf die neue Art, mit anderen Startzahlen. Alle anderen Rätsel entstehen wie bisher.
+
 ## Kommst du nicht weiter?
 
 **Hilfe → Über Inkline** zeigt deine Version. Melde das Problem auf der GitHub-Seite von Inkline, und sag dazu, welche Version und welches System du nutzt.

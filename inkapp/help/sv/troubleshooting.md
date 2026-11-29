@@ -34,6 +34,10 @@ Stora häften, affischer och klassuppsättningar tar en stund att rita: ett medd
 
 **Förinställningar → Börja om (standard)** ställer tillbaka alla alternativ. **Redigera → Inställningar…** visar vad nya projekt börjar med.
 
+## Pussel från äldre projekt
+
+Projekt, mallar och inställningar som sparats med Inkline 6.6 eller äldre visar exakt samma pussel som de alltid har gjort. Inkline 7.0 gör kakuro på ett lite annat sätt: efter **Nytt mönster** görs ett äldre projekts kakuro på det nya sättet, med andra startsiffror. Alla andra pussel görs som förut.
+
 ## Fortfarande problem?
 
 **Hjälp → Om Inkline** visar din version. Rapportera ett problem på Inklines GitHub-sida, och berätta vilken version och vilket system du använder.

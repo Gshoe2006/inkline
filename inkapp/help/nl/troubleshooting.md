@@ -34,6 +34,10 @@ Grote boekjes, posters en klassensets hebben tijd nodig om te tekenen: een beric
 
 **Voorinstellingen → Opnieuw beginnen (standaard)** zet alle opties terug. **Bewerken → Instellingen…** toont waarmee nieuwe projecten beginnen.
 
+## Puzzels uit oudere projecten
+
+Projecten, sjablonen en instellingen die met Inkline 6.6 of ouder zijn opgeslagen, tonen precies dezelfde puzzels als altijd. Inkline 7.0 maakt kakuro's iets anders: na **Nieuw ontwerp** worden de kakuro's van een ouder project op de nieuwe manier gemaakt, met andere startcijfers. Alle andere puzzels worden gemaakt zoals voorheen.
+
 ## Kom je er niet uit?
 
 **Help → Over Inkline** toont je versie. Meld het probleem op de GitHub-pagina van Inkline, en zeg welke versie en welk systeem je gebruikt.

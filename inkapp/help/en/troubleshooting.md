@@ -34,6 +34,10 @@ Big booklets, posters and class sets take a while to draw: a message shows the p
 
 **Presets → Start fresh (defaults)** puts every option back. **Edit → Settings…** shows what new projects start with.
 
+## Puzzles from older projects
+
+Projects, templates and settings saved with Inkline 6.6 or earlier show exactly the puzzles they always did. Inkline 7.0 makes kakuros a little differently, so after **New design** an older project's kakuros are made the new way, with different starting numbers. Every other puzzle is made as before.
+
 ## Still stuck?
 
 **Help → About Inkline** shows your version. Report a problem on Inkline's GitHub page, and say which version and system you use.

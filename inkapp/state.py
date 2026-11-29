@@ -38,8 +38,9 @@ BUILTIN_PRESETS = {
 }
 FIRST_PATTERN = "mandala"   # 2.x opened on the first pattern in its list (the engine's own default is maze)
 
-# Settings that belong to the photo being cropped or the page being viewed, not to a preset.
-NOT_IN_PRESETS = {"seed", "page_seeds", "testpage"}
+# Settings that belong to the photo being cropped or the page being viewed, not to a preset. The puzzle engine goes with
+# the design number (inkengine/engine.py): a preset holds neither, so applying one keeps the puzzles' engine.
+NOT_IN_PRESETS = {"seed", "page_seeds", "testpage", "engine"}
 BUILTIN_PRESETS["Start fresh (defaults)"] = {k: v for k, v in Settings(gen=FIRST_PATTERN).to_dict().items()
                                             if k not in NOT_IN_PRESETS}
 

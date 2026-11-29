@@ -12,17 +12,22 @@ Grids are 81-cell lists (row by row), 0 = empty; candidates are bit masks over b
 is only used by the fill and the shuffles, which follow the JavaScript exactly; the solution counter
 just has to give the same count, so it keeps row, column and box masks up to date instead of
 rescanning and only looks through the cells still empty; the Rust module (rust/inkline_fast), when
-installed, counts in its place. A puzzle made again (its answer page, the preview drawn again) is
-remembered rather than made again (rng.remembered).
+installed, counts in its place, or makes the whole puzzle (sudoku.rs, step for step as make_sudoku).
+A puzzle made again (its answer page, the preview drawn again) is remembered rather than made again
+(rng.remembered). The search order is fixed (cells in index order), so both puzzle engines (engine.py)
+make the same sudoku.
 """
 
+from .. import rng
+from ..fast import fn as _fast
 from ..rng import pick, remembered
 from ..i18n import tr
 
-try:   # optional: the solution counter in Rust (rust/inkline_fast); the Python below gives the same counts
-    from inkline_fast import sudoku_count as _fast_count
-except ImportError:   # not installed, or a build from before it had the counter
-    _fast_count = None
+# optional, from the Rust module (rust/inkline_fast): the solution counter (the Python below gives the same counts),
+# and the whole maker (the same puzzle as the Python, drawing the same random numbers); None when it isn't installed,
+# or is a build from before it had them
+_fast_count = _fast("sudoku_count")
+_fast_make = _fast("sudoku_make")
 
 _ROW = [i // 9 for i in range(81)]
 _COL = [i % 9 for i in range(81)]
@@ -161,7 +166,14 @@ def _shuffle(items, rnd):
 
 @remembered()   # its answer page, and the preview drawn again, make the same puzzle
 def make_sudoku(rnd, c):
-    """(puzzle, solution, clues) for complexity c."""
+    """(puzzle, solution, clues) for complexity c. Made in Rust when the module has the maker (and rnd is a
+    mulberry32 function): the same steps, the same random numbers, the same puzzle. Sudoku's search order was always
+    fixed, so both puzzle engines (engine.py) make the same sudoku."""
+    st = rng.state(rnd)
+    if _fast_make is not None and st is not None and type(c) is int:
+        st, puzzle, solution, clues = _fast_make(st, c)
+        rng.set_state(rnd, st)
+        return list(puzzle), list(solution), clues
     grid = _Grid([0] * 81)
     _fill(grid, rnd)
     solution = list(grid.g)

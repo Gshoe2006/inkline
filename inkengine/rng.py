@@ -1,7 +1,8 @@
 """Seeded random numbers that match index.html exactly.
 
 index.html uses mulberry32 with JavaScript's 32-bit integer maths. Doing the same sums modulo 2**32
-here gives the same numbers, so a seed saved by Inkline 2.x draws the same design in 3.0.
+here gives the same numbers, so a seed saved by Inkline 2.x draws the same design in 3.0. The Rust module has the
+same generator (state, set_state below), so a puzzle made in Rust draws the same numbers as the Python.
 """
 
 _M = 0xFFFFFFFF
@@ -40,6 +41,22 @@ def _state_cell(rnd):
     if getattr(rnd, "__code__", None) is not _RND_CODE:
         return None
     return rnd.__closure__[_RND_CODE.co_freevars.index("state")]
+
+
+def state(rnd):
+    """A mulberry32 function's state (a 32-bit number), or None for any other random function.
+
+    The Rust module (rust/inkline_fast) has the same generator: a puzzle maker in Rust is given this state, draws
+    exactly the numbers the Python would (the same 32-bit sums; a draw is the 32-bit result over 2**32, exact in a
+    double; pick is the same multiply and truncation), and hands back the state it ended on, which set_state puts
+    back so that the numbers drawn after the puzzle are the same as well."""
+    cell = _state_cell(rnd)
+    return None if cell is None else cell.cell_contents
+
+
+def set_state(rnd, s):
+    """Move a mulberry32 function to state s (as returned by state(), or by the Rust module)."""
+    _state_cell(rnd).cell_contents = int(s) & _M
 
 
 def remembered(maxsize=64, more=lambda: ()):

@@ -34,6 +34,10 @@ Les grands livrets, affiches et séries pour la classe prennent du temps à dess
 
 **Préréglages → Repartir de zéro (par défaut)** remet toutes les options. **Édition → Paramètres…** montre ce avec quoi commencent les nouveaux projets.
 
+## Les jeux des anciens projets
+
+Les projets, modèles et réglages enregistrés avec Inkline 6.6 ou une version plus ancienne montrent exactement les mêmes jeux qu'avant. Inkline 7.0 crée les kakuros un peu différemment : après **Nouveau dessin**, les kakuros d'un ancien projet sont créés de la nouvelle façon, avec d'autres chiffres de départ. Tous les autres jeux sont créés comme avant.
+
 ## Toujours bloqué ?
 
 **Aide → À propos d'Inkline** montre ta version. Signale le problème sur la page GitHub d'Inkline, en précisant ta version et ton système.

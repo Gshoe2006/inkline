@@ -15,10 +15,8 @@ import numpy as np
 
 from ..noise import Noise
 
-try:   # optional: marching squares in Rust (rust/inkline_fast); the numpy code below gives the same segments
-    import inkline_fast
-except ImportError:
-    inkline_fast = None
+# optional: marching squares in Rust (rust/inkline_fast); the numpy code below gives the same segments (None without it; fast.py)
+from ..fast import inkline_fast
 
 # For each corner pattern (top-left, top-right, bottom-right, bottom-left above the level = 8, 4, 2, 1):
 # which cell edges the line crosses, as pairs of Top, Right, Bottom, Left.

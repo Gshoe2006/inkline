@@ -8,6 +8,7 @@ import math
 import re
 from dataclasses import dataclass, field, fields, replace
 
+from . import engine as puzzle_engine
 from .box import Box
 from .patterns import GENERATORS, HAS_ANSWER, NAMES, WRITES_NAME
 from .patterns import maze
@@ -38,7 +39,7 @@ def _coerce(v, kind):
 
 # What each setting may be, for settings read from a file (remembered settings, presets, projects): a number
 # outside its range is brought into it; text that isn't one of its choices, or is too long, falls back.
-RANGES = {"seed": (0, 4294967295), "complexity": (1, 10), "weight": (1, 10), "margin": (0, 2), "dpi": (36, 1200),
+RANGES = {"seed": (0, 4294967295), "complexity": (1, 10), "engine": (1, puzzle_engine.CURRENT), "weight": (1, 10), "margin": (0, 2), "dpi": (36, 1200),
           "pages": (2, 40), "overlap": (0, 1), "brightness": (-100, 100), "contrast": (20, 300), "threshold": (1, 254),
           "dot": (1, 8), "pnono_size": (10, 30), "pcbn_colours": (4, 16), "cbn_colours": (3, 12),
           "cal_month": (0, 12), "cal_year": (0, 2100), "pdots_n": (20, 150)}
@@ -88,6 +89,7 @@ class Settings:
     gen: str = "maze"
     seed: int = 20261117
     complexity: int = 5          # 1..10
+    engine: int = puzzle_engine.CURRENT   # puzzle engine (engine.py); files saved before 7.0 read as 1
     age: str = "any"             # ages.AGES: a starting point for complexity and options (any, 4-6, 7-9, 10+)
     weight: int = 4              # line weight 1..10
     frame: bool = False          # border around the design
@@ -204,7 +206,9 @@ class Settings:
     @classmethod
     def from_dict(cls, d):
         """Settings from a dict. 2.x names (mazeShape, nameLine) are read as maze_shape, name_line;
-        keys this version doesn't know are ignored."""
+        keys this version doesn't know are ignored. A dict without "engine" (anything saved before Inkline 7.0) gets
+        puzzle engine 1, so its puzzles stay as they were (engine.py); a number above this Inkline's engines is
+        brought down to its newest."""
         types = {f.name: type(f.default) for f in fields(cls) if not isinstance(f.default, type(field()))}
         choices = _choices()
         out = {}
@@ -218,6 +222,8 @@ class Settings:
             elif k in types:
                 v = _coerce(v, types[k])   # 2.x's form stores everything as text: "5", "0.25", "true"
                 out[k] = None if v is None else _allowed(k, v, choices)
+        if "engine" not in out:   # saved before Inkline 7.0: its puzzles as they were made then
+            out["engine"] = puzzle_engine.LEGACY
         return cls(**{k: v for k, v in out.items() if v is not None})
 
     def to_dict(self):

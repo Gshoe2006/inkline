@@ -34,6 +34,10 @@ Libretti, poster e serie per la classe grandi richiedono tempo per essere disegn
 
 **Preimpostazioni → Ricomincia da zero (predefinite)** riporta tutte le opzioni. **Modifica → Impostazioni…** mostra con cosa iniziano i nuovi progetti.
 
+## Giochi dei progetti più vecchi
+
+I progetti, i modelli e le impostazioni salvati con Inkline 6.6 o precedenti mostrano esattamente gli stessi giochi di sempre. Inkline 7.0 crea i kakuro in modo un po' diverso: dopo **Nuovo disegno**, i kakuro di un progetto più vecchio vengono creati nel nuovo modo, con altre cifre di partenza. Tutti gli altri giochi vengono creati come prima.
+
 ## Ancora bloccato?
 
 **Aiuto → Informazioni su Inkline** mostra la tua versione. Segnala il problema sulla pagina GitHub di Inkline, dicendo quale versione e quale sistema usi.

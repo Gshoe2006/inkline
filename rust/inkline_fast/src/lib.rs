@@ -12,12 +12,34 @@
 //!   despeckle          clear away small black blobs (inkengine/photo.py: line drawing)
 //!   chamfer            the two chamfer passes of a distance map (inkengine/cbn.py, distance)
 //!   sudoku_count       how many solutions a sudoku has, up to a limit (inkengine/patterns/sudoku.py)
+//!
+//! and the puzzle makers of puzzle engine 2 (inkengine/engine.py; docs/performance.md, "Puzzle engine 2"), each
+//! step for step as the Python, drawing the same random numbers from the same generator (rng.rs):
+//!
+//!   kakuro_make        a whole kakuro, engine 2 (inkengine/patterns/kakuro.py, _make2_py)
+//!   sudoku_make        a whole sudoku (sudoku.py, make_sudoku)
+//!   nonogram_make      a whole nonogram (nonogram.py, make_nonogram)
+//!   nonogram_solve     the nonogram line solver (nonogram.py, solve)
+//!   logic_search       a logic puzzle's answer and clues (logic.py, make_puzzle)
+//!   logic_deduce       the logic grid solver (logic.py, deduce)
+//!   maze_carve         a maze's depth-first walk (maze.py, _carve)
+//!   mulberry32_draws   the random numbers themselves, for the tests
+//!
+//! Functions are only ever added, never changed: an older build (an Android package built before a function
+//! existed) still loads, and the Python asks for each function by name (inkengine/fast.py).
 
 use numpy::ndarray::Array2;
 use numpy::{IntoPyArray, PyArray1, PyArray2, PyReadonlyArray1, PyReadonlyArray2};
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use pyo3::types::PyBytes;
+
+mod kakuro;
+mod logic;
+mod maze;
+mod nonogram;
+mod rng;
+mod sudoku;
 
 /// For each corner pattern (top-left, top-right, bottom-right, bottom-left above the level = 8, 4, 2, 1):
 /// the cell edges the line crosses, as pairs. 0 = top, 1 = right, 2 = bottom, 3 = left; -1 = no second segment.
@@ -504,15 +526,15 @@ fn chamfer<'py>(py: Python<'py>, d: PyReadonlyArray1<'py, f32>, w: usize, h: usi
     Ok(out.into_pyarray(py))
 }
 
-struct Sudoku {
-    rows: [u16; 9],
-    cols: [u16; 9],
-    boxes: [u16; 9],
-    empty: Vec<(usize, usize, usize)>, // each open cell's row, column and box
+pub(crate) struct Sudoku {
+    pub(crate) rows: [u16; 9],
+    pub(crate) cols: [u16; 9],
+    pub(crate) boxes: [u16; 9],
+    pub(crate) empty: Vec<(usize, usize, usize)>, // each open cell's row, column and box
 }
 
 impl Sudoku {
-    fn count(&mut self, k: usize, limit: u64) -> u64 {
+    pub(crate) fn count(&mut self, k: usize, limit: u64) -> u64 {
         if k == self.empty.len() {
             return 1;
         }
@@ -593,5 +615,13 @@ fn inkline_fast(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(gauss_blur, m)?)?;
     m.add_function(wrap_pyfunction!(despeckle, m)?)?;
     m.add_function(wrap_pyfunction!(chamfer, m)?)?;
+    m.add_function(wrap_pyfunction!(rng::mulberry32_draws, m)?)?;
+    m.add_function(wrap_pyfunction!(kakuro::kakuro_make, m)?)?;
+    m.add_function(wrap_pyfunction!(sudoku::sudoku_make, m)?)?;
+    m.add_function(wrap_pyfunction!(nonogram::nonogram_make, m)?)?;
+    m.add_function(wrap_pyfunction!(nonogram::nonogram_solve, m)?)?;
+    m.add_function(wrap_pyfunction!(logic::logic_search, m)?)?;
+    m.add_function(wrap_pyfunction!(logic::logic_deduce, m)?)?;
+    m.add_function(wrap_pyfunction!(maze::maze_carve, m)?)?;
     Ok(())
 }

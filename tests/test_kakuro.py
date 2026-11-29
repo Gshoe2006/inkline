@@ -17,10 +17,11 @@ def test_sizes_and_names():
     assert NAMES["kakuro"] == "Kakuro" and "kakuro" in HAS_ANSWER
 
 
+@pytest.mark.parametrize("eng", [1, 2])   # both puzzle engines (inkengine/engine.py)
 @pytest.mark.parametrize("c", [1, 4, 7, 10])
 @pytest.mark.parametrize("seed", [1, 2, 3, 99])
-def test_puzzles_are_valid_and_come_out_one_way(c, seed):
-    white, runs, solution, starters, N = kakuro.make_kakuro(mulberry32(seed), c)
+def test_puzzles_are_valid_and_come_out_one_way(c, seed, eng):
+    white, runs, solution, starters, N = kakuro.make_kakuro(mulberry32(seed), c, eng)
     n = N - 1
     cells = {(r, q) for r in range(N) for q in range(N) if white[r][q]}
     assert set(solution) == cells and all(r > 0 and q > 0 for r, q in cells)    # clue row and column stay clue squares

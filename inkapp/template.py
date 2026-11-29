@@ -15,6 +15,11 @@ A template is small JSON:
 It's read as untrusted input: at most MAX_BYTES, JSON only, every setting checked against what Settings allows
 (type, range, choices, length). Anything out of place refuses the whole file with a reason; keys this version
 doesn't know are skipped, so a template from a newer Inkline that only adds settings still imports.
+
+The puzzle engine (inkengine/engine.py) goes with the design numbers: a template saved by Inkline 7.0 or later has
+"engine", and one saved before has none and imports as engine 1, so its puzzles come out as they did for the teacher
+who made it. A newer engine than this Inkline has is brought down to its newest (the template still imports, with
+its kakuros made this Inkline's way). A preset made from a template has no design number, so no engine either.
 """
 
 import json
@@ -23,6 +28,7 @@ import os
 import unicodedata
 from dataclasses import fields, field
 
+from inkengine import engine
 from inkengine.page import LENGTHS, PAGE_KEYS, PAGE_ONLY, RANGES, Settings, _choices
 
 EXT = "inklinetemplate"
@@ -38,7 +44,7 @@ PAPER_KEYS = ("paper", "orient", "margin", "dpi")
 PERSONAL_KEYS = ("name_text", "maze_word")   # name pages and name mazes: often a child's name
 LEFT_OUT = set(PAPER_KEYS) | set(PERSONAL_KEYS) | {"testpage"}
 # what a preset made from a template leaves out, as Save preset does (state.NOT_IN_PRESETS)
-NOT_IN_PRESETS = ("seed", "page_seeds")
+NOT_IN_PRESETS = ("seed", "page_seeds", "engine")
 _HIDDEN = {"‪", "‫", "‬", "‭", "‮", "⁦", "⁧", "⁨", "⁩"}   # bidi overrides
 
 
@@ -177,6 +183,10 @@ def check_settings(d):
                     raise _bad(k)
                 seeds[pk] = seed
             out[k] = seeds
+        elif k == "engine":   # a newer engine than this Inkline's: its newest (see above)
+            if isinstance(v, bool) or not isinstance(v, int) or v < 1:
+                raise _bad(k)
+            out[k] = min(v, engine.CURRENT)
         elif k in types:
             out[k] = _value(k, v, types, choices)
     return out
@@ -213,6 +223,7 @@ def _from_json(data, fallback_name):
     if "settings" not in data:
         raise TemplateError(DAMAGED)
     settings = check_settings(data["settings"])
+    settings.setdefault("engine", engine.LEGACY)   # saved before Inkline 7.0: its puzzles as they were then
     name = clean_text(name, MAX_NAME) or clean_text(fallback_name, MAX_NAME)
     return Template(name, clean_text(description, MAX_DESCRIPTION), settings)
 

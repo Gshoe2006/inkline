@@ -34,6 +34,10 @@ Livretos, pôsteres e conjuntos para a turma grandes demoram para ser desenhados
 
 **Predefinições → Começar do zero (padrão)** volta todas as opções. **Editar → Configurações…** mostra com o que os projetos novos começam.
 
+## Passatempos de projetos antigos
+
+Projetos, modelos e configurações salvos no Inkline 6.6 ou anterior mostram exatamente os mesmos passatempos de sempre. O Inkline 7.0 cria os kakuros de um jeito um pouco diferente: depois de **Novo desenho**, os kakuros de um projeto antigo são criados do novo jeito, com outros números iniciais. Todos os outros passatempos são criados como antes.
+
 ## Ainda com problemas?
 
 **Ajuda → Sobre o Inkline** mostra a sua versão. Relate o problema na página do Inkline no GitHub, dizendo a versão e o sistema que você usa.

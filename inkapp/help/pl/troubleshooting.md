@@ -34,6 +34,10 @@ Duże książeczki, plakaty i komplety dla klasy rysują się chwilę: komunikat
 
 **Zestawy → Zacznij od nowa (domyślne)** przywraca każdą opcję. **Edycja → Ustawienia…** pokazuje, od czego zaczynają się nowe projekty.
 
+## Łamigłówki ze starszych projektów
+
+Projekty, szablony i ustawienia zapisane w Inkline 6.6 lub starszym pokazują dokładnie te same łamigłówki co zawsze. Inkline 7.0 tworzy kakuro trochę inaczej: po kliknięciu **Nowy wzór** kakuro ze starszego projektu powstaje w nowy sposób, z innymi cyframi na start. Wszystkie inne łamigłówki powstają tak jak dotąd.
+
 ## Nadal nie działa?
 
 **Pomoc → O programie Inkline** pokazuje twoją wersję. Zgłoś problem na stronie Inkline na GitHubie i napisz, jakiej wersji i systemu używasz.

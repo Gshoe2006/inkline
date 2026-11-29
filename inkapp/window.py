@@ -28,6 +28,7 @@ from PySide6.QtGui import QPdfWriter
 from inkengine import ages, book, pack, photo
 from inkengine import i18n
 from inkengine.i18n import tr
+from inkengine.engine import CURRENT as ENGINE
 from inkengine.page import PAGE_KEYS, Settings, clean_page, design_box, geometry, single_page
 from inkengine.patterns import NAMES
 
@@ -582,8 +583,8 @@ class Window(QMainWindow):
         if self._listing():   # a booklet built page by page: a new design for the page being edited
             self.state.write_page(seed=new_seed())
             self.sidebar.fill_pages()
-        else:
-            self.state.update(seed=new_seed(), page_seeds={})   # a fresh booklet drops any swapped pages
+        else:   # a fresh booklet drops any swapped pages; a new design is made by today's puzzle engine
+            self.state.update(seed=new_seed(), page_seeds={}, engine=ENGINE)
         self._step_name = tr("New design")   # however many settings that changed
         self._changed("seed")
 
@@ -614,21 +615,21 @@ class Window(QMainWindow):
             i = next((p.idx for p in shown if p.kind == "design"), 0)
 
             def candidate(seed):
-                s2 = replace(s, seed=seed, page_seeds={})
+                s2 = replace(s, seed=seed, page_seeds={}, engine=ENGINE)
                 return s2, [d for d in book.book_pages(s2) if d.kind == "design"][i]
 
             def chosen(seed):
-                st.update(seed=seed, page_seeds={})
+                st.update(seed=seed, page_seeds={}, engine=ENGINE)
                 self._step_name = tr("New design")
                 self._changed("seed")
             return candidate, chosen, tr("the whole booklet (each shows page {n})").format(n=i + 1 + (1 if s.cover else 0))
 
         def chosen(seed):
-            st.update(seed=seed, page_seeds={})   # as New design does
+            st.update(seed=seed, page_seeds={}, engine=ENGINE)   # as New design does
             self._step_name = tr("New design")
             self._changed("seed")
         # a single page, or a poster's design, shown on one page (a poster's sheets would be too small to judge)
-        one = replace(s, poster=False, fold=False, booklet=False)
+        one = replace(s, poster=False, fold=False, booklet=False, engine=ENGINE)
         return (lambda seed: (replace(one, seed=seed), single_page(replace(one, seed=seed)))), chosen, \
             tr("the poster's design (shown on one page)") if s.poster else tr("this page")
 

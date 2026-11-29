@@ -2,6 +2,11 @@
 
 A project is JSON: the settings (a booklet's own pages included), and each photo with its crop. Photos are kept
 inside the file as PNG, so a project still opens when the pictures it was made from have moved or gone.
+
+The settings hold the puzzle engine (inkengine/engine.py) beside the design numbers: a project saved before Inkline 7.0
+has none and opens with engine 1, so every puzzle in it is the one it was. FORMAT stays 1: an older Inkline opens a
+7.0 project, skipping the engine, and draws everything the same except its kakuros (made the 6.x way), which seemed
+better than refusing the whole file.
 """
 
 import base64
