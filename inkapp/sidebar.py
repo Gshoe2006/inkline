@@ -593,10 +593,11 @@ class Sidebar(QFrame):
             c.setAccessibleName(tr(DAY_NAMES[d]))
             c.currentIndexChanged.connect(lambda _i: self._pack_day_chosen())
             self.pack_day_combos.append(c)
+        # one under another, the whole width: a worksheet's name ("Fractions and number lines") doesn't fit in half
         rows = [OptionRow(DAY_NAMES[d], self.pack_day_combos[d]) for d in range(5)]
         self.pack_days_reset = button("Usual days", "mini", "The theme's usual sheets for each day")
         self.pack_days_reset.clicked.connect(self._pack_days_usual)
-        sec.add(Pair(rows[0], rows[1]), Pair(rows[2], rows[3]), Pair(rows[4], _bottom(self.pack_days_reset)))
+        sec.add(*rows, _tools(self.pack_days_reset))
         self.pack_btn = button("Make a week of worksheets", "mini",
                                "Five worksheets with answers, set for the age under Age (Undo brings back what you had)")
         self.pack_btn.clicked.connect(self.pack_make)
@@ -870,7 +871,7 @@ class Sidebar(QFrame):
         sec.add(Pair(OptionRow("Size", self._combo("paper", [("letter", "Letter"), ("a4", "A4")])),
                      OptionRow("Orientation", self._combo("orient", [("portrait", "Portrait"), ("landscape", "Landscape")]))))
         sec.add(Pair(OptionRow("Margin", self._combo("margin", MARGINS)),
-                     OptionRow("Resolution", self._combo("dpi", [(150, "150 dpi (draft)"), (300, "300 dpi")]))))
+                     OptionRow("Resolution", self._combo("dpi", [(150, "150 dpi"), (300, "300 dpi")]))))
         sec.add(self._check("cream", "Cream paper on screen and in PDFs (Print still uses white paper)"))
         self.margin_hint = sec.add(Hint())   # the printer can't reach that far in: set_margin_warning()
         self.margin_hint.setVisible(False)
@@ -1298,7 +1299,7 @@ class Sidebar(QFrame):
         signal.connect(on_change)
 
     def _combo(self, key, options):
-        c = combo(options)
+        c = combo(options, key=key)
         self._bind(key, c, c.value, c.set_value, c.currentIndexChanged)
         return c
 
@@ -2002,16 +2003,6 @@ def _fit_rows(lst, row_h, most):
     for i in range(lst.count()):
         lst.item(i).setSizeHint(QSize(0, h))
     lst.setFixedHeight(min(most, max(1, lst.count()) * (h + 4) + 4 + 2 * lst.frameWidth()))
-
-
-def _bottom(widget):
-    """A widget at the foot of its cell, level with the controls beside it (a button next to a labelled list)."""
-    w = QWidget()
-    lay = QVBoxLayout(w)
-    lay.setContentsMargins(0, 0, 0, 0)
-    lay.addStretch(1)
-    lay.addWidget(widget, 0, Qt.AlignmentFlag.AlignLeft)
-    return w
 
 
 def _tools(*buttons):

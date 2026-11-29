@@ -144,7 +144,7 @@ class Settings:
     trace_text: str = ""         # handwriting: your own words, for trace_source "words"
     cross_theme: str = "animals" # crossword: a theme from patterns.crossword.THEMES, or "custom"
     cross_words: str = ""        # crossword: your own "word: clue" lines, for cross_theme "custom"
-    sheet: str = "one"           # several designs on one sheet: SHEETS (one, halves, sides, quarters, banner)
+    sheet: str = "one"           # several designs on one sheet: SHEETS (one, halves, sides, banner, quarters)
     panel_gens: str = "words,maze,dots"   # the other designs on the sheet, in order (the first is gen)
     # booklets (book.py)
     booklet: bool = False        # several pages: cover, designs, answers
@@ -323,8 +323,8 @@ def single_page(s, photo=None):
     return PageSpec(kind="design", gen=s.gen, seed=s.seed, c=s.complexity, title=s.title.strip(), name=s.name_line)
 
 
-SHEETS = {"one": "One design", "halves": "Two, one above the other", "sides": "Two, side by side",
-          "quarters": "Four", "banner": "One wide, two below"}
+# short enough for half the sidebar (Age beside it): the longer wording is each one's tooltip (inkapp.widgets.OPTION_TIPS)
+SHEETS = {"one": "One design", "halves": "Two, stacked", "sides": "Two, in a row", "banner": "Three", "quarters": "Four"}
 PANELS = {"one": 1, "halves": 2, "sides": 2, "quarters": 4, "banner": 3}
 
 
