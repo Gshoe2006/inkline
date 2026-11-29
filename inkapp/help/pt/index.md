@@ -14,6 +14,7 @@ Escolha uma página à esquerda, ou digite na caixa de pesquisa acima dela. F1 a
 
 - [Livretos e atividades da semana](booklets-and-worksheet-packs.md): muitas páginas em um PDF, uma semana de atividades, páginas de respostas, livretos para dobrar e grampear.
 - [Conjuntos para a turma e cópias](class-sets-and-copies.md): uma cópia para cada criança, com o nome dela.
+- [Listas de palavras](word-lists.md): salve suas palavras uma vez e use-as em qualquer página que use palavras.
 - [Pôsteres](posters.md): imprima um desenho em tamanho grande, em várias folhas.
 - [Impressão](printing.md): papel, margens, frente e verso e a página de teste da impressora.
 - [Projetos e predefinições](projects-and-presets.md): guarde o seu trabalho, comece de uma predefinição e recupere o trabalho depois de um fechamento inesperado.

@@ -14,6 +14,7 @@ Kies links een pagina, of typ in het zoekvak erboven. F1 opent de pagina over wa
 
 - [Boekjes en werkbladpakketten](booklets-and-worksheet-packs.md): veel pagina's in één PDF, een week werkbladen, antwoordpagina's, vouwboekjes.
 - [Klassensets en exemplaren](class-sets-and-copies.md): een exemplaar voor elk kind, met zijn of haar naam erop.
+- [Woordenlijsten](word-lists.md): sla je eigen woorden één keer op en gebruik ze op elke pagina die woorden gebruikt.
 - [Posters](posters.md): een ontwerp groot afdrukken, over meerdere vellen.
 - [Afdrukken](printing.md): papier, marges, dubbelzijdig afdrukken en de printertestpagina.
 - [Projecten en voorinstellingen](projects-and-presets.md): je werk bewaren, met een voorinstelling beginnen en werk terughalen na een crash.

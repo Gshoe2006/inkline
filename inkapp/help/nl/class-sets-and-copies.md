@@ -16,6 +16,10 @@ Typ de namen van de kinderen bij **Namen**, gescheiden door komma's: Inkline maa
 
 Blader met de pijlen onder de opties door de exemplaren: het voorbeeld toont het ontwerp en de naam van elk exemplaar.
 
+## Een niveau voor elk kind
+
+Elk kind kan een eigen leeftijdsniveau hebben. Typ het achter de naam, zoals Ava (4-6), Ben (7-9), of kies **Namen en niveaus…** om in een tabel voor elke naam een **Niveau** te kiezen. Het exemplaar van dat kind, of zijn hele boekje, wordt op dat niveau gemaakt: dezelfde pagina, makkelijker of moeilijker. Namen zonder niveau nemen de pagina zoals hij is ingesteld (**Niveau van de pagina**). De antwoorden volgen elk exemplaar, opgeslagen lijsten houden de niveaus, en de pijlen tonen elk exemplaar op zijn niveau.
+
 ## Antwoorden
 
 - **Antwoordpagina's aan het eind**: de antwoorden komen na de exemplaren, elk met de naam of het nummer van het exemplaar.

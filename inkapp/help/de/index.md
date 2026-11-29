@@ -14,6 +14,7 @@ Wähle links eine Seite, oder tippe in das Suchfeld darüber. F1 öffnet die Sei
 
 - [Hefte und Übungspakete](booklets-and-worksheet-packs.md): viele Seiten in einem PDF, eine Woche Arbeitsblätter, Lösungsseiten, Falzhefte.
 - [Klassensätze und Exemplare](class-sets-and-copies.md): ein Exemplar für jedes Kind, mit seinem Namen.
+- [Wortlisten](word-lists.md): deine eigenen Wörter einmal speichern und auf jeder Seite nehmen, die Wörter nimmt.
 - [Poster](posters.md): ein Design groß drucken, über mehrere Blätter.
 - [Drucken](printing.md): Papier, Ränder, beidseitiger Druck und die Drucker-Testseite.
 - [Projekte und Vorlagen](projects-and-presets.md): deine Arbeit aufheben, mit einer Vorlage beginnen und Arbeit nach einem Absturz zurückholen.

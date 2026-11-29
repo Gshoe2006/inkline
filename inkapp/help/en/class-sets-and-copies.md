@@ -16,6 +16,10 @@ Type the children's names in **Names**, separated by commas: Inkline makes one c
 
 Look through the copies with the arrows under the options: the preview shows each copy's design and name.
 
+## A level for each child
+
+Each child can have their own age level. Type it after the name, such as Ava (4-6), Ben (7-9), or choose **Names and levels…** to pick a **Level** for each name in a table. That child's copy, or whole booklet, is made at that level: the same page, easier or harder. Names without one use the page as it's set (**Page's level**). The answers follow each copy, saved lists keep the levels, and the arrows show each copy at its level.
+
 ## Answers
 
 - **Answer pages at the end**: the answers follow the copies, each labelled with its copy's name or number.

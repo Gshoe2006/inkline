@@ -14,6 +14,7 @@ Choose a page on the left, or type in the search box above it. F1 opens the page
 
 - [Booklets and worksheet packs](booklets-and-worksheet-packs.md): many pages in one PDF, a week of worksheets, answer pages, fold-and-staple books.
 - [Class sets and copies](class-sets-and-copies.md): a copy for every child, with each name on it.
+- [Word lists](word-lists.md): save your own words once and use them on any page that takes words.
 - [Posters](posters.md): print a design big, across several sheets.
 - [Printing](printing.md): paper, margins, double-sided printing and the printer test page.
 - [Projects and presets](projects-and-presets.md): keep your work, start from a preset, and get back work after a crash.

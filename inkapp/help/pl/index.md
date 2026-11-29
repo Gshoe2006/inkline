@@ -14,6 +14,7 @@ Wybierz stronę po lewej albo wpisz coś w polu wyszukiwania nad listą. F1 otwi
 
 - [Książeczki i pakiety kart pracy](booklets-and-worksheet-packs.md): wiele stron w jednym pliku PDF, tydzień kart pracy, strony z rozwiązaniami, książeczki do złożenia i zszycia.
 - [Komplety dla klasy i kopie](class-sets-and-copies.md): kopia dla każdego dziecka, z jego imieniem.
+- [Listy słów](word-lists.md): zapisz własne słowa raz i używaj ich na każdej stronie, która używa słów.
 - [Plakaty](posters.md): wydrukuj wzór w dużym formacie, na kilku arkuszach.
 - [Drukowanie](printing.md): papier, marginesy, druk dwustronny i strona testowa drukarki.
 - [Projekty i zestawy](projects-and-presets.md): zachowaj swoją pracę, zacznij od zestawu, udostępnij szablon i odzyskaj pracę po awarii.

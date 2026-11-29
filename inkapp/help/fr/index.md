@@ -14,6 +14,7 @@ Choisis une page à gauche, ou tape dans la zone de recherche au-dessus. F1 ouvr
 
 - [Livrets et fiches de la semaine](booklets-and-worksheet-packs.md) : beaucoup de pages dans un PDF, une semaine de fiches, des pages de solutions, des livrets à plier et agrafer.
 - [Séries pour la classe et exemplaires](class-sets-and-copies.md) : un exemplaire pour chaque enfant, avec son prénom.
+- [Listes de mots](word-lists.md) : enregistre tes mots une fois et utilise-les dans toute page qui prend des mots.
 - [Affiches](posters.md) : imprime un dessin en grand, sur plusieurs feuilles.
 - [Impression](printing.md) : papier, marges, recto verso et page de test de l'imprimante.
 - [Projets et préréglages](projects-and-presets.md) : garde ton travail, pars d'un préréglage, et récupère ton travail après un plantage.

@@ -16,6 +16,10 @@ Digite os nomes das crianças em **Nomes**, separados por vírgulas: o Inkline f
 
 Veja as cópias com as setas abaixo das opções: a visualização mostra o desenho e o nome de cada cópia.
 
+## Um nível para cada criança
+
+Cada criança pode ter seu próprio nível de idade. Digite-o depois do nome, como Ava (4-6), Ben (7-9), ou escolha **Nomes e níveis…** para definir um **Nível** para cada nome numa tabela. A cópia dessa criança, ou o livreto inteiro, é feita nesse nível: a mesma página, mais fácil ou mais difícil. Os nomes sem nível usam a página como está (**Nível da página**). As respostas acompanham cada cópia, as listas salvas guardam os níveis e as setas mostram cada cópia no seu nível.
+
 ## Respostas
 
 - **Páginas de respostas no final**: as respostas vêm depois das cópias, cada uma com o nome ou o número da sua cópia.

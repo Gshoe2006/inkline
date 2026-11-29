@@ -14,6 +14,7 @@ Scegli una pagina a sinistra, o scrivi nella casella di ricerca sopra. F1 apre l
 
 - [Libretti e schede della settimana](booklets-and-worksheet-packs.md): tante pagine in un PDF, una settimana di schede, pagine delle soluzioni, libretti da piegare e spillare.
 - [Serie per la classe e copie](class-sets-and-copies.md): una copia per ogni bambino, con il suo nome.
+- [Elenchi di parole](word-lists.md): salva le tue parole una volta e usale in qualsiasi pagina che usa parole.
 - [Poster](posters.md): stampa un disegno in grande, su più fogli.
 - [Stampa](printing.md): carta, margini, fronte e retro e la pagina di test della stampante.
 - [Progetti e preimpostazioni](projects-and-presets.md): conserva il tuo lavoro, parti da una preimpostazione e recupera il lavoro dopo una chiusura improvvisa.

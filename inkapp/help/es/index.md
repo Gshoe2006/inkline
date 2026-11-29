@@ -14,6 +14,7 @@ Elige una página a la izquierda, o escribe en el cuadro de búsqueda de arriba.
 
 - [Cuadernillos y fichas de la semana](booklets-and-worksheet-packs.md): muchas páginas en un PDF, una semana de fichas, páginas de soluciones, libros para doblar y grapar.
 - [Juegos para la clase y copias](class-sets-and-copies.md): una copia para cada niño, con su nombre.
+- [Listas de palabras](word-lists.md): guarda tus palabras una vez y úsalas en cualquier página que use palabras.
 - [Pósteres](posters.md): imprime un diseño en grande, en varias hojas.
 - [Imprimir](printing.md): papel, márgenes, impresión a doble cara y la página de prueba de la impresora.
 - [Proyectos y ajustes guardados](projects-and-presets.md): guarda tu trabajo, empieza con un ajuste guardado y recupera el trabajo tras un cierre inesperado.

@@ -14,6 +14,7 @@ Välj en sida till vänster, eller skriv i sökrutan ovanför. F1 öppnar sidan 
 
 - [Häften och arbetsbladspaket](booklets-and-worksheet-packs.md): många sidor i en PDF, en vecka med arbetsblad, facitsidor, vik-och-häfta-böcker.
 - [Klassuppsättningar och kopior](class-sets-and-copies.md): en kopia till varje barn, med barnets namn.
+- [Ordlistor](word-lists.md): spara dina egna ord en gång och använd dem på varje sida som tar ord.
 - [Affischer](posters.md): skriv ut ett mönster stort, över flera ark.
 - [Utskrift](printing.md): papper, marginaler, dubbelsidig utskrift och skrivarens testsida.
 - [Projekt och förinställningar](projects-and-presets.md): spara ditt arbete, börja från en förinställning, dela mallar och få tillbaka arbete efter en krasch.

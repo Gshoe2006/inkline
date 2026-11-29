@@ -16,6 +16,10 @@ Escribe los nombres de los niños en **Nombres**, separados por comas: Inkline h
 
 Recorre las copias con las flechas bajo las opciones: la vista previa muestra el diseño y el nombre de cada copia.
 
+## Un nivel para cada niño
+
+Cada niño puede tener su propio nivel de edad. Escríbelo después del nombre, como Ava (4-6), Ben (7-9), o elige **Nombres y niveles…** para escoger un **Nivel** para cada nombre en una tabla. La copia de ese niño, o todo su cuadernillo, se hace a ese nivel: la misma página, más fácil o más difícil. Los nombres sin nivel usan la página tal como está (**Nivel de la página**). Las soluciones siguen a cada copia, las listas guardadas conservan los niveles y las flechas muestran cada copia a su nivel.
+
 ## Soluciones
 
 - **Páginas de soluciones al final**: las soluciones siguen a las copias, cada una con el nombre o el número de su copia.
