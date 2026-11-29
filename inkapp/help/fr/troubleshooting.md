@@ -26,7 +26,7 @@ Au premier démarrage, Inkline demande s'il doit rechercher les mises à jour. *
 
 ## Inkline est lent
 
-Les grands livrets, affiches et séries pour la classe prennent du temps à dessiner : un message montre l'avancement, et **Annuler** (ou Échap) l'arrête. **150 ppp (brouillon)** dans **Imprimer → Papier → Résolution** dessine plus vite.
+Les grands livrets, affiches et séries pour la classe prennent du temps à dessiner : un message montre l'avancement, et **Annuler** (ou Échap) l'arrête. **150 ppp** dans **Imprimer → Papier → Résolution** dessine plus vite.
 
 ## Les réglages semblent bizarres
 

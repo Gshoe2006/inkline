@@ -26,7 +26,7 @@ Bij de eerste start vraagt Inkline of het naar updates moet zoeken. **Help → Z
 
 ## Inkline is traag
 
-Grote boekjes, posters en klassensets hebben tijd nodig om te tekenen: een bericht toont de voortgang, en **Annuleren** (of Esc) stopt het. **150 dpi (concept)** bij **Afdrukken → Papier → Resolutie** tekent sneller.
+Grote boekjes, posters en klassensets hebben tijd nodig om te tekenen: een bericht toont de voortgang, en **Annuleren** (of Esc) stopt het. **150 dpi** bij **Afdrukken → Papier → Resolutie** tekent sneller.
 
 ## De instellingen lijken vreemd
 

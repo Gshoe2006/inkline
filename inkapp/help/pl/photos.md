@@ -10,9 +10,9 @@ Wybierz **Styl**:
 - **Kropki rastra**, **Linie ryciny** i **Kropki puentylizmu**: wygląd gazety, starej ryciny albo kropek z pióra. **Rozmiar kropki** ustala ich wielkość.
 - **Jednolita czerń i biel**: każdy piksel jest czarny albo biały.
 - **Rysunek liniowy (kolorowanka)**: same kontury, do pokolorowania.
-- **Kolorowanie według numerów (z legendą kredek)**: pola o podobnym kolorze, każde z numerem. **Kolory** ustalają liczbę kredek.
+- **Kolorowanie według numerów**: pola o podobnym kolorze, każde z numerem. **Kolory** ustalają liczbę kredek.
 - **Łamigłówka obrazkowa (nonogram)**: łamigłówka, która odkrywa zdjęcie. **Kratki w poprzek** ustalają jej rozmiar.
-- **Połącz kropki (ponumerowane kropki wokół konturu)**: **Kropki** ustalają ich liczbę.
+- **Połącz kropki**: ponumerowane kropki wokół konturu. **Kropki** ustalają ich liczbę.
 
 Każdy styl pokazuje suwaki, których używa: **Jasność**, **Kontrast**, **Próg / szczegóły** i **Rozmiar kropki**. **Odwróć** zamienia czerń z bielą. W łamigłówkach **Pokaż rozwiązanie na łamigłówce** pokazuje rozwiązanie.
 

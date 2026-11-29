@@ -10,9 +10,9 @@ Elige un **Estilo**:
 - **Puntos de semitono**, **Líneas de grabado** y **Puntillismo**: el aspecto de un periódico, un grabado antiguo o puntos de bolígrafo. **Tamaño del punto** dice cuán grandes.
 - **Blanco y negro puros**: cada píxel negro o blanco.
 - **Dibujo de líneas (página para colorear)**: los contornos, para colorear.
-- **Colorear por números (con una clave de colores)**: zonas de color parecido, cada una con su número. **Colores** dice cuántas pinturas.
+- **Colorear por números**: zonas de color parecido, cada una con su número. **Colores** dice cuántas pinturas.
 - **Nonograma (dibujo lógico)**: un pasatiempo que descubre la foto. **Casillas de ancho** dice su tamaño.
-- **Unir los puntos (puntos numerados alrededor del contorno)**: **Puntos** dice cuántos.
+- **Unir los puntos**: **Puntos** dice cuántos.
 
 Cada estilo muestra los controles que usa: **Brillo**, **Contraste**, **Umbral / detalle** y **Tamaño del punto**. **Invertir** cambia el negro por el blanco. En los pasatiempos, **Mostrar la solución en el pasatiempo** muestra la solución.
 

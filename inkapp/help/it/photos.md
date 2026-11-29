@@ -10,9 +10,9 @@ Scegli uno **Stile**:
 - **Punti di retino**, **Linee d'incisione** e **Puntinismo**: l'aspetto di un giornale, di un'incisione antica o di puntini a penna. **Dimensione punti** regola quanto sono grandi.
 - **Bianco e nero puro**: ogni pixel nero o bianco.
 - **Disegno a linee (pagina da colorare)**: i contorni, da colorare.
-- **Colora per numeri (con la legenda dei pastelli)**: zone di colore simile, ognuna con un numero. **Colori** regola quanti pastelli.
+- **Colora per numeri**: zone di colore simile, ognuna con un numero. **Colori** regola quanti pastelli.
 - **Nonogramma (disegno logico)**: un gioco che svela la foto. **Quadretti in larghezza** regola la grandezza.
-- **Unisci i puntini (puntini numerati intorno al contorno)**: **Puntini** regola quanti.
+- **Unisci i puntini**: **Puntini** regola quanti.
 
 Ogni stile mostra i cursori che usa: **Luminosità**, **Contrasto**, **Soglia / dettaglio** e **Dimensione punti**. **Inverti** scambia il nero e il bianco. Per i giochi, **Mostra la soluzione sul gioco** mostra la soluzione.
 

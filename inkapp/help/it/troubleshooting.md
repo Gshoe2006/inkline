@@ -26,7 +26,7 @@ Al primo avvio, Inkline chiede se deve cercare aggiornamenti. **Aiuto → Cerca 
 
 ## Inkline è lento
 
-Libretti, poster e serie per la classe grandi richiedono tempo per essere disegnati: un messaggio mostra l'avanzamento, e **Annulla** (o Esc) lo ferma. **150 dpi (bozza)** in **Stampa → Carta → Risoluzione** disegna più in fretta.
+Libretti, poster e serie per la classe grandi richiedono tempo per essere disegnati: un messaggio mostra l'avanzamento, e **Annulla** (o Esc) lo ferma. **150 dpi** in **Stampa → Carta → Risoluzione** disegna più in fretta.
 
 ## Le impostazioni sembrano strane
 

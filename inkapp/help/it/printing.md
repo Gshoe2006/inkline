@@ -8,7 +8,7 @@ Scegli **Stampa** nella barra e apri **Carta**:
 
 - **Dimensione**: Letter o A4. **Orientamento**: verticale o orizzontale.
 - **Margine**: il bordo bianco intorno al disegno, da ¼ in a 1 in.
-- **Risoluzione**: **150 dpi (bozza)** è più veloce; **300 dpi** è più nitido.
+- **Risoluzione**: **150 dpi** è più veloce; **300 dpi** è più nitido.
 - **Carta color crema sullo schermo e nei PDF (la stampa usa comunque carta bianca)**: una tinta più riposante per gli occhi.
 - **Stampa o salva solo**: per un libretto o un album, scrivi le pagine che vuoi, come `3-5, 8, copertina` o `soluzioni`. Lascia vuoto per tutte. Non viene ricordato, così una ristampa non accorcia per sorpresa una stampa successiva.
 

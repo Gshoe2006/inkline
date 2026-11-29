@@ -26,7 +26,7 @@ The first time Inkline starts, it asks whether to check for updates. **Help → 
 
 ## Inkline is slow
 
-Big booklets, posters and class sets take a while to draw: a message shows the progress, and **Cancel** (or Esc) stops it. **150 dpi (draft)** under **Print → Paper → Resolution** draws faster.
+Big booklets, posters and class sets take a while to draw: a message shows the progress, and **Cancel** (or Esc) stops it. **150 dpi** under **Print → Paper → Resolution** draws faster.
 
 ## Settings look wrong
 

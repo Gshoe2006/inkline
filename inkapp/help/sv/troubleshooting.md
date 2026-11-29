@@ -26,7 +26,7 @@ Första gången Inkline startar frågar det om det ska söka efter uppdateringar
 
 ## Inkline är långsamt
 
-Stora häften, affischer och klassuppsättningar tar en stund att rita: ett meddelande visar förloppet, och **Avbryt** (eller Esc) stoppar det. **150 dpi (utkast)** under **Skriv ut → Papper → Upplösning** ritar fortare.
+Stora häften, affischer och klassuppsättningar tar en stund att rita: ett meddelande visar förloppet, och **Avbryt** (eller Esc) stoppar det. **150 dpi** under **Skriv ut → Papper → Upplösning** ritar fortare.
 
 ## Inställningarna ser fel ut
 

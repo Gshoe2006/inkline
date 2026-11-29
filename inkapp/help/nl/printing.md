@@ -8,7 +8,7 @@ Kies **Afdrukken** in de balk en open **Papier**:
 
 - **Formaat**: US Letter of A4. **Stand**: staand of liggend.
 - **Marge**: de witte rand om het ontwerp, van ¼ in tot 1 in.
-- **Resolutie**: **150 dpi (concept)** is sneller; **300 dpi** is scherper.
+- **Resolutie**: **150 dpi** is sneller; **300 dpi** is scherper.
 - **Crèmekleurig papier op het scherm en in PDF's (afdrukken blijft wit)**: een rustiger tint voor de ogen.
 - **Alleen afdrukken/opslaan**: bij een boekje of fotoboek typ je de pagina's die je wilt, zoals `3-5, 8, omslag` of `antwoorden`. Laat het leeg voor alle pagina's. Het wordt niet onthouden, zodat een herdruk een latere afdruk niet ongemerkt inkort.
 

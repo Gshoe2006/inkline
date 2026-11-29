@@ -9,10 +9,10 @@ Escolha um **Estilo**:
 - **Pontilhado: suave (Floyd–Steinberg)**, **Pontilhado: nítido (Atkinson)** e **Pontilhado: padrão (ordenado)**: tons de cinza feitos de pontos pretos.
 - **Pontos de meio-tom**, **Linhas de gravura** e **Pontilhismo**: a aparência de um jornal, de uma gravura antiga ou de pontos de caneta. **Tamanho do ponto** diz o tamanho.
 - **Preto e branco puro**: cada pixel preto ou branco.
-- **Desenho de contorno (página para colorir)**: os contornos, para colorir.
-- **Pintar por números (com legenda de cores)**: áreas de cor parecida, cada uma com um número. **Cores** diz quantos lápis.
+- **Desenho de contorno (para colorir)**: os contornos, para colorir.
+- **Pintar por números**: áreas de cor parecida, cada uma com um número. **Cores** diz quantos lápis.
 - **Nonograma (figura lógica)**: um passatempo que revela a foto. **Quadradinhos na largura** diz o tamanho.
-- **Ligue os pontos (pontos numerados em volta do contorno)**: **Pontos** diz quantos.
+- **Ligue os pontos**: **Pontos** diz quantos.
 
 Cada estilo mostra os controles que usa: **Brilho**, **Contraste**, **Limiar / detalhe** e **Tamanho do ponto**. **Inverter** troca o preto pelo branco. Nos passatempos, **Mostrar a resposta no passatempo** mostra a solução.
 

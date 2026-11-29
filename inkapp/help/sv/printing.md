@@ -8,7 +8,7 @@ Välj **Skriv ut** i listen och öppna **Papper**:
 
 - **Storlek**: Letter eller A4. **Orientering**: stående eller liggande.
 - **Marginal**: den vita kanten runt mönstret, från ¼ tum till 1 tum.
-- **Upplösning**: **150 dpi (utkast)** går fortare; **300 dpi** är skarpare.
+- **Upplösning**: **150 dpi** går fortare; **300 dpi** är skarpare.
 - **Krämfärgat papper på skärmen och i PDF-filer (Skriv ut använder fortfarande vitt papper)**: en ton som är skonsammare för ögonen.
 - **Skriv ut eller spara bara**: för ett häfte eller en fotobok skriver du de sidor du vill ha, till exempel `3-5, 8, omslag` eller `facit`. Lämna tomt för alla sidor. Det sparas inte, så en omutskrift kan inte oväntat korta ner en senare utskrift.
 

@@ -8,7 +8,7 @@ Choisis **Imprimer** dans la barre et ouvre **Papier** :
 
 - **Taille** : Lettre US ou A4. **Orientation** : portrait ou paysage.
 - **Marge** : le bord blanc autour du dessin, de ¼ in à 1 in.
-- **Résolution** : **150 ppp (brouillon)** est plus rapide ; **300 ppp** est plus net.
+- **Résolution** : **150 ppp** est plus rapide ; **300 ppp** est plus net.
 - **Papier crème à l'écran et dans les PDF (l'impression reste sur papier blanc)** : une teinte plus douce pour les yeux.
 - **Imprimer ou enregistrer seulement** : pour un livret ou un album, tape les pages voulues, comme `3-5, 8, couverture` ou `solutions`. Laisse vide pour toutes les pages. Ce n'est pas mémorisé, pour qu'une réimpression ne raccourcisse pas une impression suivante par surprise.
 

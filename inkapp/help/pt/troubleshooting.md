@@ -26,7 +26,7 @@ Na primeira abertura, o Inkline pergunta se deve procurar atualizações. **Ajud
 
 ## O Inkline está lento
 
-Livretos, pôsteres e conjuntos para a turma grandes demoram para ser desenhados: uma mensagem mostra o andamento, e **Cancelar** (ou Esc) interrompe. **150 ppp (rascunho)** em **Imprimir → Papel → Resolução** desenha mais rápido.
+Livretos, pôsteres e conjuntos para a turma grandes demoram para ser desenhados: uma mensagem mostra o andamento, e **Cancelar** (ou Esc) interrompe. **150 ppp** em **Imprimir → Papel → Resolução** desenha mais rápido.
 
 ## As configurações parecem estranhas
 

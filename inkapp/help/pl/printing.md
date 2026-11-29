@@ -8,7 +8,7 @@ Wybierz **Drukuj** na pasku po lewej i otwórz **Papier**:
 
 - **Rozmiar**: Letter albo A4. **Orientacja**: pionowo albo poziomo.
 - **Margines**: biały brzeg wokół wzoru, od ¼ cala do 1 cala.
-- **Rozdzielczość**: **150 dpi (szkic)** jest szybsze; **300 dpi** jest ostrzejsze.
+- **Rozdzielczość**: **150 dpi** jest szybsze; **300 dpi** jest ostrzejsze.
 - **Kremowy papier na ekranie i w plikach PDF (Drukuj nadal używa białego papieru)**: odcień łagodniejszy dla oczu.
 - **Drukuj lub zapisz tylko**: w książeczce albo fotoksiążce wpisz potrzebne strony, np. `3-5, 8, okładka` albo `rozwiązania`. Zostaw puste, żeby użyć wszystkich stron. Nie jest zapamiętywane, więc ponowny wydruk nie skróci niespodziewanie późniejszego.
 

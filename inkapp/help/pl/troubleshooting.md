@@ -26,7 +26,7 @@ Przy pierwszym uruchomieniu Inkline pyta, czy sprawdzać aktualizacje. **Pomoc �
 
 ## Inkline działa wolno
 
-Duże książeczki, plakaty i komplety dla klasy rysują się chwilę: komunikat pokazuje postęp, a **Anuluj** (albo Esc) to zatrzymuje. **150 dpi (szkic)** w **Drukuj → Papier → Rozdzielczość** rysuje szybciej.
+Duże książeczki, plakaty i komplety dla klasy rysują się chwilę: komunikat pokazuje postęp, a **Anuluj** (albo Esc) to zatrzymuje. **150 dpi** w **Drukuj → Papier → Rozdzielczość** rysuje szybciej.
 
 ## Ustawienia wyglądają dziwnie
 

@@ -8,7 +8,7 @@ Wähle **Drucken** in der Leiste und öffne **Papier**:
 
 - **Format**: US-Letter oder A4. **Ausrichtung**: Hochformat oder Querformat.
 - **Rand**: der weiße Rand um das Design, von ¼ in bis 1 in.
-- **Auflösung**: **150 dpi (Entwurf)** ist schneller; **300 dpi** ist schärfer.
+- **Auflösung**: **150 dpi** ist schneller; **300 dpi** ist schärfer.
 - **Cremefarbenes Papier am Bildschirm und in PDFs (beim Drucken bleibt es weiß)**: ein augenfreundlicher Farbton.
 - **Nur drucken/speichern**: Bei einem Heft oder Fotobuch tippst du die gewünschten Seiten ein, etwa `3-5, 8, Deckblatt` oder `Lösungen`. Leer bleibt es für alle Seiten. Es wird nicht gemerkt, damit ein Nachdruck einen späteren Druck nicht unbemerkt kürzt.
 

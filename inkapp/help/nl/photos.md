@@ -10,9 +10,9 @@ Kies een **Stijl**:
 - **Rasterstippen**, **Gravurelijnen** en **Stippels**: het uiterlijk van een krant, een oude gravure of stipjes met een pen. **Stipgrootte** stelt in hoe groot.
 - **Puur zwart-wit**: elke pixel zwart of wit.
 - **Lijntekening (kleurplaat)**: de omtrekken, om in te kleuren.
-- **Kleuren op nummer (met kleurcode)**: vlakken met een gelijke kleur, elk met een nummer. **Kleuren** stelt in hoeveel kleurpotloden.
+- **Kleuren op nummer**: vlakken met een gelijke kleur, elk met een nummer. **Kleuren** stelt in hoeveel kleurpotloden.
 - **Nonogrampuzzel (logische tekening)**: een puzzel die de foto onthult. **Vakjes per rij** stelt de grootte in.
-- **Verbind de stippen (genummerde stippen langs de omtrek)**: **Stippen** stelt in hoeveel.
+- **Stip-naar-stip**: **Stippen** stelt in hoeveel.
 
 Elke stijl toont de schuifregelaars die hij gebruikt: **Helderheid**, **Contrast**, **Drempel / detail** en **Stipgrootte**. **Omkeren** wisselt zwart en wit om. Bij de puzzels toont **Antwoord in de puzzel tonen** de oplossing.
 

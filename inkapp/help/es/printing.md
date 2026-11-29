@@ -8,7 +8,7 @@ Elige **Imprimir** en la barra y abre **Papel**:
 
 - **Tamaño**: Carta o A4. **Orientación**: vertical u horizontal.
 - **Margen**: el borde blanco alrededor del diseño, de ¼ in a 1 in.
-- **Resolución**: **150 ppp (borrador)** es más rápido; **300 ppp** es más nítido.
+- **Resolución**: **150 ppp** es más rápido; **300 ppp** es más nítido.
 - **Papel crema en pantalla y en los PDF (al imprimir se usa papel blanco)**: un tono más suave para la vista.
 - **Imprimir o guardar solo**: en un cuadernillo o libro de fotos, escribe las páginas que quieres, como `3-5, 8, portada` o `soluciones`. Déjalo vacío para todas. No se recuerda, así que una reimpresión no acorta por sorpresa una impresión posterior.
 

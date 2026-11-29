@@ -26,7 +26,7 @@ Beim ersten Start fragt Inkline, ob es nach Updates suchen soll. **Hilfe → Nac
 
 ## Inkline ist langsam
 
-Große Hefte, Poster und Klassensätze brauchen Zeit zum Zeichnen: Eine Meldung zeigt den Fortschritt, und **Abbrechen** (oder Esc) hält an. **150 dpi (Entwurf)** unter **Drucken → Papier → Auflösung** zeichnet schneller.
+Große Hefte, Poster und Klassensätze brauchen Zeit zum Zeichnen: Eine Meldung zeigt den Fortschritt, und **Abbrechen** (oder Esc) hält an. **150 dpi** unter **Drucken → Papier → Auflösung** zeichnet schneller.
 
 ## Die Einstellungen wirken seltsam
 

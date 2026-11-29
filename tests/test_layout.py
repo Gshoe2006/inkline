@@ -360,7 +360,7 @@ def _cut_entries(c):
     return [c.itemText(i) for i in range(c.count()) if fm.horizontalAdvance(c.itemText(i)) > room - 2]
 
 
-@pytest.mark.parametrize("lang", ["en", "es", "fr", "pt", "de", "it", "nl"])
+@pytest.mark.parametrize("lang", ["en", "es", "fr", "pt", "de", "it", "nl", "pl", "sv"])
 def test_half_width_lists_show_their_entries_whole(make_win, lang, ui_font):
     """A list in half the sidebar's width (a Pair: Age | On the sheet, Week starts on | Picture, Times or sharing |
     Order, Sheets | Overlap, Size | Orientation...) shows every entry whole, in each language and in Inkline's font and

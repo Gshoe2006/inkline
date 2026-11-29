@@ -8,7 +8,7 @@ Escolha **Imprimir** na barra e abra **Papel**:
 
 - **Tamanho**: Carta ou A4. **Orientação**: retrato ou paisagem.
 - **Margem**: a borda branca em volta do desenho, de ¼ in a 1 in.
-- **Resolução**: **150 ppp (rascunho)** é mais rápido; **300 ppp** é mais nítido.
+- **Resolução**: **150 ppp** é mais rápido; **300 ppp** é mais nítido.
 - **Papel creme na tela e nos PDFs (a impressão continua em papel branco)**: um tom mais suave para os olhos.
 - **Imprimir ou salvar só**: em um livreto ou livro de fotos, digite as páginas que você quer, como `3-5, 8, capa` ou `respostas`. Deixe vazio para todas. Não fica guardado, para que uma reimpressão não encurte uma impressão seguinte sem você perceber.
 

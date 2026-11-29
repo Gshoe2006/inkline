@@ -10,9 +10,9 @@ Wähle einen **Stil**:
 - **Rasterpunkte**, **Gravurlinien** und **Punktierung**: wie eine Zeitung, ein alter Stich oder Punkte mit dem Stift. **Punktgröße** stellt die Größe ein.
 - **Reines Schwarz und Weiß**: jedes Pixel schwarz oder weiß.
 - **Strichzeichnung (Ausmalbild)**: die Umrisse, zum Ausmalen.
-- **Malen nach Zahlen (mit Farbschlüssel)**: Flächen ähnlicher Farbe, jede mit einer Nummer. **Farben** stellt ein, wie viele Stifte.
+- **Malen nach Zahlen**: Flächen ähnlicher Farbe, jede mit einer Nummer. **Farben** stellt ein, wie viele Stifte.
 - **Nonogramm-Rätsel (Logikbild)**: ein Rätsel, das das Foto zeigt. **Kästchen pro Zeile** stellt die Größe ein.
-- **Punkt zu Punkt (nummerierte Punkte um den Umriss)**: **Punkte** stellt ein, wie viele.
+- **Punkt zu Punkt**: **Punkte** stellt ein, wie viele.
 
 Jeder Stil zeigt die Regler, die er nutzt: **Helligkeit**, **Kontrast**, **Schwelle / Detail** und **Punktgröße**. **Umkehren** tauscht Schwarz und Weiß. Bei den Rätseln zeigt **Lösung im Rätsel zeigen** die Lösung.
 

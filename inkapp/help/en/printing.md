@@ -8,7 +8,7 @@ Choose **Print** on the rail and open **Paper**:
 
 - **Size**: Letter or A4. **Orientation**: portrait or landscape.
 - **Margin**: the white edge round the design, from ¼ in to 1 in.
-- **Resolution**: **150 dpi (draft)** is quicker; **300 dpi** is sharper.
+- **Resolution**: **150 dpi** is quicker; **300 dpi** is sharper.
 - **Cream paper on screen and in PDFs (Print still uses white paper)**: an easier-on-the-eyes tint.
 - **Print or save only**: for a booklet or photo book, type the pages you want, such as `3-5, 8, cover` or `answers`. Leave it empty for every page. It isn't remembered, so a reprint can't shorten a later print by surprise.
 

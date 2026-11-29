@@ -10,9 +10,9 @@ Choose a **Style**:
 - **Halftone dots**, **Engraving lines** and **Stippling dots**: the look of a newspaper, an old engraving or pen dots. **Dot size** sets how big.
 - **Solid black & white**: every pixel black or white.
 - **Line drawing (colouring page)**: the outlines, to colour in.
-- **Colour by number (with a crayon key)**: regions of similar colour, each numbered. **Colours** sets how many crayons.
+- **Colour by number**: a crayon key and regions of similar colour, each numbered. **Colours** sets how many crayons.
 - **Nonogram puzzle (picture logic)**: a puzzle that reveals the photo. **Squares across** sets its size.
-- **Dot-to-dot (numbered dots round the outline)**: **Dots** sets how many.
+- **Dot-to-dot**: numbered dots round the outline. **Dots** sets how many.
 
 Each style shows the sliders it uses: **Brightness**, **Contrast**, **Threshold / detail** and **Dot size**. **Invert** swaps black and white. For the puzzles, **Show the answer on the puzzle** shows the solution.
 

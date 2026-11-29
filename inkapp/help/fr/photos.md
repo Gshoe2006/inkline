@@ -10,9 +10,9 @@ Choisis un **Style** :
 - **Points de trame**, **Lignes de gravure** et **Pointillisme** : l'allure d'un journal, d'une vieille gravure ou de points au stylo. **Taille des points** règle leur taille.
 - **Noir et blanc purs** : chaque pixel noir ou blanc.
 - **Dessin au trait (coloriage)** : les contours, à colorier.
-- **Coloriage magique (avec une légende des couleurs)** : des zones de couleur proche, chacune numérotée. **Couleurs** règle le nombre de crayons.
+- **Coloriage magique** : des zones de couleur proche, chacune numérotée. **Couleurs** règle le nombre de crayons.
 - **Logimage (dessin caché)** : un jeu qui révèle la photo. **Cases en largeur** règle sa taille.
-- **Points à relier (points numérotés autour du contour)** : **Points** règle leur nombre.
+- **Points à relier** : **Points** règle leur nombre.
 
 Chaque style montre les curseurs qu'il utilise : **Luminosité**, **Contraste**, **Seuil / détail** et **Taille des points**. **Inverser** échange le noir et le blanc. Pour les jeux, **Afficher la solution sur le jeu** montre la solution.
 

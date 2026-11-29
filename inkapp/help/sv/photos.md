@@ -10,9 +10,9 @@ Välj en **Stil**:
 - **Rasterpunkter**, **Gravyrlinjer** och **Punkteringsprickar**: utseendet av en tidning, en gammal gravyr eller prickar med penna. **Punktstorlek** avgör hur stora.
 - **Helt svartvitt**: varje pixel svart eller vit.
 - **Linjeteckning (målarbild)**: konturerna, att färglägga.
-- **Måla efter nummer (med en färgnyckel)**: fält med liknande färg, vart och ett numrerat. **Färger** avgör hur många kritor.
+- **Måla efter nummer**: fält med liknande färg, vart och ett numrerat. **Färger** avgör hur många kritor.
 - **Nonogrampussel (bildlogik)**: ett pussel som avslöjar fotot. **Rutor i bredd** avgör storleken.
-- **Prick till prick (numrerade prickar runt konturen)**: **Prickar** avgör hur många.
+- **Prick till prick**: numrerade prickar runt konturen. **Prickar** avgör hur många.
 
 Varje stil visar de reglage den använder: **Ljusstyrka**, **Kontrast**, **Tröskelvärde / detaljer** och **Punktstorlek**. **Invertera** byter plats på svart och vitt. För pusslen visar **Visa svaret på pusslet** lösningen.
 
