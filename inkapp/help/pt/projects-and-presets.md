@@ -36,6 +36,10 @@ Um molde é um arquivo pequeno para dar a outro professor ou a uma família: o d
 
 Um molde deixa de fora suas fotos, os nomes da turma, os nomes digitados nas páginas de nome e o tamanho do papel, a margem e a resolução: quem o importa mantém os seus. Um projeto guarda tudo, então guarde projetos para você e compartilhe moldes.
 
+## Moldes para começar
+
+**Arquivo → Moldes para começar…** mostra os moldes que vêm com o Inkline, cada um com uma imagem da sua primeira página e uma linha que o descreve: **Semana de ortografia**, **Livreto de passatempos**, **Calendário para colorir**, **Lógica e códigos secretos** e mais. Digite na caixa de busca para encontrar um e escolha-o para começar com ele. Como ao importar um molde, ele substitui o desenho e as páginas do livreto; suas fotos, os nomes da turma e o papel ficam como estão, e **Editar → Desfazer** volta atrás. As palavras vêm do idioma do Inkline, por isso servem para qualquer turma.
+
 ## Configurações que ficam
 
 O Inkline lembra as suas últimas configurações e o seu desenho para a próxima vez, e **Editar → Configurações…** guarda com o que os projetos novos começam: o papel, a impressora, o que Ctrl+E salva, as atualizações, o idioma e a aparência.

@@ -36,6 +36,10 @@ Eine Schablonendatei ist eine kleine Datei für eine andere Lehrkraft oder Famil
 
 Eine Schablonendatei lässt deine Fotos, die Namen der Klasse, auf Namensseiten getippte Namen sowie Papierformat, Rand und Auflösung weg: Wer sie importiert, behält seine eigenen. Ein Projekt behält alles: Projekte sind für dich, Schablonendateien zum Weitergeben.
 
+## Startschablonen
+
+**Datei → Startschablonen…** zeigt die Schablonendateien, die mit Inkline kommen, jede mit einem Bild ihrer ersten Seite und einer Zeile dazu: **Rechtschreibwoche**, **Rätselheft**, **Kalender zum Ausmalen**, **Logik und Geheimcodes** und mehr. Tippe ins Suchfeld, um eine zu finden, und wähle sie, um mit ihr anzufangen. Wie beim Importieren einer Schablonendatei ersetzt sie das Design und die Seiten des Hefts; deine Fotos, die Namen der Klasse und das Papier bleiben, wie sie sind, und **Bearbeiten → Rückgängig** nimmt es zurück. Ihre Wörter kommen aus der Sprache, in der Inkline läuft, also passen sie zu jeder Klasse.
+
 ## Einstellungen, die bleiben
 
 Inkline merkt sich deine letzten Einstellungen und dein Design für das nächste Mal, und **Bearbeiten → Einstellungen…** hebt auf, womit neue Projekte beginnen: Papier, Drucker, was Ctrl+E speichert, Updates, Sprache und Darstellung.

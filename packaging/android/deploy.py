@@ -19,7 +19,8 @@ the bundle has the one ABI of the wheels given.
 - Print: pyjnius, and the Java class (java/…/PdfPrint.java) that hands a PDF to Android's print service; pyjnius
   built to get its JNI environment from Qt (pyjnius_recipe.py, a local recipe: python-for-android builds it for
   the webview bootstrap's glue, which the Qt bootstrap doesn't have)
-- Inkline's data files (translations and reading passages as .json, fonts, the icon, VERSION, LICENSE): buildozer
+- Inkline's data files (translations and reading passages as .json, fonts, the icon, the guide, the starter
+  templates, VERSION, LICENSE): buildozer
   packs only the file types it's told
 - its Android identity: io.github.gshoe2006.inkline, called Inkline, at Inkline's version, with the versionCode
   build.py works out (it must rise with every release, and differs by ABI), Inkline's icon, and
@@ -39,7 +40,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 JAVA = os.path.join(HERE, "java")   # Print's Java side
 ANDROID_API = "36"   # targetSdk: Google Play's floor for new apps and updates rises each August (docs/publishing.md)
 MIN_API = "28"       # Qt 6.12's minimum (Android 9); python-for-android builds with the NDK at this API too
-DATA_EXTS = "json,ttf,svg,md,txt"
+DATA_EXTS = "json,ttf,svg,md,txt,inklinetemplate"
 REQUIREMENTS = "python3,shiboken6,PySide6,numpy,pyjnius,inkline_fast"
 FAST_PLACEHOLDER = "INKLINE_ANDROID = None"
 

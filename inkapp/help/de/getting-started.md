@@ -23,6 +23,8 @@ Die Werkzeugleiste über der Vorschau hat **Vorlagen**, **Neues Design**, **Mehr
 
 Jede Änderung lässt sich rückgängig machen: **Bearbeiten → Rückgängig** (Ctrl+Z), oder **Bearbeiten → Verlauf…**, um mehrere Schritte auf einmal zurückzugehen.
 
+Lieber mit etwas Fertigem anfangen? **Datei → Startschablonen…** hat Hefte wie eine **Rechtschreibwoche** und ein **Rätselheft**.
+
 ## Genauer hinsehen
 
 Zieh die Vorschau mit zwei Fingern auf, nimm Strg und das Mausrad, oder **Ansicht → Vergrößern** und **Verkleinern**. Ziehe, um dich umzusehen; **Ansicht → Ganze Seite zeigen** (Ctrl+0) zeigt wieder alles. Der Zoom ändert nur die Ansicht: Die gedruckte Seite bleibt gleich.

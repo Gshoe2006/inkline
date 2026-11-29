@@ -23,6 +23,8 @@ Verktygsfältet ovanför förhandsvisningen har **Förinställningar**, **Nytt m
 
 Varje ändring kan ångras: **Redigera → Ångra** (Ctrl+Z), eller **Redigera → Historik…** för att gå tillbaka flera steg på en gång.
 
+Vill du hellre börja med något färdigt? **Arkiv → Startmallar…** har häften som en **Stavningsvecka** och ett **Pysselhäfte**.
+
 ## Titta närmare
 
 Nyp på förhandsvisningen, använd Ctrl och mushjulet, eller **Visa → Zooma in** och **Zooma ut**. Dra för att titta runt; **Visa → Hela sidan** (Ctrl+0) visar allt igen. Zoomen ändrar bara visningen: den utskrivna sidan förblir densamma.

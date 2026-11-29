@@ -373,6 +373,7 @@ class Window(QMainWindow):
         act(f, "Save project &as…", self.save_project_as, "Ctrl+Shift+S")
         f.addSeparator()
         # templates: a design to share (no photos or names), as a project is the whole work to keep
+        act(f, "Starter temp&lates…", self.show_starters)   # the templates that come with Inkline
         act(f, "&Import template…", lambda: self.import_template())
         act(f, "Export te&mplate…", lambda: self.export_template())
         f.addSeparator()
@@ -1375,9 +1376,23 @@ class Window(QMainWindow):
         box.exec()
         return box.clickedButton() is go, add.isChecked()
 
-    def _use_template(self, t):
+    def show_starters(self):
+        """File → Starter templates…: the templates that come with Inkline, as pictures; choosing one starts from it."""
+        from .template_dialog import StartersDialog
+        d = StartersDialog(self, self.state.settings, self.use_starter)
+        self._starters = d
+        d.exec()
+
+    def use_starter(self, starter):
+        """A starter template on the work open now, as importing one puts it (one undo step; the photos, class set
+        and paper stay)."""
+        t = starter.shown()
+        self._use_template(t, tr("Starter template"))
+        self._msg(tr("Started from “{name}”. Undo takes it back.").format(name=t.name))
+
+    def _use_template(self, t, step=None):
         st = self.state
-        self._step_name = tr("Import template")   # Edit → Undo Import template
+        self._step_name = step or tr("Import template")   # Edit → Undo Import template
         st.settings = template.apply(st.settings, t)
         st.page = st.book_sel = 0
         st.mirror()

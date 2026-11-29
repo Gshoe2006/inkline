@@ -36,6 +36,10 @@ En mall är en liten fil att ge till en annan lärare eller förälder: mönstre
 
 En mall utelämnar dina foton, klassens namn, namn som skrivits på namnsidor, och pappersstorlek, marginal och upplösning: den som importerar den behåller sina egna. Ett projekt behåller allt, så behåll projekt för dig själv och dela mallar.
 
+## Startmallar
+
+**Arkiv → Startmallar…** visar mallarna som följer med Inkline, var och en med en bild av första sidan och en rad om den: **Stavningsvecka**, **Pysselhäfte**, **Kalender att måla**, **Logik och kodknäckning** och fler. Skriv i sökrutan för att hitta en och välj den för att börja från den. Precis som när du importerar en mall ersätter den mönstret och häftets sidor; dina foton, klassens namn och pappret stannar som de är, och **Redigera → Ångra** tar tillbaka det. Orden kommer från språket Inkline används på, så de passar alla klasser.
+
 ## Inställningar som följer med
 
 Inkline kommer ihåg dina senaste inställningar och ditt senaste mönster till nästa gång, och **Redigera → Inställningar…** behåller det som nya projekt börjar med: papper, skrivaren, vad Ctrl+E sparar, uppdateringar, språk och utseende.

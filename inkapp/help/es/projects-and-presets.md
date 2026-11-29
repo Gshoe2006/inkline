@@ -36,6 +36,10 @@ Una plantilla es un archivo pequeño para dárselo a otro docente o a una famili
 
 Una plantilla no lleva tus fotos, los nombres de la clase, los nombres escritos en las páginas de nombre ni el tamaño de papel, el margen y la resolución: quien la importa conserva los suyos. Un proyecto lo guarda todo, así que guarda proyectos para ti y comparte plantillas.
 
+## Plantillas para empezar
+
+**Archivo → Plantillas para empezar…** muestra las plantillas que vienen con Inkline, cada una con un dibujo de su primera página y una línea que la describe: **Semana de ortografía**, **Cuadernillo de pasatiempos**, **Calendario para colorear**, **Lógica y códigos secretos** y más. Escribe en el cuadro de búsqueda para encontrar una y elígela para empezar con ella. Como al importar una plantilla, sustituye el diseño y las páginas del cuadernillo; tus fotos, los nombres de la clase y el papel se quedan como están, y **Editar → Deshacer** lo revierte. Sus palabras salen del idioma de Inkline, así que sirven para cualquier clase.
+
 ## Ajustes que se conservan
 
 Inkline recuerda tus últimos ajustes y tu diseño para la próxima vez, y **Editar → Configuración…** guarda con qué empiezan los proyectos nuevos: el papel, la impresora, lo que guarda Ctrl+E, las actualizaciones, el idioma y la apariencia.

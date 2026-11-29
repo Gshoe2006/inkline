@@ -23,6 +23,8 @@ Pasek narzędzi nad podglądem ma **Zestawy**, **Nowy wzór**, **Więcej wzorów
 
 Każdą zmianę można cofnąć: **Edycja → Cofnij** (Ctrl+Z) albo **Edycja → Historia…**, żeby cofnąć się o kilka kroków naraz.
 
+Wolisz zacząć od czegoś gotowego? **Plik → Szablony startowe…** ma książeczki takie jak **Tydzień ortografii** i **Książeczka łamigłówek**.
+
 ## Z bliska
 
 Zsuń palce na podglądzie, użyj Ctrl i kółka myszy albo **Widok → Powiększ** i **Pomniejsz**. Przeciągnij, żeby się rozejrzeć; **Widok → Cała strona** (Ctrl+0) znów pokazuje całość. Powiększenie zmienia tylko widok: wydrukowana strona zostaje taka sama.

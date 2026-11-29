@@ -152,7 +152,7 @@ sha256sums=('{tarball_sha}')
 
 package() {{
   cd "$srcdir/$pkgname-$pkgver"
-  for f in $(find inkengine inkapp -name '*.py' -o -name '*.json' -o -name '*.ttf' -o -name 'OFL*.txt' -o -name '*.md' | grep -v __pycache__); do
+  for f in $(find inkengine inkapp -name '*.py' -o -name '*.json' -o -name '*.ttf' -o -name 'OFL*.txt' -o -name '*.md' -o -name '*.inklinetemplate' | grep -v __pycache__); do
     install -Dm644 "$f" "$pkgdir/usr/share/inkline/$f"
   done
   install -Dm755 inkline.py      "$pkgdir/usr/share/inkline/inkline.py"

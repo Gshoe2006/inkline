@@ -23,6 +23,8 @@ The toolbar over the preview has **Presets**, **New design**, **More designs…*
 
 Every change can be undone: **Edit → Undo** (Ctrl+Z), or **Edit → History…** to go back several steps at once.
 
+Rather start from something ready-made? **File → Starter templates…** has booklets such as a **Spelling week** and a **Puzzle booklet**.
+
 ## Looking closer
 
 Pinch the preview, use Ctrl and the mouse wheel, or **View → Zoom in** and **Zoom out**. Drag to look round; **View → Whole page** (Ctrl+0) shows all of it again. Zooming only changes the view: the printed page stays the same.

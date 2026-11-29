@@ -268,6 +268,7 @@ QToolButton#galleryItem {{ background: {t.field}; border: 1px solid {t.line}; bo
 QToolButton#galleryItem:hover {{ border-color: {t.accent}; }}
 QToolButton#galleryItem:checked {{ border: 2px solid {t.accent}; background: {t.panel}; padding: 3px; }}
 QToolButton#galleryItem:focus {{ border: 2px solid {t.ink}; padding: 3px; }}
+QLabel#starterName {{ font-weight: 600; }}   /* a starter template's name on its card, over its description */
 QToolButton#foldHead {{ background: transparent; border: 0; color: {t.muted}; font-size: 11px; font-weight: 600;
   letter-spacing: 1px; padding: 2px 0; text-align: left; }}
 QToolButton#foldHead:hover {{ color: {t.ink}; }}

@@ -36,6 +36,10 @@ A template is a small file to give another teacher or parent: the design and a b
 
 A template leaves out your photos, class names, names typed on name pages, and the paper size, margin and resolution: whoever imports it keeps their own. A project keeps everything, so keep projects for yourself and share templates.
 
+## Starter templates
+
+**File → Starter templates…** shows the templates that come with Inkline, each as a picture of its first page with a line about it: **Spelling week**, **Puzzle booklet**, **Calendar to colour**, **Logic and code-breaking** and more. Type in the search box to find one, and choose it to start from it. As when you import a template, it replaces the design and the booklet's pages; your photos, class names and paper stay as they are, and **Edit → Undo** takes it back. Their words come from the language Inkline is in, so they suit any class.
+
 ## Settings that carry over
 
 Inkline remembers your last settings and design for next time, and **Edit → Settings…** keeps what new projects start with: paper, the printer, what Ctrl+E saves, updates, language and appearance.

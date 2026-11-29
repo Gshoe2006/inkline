@@ -23,6 +23,8 @@ La barra de herramientas sobre la vista previa tiene **Ajustes guardados**, **Nu
 
 Todo cambio se puede deshacer: **Editar → Deshacer** (Ctrl+Z), o **Editar → Historial…** para volver varios pasos de una vez.
 
+¿Prefieres empezar con algo ya hecho? **Archivo → Plantillas para empezar…** tiene cuadernillos como una **Semana de ortografía** y un **Cuadernillo de pasatiempos**.
+
 ## Mirar de cerca
 
 Pellizca la vista previa, usa Ctrl y la rueda del ratón, o **Ver → Acercar** y **Alejar**. Arrastra para moverte; **Ver → Ver toda la página** (Ctrl+0) vuelve a mostrarla entera. El zoom solo cambia la vista: la página impresa sigue igual.

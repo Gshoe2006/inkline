@@ -23,6 +23,8 @@ La barre d'outils au-dessus de l'aperçu contient **Préréglages**, **Nouveau d
 
 Chaque changement peut être annulé : **Édition → Annuler** (Ctrl+Z), ou **Édition → Historique…** pour revenir de plusieurs étapes d'un coup.
 
+Tu préfères partir de quelque chose de tout prêt ? **Fichier → Gabarits de départ…** propose des livrets comme une **Semaine d'orthographe** et un **Livret de jeux**.
+
 ## Regarder de plus près
 
 Pince l'aperçu, utilise Ctrl et la molette, ou **Affichage → Zoom avant** et **Zoom arrière**. Fais glisser pour te déplacer ; **Affichage → Page entière** (Ctrl+0) remontre toute la page. Le zoom ne change que l'affichage : la page imprimée reste la même.

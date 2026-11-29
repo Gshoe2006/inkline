@@ -36,6 +36,10 @@ Een sjabloonbestand is een klein bestand om aan een andere leerkracht of ouder t
 
 Een sjabloonbestand laat je foto's, de namen van de klas, op naampagina's getypte namen en het papierformaat, de marge en de resolutie weg: wie het importeert, houdt de eigen instellingen. Een project bewaart alles: bewaar projecten voor jezelf en deel sjabloonbestanden.
 
+## Startsjablonen
+
+**Bestand → Startsjablonen…** toont de sjabloonbestanden die bij Inkline horen, elk met een plaatje van de eerste pagina en een regel uitleg: **Spellingweek**, **Puzzelboekje**, **Kalender om te kleuren**, **Logica en geheimschrift** en meer. Typ in het zoekvak om er een te vinden en kies hem om ermee te beginnen. Net als bij het importeren van een sjabloonbestand vervangt hij het ontwerp en de pagina's van het boekje; je foto's, de namen van de klas en het papier blijven zoals ze zijn, en **Bewerken → Ongedaan maken** draait het terug. De woorden komen uit de taal van Inkline, dus ze passen bij elke klas.
+
 ## Instellingen die blijven
 
 Inkline onthoudt je laatste instellingen en ontwerp voor de volgende keer, en **Bewerken → Instellingen…** bewaart waarmee nieuwe projecten beginnen: papier, printer, wat Ctrl+E opslaat, updates, taal en weergave.

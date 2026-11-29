@@ -23,6 +23,8 @@ A barra de ferramentas acima da visualização tem **Predefinições**, **Novo d
 
 Toda mudança pode ser desfeita: **Editar → Desfazer** (Ctrl+Z), ou **Editar → Histórico…** para voltar vários passos de uma vez.
 
+Prefere começar com algo pronto? **Arquivo → Moldes para começar…** tem livretos como uma **Semana de ortografia** e um **Livreto de passatempos**.
+
 ## Olhar de perto
 
 Faça o gesto de pinça na visualização, use Ctrl e a roda do mouse, ou **Exibir → Ampliar** e **Reduzir**. Arraste para olhar em volta; **Exibir → Ver a página inteira** (Ctrl+0) mostra a página toda de novo. O zoom só muda a visualização: a página impressa continua igual.

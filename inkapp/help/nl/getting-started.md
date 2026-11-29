@@ -23,6 +23,8 @@ De werkbalk boven het voorbeeld heeft **Voorinstellingen**, **Nieuw ontwerp**, *
 
 Elke wijziging kun je ongedaan maken: **Bewerken → Ongedaan maken** (Ctrl+Z), of **Bewerken → Geschiedenis…** om meerdere stappen tegelijk terug te gaan.
 
+Liever beginnen met iets kant-en-klaars? **Bestand → Startsjablonen…** heeft boekjes zoals een **Spellingweek** en een **Puzzelboekje**.
+
 ## Van dichtbij kijken
 
 Knijp in het voorbeeld, gebruik Ctrl en het muiswiel, of **Beeld → Inzoomen** en **Uitzoomen**. Sleep om rond te kijken; **Beeld → Hele pagina** (Ctrl+0) toont weer alles. Zoomen verandert alleen de weergave: de afgedrukte pagina blijft hetzelfde.

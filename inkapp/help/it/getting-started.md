@@ -23,6 +23,8 @@ La barra degli strumenti sopra l'anteprima ha **Preimpostazioni**, **Nuovo diseg
 
 Ogni modifica si può annullare: **Modifica → Annulla** (Ctrl+Z), o **Modifica → Cronologia…** per tornare indietro di più passi in una volta.
 
+Preferisci partire da qualcosa di già pronto? **File → Schemi pronti…** ha libretti come una **Settimana di ortografia** e un **Libretto di giochi**.
+
 ## Guardare da vicino
 
 Allarga l'anteprima con due dita, usa Ctrl e la rotellina del mouse, o **Visualizza → Ingrandisci** e **Riduci**. Trascina per guardarti intorno; **Visualizza → Vedi la pagina intera** (Ctrl+0) mostra di nuovo tutta la pagina. Lo zoom cambia solo la vista: la pagina stampata resta uguale.
