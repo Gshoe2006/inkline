@@ -582,6 +582,7 @@
  "Next copy": "Następna kopia",
  "Next month": "Następny",
  "Next page": "Następna strona",
+ "No Japanese font was found, so Japanese would show as empty boxes. Install one, such as Noto Sans CJK JP (on Linux, the fonts-noto-cjk package), then restart Inkline.": "Nie znaleziono japońskiej czcionki, więc japoński tekst wyglądałby jak puste kwadraty. Zainstaluj ją, np. Noto Sans CJK JP (w Linuksie pakiet fonts-noto-cjk), i uruchom Inkline ponownie.",
  "No margin choice is wide enough for it.": "Żaden wybór marginesu nie jest dla niej dość szeroki.",
  "No native speaker has checked Inkline's translations into these languages yet: {languages}.": "Żaden rodzimy użytkownik języka nie sprawdził jeszcze tłumaczeń Inkline na te języki: {languages}.",
  "No outline found: try another Threshold, or Invert.": "Nie znaleziono konturu: spróbuj innego Progu albo Odwróć.",

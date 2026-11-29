@@ -5,14 +5,25 @@ and tests get one here, on the offscreen platform when there is no display.
 """
 
 import os
+import sys
 
 from PySide6.QtCore import QHashSeed
 from PySide6.QtGui import QFont, QGuiApplication
 
 # The same fonts index.html asks for, in the same order. Windows has none of them, so it gets its own UI
-# font and Arial before the generic fallback (Linux's list, and so its output, stays as it was).
-FONT_FAMILIES = ["Cantarell", "Noto Sans", "Inter", "DejaVu Sans"] + \
-    (["Segoe UI", "Arial"] if os.name == "nt" else []) + ["sans-serif"]
+# font and Arial before the generic fallback (Linux's list, and so its output, stays as it was); macOS and Android
+# name the font their generic fallback was, so the Japanese fonts after them don't take over Latin text there.
+LATIN_FAMILIES = ["Cantarell", "Noto Sans", "Inter", "DejaVu Sans"] + \
+    (["Segoe UI", "Arial"] if os.name == "nt" else []) + \
+    (["Helvetica"] if sys.platform == "darwin" else []) + (["Roboto"] if hasattr(sys, "getandroidapilevel") else [])
+# Japanese text (and anything else the Latin fonts lack): Noto Sans CJK JP where it's installed, else the Noto Sans
+# JP Inkline ships (the same design, kana and the 2,965 commonest kanji), so pages look the same everywhere; then
+# each system's own Japanese fonts for any rarer kanji. Japanese ones by name, so kanji get Japanese shapes rather
+# than a Chinese font's.
+CJK_FAMILIES = ["Noto Sans CJK JP", "Noto Sans JP", "Source Han Sans JP", "Source Han Sans", "Hiragino Sans",
+                "Hiragino Kaku Gothic ProN", "Yu Gothic", "Yu Gothic UI", "Meiryo", "IPAexGothic", "IPAGothic",
+                "TakaoGothic", "VL Gothic", "MS Gothic", "Droid Sans Fallback"]
+FONT_FAMILIES = LATIN_FAMILIES + CJK_FAMILIES + ["sans-serif"]
 
 # Same drawing, same PDF bytes. Qt's PDF engine keeps the fonts a document uses in a QHash and writes
 # them out in hash order, which decides each font's object number and subset tag (QTAAAA+Inter-Bold...).
@@ -80,11 +91,52 @@ def easy_family():
     return _registered["easy"]
 
 
+JAPANESE_FILES = ("NotoSansJP-Regular.ttf", "NotoSansJP-Bold.ttf")
+JAPANESE_HAND = "KleeOne-Regular.ttf"   # kana in a pen-written school style, for handwriting sheets
+
+
+def _register(key, files):
+    """Inkline's own fonts, registered with Qt once: the family name, "" if none could be loaded."""
+    from PySide6.QtGui import QFontDatabase
+    if key not in _registered:
+        name = ""
+        for file in files:
+            fid = QFontDatabase.addApplicationFont(os.path.join(FONTS_DIR, file))
+            families = QFontDatabase.applicationFontFamilies(fid) if fid >= 0 else []
+            name = name or (families[0] if families else "")
+        _registered[key] = name
+    return _registered[key]
+
+
+def japanese_hand_family():
+    """Klee One (kana as Japanese schools teach them to be written), registered; "" if it couldn't be loaded."""
+    ensure_app()
+    return _register("ja-hand", (JAPANESE_HAND,))
+
+
+def japanese_family():
+    """The font Japanese text will be drawn in: the first of CJK_FAMILIES that this computer has (Inkline's own
+    Noto Sans JP among them, registered here), or "" if there's none (the window says so when Japanese is chosen)."""
+    from PySide6.QtGui import QFontDatabase
+    ensure_app()
+    _register("ja", JAPANESE_FILES)
+    from PySide6.QtGui import QRawFont
+    have = set(QFontDatabase.families())   # (by what each has: Qt's own Japanese list leaves out subset fonts)
+    for f in CJK_FAMILIES:
+        if f in have:
+            raw = QRawFont.fromFont(QFont(f))
+            if all(raw.supportsCharacter(ord(ch)) for ch in "あア日本"):
+                return f
+    return ""
+
+
 def make_font(size, weight=400, family="", easy=False):
     """A QFont at a pixel size and CSS weight (400 regular, 700 bold, 900 black); family first if given. easy: the
     clearer font with wider letter and word spacing (Page text → Easier to read), unless a family is asked for
     (joined-up handwriting keeps its own)."""
     ensure_app()
+    if "ja" not in _registered:   # Inkline's Japanese font, for any Japanese text on the page
+        _register("ja", JAPANESE_FILES)
     font = QFont()
     first = [family] if family else ([easy_family()] if easy and easy_family() else [])
     font.setFamilies(first + FONT_FAMILIES)

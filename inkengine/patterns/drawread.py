@@ -11,7 +11,7 @@ youngest and for the longest sentences. Every box has a frame to draw in. There'
 
 import re
 
-from .. import i18n
+from .. import i18n, linebreak
 from ..i18n import tr
 from ..rng import pick
 
@@ -275,15 +275,8 @@ def grid_for(n, landscape):
 
 
 def _wrap(ctx, text, width):
-    lines, line = [], ""
-    for w in text.split():
-        trial = f"{line} {w}".strip()
-        if line and ctx.measure_text(trial) > width:
-            lines.append(line)
-            line = w
-        else:
-            line = trial
-    return lines + ([line] if line else [])
+    """text broken into lines no wider than width (linebreak.wrap: at spaces, or between Japanese characters)."""
+    return linebreak.wrap(ctx.measure_text, text, width)
 
 
 def draw(ctx, box, rnd, c, settings=None, lw=1.0, dpi=300, solve=False, **_opts):

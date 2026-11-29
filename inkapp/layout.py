@@ -18,6 +18,7 @@ from PySide6.QtGui import QAction, QIcon, QPixmap
 from PySide6.QtWidgets import (QComboBox, QFrame, QGridLayout, QHBoxLayout, QMenu, QScrollArea, QStyle,
                                QStyleOptionComboBox, QToolButton, QVBoxLayout, QWidget)
 
+from inkengine import linebreak
 from inkengine.i18n import tr
 
 from . import theme
@@ -338,6 +339,12 @@ def _cut(word, metrics, width):
 def two_lines(text, metrics, width):
     """A picture button's name on up to two lines that fit width (px), broken between words; what doesn't fit on
     the second ends in …. A long name is no longer cut in the middle ("Tellin…e time")."""
+    if linebreak.has_cjk(text):   # Japanese: broken between characters where its rules allow (no hyphen)
+        lines = linebreak.wrap(metrics.horizontalAdvance, text, width)
+        if len(lines) <= 1:
+            return lines[0] if lines else text
+        rest = text[len(lines[0]):].strip()
+        return lines[0] + "\n" + metrics.elidedText(rest, Qt.TextElideMode.ElideRight, width)
     words, first = text.split(), ""
     for i, w in enumerate(words):
         t = f"{first} {w}".strip()

@@ -582,6 +582,7 @@
  "Next copy": "Nächstes Exemplar",
  "Next month": "Nächster",
  "Next page": "Nächste Seite",
+ "No Japanese font was found, so Japanese would show as empty boxes. Install one, such as Noto Sans CJK JP (on Linux, the fonts-noto-cjk package), then restart Inkline.": "Es wurde keine japanische Schrift gefunden, daher würde Japanisch als leere Kästchen erscheinen. Installiere eine, etwa Noto Sans CJK JP (unter Linux das Paket fonts-noto-cjk), und starte Inkline neu.",
  "No margin choice is wide enough for it.": "Dafür ist keine Randauswahl breit genug.",
  "No native speaker has checked Inkline's translations into these languages yet: {languages}.": "Inklines Übersetzungen in diese Sprachen hat noch kein Muttersprachler geprüft: {languages}.",
  "No outline found: try another Threshold, or Invert.": "Kein Umriss gefunden: versuche einen anderen Schwellenwert oder Umkehren.",

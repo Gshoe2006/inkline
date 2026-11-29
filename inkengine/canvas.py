@@ -16,6 +16,7 @@ from dataclasses import dataclass, replace
 from PySide6.QtCore import QLineF, QPointF, QRectF, Qt
 from PySide6.QtGui import QColor, QFontMetricsF, QPainter, QPainterPath, QPaintEngine, QPen, QTransform
 
+from .linebreak import has_cjk
 from .qt import FONT_FAMILIES, make_font
 
 TAU = 2 * math.pi
@@ -519,21 +520,22 @@ class SvgCanvas(Canvas):
                         f'{"" if smooth else 'style="image-rendering:pixelated" '}href="data:image/png;base64,{src}"/>')
 
     def fill_text(self, text, x, y, max_width=None):
-        if self.st.font_family:
+        if self.st.font_family or has_cjk(text):
             self._outline(text, x, y, max_width, f'fill="{self.st.fill_style}"')
         else:
             self._text(text, x, y, max_width, f'fill="{self.st.fill_style}"')
 
     def stroke_text(self, text, x, y, max_width=None):
         # White outlines are kept: on name pages they hollow out the bubble letters.
-        if self.st.font_family:
+        if self.st.font_family or has_cjk(text):
             self._outline(text, x, y, max_width, self._stroke_attrs())
         else:
             self._text(text, x, y, max_width, self._stroke_attrs())
 
     def _outline(self, text, x, y, max_width, paint):
-        """Text in a font Inkline ships (joined-up handwriting) as the letters' outlines: an SVG names its fonts, and
-        where that one isn't installed (most computers, cutting machines' software) it would come out in print."""
+        """Text in a font Inkline ships (joined-up handwriting, Japanese) as the letters' outlines: an SVG names its
+        fonts, and where that one isn't installed (most computers, cutting machines' software) it would come out in
+        print, or as empty boxes."""
         x, y, scale = self._text_origin(text, x, y, max_width)
         path = QPainterPath()
         path.addText(QPointF(0, 0), make_font(self.st.font_size, self.st.font_weight, self.st.font_family, self.easy_read), text)

@@ -1081,7 +1081,11 @@ class Window(QMainWindow):
         if err:
             self._msg(err)
             return
-        if code == i18n.LANG:
+        from inkengine import qt
+        if code == "ja" and not qt.japanese_family():   # said in the language in use: Japanese can't be shown yet
+            self._msg(tr("No Japanese font was found, so Japanese would show as empty boxes. Install one, such as "
+                         "Noto Sans CJK JP (on Linux, the fonts-noto-cjk package), then restart Inkline."))
+        elif code == i18n.LANG:
             self._msg(tr("Inkline is in {language}.").format(language=i18n.LANGUAGES[code]))
         else:   # said in the language chosen, which the person can read
             i18n_next = i18n.catalog(code)

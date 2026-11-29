@@ -14,7 +14,7 @@ anything are left out and reported, as the word search does. The answer page sho
 import re
 
 from ..rng import pick
-from .. import i18n
+from .. import i18n, linebreak
 from ..i18n import tr
 
 THEMES = {
@@ -885,16 +885,9 @@ def note(cw):
 
 
 def _wrap(ctx, text, width):
-    """text broken into lines no wider than width (a word longer than that keeps a line to itself)."""
-    lines, line = [], ""
-    for word in text.split():
-        trial = f"{line} {word}".strip()
-        if line and ctx.measure_text(trial) > width:
-            lines.append(line)
-            line = "  " + word   # continued lines indented a little
-        else:
-            line = trial if not line.startswith("  ") else f"{line} {word}"
-    return lines + ([line] if line else [])
+    """text broken into lines no wider than width (a word longer than that keeps a line to itself), continued lines
+    indented a little."""
+    return linebreak.wrap(ctx.measure_text, text, width, indent="  ")
 
 
 def draw(ctx, box, rnd, c, settings=None, lw=1.0, dpi=300, solve=False, **_opts):

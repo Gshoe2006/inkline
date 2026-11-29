@@ -13,7 +13,7 @@ Upright pages put the grids one above the other, the fleet beside them. Sideways
 as the page and "My ships" smaller beside it, the fleet under that.
 """
 
-from .. import pictures
+from .. import linebreak, pictures
 from ..i18n import tr
 from ..rng import pick
 
@@ -177,15 +177,8 @@ def _plot(ctx, box, rnd, c, lw, dpi, solve):
 
 
 def _wrap_text(ctx, text, width):
-    lines, line = [], ""
-    for w in text.split():
-        trial = f"{line} {w}".strip()
-        if line and ctx.measure_text(trial) > width:
-            lines.append(line)
-            line = w
-        else:
-            line = trial
-    return lines + ([line] if line else [])
+    """text broken into lines no wider than width (linebreak.wrap: at spaces, or between Japanese characters)."""
+    return linebreak.wrap(ctx.measure_text, text, width)
 
 
 # --- battleships -------------------------------------------------------------------------------------------------------

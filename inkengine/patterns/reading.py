@@ -10,7 +10,7 @@ on the lines.
 import json
 import os
 
-from .. import i18n
+from .. import i18n, linebreak
 
 HERE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "reading")
 _cache = {}
@@ -39,15 +39,8 @@ def choose(rnd, c):
 
 
 def _wrap(ctx, text, width):
-    lines, line = [], ""
-    for word in text.split():
-        trial = f"{line} {word}".strip()
-        if line and ctx.measure_text(trial) > width:
-            lines.append(line)
-            line = word
-        else:
-            line = trial
-    return lines + ([line] if line else [])
+    """text broken into lines no wider than width (linebreak.wrap: at spaces, or between Japanese characters)."""
+    return linebreak.wrap(ctx.measure_text, text, width)
 
 
 def _layout(ctx, p, box, fs, letters):

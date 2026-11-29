@@ -18,7 +18,7 @@ and the words a clue uses (with "the" or "den" or "au" as that language needs, a
 "does not" clues, whose case differs); the sentences are translated.
 """
 
-from .. import i18n
+from .. import i18n, linebreak
 from ..i18n import tr
 from ..rng import pick
 
@@ -308,15 +308,8 @@ def sentence(p, clue):
 # --- drawing -------------------------------------------------------------------------------------------------------
 
 def _wrap(ctx, text, width):
-    lines, line = [], ""
-    for word in text.split():
-        trial = f"{line} {word}".strip()
-        if line and ctx.measure_text(trial) > width:
-            lines.append(line)
-            line = word
-        else:
-            line = trial
-    return lines + ([line] if line else [])
+    """text broken into lines no wider than width (linebreak.wrap: at spaces, or between Japanese characters)."""
+    return linebreak.wrap(ctx.measure_text, text, width)
 
 
 def _grid_size(ctx, p, w, h):
