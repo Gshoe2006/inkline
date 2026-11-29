@@ -22,7 +22,8 @@ from inkengine.testpage import draw_test_page
 from inkengine.i18n import tr
 
 from .classset import (MAX_COPIES, ClassSet, copies_have_answers, copies_vary, copy_labels, copy_seed,  # noqa: F401
-                       copy_settings, named_pages, parse_names, always_vary, takes_names, writes_names)
+                       copy_settings, LEVELS, level_name, level_settings, named_pages, parse_class, parse_names, always_vary,
+                       takes_names, writes_names)
 from .render import shown_copy, view
 
 PAPER_IDS = {"letter": QPageSize.PageSizeId.Letter, "a4": QPageSize.PageSizeId.A4}
@@ -158,12 +159,13 @@ def fold_sheets(indices, n):
 
 
 
-def job(state, only="", copies=1, vary=False, answers=False, names=(), answer_book=False):
+def job(state, only="", copies=1, vary=False, answers=False, names=(), answer_book=False, levels=()):
     """What Print and Save PDF produce. only: a choice of pages as parse_pages() reads it (booklets and photo
     books; empty for all). copies: how many of a single page, each with its own design when vary (Make one up),
     then with answers their answer pages, each copy numbered to match. Raises ValueError when the choice of
     pages doesn't make sense. names: a class set, one copy per name, each name on its copy's "Name" line (only
-    with the Name line on, or on a design that writes the name itself: takes_names); they replace copies."""
+    with the Name line on, or on a design that writes the name itself: takes_names); they replace copies. levels:
+    each name's own age level ("" for the page's): that child's copy, or booklet, is made at it (level_settings)."""
     s, v = state.settings, view(state)
     if v.kind == "testpage":
         st = replace(s, orient="portrait")
@@ -175,7 +177,7 @@ def job(state, only="", copies=1, vary=False, answers=False, names=(), answer_bo
     photo_book = s.mode == "convert" and s.photobook and state.photos
     named = list(names)[:MAX_COPIES] if takes_names(s) else []
     if v.kind in ("booklet", "fold") and not photo_book and (named or int(copies or 1) > 1):
-        return _booklets(state, only, copies, vary, named, answer_book and s.key)
+        return _booklets(state, only, copies, vary, named, answer_book and s.key, _levels(levels, named))
     if v.kind in ("booklet", "photobook", "fold"):
         pages = book.photo_book_pages(s, state.photos) if photo_book else book.book_pages(s)
         name = f"inkline-photobook-{len(pages)}p" if photo_book else f"inkline-booklet-{s.seed}"
@@ -195,6 +197,7 @@ def job(state, only="", copies=1, vary=False, answers=False, names=(), answer_bo
     g, spec = geometry(s), single_page(s, state.photo)
     names = list(names)[:MAX_COPIES] if takes_names(s) else []
     copies = len(names) if names else max(1, min(MAX_COPIES, int(copies or 1)))
+    levels = _levels(levels, names)
     backs = card_backs(s)
     if copies == 1 and not names:
         if backs:   # the cards, then their backs for the other side of the sheet
@@ -207,23 +210,35 @@ def job(state, only="", copies=1, vary=False, answers=False, names=(), answer_bo
     answers = answers and copies_have_answers(s)
     labels = copy_labels(names) if names else [tr("Copy {n}").format(n=i + 1) for i in range(copies)]
 
+    def copy_s(i):   # a child's copy at their own level: that level's complexity
+        return level_settings(s, levels[i])
+
     def copy_spec(i):
         si = replace(spec, seed=copy_seed(s.seed, i)) if vary else spec
+        if levels[i]:
+            si = replace(si, c=copy_s(i).complexity)
         return replace(si, filled_name=names[i]) if names else si
     if backs:   # each copy's cards, then their backs (memory cards have nothing to solve)
         return Job(name + "-with-backs", "copies", 2 * copies, s.orient, g,
-                   lambda ctx, i: draw_page(ctx, g, copy_spec(i // 2) if i % 2 == 0 else backs_page(copy_spec(i // 2)), s),
+                   lambda ctx, i: draw_page(ctx, g, copy_spec(i // 2) if i % 2 == 0 else backs_page(copy_spec(i // 2)),
+                                            copy_s(i // 2)),
                    backs=True)
     if not answers:
-        return Job(name, "copies", copies, s.orient, g, lambda ctx, i: draw_page(ctx, g, copy_spec(i), s))
+        return Job(name, "copies", copies, s.orient, g, lambda ctx, i: draw_page(ctx, g, copy_spec(i), copy_s(i)))
     # each answer is called by its copy's name, or "Copy 7", which unnamed copies carry under them (in the
     # margin: a page number's band would shrink the design, and copy 1 would no longer be the one shown); alike
     # copies share one answer
+    # alike copies share one answer, and so do alike copies at each level: one for each level there is
+    kinds = list(dict.fromkeys(levels[:copies]))
+    every = tr("Every copy") if len(kinds) == 1 else ""
     designs = [replace(copy_spec(i), stamp="" if names else labels[i],
-                       key_label=labels[i] if vary else tr("Every copy")) for i in range(copies)]
-    solved = designs if vary else designs[:1]
-    if s.gen == "bingo":   # every card is called from one caller's sheet
-        solved = [replace(designs[0], key_label=tr("Caller's sheet for every card"))]
+                       key_label=labels[i] if vary else every or _level_label(levels[i])) for i in range(copies)]
+    firsts = [designs[levels.index(lv)] for lv in kinds]
+    solved = designs if vary else firsts
+    if s.gen == "bingo":   # every card is called from one caller's sheet (one for each level's cards)
+        solved = [replace(d, key_label=tr("Caller's sheet for every card") if every else
+                          tr("Caller's sheet for {level}").format(level=_level_label(lv)))
+                  for d, lv in zip(firsts, kinds)]
     if PANELS.get(s.sheet, 1) > 1:   # a sheet of several designs: an answer for each puzzle on it
         solved = [p for d in solved for p in panel_specs(g, d, s) if has_answer(p.gen, s)]
     keys = [PageSpec(kind="answers", header=True, title=tr("Answers"), items=solved[k:k + 4])
@@ -240,7 +255,18 @@ def card_backs(s):
             and PANELS.get(s.sheet, 1) == 1 and not s.booklet and not s.poster and not s.testpage)
 
 
-def _booklets(state, only, copies, vary, names, answer_book=False):
+def _levels(levels, names):
+    """Each named copy's own level ("" for the page's), one for every copy there can be."""
+    levels = [lv if lv in LEVELS else "" for lv in list(levels or ())[:len(names)]]
+    return levels + [""] * (MAX_COPIES - len(levels))
+
+
+def _level_label(level):
+    """What alike copies at one level are called on the answer pages: "Ages 4–6", or the page's own level."""
+    return level_name(level) or tr("Page's level")
+
+
+def _booklets(state, only, copies, vary, names, answer_book=False, levels=None):
     """A class set of booklets: each its own (with vary, its own designs; with names, the child's name on the
     cover, on every Name line and over its answers), one after another, each with only the pages chosen. With
     answer_book, the answer pages leave the children's booklets and follow them all as the teacher's answer book,
@@ -248,11 +274,12 @@ def _booklets(state, only, copies, vary, names, answer_book=False):
     s = state.settings
     copies = len(names) if names else max(1, min(MAX_COPIES, int(copies or 1)))
     vary = (vary or always_vary(s)) and s.mode == "make"
+    levels = levels or [""] * copies
 
     def whose(i):
         return names[i] if names else tr("Booklet {n}").format(n=i + 1) if answer_book else ""
     books = [(si, named_pages(book.book_pages(si), whose(i)))
-             for i, si in enumerate(copy_settings(s, i, vary) for i in range(copies))]
+             for i, si in enumerate(copy_settings(s, i, vary, levels[i]) for i in range(copies))]
     keys = []
     if answer_book:   # the answers, in booklet order, without the booklet's page numbers
         keys = [replace(p, page_no=0) for _si, ps in books for p in ps if p.kind == "answers"]

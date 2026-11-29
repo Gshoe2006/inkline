@@ -18,7 +18,11 @@ from inkengine.photo import Photo
 
 EXT = "inkline"
 FILTER = "Inkline projects (*.inkline)"
-FORMAT = 1          # bumped only if an older Inkline would read a newer file wrongly
+FORMAT = 2          # bumped only if an older Inkline would read a newer file wrongly
+# Format 2 (7.0): a class set's names can carry each child's own level ("Ava (4-6), Ben"), which an older Inkline would
+# print as part of the name. Only a file whose class set has a level is written as format 2; any other is still
+# format 1, so an older Inkline keeps opening it.
+LEVELS_FORMAT = 2
 
 
 class ProjectError(Exception):
@@ -69,7 +73,7 @@ def _image(text):
 def to_json(state, version="dev", extra=None):
     s = replace(state.settings, testpage=False)   # the printer test page is a look at the printer, not part of the work
     return {
-        "app": "Inkline", "format": FORMAT, "version": version,
+        "app": "Inkline", "format": file_format(extra), "version": version,
         "settings": s.to_dict(),
         "photos": [{"name": p.name, "png": _packed(p), "rot": p.rot, "zoom": p.zoom, "panx": p.panx, "pany": p.pany,
                     "neutral": p.neutral} for p in state.photos],
@@ -139,8 +143,16 @@ def _from_json(data):
     return Project(replace(s, testpage=False), photos, sel, book_sel, skipped, class_set(data.get("classSet")))
 
 
+def file_format(extra):
+    """The format a project is written in: LEVELS_FORMAT when its class set gives a child their own level, else 1."""
+    from .classset import has_levels
+    cs = (extra or {}).get("classSet")
+    return LEVELS_FORMAT if isinstance(cs, dict) and has_levels(cs.get("names", "")) else 1
+
+
 def class_set(v):
-    """A class set as kept in a project (Copies, Names and their switches), each value checked; None if absent."""
+    """A class set as kept in a project (Copies, Names, with each child's level, and their switches), each value
+    checked; None if absent."""
     if not isinstance(v, dict):
         return None
     names = v.get("names")

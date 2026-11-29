@@ -79,7 +79,7 @@ def test_a_project_keeps_settings_pages_and_photos_with_their_crops(tmp_path):
     assert a.image.size() == st.photos[0].image.size() and a.image.pixelColor(5, 5) == QColor("#468")
     assert b.image.pixelColor(0, 0) == QColor("#000")
     data = json.load(open(path, encoding="utf-8"))
-    assert data["app"] == "Inkline" and data["format"] == project.FORMAT and data["version"] == "4.0.0"
+    assert data["app"] == "Inkline" and data["format"] == 1 and data["version"] == "4.0.0"
     assert project.title(path) == "book"
 
 
@@ -268,7 +268,7 @@ def test_saved_class_lists(win, tmp_path, monkeypatch):
     sb.copies_names.setText("Ana, Ben, Cara")
     sb.class_list_save_btn.click()
     assert asked == [""] and win.class_lists == {"Class 3B": "Ana, Ben, Cara"}
-    assert json.load(open(tmp_path / "config" / "class-lists.json")) == {"lists": {"Class 3B": "Ana, Ben, Cara"}}
+    assert json.load(open(tmp_path / "config" / "class-lists.json")) == {"version": 2, "lists": {"Class 3B": "Ana, Ben, Cara"}}
     assert sb.class_list.value() == "Class 3B" and sb.class_list_del.isEnabled()
     sb.copies_names.setText("Dev")
     sb.class_list.setCurrentIndex(sb.class_list.findData("Class 3B"))
@@ -281,7 +281,7 @@ def test_saved_class_lists(win, tmp_path, monkeypatch):
     sb.class_list_del.click()
     assert win.class_lists == {} and not sb.class_list.isEnabled()
     assert sb.copies_names.text() == "Ana, Ben, Cara, Dev"                  # the names typed stay
-    assert json.load(open(tmp_path / "config" / "class-lists.json")) == {"lists": {}}
+    assert json.load(open(tmp_path / "config" / "class-lists.json")) == {"version": 2, "lists": {}}
 
 
 

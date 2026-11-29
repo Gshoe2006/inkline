@@ -144,6 +144,7 @@ class Sidebar(QFrame):
     class_list_save = Signal(str)     # Paper → Names: save the names as a list (the one chosen, to update it)
     class_list_delete = Signal(str)
     class_set_changed = Signal()      # Copies, Names or their switches changed (a project keeps them)
+    class_levels_wanted = Signal()    # Paper → Names → Names and levels…: the table of names and their levels
     copy_step = Signal(int)           # the class set's copy pager: -1 / +1
     guide_wanted = Signal(str, str)   # a section's "?": the user guide at (page, heading)
     photo_selected = Signal(int)
@@ -846,6 +847,11 @@ class Sidebar(QFrame):
         self._names_were_own = False   # names typed on a sticker chart (its own line): another pattern turns the line on
         self.copies_names.textChanged.connect(lambda _t: (self._names_typed(), self.sync(), self.class_set_changed.emit()))
         self.copies_names_row = sec.add(OptionRow("Names", self.copies_names))
+        # each child's name and age level in a table (class_dialog), on the Names row's top line at its right, as All
+        # patterns… sits on the Pattern row's
+        self.class_levels_btn = button("Names and levels…", "mini", "Give each child their own age level")
+        self.class_levels_btn.clicked.connect(lambda: self.class_levels_wanted.emit())
+        self.copies_names_row.layout().itemAt(0).layout().addWidget(self.class_levels_btn, 0, Qt.AlignmentFlag.AlignBottom)
         # class lists kept in the settings folder (class-lists.json), to use again
         self.class_lists = {}
         self.class_list = combo([("", "Saved lists…")])
@@ -1311,13 +1317,17 @@ class Sidebar(QFrame):
         names = self.copies_names_list()
         cs = ClassSet(count=len(names) if names else self.copies_count(), vary=self.copies_vary.isChecked(),
                       answers=self.copies_answers.isChecked(), names=names,
-                      answer_book=self.copies_answer_book.isChecked())
+                      answer_book=self.copies_answer_book.isChecked(), levels=self.copies_levels_list())
         return cs if cs.active else None   # one name is a class set too: it goes on the page
 
     def copies_names_list(self):
         """The names typed for a class set: they replace Copies, but only with somewhere to write them (the Name
         line, or a sticker chart's own)."""
         return jobs.parse_names(self.copies_names.text()) if jobs.takes_names(self.state.settings) else []
+
+    def copies_levels_list(self):
+        """Each name's own age level ("" for the page's), as copies_names_list() gives the names."""
+        return [lv for _n, lv in jobs.parse_class(self.copies_names.text())] if jobs.takes_names(self.state.settings) else []
 
     def copies_count(self):
         """The copies asked for: 1 when the field is empty or not a number, at most MAX_COPIES."""
@@ -1753,6 +1763,8 @@ class Sidebar(QFrame):
         n = len(names) if names else self.copies_count() if shown else 1
         for row in (self.copies_row, self.copies_names_row, self.class_list_row, self.class_list_save_row):
             row.setVisible(shown)
+        levels = self.copies_levels_list() if names else []
+        levelled = any(levels)
         self.copies.setEnabled(not names)   # the names say how many
         self.copies.setPlaceholderText(str(min(len(names), MAX_COPIES)) if names else "1")
         # a booklet's pages each vary in their own way (and it has its own answer pages)
@@ -1807,12 +1819,16 @@ class Sidebar(QFrame):
             else:
                 parts.append((tr("Print and Save PDF make {n} copies, each with its own design (the first is the one "
                                  "shown).") if vary else tr("Print and Save PDF make {n} copies, all alike.")).format(n=n))
+            if levelled:
+                parts.append(tr("Names with a level, such as Ava (4-6), get their booklet at that level.") if books else
+                             tr("Names with a level, such as Ava (4-6), get their copy at that level."))
             if vary_note and (vary or not can_vary):
                 parts.append(tr(vary_note))
             if book_keys and self.copies_answer_book.isChecked() and not names:
                 parts.append(tr("The answers follow them all, in a teacher's book: each booklet is numbered to match."))
             if keyed and self.copies_answers.isChecked():
-                parts.append(tr("One answer page follows.") if not vary else
+                parts.append(tr("Answer pages follow, one for each level.") if not vary and len(set(levels)) > 1 else
+                             tr("One answer page follows.") if not vary else
                              tr("Answer pages follow, each labelled with its copy's name.") if names else
                              tr("Answer pages follow, and each copy is numbered to match them."))
             text = " ".join(parts)

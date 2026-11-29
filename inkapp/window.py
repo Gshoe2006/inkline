@@ -31,7 +31,7 @@ from inkengine.i18n import tr
 from inkengine.page import PAGE_KEYS, Settings, clean_page, design_box, geometry, single_page
 from inkengine.patterns import NAMES
 
-from . import android_print, config, ios_print, jobs, project, recovery, settings, template, theme, update_ui, whatsnew
+from . import android_print, classset, config, ios_print, jobs, project, recovery, settings, template, theme, update_ui, whatsnew
 from .layout import BottomBar, MenuButton
 from .preview import ZOOM_STEP, Preview
 from .render import PREVIEW_DPI, Renderer, render_view, view
@@ -187,9 +187,7 @@ class Window(QMainWindow):
         self.setAcceptDrops(True)
         self.state = State()
         self.saved_presets = config.read("presets.json")
-        lists = config.read("class-lists.json").get("lists")
-        self.class_lists = {k: v for k, v in lists.items() if isinstance(k, str) and isinstance(v, str)} \
-            if isinstance(lists, dict) else {}
+        self.class_lists = classset.read_class_lists(config.read("class-lists.json"))   # their levels too
         self._saved_class_set = project.class_set({})   # what the open project's file holds
         # the printer last chosen in the Print dialog ("" is the system's default): its dead edges are shown
         printers = config.read("printer.json") if remember else {}
@@ -334,6 +332,7 @@ class Window(QMainWindow):
         sb.preset_share.connect(lambda name: self.export_template(preset=name))
         sb.class_list_save.connect(self._save_class_list)
         sb.class_list_delete.connect(self._delete_class_list)
+        sb.class_levels_wanted.connect(self.edit_class_levels)
         sb.fill_class_lists(self.class_lists)
         sb.class_set_changed.connect(self._class_set_changed)
         sb.copy_step.connect(self.step_copy)
@@ -1874,7 +1873,7 @@ class Window(QMainWindow):
             return
         existed = name in self.class_lists
         nxt = {**self.class_lists, name: names}
-        err = config.write("class-lists.json", {"lists": nxt}, "Class lists")
+        err = config.write("class-lists.json", classset.class_lists_json(nxt), "Class lists")
         if err:
             self._msg(err)
             return
@@ -1882,11 +1881,24 @@ class Window(QMainWindow):
         self.sidebar.fill_class_lists(nxt, name)
         self._msg((tr("Updated the list “{name}”.") if existed else tr("Saved the list “{name}”.")).format(name=name))
 
+    def edit_class_levels(self):
+        """Paper → Names → Names and levels…: the names typed as a table, each with its own level; what's chosen goes
+        back into the Names field (as "Ava (4-6), Ben")."""
+        from .class_dialog import ClassLevelsDialog
+        d = ClassLevelsDialog(self, self.sidebar.copies_names.text())
+        self._class_levels = d   # (tests reach it while it's open)
+        try:
+            if d.exec() == QDialog.DialogCode.Accepted:
+                self.sidebar.copies_names.setText(d.text())
+        finally:
+            self._class_levels = None
+            d.deleteLater()
+
     def _delete_class_list(self, name):
         if name not in self.class_lists:
             return
         nxt = {k: v for k, v in self.class_lists.items() if k != name}
-        err = config.write("class-lists.json", {"lists": nxt}, "Class lists")
+        err = config.write("class-lists.json", classset.class_lists_json(nxt), "Class lists")
         if err:
             self._msg(err)
             return
@@ -1989,7 +2001,8 @@ class Window(QMainWindow):
             # a switch that isn't shown doesn't count (one copy has no answer pages)
             answers = sb.shown(sb.copies_answers) and sb.copies_answers.isChecked()
             book = sb.shown(sb.copies_answer_book) and sb.copies_answer_book.isChecked()
-            return jobs.job(snap, only, copies, sb.copies_vary.isChecked(), answers, names, book)
+            levels = sb.copies_levels_list() if names else []
+            return jobs.job(snap, only, copies, sb.copies_vary.isChecked(), answers, names, book, levels)
         except ValueError as why:
             self._msg(tr("{why} Fix the pages under Print → Paper → Print or save only, or clear it to use every page.").format(
                 why=why))
