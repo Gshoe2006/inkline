@@ -137,6 +137,19 @@ WORDS = {
         "sport": [("tennis", "tennis"), ("fotboll", "fotboll"), ("basket", "basket"), ("golf", "golf"),
                   ("innebandy", "innebandy"), ("badminton", "badminton")],
     },
+    # Japanese: the clue sentences are templates ending in particles ({x}を かっています), so nothing changes form;
+    # colours are said as they describe clothes (あかい ふく), names are in hiragana
+    "ja": {
+        "child": "こはる はると ゆい そうた ひな れん めい ゆうと ほのか りく",   # (no name that is also a colour: あおい)
+        "pet": [("いぬ", "いぬ"), ("ねこ", "ねこ"), ("うさぎ", "うさぎ"), ("きんぎょ", "きんぎょ"), ("インコ", "インコ"),
+                ("ハムスター", "ハムスター"), ("かめ", "かめ")],
+        "colour": [("あか", "あかい"), ("あお", "あおい"), ("みどり", "みどりの"), ("きいろ", "きいろい"),
+                   ("むらさき", "むらさきの"), ("オレンジ", "オレンジの")],
+        "fruit": [("りんご", "りんご"), ("バナナ", "バナナ"), ("なし", "なし"), ("みかん", "みかん"), ("ぶどう", "ぶどう"),
+                  ("さくらんぼ", "さくらんぼ"), ("もも", "もも")],
+        "sport": [("テニス", "テニス"), ("サッカー", "サッカー"), ("やきゅう", "やきゅう"), ("すいえい", "すいえい"),
+                  ("たっきゅう", "たっきゅう"), ("バドミントン", "バドミントン")],
+    },
 }
 THINGS = ("pet", "colour", "fruit", "sport")
 INSTRUCTIONS = "Use the clues to work out who has what. Put a tick in a box for yes and a cross for no."

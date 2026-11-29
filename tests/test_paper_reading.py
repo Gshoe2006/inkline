@@ -111,7 +111,7 @@ def test_names_put_each_childs_name_on_their_certificate():
     assert seen == ["Ana", "Ben"]
 
 
-@pytest.mark.parametrize("lang", ["en", "es", "fr", "pt", "de", "it", "nl", "pl", "sv"])
+@pytest.mark.parametrize("lang", ["en", "es", "fr", "pt", "de", "it", "nl", "pl", "sv", "ja"])
 def test_every_language_has_the_passages_and_their_answers_are_sound(lang):
     path = os.path.join(ROOT, "inkengine", "reading", f"{lang}.json")
     data = json.load(open(path, encoding="utf-8"))
@@ -146,13 +146,13 @@ def test_a_long_passage_shrinks_to_fit_the_page():
     assert out["size"] < small["size"]
 
 
-@pytest.mark.parametrize("lang", ["en", "es", "fr", "pt", "de", "it", "nl", "pl", "sv"])
+@pytest.mark.parametrize("lang", ["en", "es", "fr", "pt", "de", "it", "nl", "pl", "sv", "ja"])
 def test_sight_words_in_every_language_and_a_sight_word_week(lang):
     i18n.set_language(lang)
     try:
         for stage in pack.SIGHT:
             ws = words.THEMES_BY_LANGUAGE.get(lang, words.THEMES)[stage].split()
-            assert len(ws) >= 25 and all(len(w) >= 3 for w in ws)
+            assert len(ws) >= 25 and all(len(w) >= (2 if lang == "ja" else 3) for w in ws)   # kana words are short
             grid = words.make_word_search(mulberry32(3), 6, words.word_pool(mulberry32(3), 6, stage))
             assert grid and len(grid["placed"]) >= 8
         out = pack.week(Settings(pack_theme="sight1"), [1, 2, 3, 4, 5])

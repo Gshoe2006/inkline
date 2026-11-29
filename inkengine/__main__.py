@@ -38,7 +38,7 @@
     python3 -m inkengine memory --cards words --card-backs -o cards.pdf    (memory cards, backs on page 2)
     python3 -m inkengine memory --cards custom --pairs "cat: chat; dog: chien" -o french.pdf
     python3 -m inkengine testpage -o test.pdf    (printer test page)
-    python3 -m inkengine crossword --lang pl --answers -o krzyzowka.pdf    (in Polish: --lang es, fr, pt, de, it, nl, pl, sv)
+    python3 -m inkengine crossword --lang pl --answers -o krzyzowka.pdf    (in Polish: --lang es, fr, pt, de, it, nl, pl, sv, ja)
 """
 
 import argparse

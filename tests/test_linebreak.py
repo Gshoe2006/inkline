@@ -102,3 +102,13 @@ def test_spaces_in_japanese_text_still_join_as_spaces():
     assert linebreak.join(linebreak.tokens("ねこが います。")) == "ねこが います。"
     assert linebreak.wrap(chars, "ねこが いぬと あそぶ", 100) == ["ねこが いぬと あそぶ"]
     assert not linebreak.has_cjk("Straße café") and linebreak.has_cjk("ねこ")
+
+
+def test_japanese_written_with_spaces_breaks_only_at_the_spaces():
+    text = "そうたは あかい たこを もって います。たこには ながくて あおい しっぽが あります。"
+    chunks = text.split()
+    for width in range(8, 30):
+        lines = linebreak.wrap(chars, text, width)
+        assert all(c in chunks for line in lines for c in line.split()), (width, lines)
+    # a run too long for any line still breaks inside, by the rules
+    assert len(linebreak.wrap(chars, "あ " + "かきくけこさしすせそ" * 3, 8)) >= 4

@@ -15,14 +15,20 @@ import re
 import unicodedata
 
 LANGUAGES = {"en": "English", "es": "Español", "fr": "Français", "pt": "Português", "de": "Deutsch", "it": "Italiano",
-             "nl": "Nederlands", "pl": "Polski", "sv": "Svenska"}
+             "nl": "Nederlands", "pl": "Polski", "sv": "Svenska", "ja": "日本語"}
 # letters a language's word puzzles keep as they are (others lose their accents: É → E); its alphabet for tracing
 # (Polish and Swedish letters with marks are letters of their own, with their own place in the alphabet)
 KEEP_LETTERS = {"es": "Ñ", "pl": "ĄĆĘŁŃÓŚŹŻ", "sv": "ÅÄÖ"}
 # letters a language's word puzzles write as two (German grids write Ä as AE, as German crosswords do)
 SPELL_OUT = {"de": {"Ä": "AE", "Ö": "OE", "Ü": "UE"}}
 ALPHABETS = {"es": "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ", "pl": "AĄBCĆDEĘFGHIJKLŁMNŃOÓPRSŚTUWYZŹŻ",   # Polish: no Q, V, X
-             "sv": "ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ"}
+             "sv": "ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ",
+             # Japanese: the hiragana in gojūon order (あいうえお...), then those with dakuten and handakuten
+             "ja": "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん"
+                   "がぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽ"}
+# Japanese puzzles write every word in full-size hiragana, one kana a square (as Japanese crosswords do): katakana
+# become hiragana (パンダ → ぱんだ), small kana full size (きって → きつて), the long-vowel mark is left out
+_SMALL_KANA = str.maketrans("ぁぃぅぇぉっゃゅょゎゕゖ", "あいうえおつやゆよわかけ")
 # languages a native speaker has checked throughout (packaging/translations/review.json says so; a test keeps
 # this in step with it): Help → Help translate Inkline names the others
 CHECKED = ()
@@ -73,9 +79,19 @@ def tr(text):
     return out
 
 
+def kana(text):
+    """Text as full-size hiragana: katakana turned into hiragana, small kana made full size, anything that isn't
+    kana left out (Japanese puzzles' letters)."""
+    out = "".join(chr(ord(ch) - 0x60) if "ァ" <= ch <= "ヶ" else ch for ch in unicodedata.normalize("NFKC", text or ""))
+    return re.sub("[^ぁ-ゖ]", "", out.translate(_SMALL_KANA)).replace("ゔ", "う")
+
+
 def grid_letters(word):
     """A word as puzzle letters in the current language: capitals A-Z, accents off (café → CAFE, œuf → OEUF),
-    the language's own letters kept (Spanish NIÑO), anything else left out."""
+    the language's own letters kept (Spanish NIÑO), anything else left out. In Japanese, full-size hiragana
+    (kana()), or the capitals of a word in Latin letters."""
+    if LANG == "ja" and kana(word):
+        return kana(word)
     keep = KEEP_LETTERS.get(LANG, "")
     w = unicodedata.normalize("NFC", (word or "").upper()).replace("Œ", "OE").replace("Æ", "AE").replace("ß", "SS")
     for letter, two in SPELL_OUT.get(LANG, {}).items():

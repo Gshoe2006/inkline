@@ -14,7 +14,7 @@ from inkengine import i18n
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LANGS = [c for c in i18n.LANGUAGES if c != "en"]
-TRANSLATED = ["es", "fr", "pt", "de", "it", "nl", "pl", "sv"]   # the languages the guide was written in (others fall back)
+TRANSLATED = ["es", "fr", "pt", "de", "it", "nl", "pl", "sv", "ja"]   # the languages the guide was written in (others fall back)
 
 
 def read(*parts):
@@ -83,7 +83,8 @@ def test_links_resolve():
 
 def _variants(text):
     """The ways a page may name an on-screen string: as it is, without its keyboard letter, the shortcut after a tab,
-    a closing …, or what follows a ( or a colon."""
+    a closing …, or what follows a ( or a colon. A Japanese menu's keyboard letter, ファイル(&F), goes with its brackets."""
+    text = re.sub(r"\(&\w\)", "", text)
     text = re.sub(r"&(?=\w)", "", text.split("\t")[0].replace("&&", "\0")).replace("\0", "&")
     text = text.replace("\xa0", " ")   # French puts a no-break space before : and ?
     out = {text, text.rstrip("…").rstrip()}

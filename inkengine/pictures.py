@@ -70,6 +70,9 @@ WORDS = {
     "sv": {"house": "hus", "star": "stjärna", "heart": "hjärta", "fish": "fisk", "boat": "båt", "rocket": "raket",
            "tree": "gran", "cat": "katt", "crown": "krona", "kite": "drake", "cup": "kopp", "car": "bil",
            "umbrella": "paraply", "apple": "äpple", "gem": "ädelsten", "butterfly": "fjäril"},
+    "ja": {"house": "いえ", "star": "ほし", "heart": "ハート", "fish": "さかな", "boat": "ふね", "rocket": "ロケット",
+           "tree": "き", "cat": "ねこ", "crown": "おうかん", "kite": "たこ", "cup": "カップ", "car": "くるま",
+           "umbrella": "かさ", "apple": "りんご", "gem": "ほうせき", "butterfly": "ちょうちょ"},
 }
 
 

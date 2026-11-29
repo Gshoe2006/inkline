@@ -3,12 +3,14 @@ given in the key.
 
 The saying is an old proverb or one of Inkline's own, in the current language (picked by the seed: short ones at
 complexity 1-3, longer ones at 4-7, the longest at 8-10), or your own text. The seed gives every letter of the
-alphabet its own code, 1-26 (27 with Spanish Ñ, 29 in Swedish, 35 in Polish) or one of 36 shapes. Complexity sets
+alphabet its own code, 1-26 (27 with Spanish Ñ, 29 in Swedish, 35 in Polish, up to 97 for Japanese kana and A-Z)
+or one of 36 shapes (Japanese has more kana than that, so its codes are always numbers). Complexity sets
 how many letters the key gives away: seven at 1, down to one at 10, the saying's commonest letters first for the
 youngest.
 
 Letters lose their accents, as in the word puzzles (É is written E, German Ä is A, ß is SS); Spanish keeps Ñ as a
-letter of its own, as Polish and Swedish keep theirs (Ł, Ż, Å, Ö...). Anything else (spaces, commas, apostrophes,
+letter of its own, as Polish and Swedish keep theirs (Ł, Ż, Å, Ö...); Japanese writes each kana as full-size
+hiragana (katakana and small kana too: ッ is written つ). Anything else (spaces, commas, apostrophes,
 numbers) is printed as it is.
 
 Each letter of the saying is a box with its code under it. The key lists every code in the saying with a box for
@@ -28,6 +30,7 @@ SOURCES = {"sayings": "Sayings", "custom": "Your own text"}
 INSTRUCTIONS = {"numbers": "Each number stands for a letter. Use the key to crack the code.",
                 "symbols": "Each symbol stands for a letter. Use the key to crack the code."}
 MAX_TEXT = 120
+SYMBOLS = 36   # shapes symbol() can draw
 
 SAYINGS = {
     "en": ["Be kind.", "Dream big.", "Never give up.", "Practice makes perfect.", "Slow and steady wins the race.",
@@ -79,6 +82,13 @@ SAYINGS = {
            "Böcker är dörrar till nya världar.", "Enighet ger styrka.", "Den som söker, han finner.",
            "Efter regn kommer solsken.", "Många bäckar små gör en stor å.", "Borta bra men hemma bäst.",
            "Det finns inget dåligt väder, bara dåliga kläder.", "Vänlighet är ett språk som alla förstår."],
+    # Japanese: in hiragana with a space between phrases (as children's books write), old sayings (ことわざ) and
+    # Inkline's own, without small kana where it can be helped (puzzle letters write them full size)
+    "ja": ["やさしく しよう。", "ゆめは おおきく。", "あきらめないで。", "ねこに こばん。", "いそがば まわれ。",
+           "ななころび やおき。", "さるも きから おちる。", "えがおは みんなの たからもの。", "ちりも つもれば やまと なる。",
+           "いしの うえにも さんねん。", "はやおきは さんもんの とく。", "ほんは あたらしい せかいへの とびら。",
+           "まいにちが あたらしい はじまり。", "なさけは ひとの ためならず。", "うまの みみに ねんぶつ。",
+           "やさしさは だれにでも つたわる ことば。"],
 }
 
 
@@ -91,6 +101,8 @@ def _alphabet():
 def letters_of(ch):
     """A character as code letters in the current language ("É" -> "E", "ß" -> "SS", Spanish "ñ" -> "Ñ"), or "" for
     anything that isn't a letter."""
+    if i18n.LANG == "ja" and i18n.kana(ch):   # Japanese: each kana a letter (katakana written as hiragana)
+        return i18n.kana(ch)
     keep = i18n.KEEP_LETTERS.get(i18n.LANG, "")
     up = unicodedata.normalize("NFC", ch.upper()).replace("Œ", "OE").replace("Æ", "AE").replace("ß", "SS").replace("ẞ", "SS")
     out = "".join(c if c in keep else unicodedata.normalize("NFKD", c).encode("ascii", "ignore").decode("ascii") for c in up)
@@ -110,9 +122,12 @@ def own_text(settings):
 
 
 def note(settings):
-    """What the sidebar says when your own text has no letters to put in code, or ""."""
+    """What the sidebar says when your own text has no letters to put in code, or when symbols were asked for and
+    there are more letters than symbols (Japanese kana); else ""."""
     if getattr(settings, "crypto_source", "") == "custom" and not own_text(settings):
         return tr("Type a sentence to put in code.")
+    if getattr(settings, "crypto_code", "") == "symbols" and len(_alphabet()) > SYMBOLS:
+        return tr("There are more kana than symbols, so numbers are used.")
     return ""
 
 
@@ -259,7 +274,7 @@ def draw(ctx, box, rnd, c, settings=None, lw=1.0, dpi=300, solve=False, **_opts)
     if p is None:   # your own text, with no letters: the sidebar says so
         return None
     kind = getattr(settings, "crypto_code", "numbers")
-    if kind not in KINDS:
+    if kind not in KINDS or len(_alphabet()) > SYMBOLS:   # more letters than shapes (Japanese kana): numbers
         kind = "numbers"
     code, given = p["code"], p["given"]
     ctx.save()

@@ -1,6 +1,6 @@
 # Språk och översättningar
 
-Inkline talar engelska, spanska, franska, portugisiska, tyska, italienska, nederländska, polska och svenska. Från början använder det systemets språk.
+Inkline talar engelska, spanska, franska, portugisiska, tyska, italienska, nederländska, polska, svenska och japanska. Från början använder det systemets språk.
 
 ## Välja ett språk
 

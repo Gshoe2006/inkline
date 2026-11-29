@@ -16,6 +16,8 @@ Druk dubbelzijdig af, omslaan langs de korte kant, en houd de vellen in de volgo
 
 Woorddoolhoven en naampagina's gebruiken de lettertypes die op je computer staan, dus hun letters kunnen er per computer iets anders uitzien. De schrijflettertypes en het lettertype van Makkelijker leesbaar komen met Inkline mee, en PDF's bevatten de lettertypes die ze gebruiken, dus een PDF ziet er overal hetzelfde uit.
 
+Verschijnt Japanse tekst als lege vakjes (□), dan is er geen Japans lettertype gevonden. Inkline komt met Noto Sans JP, maar sommige pakketten laten het weg: installeer een Japans lettertype zoals Noto Sans CJK JP (op Linux het pakket fonts-noto-cjk) en start Inkline opnieuw.
+
 ## Updates
 
 Bij de eerste start vraagt Inkline of het naar updates moet zoeken. **Help → Zoeken naar updates…** zoekt meteen, en **Help → Automatisch naar updates zoeken** kiest wanneer: **Nooit**, **Als Inkline start**, of ook als Inkline dicht is. Is er een nieuwe versie, kies dan **Nu bijwerken**, **Wat is er nieuw**, **Later** of **Deze versie overslaan**.

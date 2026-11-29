@@ -7,6 +7,11 @@ copies of a sheet practise different ones. Complexity sets the size: 4 big rows 
 
 Each row has the four lines handwriting is taught on: the top line, a dashed middle line, the base line
 (darker) and a light line below for tails.
+
+Japanese is practised in squares instead (マス目), one character to a square with a dotted cross to place it by:
+each row has the text once in ink, then in light grey to write over, then empty squares to write it alone. Capital
+and small letters are hiragana and katakana there, in Klee One (inkengine/fonts: kana in the shapes Japanese schools
+teach), and a word's kana go one to a square.
 """
 
 import re
@@ -30,7 +35,7 @@ DEFAULT_WORDS = {"en": ["cat", "dog", "sun", "tree"], "es": ["gato", "perro", "s
                  "fr": ["chat", "chien", "soleil", "arbre"], "pt": ["gato", "bola", "sol", "árvore"],
                  "de": ["Katze", "Hund", "Sonne", "Baum"], "it": ["gatto", "cane", "sole", "albero"],
                  "nl": ["kat", "hond", "zon", "boom"], "pl": ["kot", "pies", "słońce", "drzewo"],
-                 "sv": ["katt", "hund", "sol", "träd"]}   # Your own words, empty
+                 "sv": ["katt", "hund", "sol", "träd"], "ja": ["ねこ", "いぬ", "はな", "やま"]}   # Your own words, empty
 
 
 def rows_for(c):
@@ -54,7 +59,12 @@ def lines_to_trace(rnd, c, settings, name=""):
         start = pick(rnd, len(words))
         return [words[(start + k) % len(words)] for k in range(n)]
     upper = i18n.alphabet() if i18n.LANG in i18n.ALPHABETS else UPPER   # Spanish has Ñ, Polish Ł, Swedish Å...
-    chars = DIGITS if source == "numbers" else upper.lower() if source == "lower" else upper
+    if i18n.LANG == "ja":   # the 46 plain hiragana (あ to ん), or the same in katakana
+        upper = upper[:46]
+        lower = "".join(chr(ord(ch) + 0x60) for ch in upper)
+    else:
+        lower = upper.lower()
+    chars = DIGITS if source == "numbers" else lower if source == "lower" else upper
     start = pick(rnd, len(chars))
     return [chars[(start + k) % len(chars)] for k in range(n)]
 
@@ -85,8 +95,51 @@ def guide_lines(family, weight):
             m.tightBoundingRect("gjpqy").bottom() / 100)
 
 
+def draw_squares(ctx, box, texts, lw, dpi):
+    """Japanese: rows of squares (マス目), the text in ink, then in grey to trace, then empty squares."""
+    from ..qt import japanese_hand_family
+    family = japanese_hand_family()
+    n = len(texts)
+    longest = max(len(t) for t in texts)
+    gap = 0.35   # between rows, in squares
+    cell = min(box.h / (n * (1 + gap) - gap), box.w / max(8, 2 * longest + 2), dpi * 0.9)
+    across = int(box.w // cell)
+    x0 = box.x + (box.w - across * cell) / 2
+    rows = max(n, min(2 * n, int((box.h + gap * cell) // (cell * (1 + gap)))))
+    texts = [texts[k % n] for k in range(rows)]
+    pitch = (box.h - cell) / (rows - 1) if rows > 1 else 0
+    ctx.save()
+    ctx.text_align, ctx.text_baseline = "center", "middle"
+    for r, text in enumerate(texts):
+        y = box.y + r * pitch
+        copies = max(1, across // len(text))
+        grey = max(1, copies - 1 - max(1, copies // 3)) if copies > 2 else copies - 1
+        for k in range(across):   # the squares, each with a dotted cross
+            x = x0 + k * cell
+            ctx.line_dash, ctx.stroke_style, ctx.line_width = (cell * 0.04, cell * 0.05), "#bbb", max(1.0, lw * 0.4)
+            ctx.begin_path()
+            ctx.move_to(x + cell / 2, y)
+            ctx.line_to(x + cell / 2, y + cell)
+            ctx.move_to(x, y + cell / 2)
+            ctx.line_to(x + cell, y + cell / 2)
+            ctx.stroke()
+            ctx.line_dash, ctx.stroke_style, ctx.line_width = (), "#555", max(1.0, lw * 0.7)
+            ctx.stroke_rect(x, y, cell, cell)
+        ctx.set_font(cell * 0.78, 400, family)
+        for copy in range(1 + grey):
+            ctx.fill_style = "#000" if copy == 0 else "#bbb"
+            for k, ch in enumerate(text):
+                pos = copy * len(text) + k
+                if pos < across:
+                    ctx.fill_text(ch, x0 + (pos + 0.5) * cell, y + cell * 0.52)
+    ctx.restore()
+    return {"rows": texts, "squares": across}
+
+
 def draw(ctx, box, rnd, c, settings=None, lw=1.0, dpi=300, filled_name="", **_opts):
     texts = lines_to_trace(rnd, c, settings, filled_name)
+    if i18n.LANG == "ja":
+        return draw_squares(ctx, box, texts, lw, dpi)
     family, weight = font_for(settings)
     asc, xh, desc = guide_lines(family, weight)
     span = (asc + desc) / sum(PRINT_LINES[::2])   # how much taller than print letters a row's writing is

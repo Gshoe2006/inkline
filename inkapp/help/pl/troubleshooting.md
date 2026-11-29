@@ -16,6 +16,8 @@ Drukuj dwustronnie, z obracaniem wzdłuż krótszej krawędzi, i zachowaj kolejn
 
 Labirynty z imienia i strony z imieniem używają czcionek zainstalowanych na komputerze, więc ich litery mogą się trochę różnić między komputerami. Czcionki do pisania i do Łatwiejszego czytania są dołączone do Inkline, a pliki PDF zawierają używane czcionki, więc PDF wygląda wszędzie tak samo.
 
+Jeśli japoński tekst wyświetla się jako puste kwadraty (□), nie znaleziono japońskiej czcionki. Inkline zawiera Noto Sans JP, ale niektóre pakiety ją pomijają: zainstaluj japońską czcionkę, np. Noto Sans CJK JP (w Linuksie pakiet fonts-noto-cjk), i uruchom Inkline ponownie.
+
 ## Aktualizacje
 
 Przy pierwszym uruchomieniu Inkline pyta, czy sprawdzać aktualizacje. **Pomoc → Sprawdź aktualizacje…** sprawdza teraz, a **Pomoc → Sprawdzaj aktualizacje automatycznie** wybiera kiedy: **Nigdy**, **Gdy Inkline się uruchamia** albo także wtedy, gdy Inkline jest zamknięty. Gdy jest nowa wersja, wybierz **Aktualizuj teraz**, **Co nowego**, **Później** albo **Pomiń tę wersję**.

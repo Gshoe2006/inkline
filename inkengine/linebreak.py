@@ -71,14 +71,27 @@ def join(toks):
 
 def wrap(measure, text, width, indent=""):
     """text in lines no wider than width, as measure(text) measures them; a piece wider than that keeps a line to
-    itself. indent starts each line after the first (it isn't measured: the crossword's clues have always done so)."""
+    itself. A run without spaces that fits on a line of its own isn't broken (Japanese written with spaces between
+    its phrases, as children's books are, breaks only at the spaces); a longer one breaks between its pieces. indent
+    starts each line after the first (it isn't measured: the crossword's clues have always done so)."""
     lines, line = [], ""
-    for joiner, piece in tokens(text):
-        trial = f"{line}{joiner}{piece}" if line else piece
-        if line and measure(trial) > width:
+    for chunk in (text or "").split():
+        whole = f"{line} {chunk}" if line else chunk
+        if not line or measure(whole) <= width:
+            if measure(whole) <= width or len(_pieces(chunk)) == 1:
+                line = whole
+                continue
+        elif measure(chunk) <= width or len(_pieces(chunk)) == 1:
             lines.append(line)
-            line = piece
-        else:
-            line = trial
+            line = chunk
+            continue
+        for k, piece in enumerate(_pieces(chunk)):   # too long for any line: broken where Japanese allows
+            joiner = "" if k else " "
+            trial = f"{line}{joiner}{piece}" if line else piece
+            if line and measure(trial) > width:
+                lines.append(line)
+                line = piece
+            else:
+                line = trial
     lines += [line] if line else []
     return lines[:1] + [indent + ln for ln in lines[1:]]

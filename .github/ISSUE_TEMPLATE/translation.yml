@@ -27,6 +27,7 @@ body:
         - Nederlands (Dutch)
         - Polski (Polish)
         - Svenska (Swedish)
+        - 日本語 (Japanese)
     validations:
       required: true
   - type: input

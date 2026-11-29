@@ -16,6 +16,8 @@ Imprime en recto verso, retournement sur le bord court, et garde les feuilles da
 
 Les labyrinthes de mots et les pages de prénom utilisent les polices installées sur ton ordinateur, donc leurs lettres peuvent varier un peu d'un ordinateur à l'autre. Les polices d'écriture et de Plus facile à lire viennent avec Inkline, et les PDF contiennent les polices qu'ils utilisent, donc un PDF est pareil partout.
 
+Si le texte japonais s'affiche en carrés vides (□), aucune police japonaise n'a été trouvée. Inkline est livré avec Noto Sans JP, mais certains paquets l'enlèvent : installe une police japonaise comme Noto Sans CJK JP (sous Linux, le paquet fonts-noto-cjk) et redémarre Inkline.
+
 ## Mises à jour
 
 Au premier démarrage, Inkline demande s'il doit rechercher les mises à jour. **Aide → Rechercher des mises à jour…** cherche tout de suite, et **Aide → Rechercher les mises à jour automatiquement** choisit quand : **Jamais**, **Au démarrage d'Inkline**, ou aussi quand Inkline est fermé. Quand une nouvelle version existe, choisis **Mettre à jour maintenant**, **Nouveautés**, **Plus tard** ou **Ignorer cette version**.

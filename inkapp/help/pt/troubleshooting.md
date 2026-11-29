@@ -16,6 +16,8 @@ Imprima em frente e verso, virando pela borda curta, e mantenha as folhas na ord
 
 Labirintos de palavras e páginas de nome usam as fontes instaladas no seu computador, então as letras podem ficar um pouco diferentes de um computador para outro. As fontes de caligrafia e de Mais fácil de ler vêm com o Inkline, e os PDFs levam as fontes que usam, então um PDF fica igual em qualquer lugar.
 
+Se o texto em japonês aparecer como quadrados vazios (□), nenhuma fonte japonesa foi encontrada. O Inkline vem com a Noto Sans JP, mas alguns pacotes a removem: instale uma fonte japonesa como a Noto Sans CJK JP (no Linux, o pacote fonts-noto-cjk) e reinicie o Inkline.
+
 ## Atualizações
 
 Na primeira abertura, o Inkline pergunta se deve procurar atualizações. **Ajuda → Procurar atualizações…** procura agora, e **Ajuda → Procurar atualizações automaticamente** escolhe quando: **Nunca**, **Ao abrir o Inkline**, ou também com o Inkline fechado. Quando há uma versão nova, escolha **Atualizar agora**, **Novidades**, **Mais tarde** ou **Ignorar esta versão**.

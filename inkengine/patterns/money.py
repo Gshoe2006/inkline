@@ -1,5 +1,5 @@
-"""Money sums for the maths drill, in pounds, euros, dollars, złoty or kronor, written as people write them where that
-money is used.
+"""Money sums for the maths drill, in pounds, euros, dollars, złoty, kronor or yen, written as people write them where
+that money is used.
 
 - Complexity 1-4: coins to count, eight to a sheet. Two or three small coins at 1-2, up to four of any coin at
   3-4, each drawn as a circle with its value, and the total to write ("= ____").
@@ -11,6 +11,10 @@ money is used.
 Swedish money has no öre coins any more (the smallest coin is 1 krona), so kronor sums are in whole kronor and ten
 times bigger: steps of 1 kr up to 50 kr, then up to 100 kr and 200 kr, and change from a 100 or 200 kr note.
 
+Yen have no smaller unit either: coins of 1, 5, 10, 50, 100 and 500 yen (the youngest count 1, 5 and 10 yen coins),
+sums a hundred times bigger in whole yen (steps of 10 yen up to 500 yen, then up to 1000 and 2000 yen), and change
+from a 1000 or 5000 yen note. They're written 120円, as Japanese children write them.
+
 Amounts are kept in pennies (cents, grosze, öre) and written for the currency and the language: £1.20 and 45p,
 $1.20 and 45¢, €1.20 and 45c in English; 1,20 € and 0,45 € in Spanish and French; 1,20 zł and 45 gr; 12 kr.
 """
@@ -19,15 +23,17 @@ from .. import i18n
 from ..rng import pick
 
 CURRENCIES = {"auto": "Your language's money", "GBP": "Pounds (£)", "EUR": "Euros (€)", "USD": "Dollars ($)",
-              "PLN": "Złoty (zł)", "SEK": "Kronor (kr)"}
+              "PLN": "Złoty (zł)", "SEK": "Kronor (kr)", "JPY": "Yen (¥)"}
+# (yen are kept in hundredths too, so 1 yen is 100: the sums' arithmetic is the same for every currency)
 COINS = {"GBP": (1, 2, 5, 10, 20, 50, 100, 200), "EUR": (1, 2, 5, 10, 20, 50, 100, 200), "USD": (1, 5, 10, 25),
-         "PLN": (1, 2, 5, 10, 20, 50, 100, 200, 500), "SEK": (100, 200, 500, 1000)}
-AUTO = {"es": "EUR", "fr": "EUR", "it": "EUR", "nl": "EUR", "pl": "PLN", "sv": "SEK"}   # else the pound
+         "PLN": (1, 2, 5, 10, 20, 50, 100, 200, 500), "SEK": (100, 200, 500, 1000),
+         "JPY": (100, 500, 1000, 5000, 10000, 50000)}
+AUTO = {"es": "EUR", "fr": "EUR", "it": "EUR", "nl": "EUR", "pl": "PLN", "sv": "SEK", "ja": "JPY"}   # else the pound
 
 
 def currency(choice):
     """The currency for a setting: auto is the euro in Spanish, French, Italian and Dutch, the złoty in Polish, the
-    krona in Swedish, the pound otherwise."""
+    krona in Swedish, the yen in Japanese, the pound otherwise."""
     if choice in COINS:
         return choice
     return AUTO.get(i18n.LANG, "GBP")
@@ -40,6 +46,8 @@ def fmt(cents, cur):
         return f"{cents} gr" if cents < 100 else f"{units},{rest:02d} zł"
     if cur == "SEK":
         return f"{units} kr" if not rest else f"{units},{rest:02d} kr"
+    if cur == "JPY":   # 120円, as Japanese children write it
+        return f"{units}円"
     comma = cur == "EUR" and i18n.LANG in ("es", "fr", "it", "nl")
     if comma:
         return f"{units},{rest:02d} €"
@@ -55,6 +63,8 @@ def coin_label(cents, cur):
         return f"{cents} gr" if cents < 100 else f"{cents // 100} zł"
     if cur == "SEK":
         return f"{cents // 100} kr"
+    if cur == "JPY":
+        return f"{cents // 100}円"
     if cents >= 100:
         units = cents // 100
         return f"{units} €" if cur == "EUR" and i18n.LANG in ("es", "fr") else f"{ {'GBP': '£', 'EUR': '€', 'USD': '$'}[cur] }{units}"
@@ -70,17 +80,21 @@ def make_sum(rnd, c, cur):
     to count are (labels, "coins", values, total, "result")."""
     coins = COINS[cur]
     whole = cur == "SEK"   # kronor: whole kronor only, and amounts ten times bigger
+    yen = cur == "JPY"     # yen: whole yen, amounts a hundred times bigger (347円 + 128円)
     if c <= 4:
-        small = 500 if whole else 10   # the youngest: 1, 2 and 5 kr, or the smallest coins
-        pool = [v for v in coins if v <= (small if c <= 2 else 1000 if whole else 500 if cur == "PLN" else 200)]
+        small = 500 if whole else 1000 if yen else 10   # the youngest: 1, 2 and 5 kr, 1, 5 and 10 yen, or the smallest coins
+        big = 1000 if whole else 50000 if yen else 500 if cur == "PLN" else 200
+        pool = [v for v in coins if v <= (small if c <= 2 else big)]
         n = _between(rnd, 2, 3 if c <= 2 else 4)
         chosen = sorted((pool[pick(rnd, len(pool))] for _ in range(n)), reverse=True)
         return tuple(coin_label(v, cur) for v in chosen), "coins", tuple(chosen), fmt(sum(chosen), cur), "result"
     step, top = (10, 500) if c <= 6 else (1, 1000) if c <= 8 else (1, 2000)
     if whole:
         step, top = 100, top * 10
-    if c >= 9 and pick(rnd, 3) == 0:   # change from a note
-        note = (1000 if pick(rnd, 2) else 2000) * (10 if whole else 1)
+    if yen:
+        step, top = step * 100, top * 100
+    if c >= 9 and pick(rnd, 3) == 0:   # change from a note (1000 or 5000 yen)
+        note = (1000 if pick(rnd, 2) else 2000) * (10 if whole else 1) if not yen else (100000 if pick(rnd, 2) else 500000)
         spent = _between(rnd, 1, note // step - 1) * step
         return fmt(note, cur), "−", fmt(spent, cur), fmt(note - spent, cur), "result"
     a = _between(rnd, 1, top // step - 1) * step
