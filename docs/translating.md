@@ -1,6 +1,6 @@
 # Helping translate Inkline
 
-Inkline is in English, Spanish, French, Brazilian Portuguese, German, Italian, Dutch, Polish and Swedish. The
+Inkline is in English, Spanish, French, Brazilian Portuguese, German, Italian, Dutch, Polish, Swedish and Japanese. The
 translations were written without a native speaker, so they're probably understandable but not always natural, and
 some may be plain wrong. If you speak one of these languages, you can help a lot by reading through them and
 suggesting better wording. You don't need to know any programming.
@@ -137,7 +137,14 @@ English. They're printed for children to solve, so:
 - **Reading passages** (`inkengine/reading/<code>.json`) are the English ones retold in each language, with the
   same questions and the same right answers (the multiple-choice answers stay in the same order).
 - **Money**: Polish sums are in złoty and grosze (1,20 zł, 45 gr) and Swedish ones in whole kronor (there are no
-  öre coins any more).
+  öre coins any more). Japanese sums are in yen, written 120円.
+- **Japanese**: the window is written in polite style (です/ます) with menu letters shown the Japanese way,
+  ファイル(&F), using the English menu letter. Text printed for children is in hiragana with a space between
+  phrases for the youngest (as children's books write it), adding first- and second-year kanji for older children.
+  Puzzle words are in hiragana, one kana a square: small kana (ゃ ゅ ょ っ) are written full size in the grids, as
+  Japanese puzzles do, and words with the long-vowel mark ー are left out. "Capital letters" and "Small letters" on
+  handwriting sheets mean hiragana and katakana in Japanese, so they're translated that way. The word ladder has no
+  Japanese words yet and uses English ones (the sidebar says so). See [japanese-notes.md](japanese-notes.md).
 
 ## 3. Suggest changes
 

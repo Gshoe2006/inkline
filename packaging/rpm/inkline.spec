@@ -47,6 +47,7 @@ Requires:       libz.so.1()(64bit)
 Requires:       libzstd.so.1()(64bit)
 Requires:       libcups.so.2()(64bit)
 Recommends:     cups
+Suggests:       google-noto-sans-cjk-fonts
 
 # the files are ready-made: no stripping, debug packages or byte-compiling of PySide6's libraries
 %global debug_package %{nil}
