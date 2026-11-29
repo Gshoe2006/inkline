@@ -1,6 +1,7 @@
 # Helping translate Inkline
 
-Inkline is in English, Spanish, French, Brazilian Portuguese, German, Italian, Dutch, Polish, Swedish and Japanese. The
+Inkline is in English, Spanish, French, Brazilian Portuguese, German, Italian, Dutch, Polish, Swedish, Japanese, Ukrainian
+and Russian. The
 translations were written without a native speaker, so they're probably understandable but not always natural, and
 some may be plain wrong. If you speak one of these languages, you can help a lot by reading through them and
 suggesting better wording. You don't need to know any programming.
@@ -145,6 +146,14 @@ English. They're printed for children to solve, so:
   Japanese puzzles do, and words with the long-vowel mark ー are left out. "Capital letters" and "Small letters" on
   handwriting sheets mean hiragana and katakana in Japanese, so they're translated that way. The word ladder has no
   Japanese words yet and uses English ones (the sidebar says so). See [japanese-notes.md](japanese-notes.md).
+- **Ukrainian and Russian**: puzzles use the whole Cyrillic alphabet and nothing else. Ukrainian grids leave out the
+  apostrophe (м'яч is МЯЧ, as Ukrainian crosswords write it) while word lists keep it; Russian grids and codes write
+  Ё as Е, as Russian crosswords do, though word lists and the tracing alphabet keep Ё. Ukrainian logic clues take
+  the genitive after "не" (*Оля має собаку*, *Оля не має собаки*); Russian ones keep the names in the nominative
+  (*Маша держит дома собаку*, as Russian logic puzzles put it) and the accusative after "не" for a definite
+  thing. Sums are in hryvnias (1,20 грн, 50 коп.; no coins under 10 kopiyok) and roubles (1,20 ₽, 45 коп.).
+  Handwriting is in print letters: Playwrite has no Cyrillic. Plurals in the window avoid number agreement
+  ("копій: 3" rather than "3 копії").
 
 ## 3. Suggest changes
 
