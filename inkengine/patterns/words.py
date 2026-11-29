@@ -287,8 +287,43 @@ THEMES_SV = {
     "sight3": "bättre hämta bära städa rita dricka åtta falla långt full växa hålla varm skratta ljus lång mycket "
               "själv aldrig egen plocka sju visa sex börja tio idag tillsammans försöka snäll",
 }
+# Japanese: words in hiragana (loanwords too, as books for young children write them), one kana a square. Small
+# kana are written full size in the grid (as Japanese puzzles do) but as they are in the list to find; no words with
+# the long-vowel mark, which a grid can't hold
+THEMES_JA = {
+    "animals": "ねこ いぬ うま とら しまうま うさぎ さる きりん らいおん くま ねずみ ひつじ やぎ あひる かえる ふくろう "
+               "わし ぱんだ こあら らくだ かば へび かめ おおかみ きつね たぬき しか ぞう ごりら りす",
+    "ocean": "なみ かい かに くじら さめ さんご たこ いるか あざらし しお すな いか ひとで くらげ えび いかり ふね "
+             "しんじゅ しま かもめ さかな わかめ はまべ うみがめ",
+    "space": "ほし つき たいよう ちきゅう わくせい すいせい ぎんが かせい きんせい もくせい どせい ろけっと うちゅう "
+             "いんせき あまのがわ ほしぞら ながれぼし ぼうえんきょう せいざ よぞら みかづき まんげつ",
+    "food": "りんご ぱん ごはん すし うどん そば みそしる おにぎり ばなな ぶどう みかん にんじん たまご ぎゅうにゅう "
+            "とまと もも いちご なし かき すいか てんぷら やきとり だんご おもち",
+    "weather": "あめ ゆき かぜ くも あらし はれ かみなり きり ひょう しも にじ そよかぜ つゆ あつさ さむさ こさめ "
+               "たいふう いなずま ゆうだち おおゆき",
+    "sports": "やきゅう すいえい じゅうどう けんどう すもう からて たっきゅう てにす ごるふ たいそう まらそん "
+              "りくじょう なわとび つなひき かけっこ ばすけっと さいくりんぐ ぼうりんぐ",
+    "autumn": "あき もみじ どんぐり くり かき きのこ いちょう おちば さつまいも すすき とんぼ こおろぎ つきみ だんご "
+              "いねかり しゅうかく うんどうかい りす かぜ まつたけ あかとんぼ",
+    "halloween": "かぼちゃ おばけ こうもり まじょ ほうき くろねこ かそう おめん おかし くも くものす つき ふくろう "
+                 "らんたん まほう がいこつ ようかい まほうつかい よる ぼうし おしろ きゅうけつき おまつり",
+    "winter": "ゆき こおり てぶくろ ぼうし そり しも こたつ みかん ゆきだるま ゆきがっせん つらら おしょうがつ もち "
+              "こま たこあげ かまくら ふゆやすみ おおみそか ぺんぎん だんろ ゆげ くりすます",
+    "spring": "はる さくら はな たんぽぽ つくし ちょうちょ みつばち たね つぼみ にゅうがく おはなみ ひなまつり "
+              "うぐいす つばめ おたまじゃくし かえる なのはな こいのぼり たけのこ いちご しんがっき はるかぜ",
+    "summer": "なつ たいよう うみ すな すいか はなび まつり ゆかた かきごおり せみ あさがお ひまわり うちわ ふうりん "
+              "なつやすみ かぶとむし きゃんぷ むぎわら すなはま ほたる おぼん とまと",
+    # first words: one for each line of the kana table, as children learn them (あめ, かさ, さる...)
+    "sight1": "あめ いぬ うし えき おに かさ きく くち けむり こま さる しか すし せみ そら たこ ちず つくえ てがみ "
+              "とり なす にわ ぬの ねこ のり はな ひと ふね へや ほし まめ みみ むし もり やま ゆめ よる",
+    "sight2": "あさ ひる よる きょう あした きのう おかあさん おとうさん ともだち がっこう せんせい ほん えんぴつ "
+              "つくえ いす まど でんしゃ くるま じてんしゃ みち こうえん いえ なまえ うみ やま かわ そら はなび",
+    "sight3": "ありがとう おはよう こんにちは こんばんは さようなら ごめんなさい いただきます ごちそうさま おやすみ "
+              "いってきます ただいま おかえり よろしく がんばる たのしい うれしい かなしい おいしい おめでとう "
+              "すみません だいじょうぶ まいにち いっしょに ほんとう おもしろい やさしい",
+}
 THEMES_BY_LANGUAGE = {"es": THEMES_ES, "fr": THEMES_FR, "pt": THEMES_PT, "de": THEMES_DE, "it": THEMES_IT, "nl": THEMES_NL,
-                      "pl": THEMES_PL, "sv": THEMES_SV}
+                      "pl": THEMES_PL, "sv": THEMES_SV, "ja": THEMES_JA}
 THEME_NAMES = {"animals": "Animals", "ocean": "Ocean", "space": "Space", "food": "Food", "weather": "Weather",
                "sports": "Sports", "autumn": "Autumn", "halloween": "Halloween", "winter": "Winter", "spring": "Spring",
                "summer": "Summer", "sight1": "Sight words: first", "sight2": "Sight words: next",
@@ -302,14 +337,30 @@ def level(c):
     return {"size": 8 + int(math.floor((c - 1) * 8 / 9 + 0.5)), "count": 5 + c, "dirs": DIRS[:n]}
 
 
+_SHOWN = {}   # Japanese: a word as the grid has it (full-size hiragana) → as it's written (きつて → きって)
+
+
+def shown(w):
+    """A grid word as the list to find writes it: as it was written in Japanese (small kana small), else as it is."""
+    return _SHOWN.get(w, w)
+
+
 def clean_word(w):
+    if i18n.LANG == "ja":   # full-size hiragana (katakana too); the list shows the word as written
+        out = i18n.grid_letters(w)
+        if out and i18n.kana(w) == out:
+            _SHOWN[out] = w.strip()
+        return out
     if i18n.LANG != "en":   # accents off, the language's own letters kept (Spanish NIÑO, not NINO)
         return i18n.grid_letters(w)
     return re.sub(r"[^A-Z]", "", w.upper())   # as 2.x did (its recordings are checked)
 
 
 def _alphabet():
-    """The letters that fill a grid's gaps: A-Z, and Ñ in Spanish (so a word's Ñ doesn't stand out)."""
+    """The letters that fill a grid's gaps: A-Z, and Ñ in Spanish (so a word's Ñ doesn't stand out); Japanese
+    hiragana."""
+    if i18n.LANG == "ja":   # the 46 plain kana twice as often as those with dakuten, as in words
+        return i18n.alphabet()[:46] * 2 + i18n.alphabet()[46:]
     return i18n.alphabet() if i18n.LANG in i18n.ALPHABETS else None
 
 
@@ -460,6 +511,6 @@ def draw(ctx, box, rnd, c, settings=None, lw=1.0, dpi=300, solve=False, **_opts)
         for i, w in enumerate(words):
             x, y = box.x + (i % cols) * col_w, top + fs * 2.7 + (i // cols) * fs * 1.6
             ctx.stroke_rect(x, y - fs * 0.78, fs * 0.8, fs * 0.8)
-            ctx.fill_text(w, x + fs * 1.2, y)
+            ctx.fill_text(shown(w), x + fs * 1.2, y)
     ctx.restore()
     return ws

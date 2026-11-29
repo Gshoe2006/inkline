@@ -12,6 +12,8 @@ Välj **Skriv ut** i listen och öppna **Papper**:
 - **Krämfärgat papper på skärmen och i PDF-filer (Skriv ut använder fortfarande vitt papper)**: en ton som är skonsammare för ögonen.
 - **Skriv ut eller spara bara**: för ett häfte eller en fotobok skriver du de sidor du vill ha, till exempel `3-5, 8, omslag` eller `facit`. Lämna tomt för alla sidor. Det sparas inte, så en omutskrift kan inte oväntat korta ner en senare utskrift.
 
+![Skriv ut: avsnittet Papper](img/paper.png)
+
 Det här gäller mönstret som är öppet nu. **Redigera → Inställningar…** anger papperet som nya projekt börjar med; **Använd för det här mönstret** ger mönstret som är öppet nu de inställningarna.
 
 ## Skrivarens kanter

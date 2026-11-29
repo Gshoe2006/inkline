@@ -7,7 +7,7 @@ import pytest
 from PySide6.QtWidgets import QApplication
 
 from inkengine import book
-from conftest import settle
+from helpers import settle, wait_thumbs, wait_until
 
 
 @pytest.fixture
@@ -189,13 +189,8 @@ def test_the_design_section_leaves_the_pages_alone_while_the_booklet_isnt_made(w
     assert win.history.undoText() != ""
 
 
-def _thumbs_done(w, ms=8000):
-    app = QApplication.instance()
-    end = time.time() + ms / 1000
-    while time.time() < end and not w.sidebar.thumbs.idle:
-        app.processEvents()
-        time.sleep(0.01)
-    _wait(app, 50)
+def _thumbs_done(w):
+    wait_thumbs(w.sidebar.thumbs)
 
 
 def _thumb(w, i):
@@ -515,18 +510,12 @@ def test_a_long_booklet_draws_only_the_pictures_that_can_be_seen(win):
     _fill(win, 40)
     sb = win.sidebar
     settle(win)
-    end = time.time() + 20
-    while not sb.thumbs.idle and time.time() < end:
-        QApplication.processEvents()
-        time.sleep(0.01)
+    wait_thumbs(sb.thumbs)
     drawn = len(sb.thumbs._cache)
     assert 0 < drawn <= 15
     bar = sb.page_list.verticalScrollBar()
     assert bar.maximum() > 0
     bar.setValue(bar.maximum())
     last = sb._thumb_rows[-1]
-    end = time.time() + 20   # until the last row's picture has arrived (it reaches the list after the drawing)
-    while last.pixmap().isNull() and time.time() < end:
-        QApplication.processEvents()
-        time.sleep(0.01)
+    wait_until(lambda: not last.pixmap().isNull())   # its picture arrives (it reaches the list after the drawing)
     assert len(sb.thumbs._cache) > drawn and not last.pixmap().isNull()   # scrolled to the end: drawn too

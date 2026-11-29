@@ -22,6 +22,8 @@ Enquanto há trabalho não salvo, o Inkline guarda uma cópia na pasta de config
 - **Começar do zero (padrão)** volta todas as opções ao jeito como o Inkline começa.
 - Para guardar as suas, digite um nome em **Nome para estas configurações** e aperte **Salvar**. Ela aparece em **— Salvas —**; escolha e aperte **Excluir** para apagar.
 
+![O painel Predefinições](img/presets.png)
+
 As predefinições guardam configurações, não fotos nem nomes. Os dias escolhidos para as atividades da semana também ficam guardados com elas.
 
 Para dar uma predefinição salva a outra pessoa, escolha-a e toque em **Compartilhar…** (veja abaixo).
@@ -35,6 +37,10 @@ Um molde é um arquivo pequeno para dar a outro professor ou a uma família: o d
 - **Arquivo → Importar molde…** abre um. O Inkline diz o que ele contém antes de substituir o desenho e as páginas do livreto; marque **Adicionar às predefinições** para guardá-lo lá também. **Editar → Desfazer** volta atrás.
 
 Um molde deixa de fora suas fotos, os nomes da turma, os nomes digitados nas páginas de nome e o tamanho do papel, a margem e a resolução: quem o importa mantém os seus. Um projeto guarda tudo, então guarde projetos para você e compartilhe moldes.
+
+## Moldes para começar
+
+**Arquivo → Moldes para começar…** mostra os moldes que vêm com o Inkline, cada um com uma imagem da sua primeira página e uma linha que o descreve: **Semana de ortografia**, **Livreto de passatempos**, **Calendário para colorir**, **Lógica e códigos secretos** e mais. Digite na caixa de busca para encontrar um e escolha-o para começar com ele. Como ao importar um molde, ele substitui o desenho e as páginas do livreto; suas fotos, os nomes da turma e o papel ficam como estão, e **Editar → Desfazer** volta atrás. As palavras vêm do idioma do Inkline, por isso servem para qualquer turma.
 
 ## Configurações que ficam
 

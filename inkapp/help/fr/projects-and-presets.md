@@ -22,6 +22,8 @@ Tant qu'il y a du travail non enregistré, Inkline en garde une copie dans son d
 - **Repartir de zéro (par défaut)** remet toutes les options comme au démarrage d'Inkline.
 - Pour garder les tiens, tape un nom dans **Nom de ces réglages** et appuie sur **Enregistrer**. Il apparaît sous **— Enregistrés —** ; choisis-le et appuie sur **Supprimer** pour l'effacer.
 
+![Le panneau Préréglages](img/presets.png)
+
 Les préréglages gardent des réglages, pas des photos ni des prénoms. Le choix des jours des fiches de la semaine est gardé avec eux aussi.
 
 Pour donner un préréglage enregistré à quelqu'un d'autre, choisis-le et appuie sur **Partager…** (voir plus bas).
@@ -35,6 +37,10 @@ Un gabarit est un petit fichier à donner à un autre enseignant ou à un parent
 - **Fichier → Importer un gabarit…** en ouvre un. Inkline dit ce qu'il contient avant de remplacer le dessin et les pages du livret ; coche **Ajouter aux préréglages** pour le garder aussi là. **Édition → Annuler** revient en arrière.
 
 Un gabarit laisse de côté tes photos, les noms de la classe, les noms tapés sur les pages de prénom, ainsi que le format du papier, la marge et la résolution : la personne qui l'importe garde les siens. Un projet garde tout : garde les projets pour toi et partage des gabarits.
+
+## Gabarits de départ
+
+**Fichier → Gabarits de départ…** montre les gabarits fournis avec Inkline, chacun avec une image de sa première page et une ligne qui le décrit : **Semaine d'orthographe**, **Livret de jeux**, **Calendrier à colorier**, **Logique et codes secrets** et d'autres. Tape dans la zone de recherche pour en trouver un, et choisis-le pour partir de lui. Comme quand tu importes un gabarit, il remplace le dessin et les pages du livret ; tes photos, les noms de la classe et le papier restent comme ils sont, et **Édition → Annuler** revient en arrière. Leurs mots viennent de la langue d'Inkline, ils conviennent donc à toutes les classes.
 
 ## Les réglages qui restent
 

@@ -1,6 +1,6 @@
 # Sprachen und Übersetzungen
 
-Inkline spricht Englisch, Spanisch, Französisch, Portugiesisch, Deutsch, Italienisch, Niederländisch, Polnisch und Schwedisch. Zuerst nimmt es die Sprache deines Systems.
+Inkline spricht Englisch, Spanisch, Französisch, Portugiesisch, Deutsch, Italienisch, Niederländisch, Polnisch, Schwedisch und Japanisch. Zuerst nimmt es die Sprache deines Systems.
 
 ## Eine Sprache wählen
 
@@ -15,10 +15,10 @@ Die Sprache ändert mehr als das Fenster:
 
 ## Hilf, die Übersetzungen besser zu machen
 
-Die Übersetzungen wurden ohne Prüfung durch Muttersprachler geschrieben, deshalb sind Verbesserungen sehr willkommen. **Hilfe → Beim Übersetzen von Inkline helfen…** öffnet die Anleitung dazu im Browser. Kurz gesagt:
+Die Übersetzungen wurden ohne Prüfung durch Muttersprachler geschrieben, deshalb sind Verbesserungen sehr willkommen. **Hilfe → Beim Übersetzen von Inkline helfen…** zeigt, welche Sprachen noch geprüft werden müssen, und **Prüfseiten öffnen** öffnet sie im Browser, auf der Seite deiner Sprache. Kurz gesagt:
 
-- Die Prüfseiten listen jeden Text, jede Wortliste und jede Seite dieses Handbuchs neben dem Englischen, mit einem Feld für eine bessere Formulierung. Du musst nichts installieren.
-- Kopiere deine Verbesserungen in ein Issue „Suggest a better translation“ auf GitHub.
+- Die Prüfseiten listen jeden Text, jede Wortliste und jede Seite dieses Handbuchs neben dem Englischen. Ändere eine Übersetzung direkt in ihrem Feld (eine Seite dieses Handbuchs hat ein großes, neben dem Englischen) oder hake „Fine as it is“ (passt so) an. Du musst nichts installieren.
+- Drück auf „Send my changes“ (meine Änderungen senden): GitHub öffnet ein Issue „Suggest a better translation“, in dem deine Änderungen schon stehen. Du brauchst ein kostenloses GitHub-Konto.
 
 Inkline selbst schickt nichts: Du entscheidest, was du teilst.
 

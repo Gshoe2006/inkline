@@ -22,6 +22,8 @@ Finché c'è lavoro non salvato, Inkline ne tiene una copia nella sua cartella d
 - **Ricomincia da zero (predefinite)** riporta tutte le opzioni a come inizia Inkline.
 - Per conservare le tue, scrivi un nome in **Nome per le impostazioni attuali** e premi **Salva**. Compare in **— Salvate —**; sceglila e premi **Elimina** per toglierla.
 
+![Il pannello Preimpostazioni](img/presets.png)
+
 Le preimpostazioni conservano impostazioni, non foto né nomi. Anche i giorni scelti per le schede della settimana si conservano con loro.
 
 Per dare a qualcun altro una preimpostazione salvata, sceglila e premi **Condividi…** (vedi sotto).
@@ -35,6 +37,10 @@ Uno schema è un piccolo file da dare a un altro insegnante o a una famiglia: il
 - **File → Importa schema…** ne apre uno. Inkline dice cosa contiene prima di sostituire il disegno e le pagine del libretto; spunta **Aggiungi alle preimpostazioni** per tenerlo anche lì. **Modifica → Annulla** torna indietro.
 
 Uno schema lascia fuori le tue foto, i nomi della classe, i nomi scritti nelle pagine del nome e il formato della carta, il margine e la risoluzione: chi lo importa tiene i propri. Un progetto conserva tutto: tieni i progetti per te e condividi gli schemi.
+
+## Schemi pronti
+
+**File → Schemi pronti…** mostra gli schemi che arrivano con Inkline, ognuno con un'immagine della prima pagina e una riga che lo descrive: **Settimana di ortografia**, **Libretto di giochi**, **Calendario da colorare**, **Logica e codici segreti** e altri. Scrivi nella casella di ricerca per trovarne uno e sceglilo per partire da lì. Come quando importi uno schema, sostituisce il disegno e le pagine del libretto; le tue foto, i nomi della classe e la carta restano come sono, e **Modifica → Annulla** torna indietro. Le parole vengono dalla lingua di Inkline, quindi vanno bene per ogni classe.
 
 ## Impostazioni che restano
 

@@ -11,16 +11,16 @@ from PySide6.QtGui import QAction, QIntValidator, QKeySequence, QPixmap, QShortc
 from PySide6.QtWidgets import (QStackedWidget, QAbstractItemView, QFrame, QHBoxLayout, QLabel, QListWidget, QListWidgetItem,
                                QProgressBar, QScrollArea, QVBoxLayout, QWidget)
 
-from inkengine import ages, book, cbn, pack, photo
+from inkengine import ages, book, cbn, i18n, pack, photo
 from inkengine.i18n import tr
 from inkengine.page import PAGE_KEYS, PANELS, SHEETS, has_answer, pattern_name, sheet_gens
-from inkengine.patterns import (NAMES, WRITES_NAME, bingo, clock, coords, drawread, early, crossword, cryptogram, fractions, ladder, lscwc, memory, planner,
-                                reward, ruled, maths, maze, money, name, scramble, speed, spot, trace, words)
+from inkengine.patterns import (NAMES, WRITES_NAME, blanks, bonds, bingo, clock, coords, drawread, early, crossword, cryptogram, fractions, ladder, lscwc, memory, phonics, planner,
+                                reward, ruled, maths, maze, money, name, scramble, speed, spot, trace, wordday, words)
 
 from . import jobs, theme, thumbs
 from .jobs import MAX_COPIES
 from .state import BUILTIN_PRESETS
-from .layout import RAIL, Fold, Gallery, Popup, Rail, one_open, recent_patterns
+from .layout import RAIL, Fold, Gallery, HelpButton, Popup, Rail, one_open, recent_patterns
 from .widgets import (Hint, OptionRow, Pager, Pair, Section, SubOptions, button, check, combo, label, line_edit,
                       slider_row)
 
@@ -46,7 +46,11 @@ GEN_OPTIONS = [("mandala", "Mandala (colouring page)"), ("maze", "Maze"), ("truc
                ("speed", "Times-table speed test (against the clock)"),
                ("drawread", "Draw what you read (a sentence and a box to draw in)"),
                ("coords", "Coordinate grid (plot the points, or Battleships)"),
-               ("memory", "Memory cards to cut out (find the pairs)")]
+               ("memory", "Memory cards to cut out (find the pairs)"),
+               ("bonds", "Number bonds (a whole and its two parts, as circles or bar models)"),
+               ("phonics", "Sound sort (sort words into columns by their sounds)"),
+               ("wordday", "Word of the day (write it, draw it, say what it means)"),
+               ("blanks", "Fill in the blanks (sentences with a word missing, and a word bank)")]
 GRID_OPTIONS = [("2x2", "2 × 2"), ("3x3", "3 × 3"), ("4x4", "4 × 4"), ("2x1", "2 across × 1"), ("3x2", "3 across × 2"),
                 ("1x2", "1 across × 2"), ("2x3", "2 across × 3")]
 CBN_PATTERN_NOTE = "Repeated spaces share a number, and spaces side by side get different colours."
@@ -75,6 +79,10 @@ COMPLEXITY_HINTS = {
     "coords/battle": "Complexity sets the grids: 6 × 6, 8 × 8 or 10 × 10, and the ships. Print one for each player.",
     "memory": "Complexity sets how many cards: 8 at 1, up to 24 at 10.",
     "memory/custom": "Your pairs set how many cards: up to 12 pairs on a page, the cards as big as they fit.",
+    "bonds": "With Numbers on Automatic: up to 10 at 1, 20 at 4 and 100 at 7 (in tens below 8).",
+    "phonics": "Complexity sets how many sounds (2 to 4) and words; with Sounds on Automatic, the stage too.",
+    "wordday": "Complexity sets Inkline's word for the age and, with Boxes on Automatic, the boxes.",
+    "blanks": "Complexity sets the sentences: shorter ones up to 3; from 7 the word bank has two words too many.",
     "clock": "Complexity goes from o'clock and half past to quarters, five minutes and any minute.",
 }
 # hints that say how to do something with a mouse, and how on a touch screen (Sidebar.set_touch)
@@ -137,6 +145,7 @@ class Sidebar(QFrame):
     class_list_delete = Signal(str)
     class_set_changed = Signal()      # Copies, Names or their switches changed (a project keeps them)
     copy_step = Signal(int)           # the class set's copy pager: -1 / +1
+    guide_wanted = Signal(str, str)   # a section's "?": the user guide at (page, heading)
     photo_selected = Signal(int)
     photo_moved = Signal(int, int)
     photo_removed = Signal(int)
@@ -192,6 +201,10 @@ class Sidebar(QFrame):
         self.brand = self._brand(version)
         self.col = self._page_cols["make"]
         self._build()
+        # every section's "?" (and Presets'): the user guide at the page and heading about it
+        self.help_buttons = [f.help for f in self.findChildren(Fold) if f.help is not None] + [self.presets_help]
+        for b in self.help_buttons:
+            b.wanted.connect(self.guide_wanted)
         for col in self._page_cols.values():
             col.addStretch(1)
         self._scroll, self._column = self._scrolls["make"], self._columns["make"]
@@ -490,7 +503,10 @@ class Sidebar(QFrame):
         self.preset_share_btn.setEnabled(False)
         # the list the panel's width, its buttons under it: beside them, "Choose a preset…" was cut short in every
         # language once touch made the buttons larger (as the Worksheet pack's days: a list the whole width)
-        sec.add(self.preset)
+        # the panel has no heading (its button says Presets): its "?" at the list's right, as Delete sits beside the
+        # saved class lists
+        self.presets_help = HelpButton(tr("Presets"), "projects-and-presets", "presets")
+        sec.add(_row(self.preset, self.presets_help))
         sec.add(_tools(self.preset_share_btn, self.preset_del))
         self.preset_name = line_edit(placeholder="Name for current settings", max_length=40)
         self.preset_name.setAccessibleName(tr("Preset name"))
@@ -520,7 +536,7 @@ class Sidebar(QFrame):
         self.all_patterns_btn = button("All patterns…", "mini", "Every pattern as a picture, by kind, with a search box")
         self.all_patterns_btn.clicked.connect(self.open_all_patterns)
         # every page holds its options in folds that take turns (one open at a time), so each page fits on the screen
-        design_fold = sec = Fold("Design", open_=True)
+        design_fold = sec = Fold("Design", open_=True, guide=("patterns", ""))
         self.design_note = sec.add(Hint())   # which booklet page the section edits, when it's built page by page
         self.gen = self._combo("gen", pattern_options())
         describe_patterns(self.gen)
@@ -583,7 +599,7 @@ class Sidebar(QFrame):
         mk.addWidget(sec)
 
         # Make one up: Booklet
-        pack_fold = sec = Fold("Worksheet pack")
+        pack_fold = sec = Fold("Worksheet pack", guide=("booklets-and-worksheet-packs", "a-week-of-worksheets"))
         # a week of worksheets in one go: the theme (or this week's spelling words), then Make
         self.pack_theme = self._combo("pack_theme", list(pack.THEME_NAMES.items()))
         sec.add(OptionRow("Theme", self.pack_theme))
@@ -606,7 +622,7 @@ class Sidebar(QFrame):
         self.pack_btn.clicked.connect(self.pack_make)
         sec.add(_tools(self.pack_btn))
         self.pack_hint = sec.add(Hint())
-        book_fold = sec = Fold("Booklet", open_=True)
+        book_fold = sec = Fold("Booklet", open_=True, guide=("booklets-and-worksheet-packs", ""))
         sec.add(self._check("booklet", "Make a multi-page booklet"))
         self.book_opts = SubOptions()
         self.pages_row = self.book_opts.add(self._slider("pages", "Design pages", 2, 40))
@@ -688,7 +704,7 @@ class Sidebar(QFrame):
         self.col.addWidget(self.make_panel)
 
         # Convert a photo
-        self.photo_panel = Fold("Photo", open_=True)
+        self.photo_panel = Fold("Photo", open_=True, guide=("photos", ""))
         drop = QFrame()
         drop.setObjectName("drop")
         dl = QVBoxLayout(drop)
@@ -782,14 +798,14 @@ class Sidebar(QFrame):
 
         # Page text: what's written on the page, so on Create (or Photo, with a photo: sync() moves it there); it takes
         # turns with Design, or with Photo
-        self.text_section = sec = Fold("Page text")
+        self.text_section = sec = Fold("Page text", guide=("getting-started", "your-first-page"))
         sec.add(OptionRow("Title", self._text("title", "e.g. Rainy Day Mazes", 60)))
         self.name_line_check = sec.add(self._check("name_line", 'Add a "Name ______" line'))
         sec.add(self._check("easy_read", "Easier to read: a clearer font, with letters and words spaced wider"))
         self.col.addWidget(sec)
 
         # Poster
-        poster_fold = sec = Fold("Poster", open_=True)
+        poster_fold = sec = Fold("Poster", open_=True, guide=("posters", ""))
         sec.add(self._check("poster", "Print it big, across several sheets"))
         self.poster_opts = SubOptions()
         self.poster_opts.add(Pair(OptionRow("Sheets", self._combo("grid", GRID_OPTIONS)),
@@ -803,7 +819,7 @@ class Sidebar(QFrame):
         # Paper
         # the paper for the design open now (Edit → Settings has what new projects start with); the printer test page
         # is under View → Printer test page, with its hint here while it's shown
-        paper = sec = Fold("Paper", open_=True)
+        paper = sec = Fold("Paper", open_=True, guide=("printing", "paper"))
         self.fold_check = self._check("fold", "Fold-and-staple book (2 pages per sheet)")
         self.fold_hint = Hint()
         sec.add(self.fold_check, self.fold_hint)
@@ -816,7 +832,7 @@ class Sidebar(QFrame):
         self.only_hint = sec.add(Hint())
         # Print and Save PDF of a single page: how many (a class set), each with a new design or alike; not a
         # setting either, so it's never remembered
-        copies_fold = sec = Fold("Copies and names")
+        copies_fold = sec = Fold("Copies and names", guide=("class-sets-and-copies", ""))
         self.copies = line_edit(placeholder="1", max_length=3)
         self.copies.setValidator(_CopiesValidator(self.copies))
         self.copies.setAccessibleName(tr("Copies to print or save"))
@@ -1033,6 +1049,42 @@ class Sidebar(QFrame):
                                                            "back lands behind its card."))
         self.memory_no_backs_hint = self.memory_opts.add(Hint(MEMORY_NO_BACKS))
 
+    def _panel_bonds(self):
+        self.bonds_opts = SubOptions()
+        self.bonds_to = self._combo("bonds_to", list(bonds.RANGES.items()))
+        self.bonds_missing = self._combo("bonds_missing", list(bonds.MISSING.items()))
+        self.bonds_opts.add(Pair(OptionRow("Numbers", self.bonds_to), OptionRow("Missing number", self.bonds_missing)))
+        self.bonds_style = self._combo("bonds_style", list(bonds.DRAWN.items()))
+        self.bonds_count = self._combo("bonds_count", bonds.COUNTS)
+        self.bonds_opts.add(Pair(OptionRow("Drawn as", self.bonds_style), OptionRow("How many", self.bonds_count)))
+
+    def _panel_phonics(self):
+        self.phonics_opts = SubOptions()
+        self.phonics_stage = self._combo("phonics_stage", list(phonics.STAGES_NAMES.items()))
+        for k in range(3):   # each stage's sounds, in the language: its tooltip
+            self.phonics_stage.setItemData(k + 1, " · ".join(phonics.stage_sounds(k)), Qt.ItemDataRole.ToolTipRole)
+        self.phonics_task = self._combo("phonics_task", list(phonics.TASKS.items()))
+        self.phonics_opts.add(Pair(OptionRow("Sounds", self.phonics_stage), OptionRow("Task", self.phonics_task)))
+        self.phonics_note = self.phonics_opts.add(Hint())
+
+    def _panel_wordday(self):
+        self.wordday_opts = SubOptions()
+        self.wotd_word = self._text("wotd_word", "e.g. enormous", wordday.MAX_WORD)
+        self.wotd_boxes = self._combo("wotd_boxes", list(wordday.BOXES.items()))
+        self.wordday_opts.add(Pair(OptionRow("Word", self.wotd_word), OptionRow("Boxes", self.wotd_boxes)))
+        self.wotd_note = self.wordday_opts.add(Hint("With no word typed, Inkline picks one for the age."))
+
+    def _panel_blanks(self):
+        self.blanks_opts = SubOptions()
+        self.blanks_source = self._combo("blanks_source", list(blanks.SOURCES.items()))
+        self.blanks_count = self._combo("blanks_count", blanks.COUNTS)
+        self.blanks_opts.add(OptionRow("Sentences", self.blanks_source))
+        self.blanks_text = self._text("blanks_text", "e.g. jump, happy; The [dog] barked.", blanks.MAX_TEXT)
+        self.blanks_text_row = self.blanks_opts.add(OptionRow("Your words", self.blanks_text))
+        self.blanks_count_row = self.blanks_opts.add(OptionRow("How many", self.blanks_count))
+        self.blanks_bank_check = self.blanks_opts.add(self._check("blanks_bank", "A word bank to choose from"))
+        self.blanks_note = self.blanks_opts.add(Hint())
+
     def _panel_clock(self):
         self.clock_opts = SubOptions()
         self.clock_task = self._combo("clock_task", list(clock.TASKS.items()))
@@ -1178,6 +1230,15 @@ class Sidebar(QFrame):
         self.memory_no_backs_hint.setVisible(not backs_ok)
         self.memory_note.setText(memory.note(s))
         self.memory_note.setVisible(bool(self.memory_note.text()))
+
+    def _sync_phonics(self, s):
+        sounds = phonics.stage_sounds(phonics.stage_for(s.complexity, s))
+        self.phonics_note.setText(tr("Sounds: {list}").format(list=i18n.join_list(sounds)))
+
+    def _sync_blanks(self, s):
+        self.blanks_text_row.setVisible(s.blanks_source == "custom")
+        self.blanks_note.setText(blanks.note(s))
+        self.blanks_note.setVisible(bool(self.blanks_note.text()))
 
     def _sync_cross(self, s):
         self.cross_words_row.setVisible(s.cross_theme == "custom")
@@ -1888,6 +1949,15 @@ def _page_detail(gen, p):
         return tr(coords.KINDS.get(p.get("coord_kind", "plot"), ""))
     if gen == "memory":
         return tr(memory.KINDS.get(p.get("memory_kind", "pictures"), ""))
+    if gen == "bonds":
+        return tr(bonds.DRAWN.get(p.get("bonds_style", "circles"), ""))
+    if gen == "phonics":
+        stage = p.get("phonics_stage", "auto")
+        return tr(phonics.STAGES_NAMES[stage]) if stage in ("1", "2", "3") else ""
+    if gen == "wordday":
+        return wordday.clean_word(p.get("wotd_word", ""))
+    if gen == "blanks":
+        return tr("Your words") if p.get("blanks_source") == "custom" else ""
     if gen == "maze" and p.get("maze_shape") == "word":
         return p.get("maze_word", "").strip()
     if gen == "name":
@@ -1999,6 +2069,10 @@ PATTERN_PANELS = {
     "draw": (("drawread",), "draw_note draw_opts draw_source draw_text draw_text_row"),
     "coord": (("coords",), "coord_answer_check coord_kind coord_opts"),
     "memory": (("memory",), "memory_backs_check memory_backs_hint memory_kind memory_no_backs_hint memory_note memory_opts memory_words memory_words_row"),
+    "bonds": (("bonds",), "bonds_count bonds_missing bonds_opts bonds_style bonds_to"),
+    "phonics": (("phonics",), "phonics_note phonics_opts phonics_stage phonics_task"),
+    "wordday": (("wordday",), "wordday_opts wotd_boxes wotd_note wotd_word"),
+    "blanks": (("blanks",), "blanks_bank_check blanks_count blanks_count_row blanks_note blanks_opts blanks_source blanks_text blanks_text_row"),
     "clock": (("clock",), "clock_opts clock_task"),
     "trace": (("trace",), "trace_hand trace_hand_row trace_hint trace_opts trace_source trace_style trace_text trace_text_row"),
     "cross": (("crossword",), "cross_note cross_opts cross_theme cross_words cross_words_hint cross_words_row"),

@@ -22,6 +22,8 @@ Medan det finns osparat arbete håller Inkline en kopia i sin inställningsmapp,
 - **Börja om (standard)** ställer tillbaka alla alternativ till hur Inkline startar.
 - För att behålla dina egna skriver du ett namn i **Namn för nuvarande inställningar** och trycker på **Spara**. Den hamnar under **— Sparade —**; välj den och tryck på **Ta bort** för att ta bort den.
 
+![Panelen Förinställningar](img/presets.png)
+
 Förinställningar sparar inställningar, inte foton eller namn. Ett arbetsbladspakets val av dagar sparas också med dina förinställningar.
 
 För att ge en sparad förinställning till någon annan väljer du den och trycker på **Dela…** (se nedan).
@@ -35,6 +37,10 @@ En mall är en liten fil att ge till en annan lärare eller förälder: mönstre
 - **Arkiv → Importera mall…** öppnar en mall. Inkline säger vad den innehåller innan den ersätter mönstret och häftets sidor; kryssa i **Lägg till i Förinställningar** för att behålla den där också. **Redigera → Ångra** tar tillbaka det.
 
 En mall utelämnar dina foton, klassens namn, namn som skrivits på namnsidor, och pappersstorlek, marginal och upplösning: den som importerar den behåller sina egna. Ett projekt behåller allt, så behåll projekt för dig själv och dela mallar.
+
+## Startmallar
+
+**Arkiv → Startmallar…** visar mallarna som följer med Inkline, var och en med en bild av första sidan och en rad om den: **Stavningsvecka**, **Pysselhäfte**, **Kalender att måla**, **Logik och kodknäckning** och fler. Skriv i sökrutan för att hitta en och välj den för att börja från den. Precis som när du importerar en mall ersätter den mönstret och häftets sidor; dina foton, klassens namn och pappret stannar som de är, och **Redigera → Ångra** tar tillbaka det. Orden kommer från språket Inkline används på, så de passar alla klasser.
 
 ## Inställningar som följer med
 

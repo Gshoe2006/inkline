@@ -18,9 +18,9 @@ and the words a clue uses (with "the" or "den" or "au" as that language needs, a
 "does not" clues, whose case differs); the sentences are translated.
 """
 
-from .. import i18n
+from .. import i18n, linebreak
 from ..i18n import tr
-from ..rng import pick
+from ..rng import pick, remembered
 
 # the sentences for each kind of thing: saying it, saying not, and "the child who ..." to start a sentence
 SENTENCES = {"pet": "{who} has {x}.", "colour": "{who} wears {x}.", "fruit": "{who} eats {x}.", "sport": "{who} plays {x}.",
@@ -137,6 +137,19 @@ WORDS = {
         "sport": [("tennis", "tennis"), ("fotboll", "fotboll"), ("basket", "basket"), ("golf", "golf"),
                   ("innebandy", "innebandy"), ("badminton", "badminton")],
     },
+    # Japanese: the clue sentences are templates ending in particles ({x}を かっています), so nothing changes form;
+    # colours are said as they describe clothes (あかい ふく), names are in hiragana
+    "ja": {
+        "child": "こはる はると ゆい そうた ひな れん めい ゆうと ほのか りく",   # (no name that is also a colour: あおい)
+        "pet": [("いぬ", "いぬ"), ("ねこ", "ねこ"), ("うさぎ", "うさぎ"), ("きんぎょ", "きんぎょ"), ("インコ", "インコ"),
+                ("ハムスター", "ハムスター"), ("かめ", "かめ")],
+        "colour": [("あか", "あかい"), ("あお", "あおい"), ("みどり", "みどりの"), ("きいろ", "きいろい"),
+                   ("むらさき", "むらさきの"), ("オレンジ", "オレンジの")],
+        "fruit": [("りんご", "りんご"), ("バナナ", "バナナ"), ("なし", "なし"), ("みかん", "みかん"), ("ぶどう", "ぶどう"),
+                  ("さくらんぼ", "さくらんぼ"), ("もも", "もも")],
+        "sport": [("テニス", "テニス"), ("サッカー", "サッカー"), ("やきゅう", "やきゅう"), ("すいえい", "すいえい"),
+                  ("たっきゅう", "たっきゅう"), ("バドミントン", "バドミントン")],
+    },
 }
 THINGS = ("pet", "colour", "fruit", "sport")
 INSTRUCTIONS = "Use the clues to work out who has what. Put a tick in a box for yes and a cross for no."
@@ -203,37 +216,65 @@ def deduce(n, clues):
     try:
         for yes, x, i, y, j in clues:
             g.set(x, i, y, j, yes)
-        changed = True
-        while changed:
-            changed = False
-            for (x, y), m in g.cells.items():
-                for i in range(n):   # a tick rules out its row and column; one box left in a row or column is a tick
-                    for line in ([(i, j) for j in range(n)], [(j, i) for j in range(n)]):
-                        vals = [m[a][b] for a, b in line]
-                        if True in vals:
-                            for a, b in line:
-                                if m[a][b] is None:
-                                    changed |= g.set(x, a, y, b, False)
-                        elif vals.count(False) == n - 1 and None in vals:
-                            a, b = line[vals.index(None)]
-                            changed |= g.set(x, a, y, b, True)
-                        elif vals.count(False) == n:
-                            raise ValueError("nothing left")
-            for x, y, z in ((0, 1, 2), (0, 2, 1), (1, 2, 0)):   # what a third part of the grid says
-                for i in range(n):
-                    for j in range(n):
-                        if g.get(x, i, y, j) is not None:
-                            continue
-                        for k in range(n):
-                            xz, yz = g.get(x, i, z, k), g.get(y, j, z, k)
-                            if xz and yz:
-                                changed |= g.set(x, i, y, j, True)
-                                break
-                            if (xz and yz is False) or (yz and xz is False):
-                                changed |= g.set(x, i, y, j, False)
-                                break
     except ValueError:
         return None
+    # The rules below work on the three parts' lists directly (Grid.get and Grid.set cost more than the rules
+    # themselves), in the same order as ever, writing the same boxes: the same grid comes out.
+    c01, c02, c12 = g.cells[(0, 1)], g.cells[(0, 2)], g.cells[(1, 2)]
+    span = range(n)
+    # what a third part says: (the part filled in, then for box (i, j) of it the two parts' boxes against each k)
+    thirds = ((c01, lambda: c02, lambda: c12),                       # (0, 1) from (0, 2) and (1, 2)
+              (c02, lambda: c01, lambda: [list(col) for col in zip(*c12)]),   # (0, 2) from (0, 1) and (2, 1)
+              (c12, lambda: [list(col) for col in zip(*c01)], lambda: [list(col) for col in zip(*c02)]))   # (1, 2)
+    changed = True
+    while changed:
+        changed = False
+        for m in (c01, c02, c12):
+            for i in span:   # a tick rules out its row and column; one box left in a row or column is a tick
+                row = m[i]
+                if True in row:
+                    for b in span:
+                        if row[b] is None:
+                            row[b] = False
+                            changed = True
+                else:
+                    no = row.count(False)
+                    if no == n - 1 and None in row:
+                        row[row.index(None)] = True
+                        changed = True
+                    elif no == n:
+                        return None
+                col = [m[a][i] for a in span]
+                if True in col:
+                    for a in span:
+                        if col[a] is None:
+                            m[a][i] = False
+                            changed = True
+                else:
+                    no = col.count(False)
+                    if no == n - 1 and None in col:
+                        m[col.index(None)][i] = True
+                        changed = True
+                    elif no == n:
+                        return None
+        for target, xz_of, yz_of in thirds:
+            xz, yz = xz_of(), yz_of()   # those two parts don't change while this one is filled in
+            for i in span:
+                ti, xi = target[i], xz[i]
+                for j in span:
+                    if ti[j] is not None:
+                        continue
+                    yj = yz[j]
+                    for k in span:
+                        a, b = xi[k], yj[k]
+                        if a and b:
+                            ti[j] = True
+                            changed = True
+                            break
+                        if (a and b is False) or (b and a is False):
+                            ti[j] = False
+                            changed = True
+                            break
     return g
 
 
@@ -256,6 +297,7 @@ def count_answers(n, clues):
 
 # --- making a puzzle -----------------------------------------------------------------------------------------------
 
+@remembered(more=lambda: i18n.LANG)   # the same again for its answer page (the words are the language's)
 def make_puzzle(rnd, c):
     """{"kinds": (child, thing, thing), "items": [[(grid word, clue words)] x3], "answer": [(child, a, b)],
     "clues": [(yes, x, i, y, j)]}: item i of kind x goes (yes) or doesn't go (not yes) with item j of kind y."""
@@ -308,15 +350,8 @@ def sentence(p, clue):
 # --- drawing -------------------------------------------------------------------------------------------------------
 
 def _wrap(ctx, text, width):
-    lines, line = [], ""
-    for word in text.split():
-        trial = f"{line} {word}".strip()
-        if line and ctx.measure_text(trial) > width:
-            lines.append(line)
-            line = word
-        else:
-            line = trial
-    return lines + ([line] if line else [])
+    """text broken into lines no wider than width (linebreak.wrap: at spaces, or between Japanese characters)."""
+    return linebreak.wrap(ctx.measure_text, text, width)
 
 
 def _grid_size(ctx, p, w, h):

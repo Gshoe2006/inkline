@@ -8,7 +8,9 @@ La barra de la izquierda elige en qué trabajas:
 - **Foto**: una foto convertida en una página en blanco y negro.
 - **Cuadernillo**, **Póster** e **Imprimir**: más opciones para lo que has hecho: muchas páginas, un póster grande, y el papel y las copias.
 
-Ctrl+1 a Ctrl+5 los eligen con el teclado. Cada página guarda sus opciones en secciones que se turnan: al abrir una se cierran las demás, así la página cabe sin desplazarse.
+![La barra lateral: Crear y Foto, luego Cuadernillo, Póster e Imprimir](img/rail.png)
+
+Ctrl+1 a Ctrl+5 los eligen con el teclado. Cada página guarda sus opciones en secciones que se turnan: al abrir una se cierran las demás, así la página cabe sin desplazarse. El pequeño ? a la derecha del título de una sección abre esta guía en la parte que habla de ella.
 
 La barra de herramientas sobre la vista previa tiene **Ajustes guardados**, **Nuevo diseño**, **Más diseños…**, los botones para guardar **PDF**, **PNG** y **SVG**, e **Imprimir…**. Un mensaje corto bajo la vista previa dice lo que acaba de pasar.
 
@@ -21,7 +23,11 @@ La barra de herramientas sobre la vista previa tiene **Ajustes guardados**, **Nu
 5. Abre **Texto de la página** para añadir un **Título** o una línea para el nombre.
 6. **Imprimir…** (Ctrl+P) lo imprime, y **PDF** (Ctrl+E) lo guarda.
 
+![Crear: la galería de diseños, la lista Diseño con Todos los diseños…, y Edad](img/gallery.png)
+
 Todo cambio se puede deshacer: **Editar → Deshacer** (Ctrl+Z), o **Editar → Historial…** para volver varios pasos de una vez.
+
+¿Prefieres empezar con algo ya hecho? **Archivo → Plantillas para empezar…** tiene cuadernillos como una **Semana de ortografía** y un **Cuadernillo de pasatiempos**.
 
 ## Mirar de cerca
 

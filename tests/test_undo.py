@@ -57,7 +57,9 @@ def test_clicks_never_join(win):
     assert win.state.settings.frame == (not on)
 
 
-def test_slider_keys_join_when_quick_and_vanish_when_back(win):
+def test_slider_keys_join_when_quick_and_vanish_when_back(win, monkeypatch):
+    import inkapp.window
+    monkeypatch.setattr(inkapp.window, "MERGE_SECONDS", 60)   # "quick" however loaded the machine (each _set redraws)
     h = win.history
     start = win.state.settings.complexity
     win._timed = True

@@ -30,7 +30,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 PATH = os.path.join(HERE, "review.json")
 LOCALE = os.path.join(ROOT, "inkengine", "locale")
-LANGS = ("es", "fr", "pt", "de", "it", "nl", "pl", "sv")
+LANGS = ("es", "fr", "pt", "de", "it", "nl", "pl", "sv", "ja")
 NEW = "unreleased"   # the note for a string written since the last release
 PAGE_PLACES = ("window", "page", "page and window")   # a review sheet's "Where" for a string in the JSON
 

@@ -8,6 +8,8 @@ Stampa qualsiasi disegno o foto in grande, su più fogli di carta normale, per u
 4. Scegli una **Sovrapposizione**: ¼ in, ½ in o nessuna. La sovrapposizione è una striscia stampata su tutti e due i fogli vicini, per allinearli e incollarci sopra.
 5. **Stampa…** o salva un **PDF**.
 
+![Poster: Stampalo in grande, su più fogli, con Fogli e Sovrapposizione](img/poster.png)
+
 Ogni foglio ha un'etichetta (A1, A2…) e dei segni di taglio. Taglia lungo i segni, allinea i fogli vicini con la striscia in comune, e uniscili da dietro con nastro adesivo o colla.
 
 ## Buono a sapersi

@@ -1,0 +1,97 @@
+"""Breaking text into lines that fit a width: the one wrapping rule every page's sentences use.
+
+Text in languages written with spaces breaks at spaces, as it always has: a word wider than the line keeps a line
+to itself. Japanese (and Chinese) has no spaces between words, so it may break between any two characters, except
+where the line-breaking rules (kinsoku) say not to: a line never starts with a closing bracket, a full stop or comma,
+a small kana or the long-vowel mark (」。、ゃ ー...), and never ends with an opening bracket (「（...). A run of
+Latin letters or digits inside Japanese text (a name, "3D", 100) stays whole.
+
+tokens() gives the pieces a line can break between, each with what joins it to the piece before (a space, or
+nothing inside Japanese text); wrap() fills lines with them, measuring with the function given: the page's own
+ctx.measure_text, so lines are measured in the font they're drawn in. Text with no Japanese in it gives exactly
+the lines the old space-only wrappers gave.
+"""
+
+import re
+
+# characters that are laid out one by one, any of them a place to break: CJK punctuation, kana, kanji, full-width forms
+_CJK = re.compile("[⺀-⿟　-〿぀-ヿ㇀-ㇿ㈀-㋿㐀-䶿一-鿿"
+                  "豈-﫿︰-﹏＀-￯]")
+# never at the start of a line (they belong to what's before them)
+NO_START = set("、。，．・：；？！ー～…‥゛゜ヽヾゝゞ々〻〜」』）］｝〕〉》】〙〗〟’”｠»"
+               "ぁぃぅぇぉっゃゅょゎゕゖァィゥェォッャュョヮヵヶㇰㇱㇲㇳㇴㇵㇶㇷㇸㇹㇺㇻㇼㇽㇾㇿ"
+               ")]},.!?:;%")
+# never at the end of a line (they belong to what comes after them)
+NO_END = set("「『（［｛〔〈《【〘〖〝‘“｟«([{")
+
+
+def has_cjk(text):
+    """Whether text has any character that's laid out one by one (Japanese, Chinese)."""
+    return bool(_CJK.search(text or ""))
+
+
+def _pieces(chunk):
+    """A run of text without spaces, as the pieces a line may break between."""
+    if not _CJK.search(chunk):
+        return [chunk]
+    units, latin = [], ""
+    for ch in chunk:
+        if _CJK.match(ch):
+            if latin:
+                units.append(latin)
+                latin = ""
+            units.append(ch)
+        else:
+            latin += ch
+    if latin:
+        units.append(latin)
+    out = []
+    for u in units:
+        if out and (u[0] in NO_START or out[-1][-1] in NO_END):
+            out[-1] += u
+        else:
+            out.append(u)
+    return out
+
+
+def tokens(text):
+    """[(joiner, piece)]: the pieces a line can break between; joiner is " " between words, "" inside Japanese
+    text (and "" for the first piece)."""
+    out = []
+    for chunk in (text or "").split():
+        for k, piece in enumerate(_pieces(chunk)):
+            out.append(("" if k or not out else " ", piece))
+    return out
+
+
+def join(toks):
+    """Tokens back into text (the first one's joiner left off)."""
+    return "".join((j if i else "") + p for i, (j, p) in enumerate(toks))
+
+
+def wrap(measure, text, width, indent=""):
+    """text in lines no wider than width, as measure(text) measures them; a piece wider than that keeps a line to
+    itself. A run without spaces that fits on a line of its own isn't broken (Japanese written with spaces between
+    its phrases, as children's books are, breaks only at the spaces); a longer one breaks between its pieces. indent
+    starts each line after the first (it isn't measured: the crossword's clues have always done so)."""
+    lines, line = [], ""
+    for chunk in (text or "").split():
+        whole = f"{line} {chunk}" if line else chunk
+        if not line or measure(whole) <= width:
+            if measure(whole) <= width or len(_pieces(chunk)) == 1:
+                line = whole
+                continue
+        elif measure(chunk) <= width or len(_pieces(chunk)) == 1:
+            lines.append(line)
+            line = chunk
+            continue
+        for k, piece in enumerate(_pieces(chunk)):   # too long for any line: broken where Japanese allows
+            joiner = "" if k else " "
+            trial = f"{line}{joiner}{piece}" if line else piece
+            if line and measure(trial) > width:
+                lines.append(line)
+                line = piece
+            else:
+                line = trial
+    lines += [line] if line else []
+    return lines[:1] + [indent + ln for ln in lines[1:]]

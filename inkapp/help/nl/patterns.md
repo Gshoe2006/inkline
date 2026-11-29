@@ -24,6 +24,7 @@ Kies een soort onder **Maken**: in de galerij, de lijst **Soort** of **Alle soor
 
 - **Rekenoefeningen**: **Sommen** kiest optellen, aftrekken, tafels, splitsen, verdelen, ontbrekende getallen of **Geld**.
 - **Tafels-snelheidstoets**: **Hoeveel sommen**, **Tafels**, **Volgorde**, **Keer of verdelen**, en een voortgangskaart.
+- **Splitsingen**: een geheel en zijn twee delen, één blijft leeg; **Getallen**, **Wat ontbreekt**, **Getekend als** cirkels of een strookmodel, en **Hoeveel**.
 - **Eerste rekenen**: **Plaatjes** kiest tienvakken, splitsen, tientallen en eenheden, of tellen, voor 4 tot 6 jaar.
 - **Klokkijken**: **Klokken** om af te lezen, wijzers om te tekenen, of allebei.
 - **Breuken en getallenlijnen**: **Werkblad** kiest breuken van figuren, getallenlijnen of een tafelrooster.
@@ -36,6 +37,9 @@ Kies een soort onder **Maken**: in de galerij, de lijst **Soort** of **Alle soor
 - **Begrijpend lezen**: een tekst voor de leeftijd, met vragen.
 - **Teken wat je leest**: **Zinnen** met een vak om in te tekenen.
 - **Woordladder**: verander telkens één letter; **Hint** kan de letter markeren die verandert.
+- **Klanken sorteren**: woorden in kolommen sorteren op hun klanken; **Klanken** kiest de fase en **Opdracht** of ze worden geschreven of geknipt en geplakt (**Knippen**).
+- **Woord van de dag**: typ een **Woord**, of laat het leeg voor een woord voor de leeftijd; **Vakken** kiest wat er op het blad staat.
+- **Invuloefening**: **Zinnen** van Inkline, of **Jouw woorden**: woorden, of zinnen met het ontbrekende woord tussen [haken].
 
 ## Voor de klas
 

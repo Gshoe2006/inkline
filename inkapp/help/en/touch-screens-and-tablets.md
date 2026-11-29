@@ -8,6 +8,8 @@ Turn on **Touch-screen layout** in **Edit → Settings… → Appearance** (it's
 
 In a window narrower than a small tablet, Inkline shows one column with a bar along the bottom: **Create**, **Photo**, **Booklet**, **Poster**, **Print** and **Preview**. The options and the preview take turns: tap **Preview** to see the page, and a page's name to get back to its options.
 
+![The touch-screen layout on a phone: one column, with the pages along the bottom](img/touch.png)
+
 There's no menu bar on a touch screen: the **Menu** button in the toolbar holds the File, Edit, View and Help menus, and on a phone **Presets** too.
 
 ## Tablets held sideways

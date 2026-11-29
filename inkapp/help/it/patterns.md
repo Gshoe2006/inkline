@@ -24,6 +24,7 @@ Scegli un modello in **Crea**: dalla galleria, dall'elenco **Modello** o da **Tu
 
 - **Esercizi di calcolo**: **Operazioni** sceglie addizioni, sottrazioni, tabelline, amici dei numeri, divisioni, numeri mancanti o **Soldi**.
 - **Prova veloce delle tabelline**: **Quante operazioni**, **Tabelline**, **Ordine**, **Moltiplicare o distribuire**, e una tabella dei progressi.
+- **Scomposizioni**: un intero e le sue due parti, una lasciata vuota; **Numeri**, **Mancante**, **Disegno** cerchi o barre, e **Quanti**.
 - **Primi calcoli**: **Immagini** sceglie cornici del dieci, amici dei numeri, decine e unità, o contare, per i 4–6 anni.
 - **Leggere l'ora**: **Orologi** da leggere, lancette da disegnare, o tutte e due.
 - **Frazioni e linee dei numeri**: **Scheda** sceglie frazioni di figure, linee dei numeri o una tavola pitagorica.
@@ -36,6 +37,9 @@ Scegli un modello in **Crea**: dalla galleria, dall'elenco **Modello** o da **Tu
 - **Comprensione del testo**: un brano per l'età, con domande.
 - **Disegna quello che leggi**: **Frasi** con un riquadro per disegnare.
 - **Scala di parole**: cambia una lettera alla volta; **Indizio** può segnare la lettera che cambia.
+- **Ordina i suoni**: parole da mettere in colonne secondo i suoni; **Suoni** sceglie il livello e **Compito** se si scrivono o si ritagliano e incollano (**Ritagliare**).
+- **Parola del giorno**: scrivi una **Parola** o lascia vuoto per una adatta all'età; **Riquadri** sceglie cosa c'è sul foglio.
+- **Riempi gli spazi**: le **Frasi** di Inkline o **Le tue parole**: parole, o frasi con la parola mancante tra [parentesi quadre].
 
 ## Per la classe
 

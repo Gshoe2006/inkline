@@ -12,6 +12,8 @@ Choisis **Imprimer** dans la barre et ouvre **Papier** :
 - **Papier crème à l'écran et dans les PDF (l'impression reste sur papier blanc)** : une teinte plus douce pour les yeux.
 - **Imprimer ou enregistrer seulement** : pour un livret ou un album, tape les pages voulues, comme `3-5, 8, couverture` ou `solutions`. Laisse vide pour toutes les pages. Ce n'est pas mémorisé, pour qu'une réimpression ne raccourcisse pas une impression suivante par surprise.
 
+![Imprimer : la section Papier](img/paper.png)
+
 Ces réglages valent pour le dessin ouvert. **Édition → Paramètres…** règle le papier des nouveaux projets ; **Utiliser pour ce dessin** l'applique au dessin ouvert.
 
 ## Les bords de ton imprimante

@@ -4,6 +4,7 @@ import pytest
 from PySide6.QtGui import QFont
 from PySide6.QtWidgets import QApplication
 
+from helpers import settle_layouts
 from inkengine import qt
 from inkengine.canvas import RecordingCanvas, SvgCanvas
 from inkengine.page import CREAM, Settings, draw_page, geometry, single_page
@@ -69,7 +70,7 @@ def test_the_checkboxes_and_print_uses_white(win, monkeypatch):
     sb = win.sidebar
     sb._binds["easy_read"][0].setChecked(True)
     sb._binds["cream"][0].setChecked(True)
-    QApplication.processEvents()
+    settle_layouts()
     assert win.state.settings.easy_read and win.state.settings.cream
     assert sb.folds["text"].isAncestorOf(sb._binds["easy_read"][0]) and sb.folds["paper"].isAncestorOf(sb._binds["cream"][0])
     import inkapp.window as w

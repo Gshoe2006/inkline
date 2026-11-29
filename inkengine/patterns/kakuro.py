@@ -16,7 +16,7 @@ Cells are (row, col) on the whole grid, clue row and column included; masks are 
 from functools import lru_cache
 from itertools import combinations
 
-from ..rng import pick
+from ..rng import pick, remembered
 from ..i18n import tr
 
 INSTRUCTIONS = "Fill each white square with 1 to 9 so every run adds up to its clue. No number repeats in a run."
@@ -36,6 +36,8 @@ def _combo_masks():
 
 
 _COMBOS = _combo_masks()
+_BITS = [bin(m).count("1") for m in range(1024)]                          # how many digits a mask holds
+_DIGITS = [[d for d in range(1, 10) if m & (1 << d)] for m in range(1024)]   # and which, smallest first
 
 
 @lru_cache(maxsize=None)
@@ -47,6 +49,12 @@ def _allowed(k, rest, used):
         if not m & used:
             out |= m
     return out
+
+
+@lru_cache(maxsize=None)
+def _open(k, rest, used):
+    """The digits a run can still take: _allowed less those already in it."""
+    return _allowed(k, rest, used) & ~used
 
 
 def _runs(white, N):
@@ -121,6 +129,9 @@ class _Puzzle:
         for k, (_across, run) in enumerate(self.runs):
             for q in run:
                 self.of[q].append(k)
+        if any(len(ks) != 2 for ks in self.of.values()):   # _tidy sees to it; count_from relies on it
+            raise ValueError("every white square needs an across run and a down run")
+        self.pair = {q: tuple(ks) for q, ks in self.of.items()}
 
     def fill(self, rnd):
         """Digits with no repeat in any run, chosen at random (backtracking)."""
@@ -163,62 +174,67 @@ class _Puzzle:
 
     def count_from(self, left, rest, used, open_, limit=2, budget=20000):
         """Counts as count() does. Gives up after budget guesses and says limit (not one way): the
-        same answer every time, so a seed still gives the same puzzle."""
-        runs, of = self.runs, self.of
-        found = [0]
-        steps = [budget]
-        val = {}
-        self.solutions = []
+        same answer every time, so a seed still gives the same puzzle.
 
-        def cand(q):
-            m = 0x3FE
-            for k in of[q]:
-                m &= _allowed(left[k], rest[k], used[k]) & ~used[k]
-            return m
+        The search goes square by square exactly as it always has (the same squares in the same order, so the
+        same fillings found and the same guesses counted), but each run's digits still possible are kept up to
+        date as squares are filled, rather than worked out again for every open square at every step: a
+        square's digits are then its two runs' masks ANDed (about 3 times faster). Which square comes first on
+        a tie is the set's order, which is why this stays in Python (docs/performance.md, "Bulk work")."""
+        of = self.of
+        found = 0
+        steps = budget
+        val = {}
+        solutions = self.solutions = []
+        # each run's digits still possible: what its sum and squares left allow, less the digits it has
+        avail = [_open(left[k], rest[k], used[k]) for k in range(len(self.runs))]
+        pair = self.pair
 
         def go():
+            nonlocal found, steps
             if not open_:
-                found[0] += 1
-                self.solutions.append(dict(val))
-                return found[0] >= limit
+                found += 1
+                solutions.append(dict(val))
+                return found >= limit
             best, bm, bn = None, 0, 10
-            for q in open_:   # the square with the fewest digits left
-                m = cand(q)
-                n = bin(m).count("1")
+            for q in open_:   # the square with the fewest digits left (the first in the set's order on ties)
+                a, b = pair[q]
+                m = avail[a] & avail[b]
+                n = _BITS[m]
                 if n < bn:
                     best, bm, bn = q, m, n
                     if n <= 1:
                         break
             if bn == 0:
                 return False
-            steps[0] -= 1
-            if steps[0] < 0:
-                found[0] = limit
+            steps -= 1
+            if steps < 0:
+                found = limit
                 return True
             open_.discard(best)
-            for d in range(1, 10):
-                if bm & (1 << d):
-                    for k in of[best]:
-                        left[k] -= 1
-                        rest[k] -= d
-                        used[k] |= 1 << d
-                    val[best] = d
-                    stop = go()
-                    del val[best]
-                    for k in of[best]:
-                        left[k] += 1
-                        rest[k] += d
-                        used[k] &= ~(1 << d)
-                    if stop:
-                        open_.add(best)
-                        return True
+            a, b = pair[best]
+            la, lb, ra, rb, ua, ub, sa, sb = left[a] - 1, left[b] - 1, rest[a], rest[b], used[a], used[b], avail[a], avail[b]
+            left[a], left[b] = la, lb
+            stop = False
+            for d in _DIGITS[bm]:
+                bit = 1 << d
+                rest[a], rest[b] = ra - d, rb - d
+                used[a], used[b] = ua | bit, ub | bit
+                avail[a] = _open(la, ra - d, ua | bit)
+                avail[b] = _open(lb, rb - d, ub | bit)
+                val[best] = d   # (left behind when the search backs up: a filling found overwrites it first)
+                stop = go()
+                if stop:
+                    break
+            left[a], left[b], rest[a], rest[b], used[a], used[b], avail[a], avail[b] = la + 1, lb + 1, ra, rb, ua, ub, sa, sb
             open_.add(best)
-            return False
+            return stop
 
         go()
-        return found[0]
+        return found
 
 
+@remembered()   # its answer page, and the preview drawn again, make the same puzzle
 def make_kakuro(rnd, c):
     """(white, runs as [(across, cells, sum)], solution {(r, c): digit}, starters {(r, c): digit}, N)."""
     n = size(c)

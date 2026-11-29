@@ -11,6 +11,7 @@
 //!   gauss_blur         separable Gaussian blur (inkengine/photo.py: line drawing, colour by number)
 //!   despeckle          clear away small black blobs (inkengine/photo.py: line drawing)
 //!   chamfer            the two chamfer passes of a distance map (inkengine/cbn.py, distance)
+//!   sudoku_count       how many solutions a sudoku has, up to a limit (inkengine/patterns/sudoku.py)
 
 use numpy::ndarray::Array2;
 use numpy::{IntoPyArray, PyArray1, PyArray2, PyReadonlyArray1, PyReadonlyArray2};
@@ -503,8 +504,88 @@ fn chamfer<'py>(py: Python<'py>, d: PyReadonlyArray1<'py, f32>, w: usize, h: usi
     Ok(out.into_pyarray(py))
 }
 
+struct Sudoku {
+    rows: [u16; 9],
+    cols: [u16; 9],
+    boxes: [u16; 9],
+    empty: Vec<(usize, usize, usize)>, // each open cell's row, column and box
+}
+
+impl Sudoku {
+    fn count(&mut self, k: usize, limit: u64) -> u64 {
+        if k == self.empty.len() {
+            return 1;
+        }
+        let (mut best, mut mask, mut n) = (k, 0u16, 10u32);
+        for j in k..self.empty.len() {
+            // the open cell with the fewest candidates
+            let (r, c, x) = self.empty[j];
+            let m = !(self.rows[r] | self.cols[c] | self.boxes[x]) & 0x3FE;
+            let bits = m.count_ones();
+            if bits < n {
+                best = j;
+                mask = m;
+                n = bits;
+                if bits <= 1 {
+                    break;
+                }
+            }
+        }
+        if n == 0 {
+            return 0;
+        }
+        self.empty.swap(k, best);
+        let (r, c, x) = self.empty[k];
+        let mut total = 0;
+        for d in 1..10 {
+            let b = 1u16 << d;
+            if mask & b == 0 {
+                continue;
+            }
+            self.rows[r] |= b;
+            self.cols[c] |= b;
+            self.boxes[x] |= b;
+            total += self.count(k + 1, limit - total);
+            self.rows[r] &= !b;
+            self.cols[c] &= !b;
+            self.boxes[x] &= !b;
+            if total >= limit {
+                break;
+            }
+        }
+        self.empty.swap(k, best);
+        total
+    }
+}
+
+/// sudoku_count(cells, limit) -> int: how many ways the empty cells (0) of an 81-cell grid (bytes, row by row,
+/// digits 1 to 9) can be filled, counting no further than limit, with the givens' row, column and box digits
+/// ruled out as sudoku.py's count_solutions does. Only a count: the order of the search doesn't matter.
+#[pyfunction]
+fn sudoku_count(py: Python<'_>, cells: &[u8], limit: u64) -> PyResult<u64> {
+    if cells.len() != 81 || cells.iter().any(|&d| d > 9) {
+        return Err(PyValueError::new_err("cells needs 81 digits from 0 to 9"));
+    }
+    let mut s = Sudoku { rows: [0; 9], cols: [0; 9], boxes: [0; 9], empty: Vec::with_capacity(81) };
+    for (i, &d) in cells.iter().enumerate() {
+        let (r, c, x) = (i / 9, i % 9, (i / 27) * 3 + (i % 9) / 3);
+        if d == 0 {
+            s.empty.push((r, c, x));
+        } else {
+            s.rows[r] |= 1 << d;
+            s.cols[c] |= 1 << d;
+            s.boxes[x] |= 1 << d;
+        }
+    }
+    if limit == 0 {
+        return Ok(if s.empty.is_empty() { 1 } else { 0 });
+    }
+    Ok(py.allow_threads(|| s.count(0, limit)))
+}
+
 #[pymodule]
 fn inkline_fast(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    m.add_function(wrap_pyfunction!(sudoku_count, m)?)?;
     m.add_function(wrap_pyfunction!(contour_level, m)?)?;
     m.add_function(wrap_pyfunction!(error_diffusion, m)?)?;
     m.add_function(wrap_pyfunction!(stipple_sites, m)?)?;

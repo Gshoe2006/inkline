@@ -8,6 +8,8 @@ Druk een ontwerp of foto groot af, over meerdere vellen gewoon papier, voor een 
 4. Kies een **Overlap**: ¼ in, ½ in of geen. De overlap is een strook die op beide buurvellen wordt afgedrukt, om ze uit te lijnen en eroverheen te plakken.
 5. **Afdrukken…** of sla een **PDF** op.
 
+![Poster: Groot afdrukken, over meerdere vellen, met Vellen en Overlap](img/poster.png)
+
 Elk vel heeft een label (A1, A2…) en snijtekens. Knip langs de tekens, leg de buurvellen gelijk met de gedeelde strook, en plak ze aan de achterkant vast met plakband of lijm.
 
 ## Goed om te weten

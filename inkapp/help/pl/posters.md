@@ -8,6 +8,8 @@ Wydrukuj dowolny wzór albo zdjęcie w dużym formacie, na kilku zwykłych arkus
 4. Wybierz **Zakładka**: ¼ cala, ½ cala albo brak. Zakładka to pas drukowany na obu sąsiednich arkuszach, żeby je dopasować i skleić.
 5. **Drukuj…** albo zapisz **PDF**.
 
+![Plakat: Wydrukuj w dużym formacie, na kilku arkuszach, z Arkusze i Zakładka](img/poster.png)
+
 Każdy arkusz jest oznaczony (A1, A2…) i ma znaczniki cięcia. Przytnij wzdłuż znaczników, dopasuj sąsiednie arkusze za pomocą wspólnego pasa zakładki i sklej je taśmą albo klejem od tyłu.
 
 ## Dobrze wiedzieć

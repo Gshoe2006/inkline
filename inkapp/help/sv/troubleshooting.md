@@ -16,6 +16,8 @@ Skriv ut dubbelsidigt, vänd längs kortsidan, och behåll arken i den ordning d
 
 Namnlabyrinter och namnsidor använder typsnitten som finns installerade på datorn, så deras bokstäver kan se lite olika ut från en dator till en annan. Typsnitten för skrivstil och Lättare att läsa följer med Inkline, och PDF-filer bär med sig sina typsnitt, så en PDF ser likadan ut överallt.
 
+Visas japansk text som tomma rutor (□) har inget japanskt typsnitt hittats. Inkline har med Noto Sans JP, men vissa paket utelämnar det: installera ett japanskt typsnitt som Noto Sans CJK JP (på Linux paketet fonts-noto-cjk) och starta om Inkline.
+
 ## Uppdateringar
 
 Första gången Inkline startar frågar det om det ska söka efter uppdateringar. **Hjälp → Sök efter uppdateringar…** söker nu, och **Hjälp → Sök efter uppdateringar automatiskt** väljer när: **Aldrig**, **När Inkline startar**, eller även medan Inkline är stängt. När det finns en ny version väljer du **Uppdatera nu**, **Nyheter**, **Senare** eller **Hoppa över den här versionen**.

@@ -42,13 +42,13 @@ RANGES = {"seed": (0, 4294967295), "complexity": (1, 10), "weight": (1, 10), "ma
           "pages": (2, 40), "overlap": (0, 1), "brightness": (-100, 100), "contrast": (20, 300), "threshold": (1, 254),
           "dot": (1, 8), "pnono_size": (10, 30), "pcbn_colours": (4, 16), "cbn_colours": (3, 12),
           "cal_month": (0, 12), "cal_year": (0, 2100), "pdots_n": (20, 150)}
-LENGTHS = {"title": 80, "pack_words": 600, "pack_days": 200, "reward_text": 60, "bingo_words": 600, "crypto_text": 120, "speed_tables": 40, "draw_text": 600, "memory_words": 600, "maze_word": 12, "ws_words": 300, "name_text": 40, "trace_text": 300, "cross_words": 2000, "panel_gens": 200}
+LENGTHS = {"title": 80, "pack_words": 600, "pack_days": 200, "reward_text": 60, "bingo_words": 600, "crypto_text": 120, "speed_tables": 40, "draw_text": 600, "memory_words": 600, "wotd_word": 30, "blanks_text": 600, "maze_word": 12, "ws_words": 300, "name_text": 40, "trace_text": 300, "cross_words": 2000, "panel_gens": 200}
 
 
 def _choices():
     from . import pack, poster
-    from .patterns import (bingo, clock, coords, drawread, early, crossword, cryptogram, fractions, ladder, maths, memory, money, planner,
-                           reward, ruled, name, scramble, speed, spot, trace, words)
+    from .patterns import (blanks, bonds, bingo, clock, coords, drawread, early, crossword, cryptogram, fractions, ladder, maths, memory, money, phonics, planner,
+                           reward, ruled, name, scramble, speed, spot, trace, wordday, words)
     try:
         from .photo import STYLES
     except ImportError:      # the engine without Qt: no photo styles to check against
@@ -61,6 +61,10 @@ def _choices():
             "scramble_kind": set(scramble.KINDS), "speed_count": set(dict(speed.COUNTS)), "speed_order": set(speed.ORDERS),
             "speed_op": set(speed.OPS), "draw_source": set(drawread.SOURCES), "coord_kind": set(coords.KINDS),
             "memory_kind": set(memory.KINDS),
+            "bonds_to": set(bonds.RANGES), "bonds_missing": set(bonds.MISSING), "bonds_style": set(bonds.DRAWN),
+            "bonds_count": set(dict(bonds.COUNTS)), "phonics_stage": set(phonics.STAGES_NAMES),
+            "phonics_task": set(phonics.TASKS), "wotd_boxes": set(wordday.BOXES), "blanks_source": set(blanks.SOURCES),
+            "blanks_count": set(dict(blanks.COUNTS)),
             "grid": set(poster.GRIDS), "mode": {"make", "convert"}, "fit": {"contain", "cover"},
             **({"style": set(STYLES)} if STYLES else {})}
 
@@ -136,6 +140,18 @@ class Settings:
     memory_kind: str = "pictures"    # memory cards: patterns.memory.KINDS (pictures, words, dots, custom)
     memory_words: str = ""       # memory cards: your own pairs ("cat: chat; dog: chien")
     memory_backs: bool = False   # memory cards: a page of card backs after the cards, for double-sided printing
+    bonds_to: str = "auto"       # number bonds: patterns.bonds.RANGES (auto: complexity's, 10, 20, 100)
+    bonds_missing: str = "mixed" # number bonds: which number is left out (patterns.bonds.MISSING)
+    bonds_style: str = "circles" # number bonds: circles or a bar model (patterns.bonds.DRAWN)
+    bonds_count: int = 8         # number bonds: how many on the page (patterns.bonds.COUNTS: 6, 8, 12, 16)
+    phonics_stage: str = "auto"  # sound sort: patterns.phonics.STAGES_NAMES (auto: complexity's, 1, 2, 3)
+    phonics_task: str = "write"  # sound sort: write the words in, or cut and stick (patterns.phonics.TASKS)
+    wotd_word: str = ""          # word of the day: the word, or "" for one of Inkline's for the age
+    wotd_boxes: str = "auto"     # word of the day: which boxes (patterns.wordday.BOXES)
+    blanks_source: str = "sentences"  # fill in the blanks: Inkline's sentences, or "custom" for blanks_text
+    blanks_text: str = ""        # fill in the blanks: your words, or sentences with the word in [brackets]
+    blanks_count: int = 8        # fill in the blanks: how many sentences (patterns.blanks.COUNTS)
+    blanks_bank: bool = True     # fill in the blanks: a word bank to choose from
     frac_kind: str = "fractions" # fractions and number lines: patterns.fractions.KINDS
     clock_task: str = "read"     # telling the time: patterns.clock.TASKS (read, draw, mixed)
     trace_style: str = "print"   # handwriting: patterns.trace.LETTERS (print, or joined-up in the language's school style)
@@ -212,7 +228,9 @@ class Settings:
 PAGE_KEYS = ("gen", "seed", "complexity", "cbn", "cbn_colours", "cbn_maths", "maze_shape", "maze_word", "ws_theme", "ws_words",
              "name_text", "name_bg", "spot_base", "maths_kind", "money", "frac_kind", "ruled_kind", "reward_kind", "reward_text", "bingo_kind", "bingo_theme", "bingo_words", "early_kind", "crypto_code", "crypto_source", "crypto_text", "ladder_kind",
              "cal_kind", "cal_month", "cal_year", "cal_start", "cal_art", "scramble_kind", "speed_count", "speed_tables",
-             "speed_order", "speed_op", "speed_chart", "draw_source", "draw_text", "coord_kind", "coord_answer", "memory_kind", "memory_words", "clock_task", "trace_source", "trace_style", "trace_hand", "trace_text",
+             "speed_order", "speed_op", "speed_chart", "draw_source", "draw_text", "coord_kind", "coord_answer", "memory_kind", "memory_words", "bonds_to", "bonds_missing", "bonds_style", "bonds_count",
+             "phonics_stage", "phonics_task", "wotd_word", "wotd_boxes", "blanks_source", "blanks_text", "blanks_count",
+             "blanks_bank", "clock_task", "trace_source", "trace_style", "trace_hand", "trace_text",
              "cross_theme", "cross_words")
 
 
@@ -553,13 +571,13 @@ def draw_page(ctx, g, spec, s, keep=False):
                 ctx.transform(k, 0, 0, k, 0, 0)
                 draw_design(ctx, g, src, "spot", d.seed, d.c, sd, lw, solve=True, line=ctx.line_width / k)
                 ctx.restore()
-            elif d.gen == "speed":   # the sheet itself, scaled into the slot: the same columns, the answers in them
+            elif d.gen in ("speed", "phonics", "blanks"):   # the sheet itself, scaled into the slot: the same columns, the answers in them
                 src = item_box(g, d, sd)
                 k = min(slot.w / src.w, slot.h / src.h)
                 ctx.save()
                 ctx.translate(slot.x + (slot.w - src.w * k) / 2 - src.x * k, slot.y + (slot.h - src.h * k) / 2 - src.y * k)
                 ctx.transform(k, 0, 0, k, 0, 0)
-                draw_design(ctx, g, src, "speed", d.seed, d.c, sd, lw, solve=True)
+                draw_design(ctx, g, src, d.gen, d.seed, d.c, sd, lw, solve=True)
                 ctx.restore()
             elif d.gen == "dots":   # same seed draws the same shape, finished
                 draw_design(ctx, g, slot, "dots", d.seed, d.c, sd, ctx.line_width, connect=True)
@@ -601,7 +619,7 @@ def draw_page(ctx, g, spec, s, keep=False):
 
 
 # patterns whose page is no picture for a cover (worksheets with nothing to solve): their books get a mandala
-NO_COVER_ART = ("trace", "calendar", "lscwc", "drawread", "memory")
+NO_COVER_ART = ("trace", "calendar", "lscwc", "drawread", "memory", "wordday")
 
 
 def backs_page(spec):

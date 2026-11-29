@@ -22,6 +22,8 @@ Gdy jest niezapisana praca, Inkline trzyma jej kopię w swoim folderze ustawień
 - **Zacznij od nowa (domyślne)** przywraca każdą opcję do stanu, w jakim Inkline startuje.
 - Żeby zachować własne ustawienia, wpisz nazwę w polu **Nazwa dla obecnych ustawień** i naciśnij **Zapisz**. Pojawią się w **— Zapisane —**; wybierz je i naciśnij **Usuń**, żeby je usunąć.
 
+![Panel Zestawy](img/presets.png)
+
 Zestawy zachowują ustawienia, a nie zdjęcia ani imiona. Wybór dni w pakiecie kart pracy też jest zapisywany razem z twoimi zestawami.
 
 Żeby dać zapisany zestaw komuś innemu, wybierz go i naciśnij **Udostępnij…** (zobacz niżej).
@@ -35,6 +37,10 @@ Szablon to mały plik, który możesz dać innemu nauczycielowi albo rodzicowi: 
 - **Plik → Importuj szablon…** otwiera szablon. Inkline mówi, co w nim jest, zanim zastąpi wzór i strony książeczki; zaznacz **Dodaj do Zestawów**, żeby zachować go także tam. **Edycja → Cofnij** to odwraca.
 
 Szablon pomija twoje zdjęcia, imiona z listy klasy, imiona wpisane na stronach z imieniem oraz rozmiar papieru, margines i rozdzielczość: osoba, która go importuje, zachowuje własne. Projekt zachowuje wszystko, więc projekty trzymaj dla siebie, a udostępniaj szablony.
+
+## Szablony startowe
+
+**Plik → Szablony startowe…** pokazuje szablony dołączone do Inkline, każdy z obrazkiem pierwszej strony i linijką opisu: **Tydzień ortografii**, **Książeczka łamigłówek**, **Kalendarz do kolorowania**, **Logika i szyfry** i inne. Wpisz coś w pole wyszukiwania, żeby znaleźć szablon, i wybierz go, żeby od niego zacząć. Tak jak przy importowaniu szablonu, zastępuje on wzór i strony książeczki; twoje zdjęcia, imiona z listy klasy i papier zostają bez zmian, a **Edycja → Cofnij** to odwraca. Słowa pochodzą z języka, w którym działa Inkline, więc pasują do każdej klasy.
 
 ## Ustawienia, które zostają
 

@@ -1,6 +1,6 @@
 # Idiomas e traduções
 
-O Inkline fala inglês, espanhol, francês, português, alemão, italiano, holandês, polonês e sueco. No início, ele usa o idioma do seu sistema.
+O Inkline fala inglês, espanhol, francês, português, alemão, italiano, holandês, polonês, sueco e japonês. No início, ele usa o idioma do seu sistema.
 
 ## Escolher um idioma
 
@@ -15,10 +15,10 @@ O idioma muda mais do que a janela:
 
 ## Ajude a melhorar as traduções
 
-As traduções foram escritas sem a revisão de um falante nativo, então correções são muito bem-vindas. **Ajuda → Ajude a traduzir o Inkline…** abre o guia no seu navegador. Em resumo:
+As traduções foram escritas sem a revisão de um falante nativo, então correções são muito bem-vindas. **Ajuda → Ajude a traduzir o Inkline…** mostra quais idiomas ainda precisam de revisão, e **Abrir as páginas de revisão** as abre no seu navegador, na página do seu idioma. Em resumo:
 
-- As páginas de revisão listam cada texto, lista de palavras e página deste guia ao lado do inglês, com uma caixa para digitar uma redação melhor. Não é preciso instalar nada.
-- Copie as suas sugestões em uma issue "Suggest a better translation" no GitHub.
+- As páginas de revisão listam cada texto, lista de palavras e página deste guia ao lado do inglês. Altere uma tradução direto na caixa dela (uma página deste guia tem uma caixa grande, ao lado do inglês) ou marque "Fine as it is" (está bom assim). Não é preciso instalar nada.
+- Clique em "Send my changes" (enviar minhas alterações): o GitHub abre uma issue "Suggest a better translation" com suas alterações já preenchidas. É preciso uma conta gratuita no GitHub.
 
 O Inkline não envia nada sozinho: você escolhe o que compartilhar.
 

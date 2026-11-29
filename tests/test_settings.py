@@ -3,6 +3,7 @@
 import pytest
 from PySide6.QtWidgets import QApplication
 
+from helpers import settle_layouts, wait_until
 from inkapp import config, settings, update_schedule
 
 
@@ -76,7 +77,7 @@ def test_use_for_this_design_and_undo(make_win):
     d.use_now.click()
     assert w.state.settings.paper == "a4" and w.state.settings.margin == 1.0
     assert w.sidebar._binds["paper"][0].value() == "a4"     # the Paper section shows it too
-    QApplication.processEvents()
+    settle_layouts()
     assert "Use my paper settings" in w.history.undoText()
     w.history.undo()                                         # one Undo takes it all back
     assert w.state.settings.paper == "letter" and w.state.settings.margin == 0.5
@@ -97,14 +98,15 @@ def test_ctrl_e_saves_the_chosen_format(make_win):
     w.state.update(mode="convert", style="floyd")            # a photo in pixels can't be SVG: Ctrl+E saves PDF
     w.sidebar.load()
     w._changed("mode")
-    QApplication.processEvents()
+    settle_layouts()
     assert not w.sidebar.svg_btn.isEnabled() and w.act_pdf.shortcut().toString() == "Ctrl+E"
     assert ("Save PDF…", "Ctrl+E") in dict(all_rows(w))["File"]
     w.state.update(mode="make")
     w.sidebar.load()
     w._changed("mode")
-    QApplication.processEvents()
+    settle_layouts()
     assert w.act_svg.shortcut().toString() == "Ctrl+E"
+    wait_until(lambda: not w._remember_timer.isActive())     # Create's settings saved, not the Photo ones before
     again = make_win()                                       # kept for the next start
     assert again.act_svg.shortcut().toString() == "Ctrl+E" and again.act_png.shortcut().toString() == "Ctrl+Shift+E"
 

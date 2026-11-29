@@ -1,20 +1,36 @@
 # Helping translate Inkline
 
-Inkline is in English, Spanish, French, Brazilian Portuguese, German, Italian, Dutch, Polish and Swedish. The
+Inkline is in English, Spanish, French, Brazilian Portuguese, German, Italian, Dutch, Polish, Swedish and Japanese. The
 translations were written without a native speaker, so they're probably understandable but not always natural, and
 some may be plain wrong. If you speak one of these languages, you can help a lot by reading through them and
 suggesting better wording. You don't need to know any programming.
 
-In Inkline, **Help → Help translate Inkline…** opens this page.
+In Inkline, **Help → Help translate Inkline…** says which languages still need a native speaker's check and
+opens the review pages, at your language's page if it's one of them.
 
 ## 1. Open the review page
 
-Every string Inkline shows in its window or prints on a page, and the word lists its puzzles use, are listed side
-by side with the English at **[gshoe2006.github.io/inkline](https://gshoe2006.github.io/inkline/)**: one page for
-each language (and one with every language), and how many strings in each still need review. Nothing to install
-and no programming: open your language's page in any browser, search, filter to what still needs review, and type
-a better wording beside any row. What you type is kept in your browser until you clear it. Then press
-**Copy my suggestions** and paste them into an issue (see step 3).
+Every string Inkline shows in its window or prints on a page, the word lists its puzzles use and each page of the
+user guide are listed side by side with the English at
+**[gshoe2006.github.io/inkline](https://gshoe2006.github.io/inkline/)**: one page for each language (and one with
+every language), with how many strings in each have been reviewed. Nothing to install and no programming:
+
+1. Open your language's page in any browser. Search, or filter to what still needs review, to one kind of text
+   (the window, printed pages, word lists, pages of the user guide), or, on the page with every language, to one
+   language (its box at the top shows how far its review has got: "120 of 1490 reviewed").
+2. Each translation is in a box: **change it right there**. A page of the user guide gets a big box, beside its
+   English shown as it reads (headings, lists, bold), and **Expand** puts the two one above the other, full width.
+   If a translation is right, tick **Fine as it is**: that counts too. A short note on why goes in **Why**. A
+   change that loses a `{placeholder}` or a menu's `&`, or a guide page's headings or links, is pointed out as you
+   type.
+3. Press **Send my changes** at the bottom. It lists what you changed and ticked, and **Open GitHub with this
+   filled in** opens a "Suggest a better translation" issue with them already in it: read it over and press
+   *Create*. If the changes are too long to fit in a link (a few guide pages), the button is **Copy and open
+   GitHub** instead: paste into the issue's *Several suggestions* box. **Save as a file** makes a CSV to attach
+   instead. You need a free GitHub account.
+
+What you type is kept in your browser (on that computer) until you send or clear it; after sending, **I've sent
+them: clear them here** clears what was in the issue.
 
 The pages are remade from the main branch whenever a translation or word list changes, so they always show what
 the next release will say.
@@ -52,9 +68,11 @@ step fails; nothing else depends on it.
 
 ### What's on each row
 
-Each row says **where** the text appears (*window*, *page* — printed on a page — or a puzzle's word list), the
-**English**, the **translation**, whether it **needs review**, and a **Key** (the English text, or for word lists
-something like `@crossword: Animals`), which is what tells the maintainers exactly which string you mean.
+Each row says **where** the text appears (*window*, *page* — printed on a page — a puzzle's word list, or a page
+of the user guide), the **English**, the **translation**, whether it **needs review**, and a **Key** (the English
+text, or for word lists and guide pages something like `@crossword: Animals` or `@help: printing`), which is what
+tells the maintainers exactly which string you mean. The spreadsheet has the Key as a column; the web page puts it
+in what it sends.
 
 ### What "needs review" means
 
@@ -119,14 +137,22 @@ English. They're printed for children to solve, so:
 - **Reading passages** (`inkengine/reading/<code>.json`) are the English ones retold in each language, with the
   same questions and the same right answers (the multiple-choice answers stay in the same order).
 - **Money**: Polish sums are in złoty and grosze (1,20 zł, 45 gr) and Swedish ones in whole kronor (there are no
-  öre coins any more).
+  öre coins any more). Japanese sums are in yen, written 120円.
+- **Japanese**: the window is written in polite style (です/ます) with menu letters shown the Japanese way,
+  ファイル(&F), using the English menu letter. Text printed for children is in hiragana with a space between
+  phrases for the youngest (as children's books write it), adding first- and second-year kanji for older children.
+  Puzzle words are in hiragana, one kana a square: small kana (ゃ ゅ ょ っ) are written full size in the grids, as
+  Japanese puzzles do, and words with the long-vowel mark ー are left out. "Capital letters" and "Small letters" on
+  handwriting sheets mean hiragana and katakana in Japanese, so they're translated that way. The word ladder has no
+  Japanese words yet and uses English ones (the sidebar says so). See [japanese-notes.md](japanese-notes.md).
 
 ## 3. Suggest changes
 
 **With an issue** (no programming needed): open a
 [Suggest a better translation](https://github.com/Gshoe2006/inkline/issues/new?template=translation.yml) issue.
-Fill in one suggestion — language, where it appears, what it says now, what it should say and why — or paste
-several rows from the web page's **Copy my suggestions** into the last box. You can also attach a filled-in
+The review page's **Send my changes** fills it in for you (see step 1). By hand: fill in one suggestion —
+language, where it appears, what it says now, what it should say and why — or paste several rows (what
+**Copy my suggestions** on the review page gives) into the *Several suggestions* box. You can also attach a filled-in
 spreadsheet. If you checked a lot of strings and found them fine, say which (for example "all of the Help menu"
 or "every row in the attached sheet"): that's just as useful, since they can then be marked as reviewed.
 
@@ -134,28 +160,43 @@ or "every row in the attached sheet"): that's just as useful, since they can the
 after the colon), and in `packaging/translations/review.json` move each string you checked from `needs_review` to
 `reviewed` for your language, with the date. Keep the files sorted and indented as they are: the easiest way is to
 write your changes as a CSV and let `apply.py` (below) make the edit. Word lists are in
-`inkengine/patterns/words.py`, `crossword.py`, `logic.py`, `cryptogram.py`, `ladder.py`, `trace.py` and
-`drawread.py`, the memory cards' picture words in `inkengine/pictures.py`, and the reading passages in
+`inkengine/patterns/words.py`, `crossword.py`, `logic.py`, `cryptogram.py`, `ladder.py`, `trace.py`,
+`drawread.py`, `phonics.py` (the sound sort's sounds and words), `wordday.py` (the words of the day) and `blanks.py`
+(the fill in the blanks sentences), the memory cards' picture words in `inkengine/pictures.py`, and the reading passages in
 `inkengine/reading/<code>.json`.
 
 ## 4. For maintainers: applying suggestions
 
-`packaging/translations/apply.py` takes a CSV, checks every row, updates the translation files and marks the
-strings as reviewed:
+`packaging/translations/apply.py` takes a CSV, checks every row, updates the translation files and the guide's
+pages, and marks the strings as reviewed:
 
 ```sh
 python3 packaging/translations/apply.py suggestions.csv --dry-run          # what would change
 python3 packaging/translations/apply.py suggestions.csv --note "issue #140"
+python3 packaging/translations/apply.py issue-140.md --dry-run             # an issue's text, copied whole into a file
 python3 packaging/translations/apply.py inkline-fr-review.csv --all-checked   # a sheet whose every row was read
 ```
+
+For an issue, copy its whole text (or just the ```` ```csv ```` block under *Several suggestions*) into a file:
+apply.py finds the block itself. (`gh issue view 140 --json body -q .body > issue-140.md` does the same.)
 
 It reads either the lines from **Copy my suggestions** or the issue form (`key,language,new_text`, optionally
 `current_text,comment`; an empty `new_text` means "checked, fine as it is") or a filled-in review sheet (each row
 with a *Better wording*; with `--all-checked` the other rows count as checked too). A new text must keep the
 English's placeholders, its `&` (or lack of one) and its tab; if any row fails, nothing is written. The JSON files
 are rewritten exactly as they're kept (sorted keys, one space of indent, accents as they are), so `git diff` shows
-only the strings that changed. Suggestions for word lists are printed for editing by hand; once edited, confirm
-them with a line such as `@crossword: Animals,fr,` (empty `new_text`).
+only the strings that changed.
+
+A suggestion for a page of the user guide (`@help: <page>`, the new text the whole page) is written to
+`inkapp/help/<code>/<page>.md`, and what changes in it is printed as a diff first (with `--dry-run`, only printed).
+It must keep the English page's headings (as many, at the same levels), its links (the same targets, in the same
+order) and name everything it puts in bold as that language's window does (as `tests/test_guide.py` checks);
+otherwise nothing is written and the problem is named, so fix the text or ask the reviewer. Line ends and spaces at
+the ends of lines are tidied. Suggestions for word lists are printed for editing by hand; once edited, confirm them
+with a line such as `@crossword: Animals,fr,` (empty `new_text`).
+
+`inkengine/i18n.py`'s `CHECKED` lists the languages a native speaker has checked throughout, which *Help → Help
+translate Inkline…* leaves out of its list; a test says when `review.json` shows one is done.
 
 `python3 packaging/translations/review.py` says how many strings in each language still need review, and
 `--sync` marks strings added since (which count as needing review anyway) and drops strings that no longer

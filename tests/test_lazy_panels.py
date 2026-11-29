@@ -2,8 +2,9 @@
 and everything that reads them still works: sync(), load(), presets, undo, projects, and reading a control by name."""
 
 import pytest
-from PySide6.QtWidgets import QApplication, QWidget
+from PySide6.QtWidgets import QWidget
 
+from helpers import wait_preview
 from inkapp import sidebar
 from inkapp.sidebar import PATTERN_PANELS
 
@@ -17,7 +18,7 @@ def make_win(tmp_path, monkeypatch):
         w = Window("6.3.0", remember=remember)
         w.resize(1280, 820)
         w.show()
-        QApplication.processEvents()
+        wait_preview(w)   # the first preview drawn: its result lays the window out again
         return w
     return make
 

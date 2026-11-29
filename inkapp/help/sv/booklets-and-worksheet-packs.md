@@ -13,6 +13,8 @@ Bläddra med pilarna under alternativen, eller med ← och →. **Nytt mönster 
 
 **Redigera sidor en i taget** listar sidorna, var och en med en liten bild, så att varje sida kan ha sitt eget mönster, sina alternativ och sin svårighet: en ordsökning med djur, nästa med dina egna ord.
 
+![Häfte: sidlistan, varje sida med sin bild och sina knappar](img/page-list.png)
+
 - **Lägg till sida** lägger till en som den sista, med ett nytt mönster.
 - Dubbelklicka på en sida, eller markera den och tryck på **Ändra den här sidan**, för att ändra den med Skapa-alternativen; **‹ Tillbaka till sidlistan** går tillbaka.
 - Dra en sida för att flytta den. När listan har fokus flyttar Alt+↑ och Alt+↓ den, Ctrl+D duplicerar den och Delete tar bort den.

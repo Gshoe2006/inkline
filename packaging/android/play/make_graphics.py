@@ -26,7 +26,8 @@ from PySide6.QtSvg import QSvgRenderer  # noqa: E402
 from inkengine.qt import easy_family, ensure_app  # noqa: E402
 
 SVG = os.path.join(ROOT, "inkline.svg")
-TOP, BOTTOM = "#2a2e36", "#121418"   # inkline.svg's background gradient
+TOP, BOTTOM = "#4dc2e6", "#0b7ea6"   # inkline.svg's tile gradient (packaging/make_icon.py's ACCENT_TOP, ACCENT)
+FEATURE_TOP, FEATURE_BOTTOM = "#2a2e36", "#121418"   # the feature graphic's dark backdrop, for the white name
 FEATURE = (1024, 500)
 ADAPTIVE = 432    # an adaptive icon layer: 108 dp at xxxhdpi; Android shows the middle 66 dp (264 px) for sure
 TAGLINE = "Colouring pages, puzzles and worksheets to print"
@@ -38,12 +39,10 @@ def _svg_text():
 
 
 def _foreground_svg():
-    """inkline.svg without its rounded dark square (the first two rects): the page on its own."""
+    """inkline.svg without its tile (the <g id="tile"> group): the nib and its line on their own."""
     text = _svg_text()
-    for _ in range(2):
-        start = text.index("<rect ")
-        text = text[:start] + text[text.index("/>", start) + 2:]
-    return text
+    start = text.index('<g id="tile">')
+    return text[:start] + text[text.index("</g>", start) + 4:]
 
 
 def _render(svg_text, img, rect):
@@ -56,10 +55,10 @@ def _render(svg_text, img, rect):
     p.end()
 
 
-def _gradient(p, rect):
+def _gradient(p, rect, top=TOP, bottom=BOTTOM):
     g = QLinearGradient(rect.topLeft(), rect.bottomLeft())
-    g.setColorAt(0, QColor(TOP))
-    g.setColorAt(1, QColor(BOTTOM))
+    g.setColorAt(0, QColor(top))
+    g.setColorAt(1, QColor(bottom))
     p.fillRect(rect, g)
 
 
@@ -71,7 +70,7 @@ def _blank(w, h, alpha=True):
 
 
 def legacy_icon(size=512):
-    """inkline.svg as it is (the rounded dark square), for launchers without adaptive icons."""
+    """inkline.svg as it is (the rounded tile), for launchers without adaptive icons."""
     img = _blank(size, size)
     _render(_svg_text(), img, QRectF(0, 0, size, size))
     return img
@@ -86,18 +85,20 @@ def adaptive_background(size=ADAPTIVE):
 
 
 def adaptive_foreground(size=ADAPTIVE):
-    """The page from inkline.svg, small enough to stay inside the safe middle 66 of 108 dp whatever the mask."""
+    """The nib and line from inkline.svg, small enough to stay inside the safe middle 66 of 108 dp whatever the
+    mask."""
     img = _blank(size, size)
-    side = size * 0.66   # the page's corners (116 of the svg's 256 units from its middle) inside that circle
+    side = size * 0.66   # the line's round end, the farthest point (118 of the svg's 256 units from its middle), inside
     off = (size - side) / 2
     _render(_foreground_svg(), img, QRectF(off, off, side, side))
     return img
 
 
 def store_icon(size=512):
-    """Play's icon: a full square (Play masks the corners), the adaptive icon's two layers, the page larger."""
+    """Play's icon: a full square (Play masks the corners), the adaptive icon's two layers, the mark larger (the
+    line's end still clear of the rounded corner)."""
     img = adaptive_background(size)
-    side = size * 1.04
+    side = size
     off = (size - side) / 2
     _render(_foreground_svg(), img, QRectF(off, off, side, side))
     return img
@@ -130,15 +131,15 @@ def feature_graphic():
     p = QPainter(img)
     p.setRenderHint(QPainter.RenderHint.Antialiasing)
     p.setRenderHint(QPainter.RenderHint.TextAntialiasing)
-    _gradient(p, QRectF(0, 0, w, h))
+    _gradient(p, QRectF(0, 0, w, h), FEATURE_TOP, FEATURE_BOTTOM)
     _page(p, QRectF(560, 70, 300, 388), 8, "maze", 61, 4)
     _page(p, QRectF(700, 40, 300, 388), -6, "mandala", 20261117, 6)
     p.end()
-    icon = adaptive_foreground(200)
+    icon = legacy_icon(180)   # the whole tile: the nib is dark ink, lost on the dark backdrop without it
     p = QPainter(img)
     p.setRenderHint(QPainter.RenderHint.Antialiasing)
     p.setRenderHint(QPainter.RenderHint.TextAntialiasing)
-    p.drawImage(QPointF(40, 150), icon)
+    p.drawImage(QPointF(36, 160), icon)
     family = easy_family()
     title = QFont(family) if family else QFont()
     title.setPixelSize(84)

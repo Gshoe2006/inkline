@@ -22,6 +22,8 @@ Zolang er niet-opgeslagen werk is, bewaart Inkline een kopie in zijn map met ins
 - **Opnieuw beginnen (standaard)** zet alle opties terug zoals Inkline begint.
 - Om je eigen te bewaren, typ je een naam bij **Naam voor de huidige instellingen** en druk je op **Opslaan**. Hij verschijnt onder **— Opgeslagen —**; kies hem en druk op **Verwijderen** om hem weg te halen.
 
+![Het paneel Voorinstellingen](img/presets.png)
+
 Voorinstellingen bewaren instellingen, geen foto's of namen. De gekozen dagen van een werkbladpakket worden er ook mee bewaard.
 
 Om een opgeslagen voorinstelling aan iemand anders te geven, kies je die en druk je op **Delen…** (zie hieronder).
@@ -35,6 +37,10 @@ Een sjabloonbestand is een klein bestand om aan een andere leerkracht of ouder t
 - **Bestand → Sjabloonbestand importeren…** opent er een. Inkline zegt wat erin zit voordat het het ontwerp en de pagina's van het boekje vervangt; vink **Toevoegen aan voorinstellingen** aan om het daar ook te bewaren. **Bewerken → Ongedaan maken** draait het terug.
 
 Een sjabloonbestand laat je foto's, de namen van de klas, op naampagina's getypte namen en het papierformaat, de marge en de resolutie weg: wie het importeert, houdt de eigen instellingen. Een project bewaart alles: bewaar projecten voor jezelf en deel sjabloonbestanden.
+
+## Startsjablonen
+
+**Bestand → Startsjablonen…** toont de sjabloonbestanden die bij Inkline horen, elk met een plaatje van de eerste pagina en een regel uitleg: **Spellingweek**, **Puzzelboekje**, **Kalender om te kleuren**, **Logica en geheimschrift** en meer. Typ in het zoekvak om er een te vinden en kies hem om ermee te beginnen. Net als bij het importeren van een sjabloonbestand vervangt hij het ontwerp en de pagina's van het boekje; je foto's, de namen van de klas en het papier blijven zoals ze zijn, en **Bewerken → Ongedaan maken** draait het terug. De woorden komen uit de taal van Inkline, dus ze passen bij elke klas.
 
 ## Instellingen die blijven
 

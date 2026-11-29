@@ -5,6 +5,7 @@ from PySide6.QtCore import QRect, Qt
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
+from helpers import settle_layouts, wait_preview
 from inkapp import config, tour
 
 
@@ -17,7 +18,7 @@ def make_win(tmp_path, monkeypatch):
         w = Window("6.0.0", remember=remember)
         w.resize(1280, 820)
         w.show()
-        QApplication.processEvents()
+        wait_preview(w)   # the first preview drawn: its result lays the window out again
         return w
     return make
 
@@ -100,7 +101,7 @@ def test_the_card_has_its_own_background_with_the_desktops_style(make_win):
         item = next(a for a in next(a.menu() for a in w.menuBar().actions() if a.text() == "&Help").actions()
                     if a.text() == "T&our of the window")
         item.trigger()
-        QApplication.processEvents()
+        settle_layouts()
         card = w._tour
         img = w.grab(card.geometry()).toImage()   # what's on screen there: the card over the gallery
         inside = [img.pixelColor(x, y) for x in (12, card.width() // 2, card.width() - 12) for y in (card.height() - 8,)]

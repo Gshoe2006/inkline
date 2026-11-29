@@ -16,6 +16,8 @@ Drucke beidseitig, an der kurzen Kante gewendet, und lass die Blätter in der Re
 
 Wortlabyrinthe und Namensseiten nehmen die Schriften, die auf deinem Computer installiert sind, deshalb können ihre Buchstaben von Computer zu Computer etwas anders aussehen. Die Schreibschriften und die Schrift für Leichter lesbar kommen mit Inkline, und PDFs enthalten die Schriften, die sie nutzen, deshalb sieht ein PDF überall gleich aus.
 
+Erscheint japanischer Text als leere Kästchen (□), wurde keine japanische Schrift gefunden. Inkline bringt Noto Sans JP mit, aber manche Pakete lassen sie weg: Installiere eine japanische Schrift wie Noto Sans CJK JP (unter Linux das Paket fonts-noto-cjk) und starte Inkline neu.
+
 ## Updates
 
 Beim ersten Start fragt Inkline, ob es nach Updates suchen soll. **Hilfe → Nach Updates suchen…** sucht sofort, und **Hilfe → Automatisch nach Updates suchen** wählt, wann: **Nie**, **Beim Start von Inkline**, oder auch, wenn Inkline geschlossen ist. Gibt es eine neue Version, wähle **Jetzt aktualisieren**, **Was ist neu**, **Später** oder **Diese Version überspringen**.

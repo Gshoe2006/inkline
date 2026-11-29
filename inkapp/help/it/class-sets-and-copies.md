@@ -10,6 +10,8 @@ Scrivi quante in **Copie** (fino a 100). **Un nuovo disegno su ogni copia** dà 
 
 Scrivi i nomi dei bambini in **Nomi**, separati da virgole: Inkline crea una copia per ogni nome e lo scrive sulla riga del nome (che si attiva da sola). In un libretto, ogni nome va anche sulla copertina e sulle righe del nome.
 
+![Stampa: Copie e nomi, con i nomi di una classe scritti](img/copies.png)
+
 **Salva i nomi come elenco…** conserva i nomi per un'altra volta; la volta dopo scegli un elenco da **Elenchi salvati…**, o **Elimina** per toglierlo.
 
 Sfoglia le copie con le frecce sotto le opzioni: l'anteprima mostra il disegno e il nome di ogni copia.

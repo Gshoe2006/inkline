@@ -37,7 +37,8 @@ from .state import BUILTIN_PRESETS, State, new_seed
 
 IMAGE_FILTER = "Images (*.png *.jpg *.jpeg *.webp *.bmp *.gif *.tif *.tiff)"
 MAX_RECENT = 10      # File → Open recent lists this many photos
-TRANSLATE_URL = "https://github.com/Gshoe2006/inkline/blob/main/docs/translating.md"   # Help → Help translate Inkline
+# Help → Help translate Inkline: the review site (packaging/translation_sheet.py site), a page per language
+TRANSLATE_URL = "https://gshoe2006.github.io/inkline/"
 
 # What Edit → Undo says for a change to each setting ("Undo Complexity"); others use the setting's name.
 STEP_NAMES = {"gen": "Pattern", "complexity": "Complexity", "weight": "Line weight", "frame": "Border", "cbn": "Colour by number",
@@ -45,7 +46,7 @@ STEP_NAMES = {"gen": "Pattern", "complexity": "Complexity", "weight": "Line weig
               "pages": "Design pages", "ramp": "Get harder", "mix": "Mix every pattern", "cover": "Cover page",
               "page_nums": "Page numbers", "key": "Answer pages", "maze_shape": "Maze shape", "maze_word": "Word or name", "spot_base": "Picture",
               "ws_theme": "Words from", "ws_words": "Your words", "name_text": "Name or word", "name_bg": "Around the letters",
-              "maths_kind": "Sums", "money": "Money", "clock_task": "Clocks", "frac_kind": "Worksheet", "ruled_kind": "Paper", "reward_kind": "Reward", "reward_text": "Reward for", "bingo_kind": "Bingo", "early_kind": "Early maths", "bingo_theme": "Bingo words from", "bingo_words": "Your bingo words", "crypto_code": "Code", "crypto_source": "Put in code", "crypto_text": "Text in code", "ladder_kind": "Ladder help", "cal_kind": "Calendar", "cal_month": "Month", "cal_year": "Year", "cal_start": "Week starts on", "cal_art": "Picture", "scramble_kind": "Unscramble sheet", "speed_count": "How many facts", "speed_tables": "Tables", "speed_order": "Order", "speed_op": "Times or sharing", "speed_chart": "Progress chart", "draw_source": "Sentences", "draw_text": "Your sentences", "coord_kind": "Coordinate grid", "coord_answer": "Draw the picture joined up", "memory_kind": "Cards", "memory_words": "Your pairs", "memory_backs": "Card backs", "pack_theme": "Worksheet pack", "pack_words": "Spelling words", "pack_days": "Worksheet pack days", "easy_read": "Easier to read", "cream": "Cream paper", "trace_source": "Trace", "trace_style": "Letters", "trace_hand": "Handwriting style", "trace_text": "Words to trace",
+              "maths_kind": "Sums", "money": "Money", "clock_task": "Clocks", "frac_kind": "Worksheet", "ruled_kind": "Paper", "reward_kind": "Reward", "reward_text": "Reward for", "bingo_kind": "Bingo", "early_kind": "Early maths", "bingo_theme": "Bingo words from", "bingo_words": "Your bingo words", "crypto_code": "Code", "crypto_source": "Put in code", "crypto_text": "Text in code", "ladder_kind": "Ladder help", "cal_kind": "Calendar", "cal_month": "Month", "cal_year": "Year", "cal_start": "Week starts on", "cal_art": "Picture", "scramble_kind": "Unscramble sheet", "speed_count": "How many facts", "speed_tables": "Tables", "speed_order": "Order", "speed_op": "Times or sharing", "speed_chart": "Progress chart", "draw_source": "Sentences", "draw_text": "Your sentences", "coord_kind": "Coordinate grid", "coord_answer": "Draw the picture joined up", "memory_kind": "Cards", "memory_words": "Your pairs", "memory_backs": "Card backs", "bonds_to": "Numbers", "bonds_missing": "Missing number", "bonds_style": "Drawn as", "bonds_count": "How many", "phonics_stage": "Sounds", "phonics_task": "Task", "wotd_word": "Word", "wotd_boxes": "Boxes", "blanks_source": "Sentences", "blanks_text": "Your words", "blanks_count": "How many", "blanks_bank": "Word bank", "pack_theme": "Worksheet pack", "pack_words": "Spelling words", "pack_days": "Worksheet pack days", "easy_read": "Easier to read", "cream": "Cream paper", "trace_source": "Trace", "trace_style": "Letters", "trace_hand": "Handwriting style", "trace_text": "Words to trace",
               "cbn_maths": "Colour by maths", "age": "Age", "sheet": "On the sheet", "panel_gens": "Designs on the sheet", "cross_theme": "Crossword words", "cross_words": "Crossword words and clues",
               "mode": "Mode", "style": "Style", "brightness": "Brightness", "contrast": "Contrast", "threshold": "Threshold",
               "dot": "Dot size", "fit": "Placement", "invert": "Invert", "pnono_size": "Squares across",
@@ -271,6 +272,7 @@ class Window(QMainWindow):
         for a, b in zip(tab, tab[1:]):
             QWidget.setTabOrder(a, b)
         self.sidebar.page_shown.connect(self._page_shown)
+        self.sidebar.guide_wanted.connect(lambda page, anchor: self.show_guide(page, anchor))
         self.sidebar.synced.connect(self._match_bottom)
         self._narrow = False   # built wide, above
         self.turns = None      # the options page and the preview, taking turns (phone width)
@@ -373,6 +375,7 @@ class Window(QMainWindow):
         act(f, "Save project &as…", self.save_project_as, "Ctrl+Shift+S")
         f.addSeparator()
         # templates: a design to share (no photos or names), as a project is the whole work to keep
+        act(f, "Starter temp&lates…", self.show_starters)   # the templates that come with Inkline
         act(f, "&Import template…", lambda: self.import_template())
         act(f, "Export te&mplate…", lambda: self.export_template())
         f.addSeparator()
@@ -1080,7 +1083,11 @@ class Window(QMainWindow):
         if err:
             self._msg(err)
             return
-        if code == i18n.LANG:
+        from inkengine import qt
+        if code == "ja" and not qt.japanese_family():   # said in the language in use: Japanese can't be shown yet
+            self._msg(tr("No Japanese font was found, so Japanese would show as empty boxes. Install one, such as "
+                         "Noto Sans CJK JP (on Linux, the fonts-noto-cjk package), then restart Inkline."))
+        elif code == i18n.LANG:
             self._msg(tr("Inkline is in {language}.").format(language=i18n.LANGUAGES[code]))
         else:   # said in the language chosen, which the person can read
             i18n_next = i18n.catalog(code)
@@ -1376,9 +1383,23 @@ class Window(QMainWindow):
         box.exec()
         return box.clickedButton() is go, add.isChecked()
 
-    def _use_template(self, t):
+    def show_starters(self):
+        """File → Starter templates…: the templates that come with Inkline, as pictures; choosing one starts from it."""
+        from .template_dialog import StartersDialog
+        d = StartersDialog(self, self.state.settings, self.use_starter)
+        self._starters = d
+        d.exec()
+
+    def use_starter(self, starter):
+        """A starter template on the work open now, as importing one puts it (one undo step; the photos, class set
+        and paper stay)."""
+        t = starter.shown()
+        self._use_template(t, tr("Starter template"))
+        self._msg(tr("Started from “{name}”. Undo takes it back.").format(name=t.name))
+
+    def _use_template(self, t, step=None):
         st = self.state
-        self._step_name = tr("Import template")   # Edit → Undo Import template
+        self._step_name = step or tr("Import template")   # Edit → Undo Import template
         st.settings = template.apply(st.settings, t)
         st.page = st.book_sel = 0
         st.mirror()
@@ -2203,16 +2224,16 @@ class Window(QMainWindow):
         if g is not None:
             g.set_one_column(theme.TOUCH["on"] and self._narrow)
 
-    def show_guide(self, page=None):
-        """Help → User guide (at its contents), or F1: at the page about the rail's page shown. One guide window,
-        beside this one, as History is; on a phone it fills the window."""
+    def show_guide(self, page=None, anchor=""):
+        """Help → User guide (at its contents), or F1: at the page about the rail's page shown; a section's "?": at
+        its page and heading. One guide window, beside this one, as History is; on a phone it fills the window."""
         from . import guide
         if page is None:
             page = guide.CONTEXT.get(self.sidebar.page_key(), "index")
         if getattr(self, "_guide", None) is None:
             self._guide = guide.GuideDialog(self)
         self._fit_guide()
-        self._guide.open_page(page)
+        self._guide.open_page(page, anchor)
         return self._guide
 
     def show_history(self):
@@ -2265,8 +2286,23 @@ class Window(QMainWindow):
         return True
 
     def _help_translate(self):
-        """The guide to checking and improving the translations, on GitHub, in the browser."""
-        QDesktopServices.openUrl(QUrl(TRANSLATE_URL))
+        """Which languages still need a native speaker's check, then the review site in the browser: the page for
+        Inkline's language when it's one of them, else the list of languages."""
+        waiting = i18n.needs_review()
+        box = QMessageBox(QMessageBox.Icon.Question, tr("Help translate Inkline"), (
+            tr("No native speaker has checked Inkline's translations into these languages yet: {languages}.").format(
+                languages=i18n.join_list(i18n.LANGUAGES[c] for c in waiting))
+            if waiting else tr("Every translation has been checked by a native speaker.")),
+            QMessageBox.StandardButton.Cancel, self)
+        box.setInformativeText(tr("The review pages show each translation beside the English, with a box to change "
+                                  "it in, and send what you change to GitHub for you. Nothing is sent from Inkline "
+                                  "itself."))
+        go = box.addButton(tr("Open the review pages"), QMessageBox.ButtonRole.AcceptRole)
+        box.setDefaultButton(go)
+        box.exec()
+        if box.clickedButton() is go:
+            page = f"{i18n.LANG}.html" if i18n.LANG in waiting else ""
+            QDesktopServices.openUrl(QUrl(TRANSLATE_URL + page))
 
     def _about(self):
         QMessageBox.about(self, tr("About Inkline"), f"<b>Inkline {self.version}</b><br>" + tr(

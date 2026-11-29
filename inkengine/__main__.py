@@ -37,8 +37,12 @@
     python3 -m inkengine coords --coords battle -o battleships.pdf
     python3 -m inkengine memory --cards words --card-backs -o cards.pdf    (memory cards, backs on page 2)
     python3 -m inkengine memory --cards custom --pairs "cat: chat; dog: chien" -o french.pdf
+    python3 -m inkengine bonds --bonds-to 20 --bonds-style bar --answers -o bonds.pdf    (number bonds)
+    python3 -m inkengine phonics --sounds 2 --cut --answers -o sounds.pdf    (phonics sound sort)
+    python3 -m inkengine wordday --day-word enormous -o word.pdf    (word of the day)
+    python3 -m inkengine blanks --blank-words "jump, happy; The [dog] barked." --answers -o gaps.pdf
     python3 -m inkengine testpage -o test.pdf    (printer test page)
-    python3 -m inkengine crossword --lang pl --answers -o krzyzowka.pdf    (in Polish: --lang es, fr, pt, de, it, nl, pl, sv)
+    python3 -m inkengine crossword --lang pl --answers -o krzyzowka.pdf    (in Polish: --lang es, fr, pt, de, it, nl, pl, sv, ja)
 """
 
 import argparse
@@ -47,7 +51,7 @@ import sys
 
 from .page import PageSpec, Settings, answer_page, backs_page, has_answer, pattern_name, single_page
 from . import i18n, photo, poster
-from .patterns import (GENERATORS, NAMES, coords, cryptogram, drawread, ladder, maze, memory, name, planner, scramble, speed, spot,
+from .patterns import (GENERATORS, NAMES, blanks, bonds, phonics, wordday, coords, cryptogram, drawread, ladder, maze, memory, name, planner, scramble, speed, spot,
                        words)
 
 
@@ -88,6 +92,18 @@ def main(argv=None):
     mc.add_argument("--pairs", default="", help='your own pairs, e.g. "cat: chat; dog: chien" (sets --cards custom)')
     mc.add_argument("--card-backs", action="store_true",
                     help="PDF only: a second page of card backs (print double-sided, flipping on the long edge)")
+    ws = ap.add_argument_group("number bonds, sound sorts, word of the day, fill in the blanks")
+    ws.add_argument("--bonds-to", default="auto", choices=sorted(bonds.RANGES), help="number bonds: up to 10, 20 or 100")
+    ws.add_argument("--bonds-missing", default="mixed", choices=sorted(bonds.MISSING), help="number bonds: which is missing")
+    ws.add_argument("--bonds-style", default="circles", choices=sorted(bonds.DRAWN), help="number bonds: circles or bar model")
+    ws.add_argument("--how-many", type=int, default=8, choices=sorted({n for n, _t in bonds.COUNTS + blanks.COUNTS}),
+                    help="number bonds or fill in the blanks: how many on the page")
+    ws.add_argument("--sounds", default="auto", choices=sorted(phonics.STAGES_NAMES), help="sound sort: the stage (1-3)")
+    ws.add_argument("--cut", action="store_true", help="sound sort: cut out the words and stick them in")
+    ws.add_argument("--day-word", default="", help="word of the day: the word (default: one of Inkline's for the age)")
+    ws.add_argument("--boxes", default="auto", choices=sorted(wordday.BOXES), help="word of the day: which boxes")
+    ws.add_argument("--blank-words", default="", help='fill in the blanks: your words, or sentences with the word in [brackets]')
+    ws.add_argument("--no-word-bank", action="store_true", help="fill in the blanks: leave out the word bank")
     cal = ap.add_argument_group("calendars (pattern: calendar)")
     cal.add_argument("--planner", default="month", choices=sorted(planner.KINDS), help="a month calendar or a weekly planner")
     cal.add_argument("--month", type=int, default=0, choices=range(0, 13), metavar="1-12", help="the month (default: next month)")
@@ -155,6 +171,13 @@ def main(argv=None):
                  draw_source="custom" if a.draw_sentences.strip() else "sentences", draw_text=a.draw_sentences[:drawread.MAX_TEXT],
                  coord_kind=a.coords, memory_kind="custom" if a.pairs.strip() else a.cards,
                  memory_words=a.pairs[:memory.MAX_TEXT], memory_backs=a.card_backs,
+                 bonds_to=a.bonds_to, bonds_missing=a.bonds_missing, bonds_style=a.bonds_style,
+                 bonds_count=a.how_many if a.how_many in dict(bonds.COUNTS) else 8,
+                 blanks_count=a.how_many if a.how_many in dict(blanks.COUNTS) else 8,
+                 phonics_stage=a.sounds, phonics_task="cut" if a.cut else "write",
+                 wotd_word=wordday.clean_word(a.day_word), wotd_boxes=a.boxes,
+                 blanks_source="custom" if a.blank_words.strip() else "sentences", blanks_text=a.blank_words[:blanks.MAX_TEXT],
+                 blanks_bank=not a.no_word_bank,
                  pcbn_colours=max(4, min(16, a.crayons)), cbn=bool(a.cbn), cbn_colours=max(3, min(12, a.cbn or 6)),
                  pcover=not a.no_cover, ppage_nums=not a.no_page_numbers)
     from . import output   # imported here so --help works without starting Qt

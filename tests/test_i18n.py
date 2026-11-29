@@ -8,6 +8,7 @@ import sys
 import pytest
 from PySide6.QtWidgets import QApplication
 
+from helpers import settle_layouts
 from inkengine import i18n
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -18,7 +19,7 @@ TRANSLATED = [code for code in i18n.LANGUAGES if code != "en"]
 # a few words each window shows in its language: the File menu, and Copies
 SAMPLES = {"es": ("&Archivo", "Copias"), "fr": ("&Fichier", "Exemplaires"), "pt": ("&Arquivo", "Cópias"),
            "de": ("&Datei", "Exemplare"), "it": ("&File", "Copie"), "nl": ("&Bestand", "Exemplaren"),
-           "pl": ("&Plik", "Kopie"), "sv": ("&Arkiv", "Kopior")}
+           "pl": ("&Plik", "Kopie"), "sv": ("&Arkiv", "Kopior"), "ja": ("ファイル(&F)", "部数")}
 
 
 @pytest.fixture
@@ -36,7 +37,7 @@ def language(request):
 
 
 def test_every_language_has_a_file_and_samples():
-    assert TRANSLATED == ["es", "fr", "pt", "de", "it", "nl", "pl", "sv"]
+    assert TRANSLATED == ["es", "fr", "pt", "de", "it", "nl", "pl", "sv", "ja"]
     for code in TRANSLATED:
         assert os.path.isfile(os.path.join(ROOT, "inkengine", "locale", f"{code}.json")) and code in SAMPLES
 
@@ -59,7 +60,7 @@ def test_choosing_a_language():
     assert i18n.system_language("pt_BR") == "pt" and i18n.system_language("de_AT") == "de"
     assert i18n.system_language("it_IT") == "it" and i18n.system_language("nl_BE") == "nl"
     assert i18n.system_language("pl_PL") == "pl" and i18n.system_language("sv_SE") == i18n.system_language("sv-FI") == "sv"
-    assert i18n.system_language("ja_JP") == i18n.system_language("") == "en"   # no Japanese yet: docs/japanese-plan.md
+    assert i18n.system_language("ja_JP") == i18n.system_language("ja") == "ja" and i18n.system_language("") == "en"
     i18n.set_language("xx")
     assert i18n.LANG == "en" and i18n.tr("Name") == "Name"
     i18n.set_language("es")
@@ -88,8 +89,11 @@ def _walk_states(w):
     for gen in ("mandala", "maze", "truchet", "contour", "flow", "dots", "sudoku", "name", "words", "nonogram",
                 "spot", "kakuro", "maths", "trace", "crossword", "clock", "scramble", "spelltest", "fractions", "symmetry",
                 "ruled", "reward", "reading", "bingo", "early", "logic", "cryptogram", "ladder", "calendar", "lscwc", "speed",
-                "drawread", "coords", "memory"):
+                "drawread", "coords", "memory", "bonds", "phonics", "wordday", "blanks"):
         go(gen=gen)
+    go(gen="blanks", blanks_source="custom", blanks_text="zzqx")
+    go(blanks_text="")
+    go(gen="phonics", phonics_stage="3")
     go(gen="speed", speed_tables="x", speed_chart=True)
     go(gen="drawread", draw_source="custom", draw_text="")
     go(gen="coords", coord_answer=True)
@@ -150,8 +154,7 @@ def _walk_states(w):
     sb.only_pages.setText("99")
     go(fold=True)
     go(fold=False, mix=True)
-    for _ in range(3):
-        QApplication.processEvents()   # the layouts settle
+    settle_layouts()
     sb.fit_width()
     assert sb.width() == theme.SIDEBAR_WIDTH   # longer words wrap rather than widen the sidebar
     w.history.undo()
@@ -208,7 +211,8 @@ def test_the_window_in_each_language_asks_for_nothing_untranslated(language, tmp
                   Settings(gen="cryptogram", crypto_code="symbols", dpi=36), Settings(gen="ladder", ladder_kind="marked", dpi=36),
                   Settings(gen="calendar", dpi=36), Settings(gen="calendar", cal_kind="week", cal_art="flow", dpi=36),
                   Settings(gen="calendar", cal_month=5, cal_year=2027, orient="landscape", dpi=36),
-                  *[Settings(gen=g, dpi=36, complexity=c) for g in ("lscwc", "speed", "drawread", "coords", "memory") for c in (2, 9)],
+                  *[Settings(gen=g, dpi=36, complexity=c) for g in ("lscwc", "speed", "drawread", "coords", "memory", "bonds",
+                                                                     "phonics", "wordday", "blanks") for c in (2, 9)],
                   Settings(gen="speed", speed_chart=True, dpi=36), Settings(gen="coords", coord_kind="battle", dpi=36),
                   Settings(gen="memory", memory_kind="words", memory_backs=True, dpi=36),
                   Settings(gen="memory", memory_kind="dots", dpi=36), Settings(gen="scramble", scramble_kind="missing", dpi=36)):
@@ -311,8 +315,9 @@ def test_view_language_remembers_the_choice(tmp_path, monkeypatch):
     w = Window("5.0.0", remember=False)
     w.show()
     try:
-        assert set(w.lang_actions) == {"en", "es", "fr", "pt", "de", "it", "nl", "pl", "sv"} and w.lang_actions["en"].isChecked()
+        assert set(w.lang_actions) == {"en", "es", "fr", "pt", "de", "it", "nl", "pl", "sv", "ja"} and w.lang_actions["en"].isChecked()
         assert w.lang_actions["pl"].text() == "Polski" and w.lang_actions["sv"].text() == "Svenska"
+        assert w.lang_actions["ja"].text() == "日本語"
         assert w.lang_actions["es"].text() == "Español" and w.lang_actions["fr"].text() == "Français"
         w.lang_actions["es"].trigger()
         assert config.read("preferences.json")["language"] == "es"

@@ -1,6 +1,6 @@
 # Languages and translations
 
-Inkline speaks English, Spanish, French, Portuguese, German, Italian, Dutch, Polish and Swedish. It uses your system's language at first.
+Inkline speaks English, Spanish, French, Portuguese, German, Italian, Dutch, Polish, Swedish and Japanese. It uses your system's language at first.
 
 ## Choosing a language
 
@@ -15,10 +15,10 @@ The language changes more than the window:
 
 ## Help make the translations better
 
-The translations were written without a native speaker's check, so corrections are very welcome. **Help → Help translate Inkline…** opens the guide to it in your browser. In short:
+The translations were written without a native speaker's check, so corrections are very welcome. **Help → Help translate Inkline…** says which languages still need checking, and **Open the review pages** opens them in your browser, at the page for your language. In short:
 
-- The review pages list every string, word list and page of this guide, side by side with the English, with a box to type a better wording. They need nothing installed.
-- Copy your better wordings into a "Suggest a better translation" issue on GitHub.
+- The review pages list every string, word list and page of this guide, side by side with the English. Change a translation right in its box (a page of this guide has a big one, beside the English), or tick "Fine as it is". They need nothing installed.
+- Press "Send my changes": GitHub opens a "Suggest a better translation" issue with your changes filled in. You need a free GitHub account.
 
 Nothing is sent from Inkline itself: you choose what to share.
 

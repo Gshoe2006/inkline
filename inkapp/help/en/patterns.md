@@ -24,6 +24,7 @@ Choose a pattern on **Create**, from the gallery, the **Pattern** list or **All 
 
 - **Maths drill**: **Sums** chooses adding, taking away, times tables, number bonds, sharing, missing numbers or **Money**.
 - **Times-table speed test**: **How many facts**, **Tables**, **Order**, **Times or sharing**, and a progress chart.
+- **Number bonds**: a whole and its two parts, one left empty; **Numbers**, **Missing number**, **Drawn as** circles or a bar model, and **How many**.
 - **Early maths**: **Pictures** chooses ten frames, number bonds, tens and ones, or counting, for ages 4–6.
 - **Telling the time**: **Clocks** to read, hands to draw, or both.
 - **Fractions and number lines**: **Worksheet** chooses fractions of shapes, number lines or a times grid.
@@ -36,6 +37,9 @@ Choose a pattern on **Create**, from the gallery, the **Pattern** list or **All 
 - **Reading comprehension**: a passage for the age, with questions.
 - **Draw what you read**: **Sentences** with a box to draw in.
 - **Word ladder**: change one letter at a time; **Clue** can mark the letter that changes.
+- **Sound sort**: words to sort into columns by their sounds; **Sounds** chooses the stage, and **Task** whether they're written in or cut out and stuck (**Cut and stick**).
+- **Word of the day**: type a **Word**, or leave it empty for one for the age; **Boxes** chooses what's on the sheet.
+- **Fill in the blanks**: Inkline's **Sentences**, or **Your words**: words, or sentences with the missing word in [brackets].
 
 ## Classroom
 

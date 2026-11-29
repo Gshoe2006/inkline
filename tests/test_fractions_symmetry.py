@@ -118,6 +118,10 @@ def test_seasonal_themes_in_every_puzzle_and_language():
     for season in ("autumn", "halloween", "winter", "spring", "summer"):
         assert season in words.THEME_NAMES and season in crossword.THEME_NAMES and season in pack.THEME_NAMES
         for code in i18n.LANGUAGES:
-            ws = words.THEMES_BY_LANGUAGE.get(code, words.THEMES)[season].split()
-            cw = crossword.parse_entries(crossword.THEMES_BY_LANGUAGE.get(code, crossword.THEMES)[season])
+            i18n.set_language(code)   # (each language's letters: Japanese words are kana)
+            try:
+                ws = words.THEMES_BY_LANGUAGE.get(code, words.THEMES)[season].split()
+                cw = crossword.parse_entries(crossword.THEMES_BY_LANGUAGE.get(code, crossword.THEMES)[season])
+            finally:
+                i18n.set_language("en")
             assert len(ws) >= 18 and len(cw) >= 14, (season, code)

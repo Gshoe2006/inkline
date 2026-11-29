@@ -8,7 +8,9 @@ Pasek po lewej wybiera, nad czym pracujesz:
 - **Zdjęcie**: zdjęcie zamienione w czarno-białą stronę.
 - **Książeczka**, **Plakat** i **Drukuj**: więcej opcji dla tego, co zrobiłeś: wiele stron, jeden duży plakat oraz papier i kopie.
 
-Ctrl+1 do Ctrl+5 wybierają je z klawiatury. Każda strona trzyma swoje opcje w sekcjach, które otwierają się na zmianę: otwarcie jednej zamyka pozostałe, więc wszystko mieści się bez przewijania.
+![Pasek boczny: Twórz i Zdjęcie, potem Książeczka, Plakat i Drukuj](img/rail.png)
+
+Ctrl+1 do Ctrl+5 wybierają je z klawiatury. Każda strona trzyma swoje opcje w sekcjach, które otwierają się na zmianę: otwarcie jednej zamyka pozostałe, więc wszystko mieści się bez przewijania. Mały ? po prawej stronie nagłówka sekcji otwiera ten przewodnik w miejscu, które jej dotyczy.
 
 Pasek narzędzi nad podglądem ma **Zestawy**, **Nowy wzór**, **Więcej wzorów…**, zapisywanie jako **PDF**, **PNG** i **SVG** oraz **Drukuj…**. Krótki komunikat pod podglądem mówi, co się właśnie stało.
 
@@ -21,7 +23,11 @@ Pasek narzędzi nad podglądem ma **Zestawy**, **Nowy wzór**, **Więcej wzorów
 5. Otwórz **Tekst na stronie**, żeby dodać **Tytuł** albo linię na imię.
 6. **Drukuj…** (Ctrl+P) drukuje stronę, a **PDF** (Ctrl+E) ją zapisuje.
 
+![Twórz: galeria wzorów, lista Wzór z przyciskiem Wszystkie wzory… oraz Wiek](img/gallery.png)
+
 Każdą zmianę można cofnąć: **Edycja → Cofnij** (Ctrl+Z) albo **Edycja → Historia…**, żeby cofnąć się o kilka kroków naraz.
+
+Wolisz zacząć od czegoś gotowego? **Plik → Szablony startowe…** ma książeczki takie jak **Tydzień ortografii** i **Książeczka łamigłówek**.
 
 ## Z bliska
 

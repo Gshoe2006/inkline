@@ -10,6 +10,8 @@ Typ bij **Exemplaren** hoeveel (tot 100). **Elk exemplaar een nieuw ontwerp** ge
 
 Typ de namen van de kinderen bij **Namen**, gescheiden door komma's: Inkline maakt een exemplaar per naam en schrijft de naam op de naamregel (die vanzelf aangaat). Bij een boekje komt elke naam ook op de omslag en de naamregels.
 
+![Afdrukken: Exemplaren en namen, met de namen van een klas ingetypt](img/copies.png)
+
 **Namen als lijst opslaan…** bewaart de namen voor later; kies de volgende keer een lijst bij **Opgeslagen lijsten…**, of haal hem weg met **Verwijderen**.
 
 Blader met de pijlen onder de opties door de exemplaren: het voorbeeld toont het ontwerp en de naam van elk exemplaar.

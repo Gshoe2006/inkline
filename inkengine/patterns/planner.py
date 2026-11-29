@@ -3,8 +3,8 @@ day with lines to write on), with a picture to colour above it if you like.
 
 The month is chosen in the sidebar, or "Next month" (worked out when the page is drawn); a month with "The next
 one" as its year is the next time that month comes round, this month counting as next. The dates come from Python's
-calendar module. Weeks start on Monday, or on Sunday for English on Letter paper and for Portuguese (as American and
-Brazilian calendars do), unless Week starts on says otherwise. Month and day names are in the current language.
+calendar module. Weeks start on Monday, or on Sunday for English on Letter paper, for Portuguese and for Japanese (as
+American, Brazilian and Japanese calendars do), unless Week starts on says otherwise. Month and day names are in the current language.
 
 The picture is one of the colouring patterns (a mandala, woven tiles, flow lines or contours) drawn with this page's
 seed. It takes about a third of the page, so it's drawn at about a third of the page's complexity: a picture that small
@@ -72,7 +72,7 @@ def first_weekday(settings):
         return 0
     if start == "sun":
         return 6
-    sunday = i18n.LANG == "pt" or (i18n.LANG == "en" and getattr(settings, "paper", "letter") == "letter")
+    sunday = i18n.LANG in ("pt", "ja") or (i18n.LANG == "en" and getattr(settings, "paper", "letter") == "letter")
     return 6 if sunday else 0
 
 

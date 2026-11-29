@@ -12,6 +12,8 @@ Choose **Print** on the rail and open **Paper**:
 - **Cream paper on screen and in PDFs (Print still uses white paper)**: an easier-on-the-eyes tint.
 - **Print or save only**: for a booklet or photo book, type the pages you want, such as `3-5, 8, cover` or `answers`. Leave it empty for every page. It isn't remembered, so a reprint can't shorten a later print by surprise.
 
+![Print: the Paper section](img/paper.png)
+
 These are for the design open now. **Edit → Settings…** sets the paper new projects start with; **Use for this design** puts those on the design open now.
 
 ## Your printer's edges

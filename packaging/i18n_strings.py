@@ -8,7 +8,7 @@ It finds tr("...") calls, the text given to the widget helpers that translate it
 check, Hint, OptionRow, Section, the sidebar's _check/_slider/_text, the window's act, line_edit's placeholder, a
 template's TemplateError reasons),
 the texts of drop-down options, and the option tables those come from (pattern names, themes, kinds of sum, ages,
-layouts, photo styles, crayons, presets, undo step names). tests/test_i18n.py uses it to check a translation is
+layouts, photo styles, crayons, presets, undo step names, starter templates). tests/test_i18n.py uses it to check a translation is
 complete.
 """
 
@@ -30,7 +30,8 @@ TABLES = {"NAMES", "THEME_NAMES", "KINDS", "TASKS", "CURRENCIES", "LETTERS", "HA
           "BUILTIN_PRESETS", "RAIL", "DAY_NAMES", "TOUR_TITLES", "TOUR_TEXTS", "TOUCH_TEXTS", "GROUP_NAMES", "SCHEDULES", "FORMATS", "PRINTER_DEFAULT", "INSTRUCTIONS", "CBN_PATTERN_NOTE", "IMAGE_FILTER", "FILTER", "MESSAGES",
           "SENTENCES", "NOT_SENTENCES", "WHO_PHRASES", "HEADINGS", "MONTHS", "WEEKDAYS", "SHORT_DAYS", "WEEK_STARTS", "AUTO_DATES", "KEYWORDS",
           "ORDERS", "OPS", "GRID_NAMES", "SHIP_NAMES", "MEMORY_NO_BACKS", "COMPLEXITY_HINTS", "TOUCH_HINTS",
-          "SHORTCUT_EXTRAS", "KEY_NAMES", "OPTION_TIPS"}
+          "SHORTCUT_EXTRAS", "KEY_NAMES", "OPTION_TIPS", "STARTER_NAMES", "STARTER_DESCRIPTIONS", "RANGES", "MISSING",
+          "DRAWN", "STAGES_NAMES", "BOXES", "HOW", "DO"}
 
 
 def _name(func):

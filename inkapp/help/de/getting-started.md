@@ -8,7 +8,9 @@ Die Leiste links wählt, woran du arbeitest:
 - **Foto**: ein Foto, das zu einer Schwarz-Weiß-Seite wird.
 - **Heft**, **Poster** und **Drucken**: mehr Optionen für das, was du gemacht hast: viele Seiten, ein großes Poster, das Papier und die Exemplare.
 
-Ctrl+1 bis Ctrl+5 wählen sie mit der Tastatur. Jede Seite ordnet ihre Optionen in Abschnitte, die sich abwechseln: Öffnest du einen, schließen sich die anderen, damit die Seite ohne Scrollen passt.
+![Die Leiste: Gestalten und Foto, dann Heft, Poster und Drucken](img/rail.png)
+
+Ctrl+1 bis Ctrl+5 wählen sie mit der Tastatur. Jede Seite ordnet ihre Optionen in Abschnitte, die sich abwechseln: Öffnest du einen, schließen sich die anderen, damit die Seite ohne Scrollen passt. Das kleine ? rechts neben der Überschrift eines Abschnitts öffnet diese Anleitung an der Stelle, die ihn erklärt.
 
 Die Werkzeugleiste über der Vorschau hat **Vorlagen**, **Neues Design**, **Mehr Designs…**, die Knöpfe zum Speichern als **PDF**, **PNG** und **SVG**, und **Drucken…**. Eine kurze Meldung unter der Vorschau sagt, was gerade passiert ist.
 
@@ -21,7 +23,11 @@ Die Werkzeugleiste über der Vorschau hat **Vorlagen**, **Neues Design**, **Mehr
 5. Öffne **Seitentext**, um einen **Titel** oder eine Namenszeile hinzuzufügen.
 6. **Drucken…** (Ctrl+P) druckt es, und **PDF** (Ctrl+E) speichert es.
 
+![Gestalten: die Galerie der Arten, die Liste Art mit Alle Arten… und Alter](img/gallery.png)
+
 Jede Änderung lässt sich rückgängig machen: **Bearbeiten → Rückgängig** (Ctrl+Z), oder **Bearbeiten → Verlauf…**, um mehrere Schritte auf einmal zurückzugehen.
+
+Lieber mit etwas Fertigem anfangen? **Datei → Startschablonen…** hat Hefte wie eine **Rechtschreibwoche** und ein **Rätselheft**.
 
 ## Genauer hinsehen
 

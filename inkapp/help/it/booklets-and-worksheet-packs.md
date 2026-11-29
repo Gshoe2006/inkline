@@ -13,6 +13,8 @@ Sfoglia le pagine con le frecce sotto le opzioni, o con ← e →. **Nuovo diseg
 
 **Modifica le pagine una per una** elenca le pagine, ognuna con una piccola immagine, così ogni pagina può avere il suo modello, le sue opzioni e la sua complessità: un cerca parole sugli animali, il successivo con le tue parole.
 
+![Libretto: l'elenco delle pagine, ognuna con la sua immagine e i suoi pulsanti](img/page-list.png)
+
 - **Aggiungi pagina** ne aggiunge una come l'ultima, con un nuovo disegno.
 - Fai doppio clic su una pagina, o sceglila e premi **Cambia questa pagina**, per cambiarla con i comandi di Crea; **‹ Torna all'elenco delle pagine** torna indietro.
 - Trascina una pagina per spostarla. Con l'elenco selezionato, Alt+↑ e Alt+↓ la spostano, Ctrl+D la duplica e Canc la toglie.

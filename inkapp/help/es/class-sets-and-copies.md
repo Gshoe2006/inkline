@@ -10,6 +10,8 @@ Escribe cuántas en **Copias** (hasta 100). **Un diseño nuevo en cada copia** d
 
 Escribe los nombres de los niños en **Nombres**, separados por comas: Inkline hace una copia para cada nombre y lo escribe en su línea para el nombre (que se activa sola). En un cuadernillo, cada nombre va también en su portada y sus líneas para el nombre.
 
+![Imprimir: Copias y nombres, con los nombres de una clase escritos](img/copies.png)
+
 **Guardar como lista…** guarda los nombres para usarlos otra vez; la próxima vez elige una lista en **Listas guardadas…**, o **Borrar** para quitarla.
 
 Recorre las copias con las flechas bajo las opciones: la vista previa muestra el diseño y el nombre de cada copia.

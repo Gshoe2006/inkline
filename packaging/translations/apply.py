@@ -5,8 +5,10 @@
     python3 packaging/translations/apply.py sheet.csv --dry-run        only say what would change
     python3 packaging/translations/apply.py sheet.csv --all-checked    a review sheet whose every row was checked
     python3 packaging/translations/apply.py s.csv --note "issue #140"  noted beside each reviewed string
+    python3 packaging/translations/apply.py issue.md --dry-run         an issue's text, pasted whole into a file
 
-It reads either kind of CSV:
+It reads either kind of CSV, or the text of a "Suggest a better translation" issue with one in it (the
+```csv block GitHub shows under "Several suggestions"):
 
   key,language,new_text[,current_text,comment]
       What the review web page copies and the "Suggest a better translation" issue asks for. language is a code
@@ -20,11 +22,17 @@ row is wrong, nothing is written. A string applied, or confirmed, is moved from 
 packaging/translations/review.json. The translation files are rewritten exactly as they're kept (sorted keys,
 indent 1), so the only change in git diff is the strings themselves.
 
-Word lists (keys starting with @, such as "@crossword: Animals") live in Python files, so they're listed for
+A page of the user guide (the key "@help: <page>", its new text the whole page) is written to
+inkapp/help/<code>/<page>.md, and what changes in it is shown as a diff. It must keep the English page's headings
+(as many, at the same levels), its links (the same, in the same order), and name what it puts in bold as that
+language's window does; if not, nothing is written and the problem is said.
+
+Word lists (other keys starting with @, such as "@crossword: Animals") live in Python files, so they're listed for
 editing by hand rather than changed here.
 """
 
 import csv
+import difflib
 import io
 import json
 import os
@@ -35,10 +43,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import review  # noqa: E402
 
+HELP = os.path.join(review.ROOT, "inkapp", "help")   # the user guide: HELP/<code>/<page>.md
+HELP_KEY = "@help: "
+
 NAMES = {"es": "Español", "fr": "Français", "pt": "Português", "de": "Deutsch", "it": "Italiano", "nl": "Nederlands",
-         "pl": "Polski", "sv": "Svenska"}
+         "pl": "Polski", "sv": "Svenska", "ja": "日本語"}
 ENGLISH_NAMES = {"es": "Spanish", "fr": "French", "pt": "Portuguese", "de": "German", "it": "Italian", "nl": "Dutch",
-                 "pl": "Polish", "sv": "Swedish"}
+                 "pl": "Polish", "sv": "Swedish", "ja": "Japanese"}
 
 
 class Problem(Exception):
@@ -81,9 +92,17 @@ def check(key, new):
     return None
 
 
+def from_issue(text):
+    """The CSV in an issue's text: the fenced block that starts with key,language,new_text; else the text as it is."""
+    for block in re.findall(r"^```[^\n]*\n(.*?)^```\s*$", text, re.M | re.S):
+        if block.lstrip("\ufeff").lower().startswith("key,language,new_text"):
+            return block
+    return text
+
+
 def read_rows(text, all_checked=False):
-    """[(language, key, new_text or "", current_text or "")] from either kind of CSV."""
-    text = text.lstrip("﻿")
+    """[(language, key, new_text or "", current_text or "")] from either kind of CSV, or an issue's text with one."""
+    text = from_issue(text.lstrip("\ufeff").replace("\r\n", "\n"))
     reader = csv.reader(io.StringIO(text))
     try:
         header = next(reader)
@@ -123,12 +142,110 @@ def read_rows(text, all_checked=False):
     raise Problem("the first line must be key,language,new_text or a review sheet's headings (Where,English,...)")
 
 
-def plan(rows, locale_dir=None):
+# --- the user guide's pages -------------------------------------------------------------------------------------
+
+def page_text(text):
+    """A page as it's kept: Unix line ends, no space at the ends of lines, one newline at the end."""
+    lines = [line.rstrip() for line in text.replace("\r\n", "\n").replace("\r", "\n").split("\n")]
+    return "\n".join(lines).strip("\n") + "\n"
+
+
+def links(text):
+    """Every link target in a page, as written (as inkapp/guide.py finds them)."""
+    return re.findall(r"\]\(([^)\s]+)\)", text)
+
+
+def headings(text):
+    return [len(m) for m in re.findall(r"^(#+) ", text, re.M)]
+
+
+def bold(text):
+    """The names a page puts in bold, a menu path (File → Save project) as each of its parts."""
+    return [part.replace("\xa0", " ").strip() for b in re.findall(r"\*\*(.+?)\*\*", text) for part in b.split(" → ")]
+
+
+def variants(text):
+    """The ways a page may name an on-screen string (as tests/test_guide.py allows): without its keyboard letter,
+    the shortcut after a tab or a closing …, or only what comes before a ( or a colon. A Japanese menu's keyboard
+    letter, ファイル(&F), goes with its brackets."""
+    text = re.sub(r"\(&\w\)", "", text)
+    text = re.sub(r"&(?=\w)", "", text.split("\t")[0].replace("&&", "\0")).replace("\0", "&").replace("\xa0", " ")
+    out = {text, text.rstrip("…").rstrip()}
+    for sep in (" (", ": ", " : "):
+        if sep in text:
+            out.add(text.split(sep)[0].strip())
+    return out
+
+
+def read_page(code, page, help_dir=None):
+    path = os.path.join(help_dir or HELP, code, f"{page}.md")
+    try:
+        with open(path, encoding="utf-8") as f:
+            return f.read()
+    except FileNotFoundError:
+        return None
+
+
+def page_problem(code, page, new, help_dir=None, locale_dir=None):
+    """Why a new text for a page of the guide can't be used, or None: it keeps the English page's headings and links
+    and names in bold what that language's window shows."""
+    english = read_page("en", page, help_dir)
+    if english is None or not re.fullmatch(r"[a-z0-9-]+", page):
+        return "isn't a page of the user guide"
+    if not new.strip():
+        return "is empty"
+    if not new.lstrip().startswith("# "):
+        return "must start with the page's title, a line starting with \"# \""
+    if headings(new) != headings(english):
+        return (f"must have the English page's headings, as many and at the same levels (# is a title, ## a heading):"
+                f" {' '.join('#' * n for n in headings(english))}, not {' '.join('#' * n for n in headings(new))}")
+    if links(new) != links(english):
+        missing = [h for h in links(english) if h not in links(new)]
+        extra = [h for h in links(new) if h not in links(english)]
+        why = "; ".join(x for x in (missing and "missing " + ", ".join(missing),
+                                    extra and "not in the English " + ", ".join(extra)) if x) or "in a different order"
+        return f"must keep the English page's links, the same and in the same order ({why})"
+    with open(os.path.join(locale_dir or review.LOCALE, f"{code}.json"), encoding="utf-8") as f:
+        names = set()
+        for value in json.load(f).values():
+            names |= variants(value)
+    allowed = names | set(bold(english)) | set(bold(read_page(code, page, help_dir) or ""))
+    unknown = [n for n in dict.fromkeys(bold(new)) if n not in allowed]
+    if unknown:
+        return ("names in **bold** must be written as the window shows them in this language (or not be bold): "
+                + ", ".join(unknown))
+    return None
+
+
+def page_diff(code, page, new, help_dir=None):
+    old = read_page(code, page, help_dir) or ""
+    name = f"inkapp/help/{code}/{page}.md"
+    return "".join(difflib.unified_diff(old.splitlines(True), new.splitlines(True), "a/" + name, "b/" + name))
+
+
+def plan(rows, locale_dir=None, help_dir=None):
+    """What to do: ({code: {key: new}}, [(code, key) confirmed as they are], [hand edits], [problems]). A guide page's
+    new text is in the first, under its "@help: <page>" key."""
     locale_dir = locale_dir or review.LOCALE
-    """What to do: ({code: {key: new}}, [(code, key) confirmed as they are], [hand edits], [problems])."""
     changes, confirmed, by_hand, problems = {}, [], [], []
     catalogs = {}
     for code, key, new, current in rows:
+        if key.startswith(HELP_KEY):
+            page = key[len(HELP_KEY):].strip()
+            now = read_page(code, page, help_dir)
+            if not new.strip() or (now is not None and page_text(new) == now):
+                confirmed.append((code, key))
+                continue
+            new = page_text(new)
+            why = page_problem(code, page, new, help_dir, locale_dir)
+            if why:
+                problems.append(f"{code}: the guide's page {page!r} {why}")
+                continue
+            if current and now is not None and page_text(current) != now:
+                print(f"note: {code}: the guide's page {page!r} has changed since the suggestion was made: "
+                      "check the diff keeps both")
+            changes.setdefault(code, {})[key] = new
+            continue
         if key.startswith("@"):
             if new and new != current:
                 by_hand.append((code, key, current, new))
@@ -158,6 +275,9 @@ def plan(rows, locale_dir=None):
 
 
 def write_catalog(path, updates):
+    updates = {k: v for k, v in updates.items() if not k.startswith("@")}
+    if not updates:
+        return
     with open(path, encoding="utf-8") as f:
         before = f.read()
     data = json.loads(before)
@@ -168,14 +288,23 @@ def write_catalog(path, updates):
         f.write(review.dumps(data))
 
 
-def apply(rows, locale_dir=None, review_path=None, note=None, dry_run=False):
+def apply(rows, locale_dir=None, review_path=None, note=None, dry_run=False, help_dir=None):
     locale_dir = locale_dir or review.LOCALE
-    changes, confirmed, by_hand, problems = plan(rows, locale_dir)
+    changes, confirmed, by_hand, problems = plan(rows, locale_dir, help_dir)
     if problems:
         raise Problem("nothing written:\n  " + "\n  ".join(problems))
+    for code, updates in sorted(changes.items()):   # a page's changes, as git diff shows them, before they're made
+        for key, new in sorted(updates.items()):
+            if key.startswith(HELP_KEY):
+                print(page_diff(code, key[len(HELP_KEY):].strip(), new, help_dir), end="")
     if not dry_run:
         for code, updates in changes.items():
             write_catalog(os.path.join(locale_dir, f"{code}.json"), updates)
+            for key, new in updates.items():
+                if key.startswith(HELP_KEY):
+                    with open(os.path.join(help_dir or HELP, code, f"{key[len(HELP_KEY):].strip()}.md"), "w",
+                              encoding="utf-8", newline="\n") as f:
+                        f.write(new)
         marks = review.load(review_path)
         import datetime
         stamp = datetime.date.today().isoformat() + (f" {note}" if note else "")
@@ -209,7 +338,11 @@ def main(argv):
     verb = "would change" if "--dry-run" in argv else "changed"
     for code, updates in sorted(changes.items()):
         for key, new in sorted(updates.items()):
-            print(f"{verb} {code}: {key!r} → {new!r}")
+            if key.startswith(HELP_KEY):   # a whole page: what changes in it, as git diff would show it
+                page = key[len(HELP_KEY):].strip()
+                print(f"{verb} {code}: the guide's page {page} (inkapp/help/{code}/{page}.md), as shown above")
+            else:
+                print(f"{verb} {code}: {key!r} → {new!r}")
     print(f"{sum(len(u) for u in changes.values())} {verb}, {len(confirmed)} confirmed as they are"
           + (" (dry run: nothing written)" if "--dry-run" in argv else ""))
     for code, key, current, new in by_hand:

@@ -12,6 +12,8 @@ Elige **Imprimir** en la barra y abre **Papel**:
 - **Papel crema en pantalla y en los PDF (al imprimir se usa papel blanco)**: un tono más suave para la vista.
 - **Imprimir o guardar solo**: en un cuadernillo o libro de fotos, escribe las páginas que quieres, como `3-5, 8, portada` o `soluciones`. Déjalo vacío para todas. No se recuerda, así que una reimpresión no acorta por sorpresa una impresión posterior.
 
+![Imprimir: la sección Papel](img/paper.png)
+
 Esto vale para el diseño abierto ahora. **Editar → Configuración…** elige el papel con el que empiezan los proyectos nuevos; **Usar en este diseño** lo aplica al diseño abierto ahora.
 
 ## Los bordes de tu impresora

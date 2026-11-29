@@ -13,6 +13,8 @@ Blättere mit den Pfeilen unter den Optionen, oder mit ← und →. **Neues Desi
 
 **Seiten einzeln bearbeiten** listet die Seiten auf, jede mit einem kleinen Bild, damit jede Seite ihre eigene Art, Optionen und Schwierigkeit haben kann: ein Buchstabensalat mit Tieren, der nächste mit deinen eigenen Wörtern.
 
+![Heft: die Seitenliste, jede Seite mit ihrem Bild und ihren Knöpfen](img/page-list.png)
+
 - **Seite hinzufügen** fügt eine wie die letzte hinzu, mit neuem Design.
 - Doppelklicke auf eine Seite, oder wähle sie und drücke **Diese Seite ändern**, um sie mit den Bedienelementen von Gestalten zu ändern; **‹ Zurück zur Seitenliste** führt zurück.
 - Zieh eine Seite, um sie zu verschieben. Hat die Liste den Fokus, verschieben Alt+↑ und Alt+↓ sie, Ctrl+D verdoppelt sie und Entf entfernt sie.

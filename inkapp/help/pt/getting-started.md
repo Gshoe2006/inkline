@@ -8,7 +8,9 @@ A barra à esquerda escolhe no que você está trabalhando:
 - **Foto**: uma foto transformada em página preto e branco.
 - **Livreto**, **Pôster** e **Imprimir**: mais opções para o que você fez: muitas páginas, um pôster grande, e o papel e as cópias.
 
-Ctrl+1 a Ctrl+5 escolhem pelo teclado. Cada página guarda as opções em seções que se revezam: abrir uma fecha as outras, para a página caber sem rolar.
+![A barra lateral: Criar e Foto, depois Livreto, Pôster e Imprimir](img/rail.png)
+
+Ctrl+1 a Ctrl+5 escolhem pelo teclado. Cada página guarda as opções em seções que se revezam: abrir uma fecha as outras, para a página caber sem rolar. O pequeno ? à direita do título de uma seção abre este guia na parte que fala dela.
 
 A barra de ferramentas acima da visualização tem **Predefinições**, **Novo desenho**, **Mais desenhos…**, os botões para salvar **PDF**, **PNG** e **SVG**, e **Imprimir…**. Uma mensagem curta abaixo da visualização diz o que acabou de acontecer.
 
@@ -21,7 +23,11 @@ A barra de ferramentas acima da visualização tem **Predefinições**, **Novo d
 5. Abra **Texto da página** para colocar um **Título** ou uma linha para o nome.
 6. **Imprimir…** (Ctrl+P) imprime, e **PDF** (Ctrl+E) salva.
 
+![Criar: a galeria de modelos, a lista Modelo com Todos os modelos…, e Idade](img/gallery.png)
+
 Toda mudança pode ser desfeita: **Editar → Desfazer** (Ctrl+Z), ou **Editar → Histórico…** para voltar vários passos de uma vez.
+
+Prefere começar com algo pronto? **Arquivo → Moldes para começar…** tem livretos como uma **Semana de ortografia** e um **Livreto de passatempos**.
 
 ## Olhar de perto
 

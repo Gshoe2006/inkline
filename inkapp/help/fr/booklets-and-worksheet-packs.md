@@ -13,6 +13,8 @@ Tourne les pages avec les flèches sous les options, ou ← et →. **Nouveau de
 
 **Modifier les pages une à une** liste les pages, chacune avec une petite image, pour que chaque page ait son propre modèle, ses options et sa complexité : des mots mêlés sur les animaux, puis d'autres avec tes propres mots.
 
+![Livret : la liste des pages, chacune avec son image et ses boutons](img/page-list.png)
+
 - **Ajouter une page** en ajoute une comme la dernière, avec un nouveau dessin.
 - Double-clique sur une page, ou choisis-la et appuie sur **Modifier cette page**, pour la changer avec les commandes de Créer ; **‹ Retour à la liste des pages** revient.
 - Fais glisser une page pour la déplacer. Quand la liste a le focus, Alt+↑ et Alt+↓ la déplacent, Ctrl+D la duplique et Suppr la retire.

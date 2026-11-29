@@ -9,8 +9,8 @@ from PySide6.QtTest import QTest
 from PySide6.QtWidgets import (QAbstractButton, QAbstractItemView, QAbstractSlider, QAbstractSpinBox, QApplication,
                                QComboBox, QLabel, QLineEdit, QScrollBar, QWidget)
 
+from helpers import settle, settle_layouts
 from inkengine.i18n import tr
-from conftest import settle
 
 CONTROLS = (QAbstractButton, QAbstractSlider, QAbstractSpinBox, QComboBox, QLineEdit, QAbstractItemView)
 
@@ -83,7 +83,7 @@ def test_every_control_in_the_window_has_a_name(win):
     assert win.sidebar.photo_list.count() >= 2 and unnamed(win) == []
     win.set_touch(True, save=False)
     win.resize(600, 800)   # one column, with the bottom bar
-    QApplication.processEvents()
+    settle_layouts()
     assert win.bottom.isVisible() and unnamed(win) == []
 
 
@@ -167,7 +167,7 @@ def test_the_preview_shows_its_focus_and_zooms_from_the_keyboard(win):
     page = win.preview.page
     before = page.grab().toImage()
     page.setFocus(Qt.FocusReason.TabFocusReason)
-    QApplication.processEvents()
+    settle_layouts()
     if not page.hasFocus():
         pytest.skip("no keyboard focus offscreen here")
     assert page.grab().toImage() != before   # the outline
@@ -207,7 +207,7 @@ def test_all_patterns_from_the_keyboard(win):
     picked = []
     d = show_all_patterns(win, NAMES, {}, "maze", picked.append)
     d.show()
-    QApplication.processEvents()
+    settle_layouts()
     g = d.grid
     QTest.keyClicks(g.search, "maze")
     QTest.keyClick(g.search, Qt.Key.Key_Down)

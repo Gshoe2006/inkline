@@ -18,7 +18,7 @@ once flipped (draw_page, kind "backs"). There's nothing to solve, so no answer p
 import math
 import re
 
-from .. import i18n, pictures
+from .. import i18n, linebreak, pictures
 from ..i18n import tr
 from ..rng import pick
 
@@ -111,11 +111,13 @@ def back_place(k, cols, rows, flip):
 
 def _fit_lines(ctx, text, w, h, weight=600):
     """The text in as few lines as reads biggest inside w x h: (lines, font size)."""
-    words = text.split()
+    words = linebreak.tokens(text)   # words, or Japanese text's characters (kept together as its rules say)
+    if linebreak.has_cjk(text) and len(words) < 6:   # a short Japanese word (ねこ) stays on one line
+        words = [("", text)]
     best = ([text], 1.0)
     for n in range(1, min(3, len(words)) + 1):
         per = math.ceil(len(words) / n)
-        lines = [" ".join(words[i:i + per]) for i in range(0, len(words), per)]
+        lines = [linebreak.join(words[i:i + per]) for i in range(0, len(words), per)]
         ctx.set_font(100, weight)
         widest = max(ctx.measure_text(line) for line in lines) / 100
         fs = min(w / max(widest, 0.01), h / (len(lines) * 1.25))

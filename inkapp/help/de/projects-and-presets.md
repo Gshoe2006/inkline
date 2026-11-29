@@ -22,6 +22,8 @@ Solange es ungespeicherte Arbeit gibt, hebt Inkline eine Kopie in seinem Einstel
 - **Neu beginnen (Standard)** stellt alle Optionen so ein, wie Inkline beginnt.
 - Um eigene aufzuheben, tippe einen Namen unter **Name für die aktuellen Einstellungen** ein und drücke **Speichern**. Sie erscheint unter **— Gespeichert —**; wähle sie und drücke **Löschen**, um sie zu entfernen.
 
+![Das Feld Vorlagen](img/presets.png)
+
 Vorlagen heben Einstellungen auf, keine Fotos und keine Namen. Die gewählten Tage eines Übungspakets werden auch mit ihnen aufgehoben.
 
 Um eine gespeicherte Vorlage weiterzugeben, wähle sie und drücke **Weitergeben…** (siehe unten).
@@ -35,6 +37,10 @@ Eine Schablonendatei ist eine kleine Datei für eine andere Lehrkraft oder Famil
 - **Datei → Schablonendatei importieren…** öffnet eine. Inkline sagt, was darin ist, bevor es das Design und die Seiten des Hefts ersetzt; hake **Zu den Vorlagen hinzufügen** an, um sie auch dort zu behalten. **Bearbeiten → Rückgängig** nimmt es zurück.
 
 Eine Schablonendatei lässt deine Fotos, die Namen der Klasse, auf Namensseiten getippte Namen sowie Papierformat, Rand und Auflösung weg: Wer sie importiert, behält seine eigenen. Ein Projekt behält alles: Projekte sind für dich, Schablonendateien zum Weitergeben.
+
+## Startschablonen
+
+**Datei → Startschablonen…** zeigt die Schablonendateien, die mit Inkline kommen, jede mit einem Bild ihrer ersten Seite und einer Zeile dazu: **Rechtschreibwoche**, **Rätselheft**, **Kalender zum Ausmalen**, **Logik und Geheimcodes** und mehr. Tippe ins Suchfeld, um eine zu finden, und wähle sie, um mit ihr anzufangen. Wie beim Importieren einer Schablonendatei ersetzt sie das Design und die Seiten des Hefts; deine Fotos, die Namen der Klasse und das Papier bleiben, wie sie sind, und **Bearbeiten → Rückgängig** nimmt es zurück. Ihre Wörter kommen aus der Sprache, in der Inkline läuft, also passen sie zu jeder Klasse.
 
 ## Einstellungen, die bleiben
 

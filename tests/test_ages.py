@@ -3,6 +3,7 @@
 import pytest
 from PySide6.QtWidgets import QApplication
 
+from helpers import settle_layouts
 from inkengine import ages
 from inkengine.page import Settings
 from inkengine.patterns import GENERATORS
@@ -35,7 +36,7 @@ def win(tmp_path, monkeypatch):
 
 def _pick(win, combo, value):
     combo.set_value(value)   # as the person choosing it: the sidebar tells the window
-    QApplication.processEvents()
+    settle_layouts()
 
 
 def test_choosing_an_age_sets_the_page_up_for_it_in_one_undo_step(win):

@@ -114,9 +114,13 @@ class Thumbnails(QObject):
 
     def request(self, s, specs):
         """Draw these design pages' thumbnails that aren't cached yet, in order, instead of any still waiting."""
+        self.request_pages([(key(s, spec), s, spec) for spec in specs])
+
+    def request_pages(self, pages):
+        """As request, for pages that each bring their own settings and key: [(key, settings, page)] (the starter
+        templates' first pages, a cover among them)."""
         jobs, seen = [], set()
-        for spec in specs:
-            k = key(s, spec)
+        for k, s, spec in pages:
             if k not in self._cache and k not in seen:
                 seen.add(k)
                 jobs.append((k, s, spec))

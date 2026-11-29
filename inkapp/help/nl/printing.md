@@ -12,6 +12,8 @@ Kies **Afdrukken** in de balk en open **Papier**:
 - **Crèmekleurig papier op het scherm en in PDF's (afdrukken blijft wit)**: een rustiger tint voor de ogen.
 - **Alleen afdrukken/opslaan**: bij een boekje of fotoboek typ je de pagina's die je wilt, zoals `3-5, 8, omslag` of `antwoorden`. Laat het leeg voor alle pagina's. Het wordt niet onthouden, zodat een herdruk een latere afdruk niet ongemerkt inkort.
 
+![Afdrukken: het onderdeel Papier](img/paper.png)
+
 Dit geldt voor het ontwerp dat nu open is. **Bewerken → Instellingen…** stelt het papier in waarmee nieuwe projecten beginnen; **Voor dit ontwerp gebruiken** zet dat op het ontwerp dat nu open is.
 
 ## De randen van je printer

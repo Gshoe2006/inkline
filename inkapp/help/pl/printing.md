@@ -12,6 +12,8 @@ Wybierz **Drukuj** na pasku po lewej i otwórz **Papier**:
 - **Kremowy papier na ekranie i w plikach PDF (Drukuj nadal używa białego papieru)**: odcień łagodniejszy dla oczu.
 - **Drukuj lub zapisz tylko**: w książeczce albo fotoksiążce wpisz potrzebne strony, np. `3-5, 8, okładka` albo `rozwiązania`. Zostaw puste, żeby użyć wszystkich stron. Nie jest zapamiętywane, więc ponowny wydruk nie skróci niespodziewanie późniejszego.
 
+![Drukuj: sekcja Papier](img/paper.png)
+
 Te ustawienia dotyczą wzoru otwartego teraz. **Edycja → Ustawienia…** ustala papier, od którego zaczynają się nowe projekty; **Użyj dla tego wzoru** stosuje go do otwartego teraz wzoru.
 
 ## Krawędzie twojej drukarki

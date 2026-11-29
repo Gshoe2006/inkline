@@ -16,6 +16,8 @@ Stampa fronte e retro, girando sul lato corto, e tieni i fogli nell'ordine in cu
 
 I labirinti di parole e le pagine del nome usano i caratteri installati sul tuo computer, quindi le loro lettere possono cambiare un po' da un computer all'altro. I caratteri della scrittura e di Più facile da leggere arrivano con Inkline, e i PDF contengono i caratteri che usano, quindi un PDF è uguale ovunque.
 
+Se il testo giapponese appare come quadratini vuoti (□), non è stato trovato nessun carattere giapponese. Inkline include Noto Sans JP, ma alcuni pacchetti lo tolgono: installa un carattere giapponese come Noto Sans CJK JP (su Linux, il pacchetto fonts-noto-cjk) e riavvia Inkline.
+
 ## Aggiornamenti
 
 Al primo avvio, Inkline chiede se deve cercare aggiornamenti. **Aiuto → Cerca aggiornamenti…** cerca subito, e **Aiuto → Cerca aggiornamenti automaticamente** sceglie quando: **Mai**, **All'avvio di Inkline**, o anche a Inkline chiuso. Quando c'è una nuova versione, scegli **Aggiorna ora**, **Novità**, **Più tardi** o **Salta questa versione**.

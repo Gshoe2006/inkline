@@ -8,6 +8,8 @@ Włącz **Układ na ekran dotykowy** w **Edycja → Ustawienia… → Wygląd** 
 
 W oknie węższym niż mały tablet Inkline pokazuje jedną kolumnę z paskiem na dole: **Twórz**, **Zdjęcie**, **Książeczka**, **Plakat**, **Drukuj** i **Podgląd**. Opcje i podgląd pokazują się na zmianę: stuknij **Podgląd**, żeby zobaczyć stronę, a nazwę strony, żeby wrócić do jej opcji.
 
+![Układ dotykowy na telefonie: jedna kolumna, strony na dole](img/touch.png)
+
 Na ekranie dotykowym nie ma paska menu: przycisk **Menu** na pasku narzędzi zawiera menu Plik, Edycja, Widok i Pomoc, a na telefonie także **Zestawy**.
 
 ## Tablety trzymane poziomo

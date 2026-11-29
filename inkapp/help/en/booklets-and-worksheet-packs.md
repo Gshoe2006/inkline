@@ -13,6 +13,8 @@ Turn the pages with the arrows under the options, or ← and →. **New design f
 
 **Edit pages one by one** lists the pages, each with a small picture, so every page can have its own pattern, options and complexity: one word search with animals, the next with your own words.
 
+![Booklet: the page list, each page with its picture and buttons](img/page-list.png)
+
 - **Add page** adds one like the last, with a new design.
 - Double-click a page, or select it and press **Change this page**, to change it with the Create controls; **‹ Back to page list** returns.
 - Drag a page to move it. With the list focused, Alt+↑ and Alt+↓ move it, Ctrl+D duplicates it, and Delete removes it.

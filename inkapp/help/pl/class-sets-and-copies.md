@@ -10,6 +10,8 @@ Wpisz ich liczbę w polu **Kopie** (do 100). **Nowy wzór na każdej kopii** daj
 
 Wpisz imiona dzieci w polu **Imiona**, oddzielone przecinkami: Inkline robi jedną kopię dla każdego imienia i wpisuje je na linii Imię tej kopii (linia na imię włącza się sama). W książeczce każde imię trafia też na okładkę i linie Imię.
 
+![Drukuj: Kopie i imiona, z wpisanymi imionami klasy](img/copies.png)
+
 **Zapisz imiona jako listę…** zachowuje imiona do ponownego użycia; następnym razem wybierz zapisaną listę z **Zapisane listy…** albo ją usuń przyciskiem **Usuń**.
 
 Przeglądaj kopie strzałkami pod opcjami: podgląd pokazuje wzór i imię każdej kopii.

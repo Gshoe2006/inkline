@@ -74,3 +74,48 @@ def test_summary(tmp_path):
     assert lines.index("| photo: fs | 1.500 | - |") < lines.index("| page: maze | 0.300 | 0.400 |")   # slowest first
     assert "| **total** | **1.80** | **0.40** |" in md
     assert benchmark_summary.markdown([]).startswith("## Benchmark")
+    assert "Bulk work" not in md   # no --bulk rows, no table for them
+
+
+def test_bulk_items():
+    """--bulk: class sets (PDF, unpainted, a copy's preview), booklets and packs (PDF, unpainted), and the split; the
+    summary puts them in a table of their own, out of the total."""
+    r = benchmark.run(runs=1, dpi=36, patterns=["maze"], photo_styles=[], booklet_pages=0, startup=False, pdf=False,
+                      log=lambda *_a: None, bulk=True,
+                      bulk_options={"gens": ["maze"], "complexities": (5,), "copies": 2, "book_pages": 3, "ages": ("7-9",),
+                                    "split": ["contour"]})
+    names = [x["name"] for x in r["results"]]
+    assert names[2:] == ["class set: 2 maze c5 (PDF)", "class set: 2 maze c5, unpainted",
+                         "class set: 2 maze c5, preview of one copy",
+                         "booklet: 3 mixed puzzles c10 + answers (PDF)", "booklet: 3 mixed puzzles c10 + answers, unpainted",
+                         "booklet: 3 sudoku c10 + answers (PDF)", "booklet: 3 sudoku c10 + answers, unpainted",
+                         "pack: ages 7-9 (PDF)", "pack: ages 7-9, unpainted",
+                         "split: contour, Python (unpainted)", "split: contour, Qt painting + PNG (page less Python)"]
+    assert {x["group"] for x in r["results"][2:]} == {"classset", "bulkbook", "pack", "split"}
+    assert all(x["seconds"] >= 0 and len(x["runs"]) == 1 for x in r["results"]) and r["settings"]["bulk"]
+    md = benchmark_summary.markdown([("here", r)])
+    main, bulk = md.split("### Bulk work")
+    assert "| page: maze |" in main and "class set" not in main and "| class set: 2 maze c5 (PDF) |" in bulk
+    small = sum(x["seconds"] for x in r["results"][:2])
+    assert f"| **total** | **{small:.2f}** |" in main and "**total**" not in bulk
+
+
+def test_bulk_jobs_are_what_print_makes():
+    jobs = {name: (j, shown) for name, _g, _s, j, shown in benchmark.bulk_jobs(dpi=36, gens=["sudoku"], complexities=(10,))}
+    j, shown = jobs["class set: 30 sudoku c10"]
+    assert j.count == 30 and j.label == "copies" and shown.class_set.count == 30 and shown.copy == 7
+    j, _ = jobs["booklet: 40 sudoku c10 + answers"]
+    assert j.count == 1 + 40 + 10   # the cover, the pages and their answers, four to a page
+    j, _ = jobs["booklet: 40 mixed puzzles c10 + answers"]
+    assert j.count > 41
+    assert jobs["pack: ages 10+"][0].count > 5
+
+
+def test_null_canvas_paints_nothing():
+    c = benchmark.null_canvas(10, 10)
+    c.begin_path()
+    c.rect(0, 0, 5, 5)
+    c.stroke()
+    c.fill_text("x", 1, 1)
+    c.translate(1, 1)
+    assert c.path and c.width == 10 and type(c) is type(benchmark.null_canvas(1, 1))

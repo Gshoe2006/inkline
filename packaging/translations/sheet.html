@@ -4,19 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{TITLE}}</title>
+<link rel="icon" type="image/svg+xml" href="{{ICON}}">
 <!-- Written by packaging/translation_sheet.py. Everything is in this file: it works offline. -->
 <style>
 :root { --bg: #fbfaf7; --fg: #1d1b18; --muted: #6b665e; --line: #e2ddd4; --card: #ffffff; --accent: #2f6db5;
-        --warn-bg: #fff2d6; --warn-fg: #7a4d00; --ok-bg: #e3f3e6; --ok-fg: #1f6b33; --input: #ffffff; }
+        --warn-bg: #fff2d6; --warn-fg: #7a4d00; --ok-bg: #e3f3e6; --ok-fg: #1f6b33; --input: #ffffff;
+        --mine-bg: #e8f0fb; --mine-line: #2f6db5; }
 @media (prefers-color-scheme: dark) {
   :root { --bg: #1a1916; --fg: #ece8e1; --muted: #a39d93; --line: #3a3732; --card: #23211d; --accent: #7fb0ec;
-          --warn-bg: #4a3a12; --warn-fg: #f5d28a; --ok-bg: #1d3a24; --ok-fg: #9fd9ad; --input: #2b2925; }
+          --warn-bg: #4a3a12; --warn-fg: #f5d28a; --ok-bg: #1d3a24; --ok-fg: #9fd9ad; --input: #2b2925;
+          --mine-bg: #1e2b3d; --mine-line: #7fb0ec; }
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
 header { padding: 20px 16px 8px; max-width: 1400px; margin: 0 auto; }
 h1 { font-size: 22px; margin: 0 0 6px; }
 p { margin: 6px 0; color: var(--muted); max-width: 75ch; }
+a { color: var(--accent); }
+.nav { font-size: 13px; margin-bottom: 6px; }
+ol.steps { margin: 10px 0; padding-left: 22px; max-width: 75ch; }
+ol.steps li { margin: 3px 0; }
+#progress { list-style: none; margin: 12px 0 4px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+#progress button, #progress .one { display: grid; gap: 4px; min-width: 180px; text-align: left; background: var(--card); color: var(--fg);
+                   border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+#progress button[aria-pressed=true] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+#progress .name { font-weight: 600; }
+#progress .nums { font-size: 13px; color: var(--muted); }
+.bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--ok-fg); }
 .controls { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line);
             padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
 .controls input[type=search] { flex: 1 1 240px; min-width: 0; }
@@ -25,39 +41,84 @@ input[type=search], input[type=text], select, textarea { background: var(--input
             border-radius: 6px; padding: 6px 8px; }
 button { background: var(--accent); color: #fff; border: 0; border-radius: 6px; padding: 7px 12px; cursor: pointer; }
 button.plain { background: transparent; color: var(--accent); border: 1px solid var(--line); }
+button.small { padding: 3px 8px; font-size: 13px; }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 #count { color: var(--muted); }
-main { padding: 8px 16px 40px; max-width: 1400px; margin: 0 auto; }
+main { padding: 8px 16px 96px; max-width: 1400px; margin: 0 auto; }
 table { width: 100%; border-collapse: collapse; background: var(--card); table-layout: fixed; }
 th, td { text-align: left; vertical-align: top; padding: 7px 8px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
 th { font-size: 13px; color: var(--muted); font-weight: 600; }
-td { white-space: pre-line; }   /* a user guide page keeps its lines */
+td.en { white-space: pre-line; }
 td.where { color: var(--muted); font-size: 13px; }
-td input { width: 100%; }
+td input[type=text] { width: 100%; }
+textarea.edit { width: 100%; resize: vertical; line-height: 1.4; }
+textarea.short { min-height: 2.3em; overflow: hidden; resize: none; }
+tr.changed textarea.edit { background: var(--mine-bg); border-color: var(--mine-line); }
 .badge { display: inline-block; font-size: 12px; border-radius: 10px; padding: 1px 8px; }
 .need { background: var(--warn-bg); color: var(--warn-fg); }
 .ok { background: var(--ok-bg); color: var(--ok-fg); }
+.mine { background: var(--mine-bg); color: var(--mine-line); }
 .lang { font-size: 12px; color: var(--muted); }
-#out { width: 100%; min-height: 120px; margin-top: 8px; display: none; font-family: ui-monospace, monospace; font-size: 13px; }
-.wide { width: 21%; } .narrow { width: 11%; } .status { width: 12%; }
+.fine { display: block; margin-top: 6px; font-size: 13px; }
+.undo { margin-top: 4px; }
+/* a whole page of the guide, or any long string: the English read beside a box to edit the translation in */
+tr.long > td { padding: 12px 8px 14px; }
+.long-head { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin-bottom: 8px; }
+.long-head .where { color: var(--muted); font-size: 13px; }
+.long-head .tools { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.long-body { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.long-body h4 { margin: 0 0 4px; font-size: 13px; color: var(--muted); font-weight: 600; }
+.md { border: 1px solid var(--line); border-radius: 6px; padding: 4px 12px; max-height: 26em; overflow: auto; }
+.md h3 { font-size: 18px; margin: 10px 0 6px; } .md h4 { font-size: 15px; margin: 10px 0 4px; color: var(--fg); }
+.md h5 { font-size: 14px; margin: 8px 0 4px; } .md p { color: var(--fg); margin: 6px 0; }
+.md ul, .md ol { margin: 6px 0; padding-left: 20px; } .md .lnk { color: var(--accent); text-decoration: underline dotted; }
+.md code { font-family: ui-monospace, monospace; font-size: 13px; }
+textarea.page { min-height: 26em; }
+.warn { display: block; margin: 4px 0; font-size: 13px; color: var(--warn-fg); background: var(--warn-bg);
+        border-radius: 6px; padding: 3px 8px; }
+tr.long.expanded .long-body { grid-template-columns: 1fr; }
+tr.long.expanded .md { max-height: none; }
+tr.long .comment { margin-top: 8px; width: 100%; }
+/* the bar at the foot of the window: what you've changed, and the button to send it */
+#tray { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; background: var(--card); border-top: 1px solid var(--line);
+        padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: flex-end; }
+#tray-text { margin-right: auto; }
+dialog { max-width: 760px; width: calc(100% - 32px); border: 1px solid var(--line); border-radius: 10px;
+         background: var(--card); color: var(--fg); padding: 18px 20px; }
+dialog::backdrop { background: rgba(0, 0, 0, .35); }
+dialog h2 { margin: 0 0 6px; font-size: 19px; }
+dialog ol { padding-left: 22px; }
+#out { width: 100%; min-height: 160px; margin: 8px 0; font-family: ui-monospace, monospace; font-size: 13px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+a.button { display: inline-block; background: var(--accent); color: #fff; border-radius: 6px; padding: 7px 12px; text-decoration: none; }
+#send-note { font-size: 13px; }
+.wide { width: 24%; } .narrow { width: 10%; } .status { width: 14%; }
 @media (max-width: 760px) {
   .controls { position: static; }
   table, thead, tbody, tr, td { display: block; width: auto; }
   thead { display: none; }
   tr { border-bottom: 1px solid var(--line); padding: 6px 0; }
   td { border: 0; padding: 3px 8px; }
+  .long-body { grid-template-columns: 1fr; }
 }
 </style>
 </head>
 <body>
 <header>
+  {{NAV}}
   <h1>{{TITLE}}</h1>
-  <p>Each row is something Inkline shows in its window or prints on a page, in English and in translation.
-     Rows marked <span class="badge need">needs review</span> haven't been checked by a native speaker yet.
-     If one sounds wrong or unnatural, type a better wording beside it. Keep anything in {curly brackets} as it is,
-     and keep one &amp; in menu items (it marks the letter for the keyboard shortcut).</p>
-  <p>When you're done, press <b>Copy my suggestions</b> and paste them into a
-     <a href="https://github.com/Gshoe2006/inkline/issues/new?template=translation.yml">Suggest a better translation</a>
-     issue. What you type is kept in this browser until you clear it.</p>
+  <p>Each row is something Inkline shows in its window or prints on a page, in English and in translation, then each
+     page of its user guide. Rows marked <span class="badge need">needs review</span> haven't been checked by a native
+     speaker yet.</p>
+  <ol class="steps">
+    <li>Read the translation beside the English.</li>
+    <li>If it sounds wrong or unnatural, change it right in its box. If it's right, tick <b>Fine as it is</b>.
+        Keep anything in {curly brackets} as it is, and one &amp; in menu items (it marks the keyboard letter).</li>
+    <li>Press <b>Send my changes</b> at the bottom: GitHub opens a "Suggest a better translation" issue with them
+        filled in. What you type is kept in this browser until you send or clear it.</li>
+  </ol>
+  <ul id="progress" aria-label="Progress"></ul>
 </header>
 <div class="controls">
   <input type="search" id="q" placeholder="Search English or translation" aria-label="Search">
@@ -67,28 +128,47 @@ td input { width: 100%; }
     <option value="window">In the window</option>
     <option value="page">On printed pages</option>
     <option value="lists">Word lists and sayings</option>
+    <option value="help">Pages of the user guide</option>
   </select>
   <label><input type="checkbox" id="needs"> Only what needs review</label>
-  <label><input type="checkbox" id="mine"> Only my suggestions</label>
-  <span id="count"></span>
-  <button id="copy">Copy my suggestions</button>
-  <button id="clear" class="plain">Clear my suggestions</button>
+  <label><input type="checkbox" id="mine"> Only my changes</label>
+  <span id="count" aria-live="polite"></span>
 </div>
 <main>
-  <textarea id="out" readonly aria-label="Your suggestions"></textarea>
   <table>
-    <thead><tr><th class="narrow">Where</th><th class="wide">English</th><th class="wide">Translation</th>
-      <th class="status">Status</th><th class="wide">Better wording</th><th class="narrow">Why (optional)</th></tr></thead>
+    <thead><tr><th class="narrow">Where</th><th class="wide">English</th><th class="wide">Translation (change it here)</th>
+      <th class="status">Status</th><th class="narrow">Why (optional)</th></tr></thead>
     <tbody id="rows"></tbody>
   </table>
 </main>
+<div id="tray">
+  <span id="tray-text" aria-live="polite"></span>
+  <button id="clear" class="plain">Clear my changes</button>
+  <button id="send">Send my changes</button>
+</div>
+<dialog id="send-dialog" aria-labelledby="send-title">
+  <h2 id="send-title">Send your changes</h2>
+  <p id="send-summary"></p>
+  <ol id="send-steps"></ol>
+  <textarea id="out" readonly aria-label="Your changes, ready to paste"></textarea>
+  <p id="send-note"></p>
+  <div class="buttons">
+    <button id="close" class="plain">Close</button>
+    <button id="sent" class="plain" hidden>I've sent them: clear them here</button>
+    <button id="download" class="plain">Save as a file</button>
+    <button id="copy" class="plain">Copy my suggestions</button>
+    <a id="open" class="button" target="_blank" rel="noopener noreferrer" href="#">Open GitHub</a>
+  </div>
+</dialog>
 <script type="application/json" id="data">{{DATA}}</script>
 <script>
 (function () {
   "use strict";
   var DATA = JSON.parse(document.getElementById("data").textContent);
   var STORE = "inkline-translation-suggestions";
-  var LIMIT = 400;   // rows drawn at once; search or filter to see others
+  var LIMIT = 400;        // rows drawn at once; search or filter to see others
+  var LONG = 160;         // characters: longer strings get the big box, as the guide's pages do
+  var URL_LIMIT = 8000;   // characters: GitHub refuses longer links, so longer changes are copied instead
   var saved = {};
   try { saved = JSON.parse(localStorage.getItem(STORE) || "{}") || {}; } catch (e) { saved = {}; }
   function persist() { try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch (e) {} }
@@ -104,102 +184,389 @@ td input { width: 100%; }
   codes.forEach(function (c) { langSel.appendChild(new Option(DATA.languages[c], c)); });
   if (codes.length > 1) langSel.value = "";
 
-  function id(r) { return r[0] + "\u0001" + r[5] + "\u0001" + r[3]; }   // language, key, current text
+  // a row: [language, where, English, translation, the release it needs review for ("" once checked), key]
+  function id(r) { return r[0] + "\u0001" + r[5] + "\u0001" + r[3]; }
   function isList(r) { return r[5].charAt(0) === "@"; }
+  function isHelp(r) { return r[1].indexOf("help: ") === 0; }
+  function isLong(r) { return isHelp(r) || r[2].length > LONG || r[3].length > LONG || r[3].indexOf("\n") >= 0; }
+  function edited(r) { var s = saved[id(r)]; return !!(s && typeof s.text === "string" && s.text !== r[3]); }
+  function fine(r) { var s = saved[id(r)]; return !!(s && s.fine) && !edited(r); }
+  function mine(r) { var s = saved[id(r)]; return edited(r) || fine(r) || !!(s && s.why); }
   function el(tag, cls, text) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
     if (text !== undefined) e.textContent = text;
     return e;
   }
+  function update(r, field, value) {
+    var s = saved[id(r)] || {};
+    s[field] = value;
+    if (field === "text" && value === r[3]) delete s.text;
+    if (!s.why) delete s.why;
+    if (!s.fine) delete s.fine;
+    if (s.text === undefined && !s.why && !s.fine) { delete saved[id(r)]; } else { saved[id(r)] = s; }
+    persist();
+    tally();
+    progress();
+  }
 
-  function matches(r, q, lang, where, needs, mine) {
+  // --- the English of a guide page, readable: headings, lists, bold, links as words. Text only, never HTML. ---
+  function inline(parent, text) {
+    var re = /\*\*(.+?)\*\*|`([^`]+)`|\[([^\]]+)\]\(([^)\s]+)\)|\*([^*\s][^*]*)\*/g, last = 0, m;
+    while ((m = re.exec(text)) !== null) {
+      if (m.index > last) parent.appendChild(document.createTextNode(text.slice(last, m.index)));
+      if (m[1] !== undefined) parent.appendChild(el("strong", "", m[1]));
+      else if (m[2] !== undefined) parent.appendChild(el("code", "", m[2]));
+      else if (m[3] !== undefined) { var a = el("span", "lnk", m[3]); a.title = m[4]; parent.appendChild(a); }
+      else parent.appendChild(el("em", "", m[5]));
+      last = re.lastIndex;
+    }
+    if (last < text.length) parent.appendChild(document.createTextNode(text.slice(last)));
+  }
+  function markdown(text) {
+    var box = el("div", "md"), para = null, list = null;
+    function end() { para = null; list = null; }
+    text.split(/\r?\n/).forEach(function (line) {
+      var h = /^(#{1,3})\s+(.*)$/.exec(line), li = /^\s*(?:[-*]|(\d+)\.)\s+(.*)$/.exec(line);
+      if (!line.trim()) { end(); return; }
+      if (h) { end(); var e = el("h" + (h[1].length + 2)); inline(e, h[2]); box.appendChild(e); return; }
+      if (li) {
+        var kind = li[1] ? "ol" : "ul";
+        if (!list || list.tagName.toLowerCase() !== kind) { para = null; list = el(kind); box.appendChild(list); }
+        var item = el("li"); inline(item, li[2]); list.appendChild(item); return;
+      }
+      if (list && /^\s+/.test(line) && list.lastChild) { inline(list.lastChild, " " + line.trim()); return; }
+      list = null;
+      if (!para) { para = el("p"); box.appendChild(para); } else { para.appendChild(document.createTextNode(" ")); }
+      inline(para, line.trim());
+    });
+    return box;
+  }
+
+  function matches(r, q, lang, where, needs, onlyMine) {
     if (lang && r[0] !== lang) return false;
     if (needs && !r[4]) return false;
-    if (mine && !saved[id(r)]) return false;
-    if (where === "lists" && !isList(r)) return false;
+    if (onlyMine && !mine(r)) return false;
+    if (where === "help" && !isHelp(r)) return false;
+    if (where === "lists" && (!isList(r) || isHelp(r))) return false;
     if ((where === "window" || where === "page") && (isList(r) || r[1].indexOf(where) < 0)) return false;
     if (q) {
-      var hay = (r[1] + "\n" + r[2] + "\n" + r[3]).toLowerCase();
+      var hay = (r[1] + "\n" + r[2] + "\n" + r[3] + "\n" + ((saved[id(r)] || {}).text || "")).toLowerCase();
       if (hay.indexOf(q) < 0) return false;
     }
     return true;
   }
 
+  // what apply.py would refuse, said while typing rather than after sending
+  function problem(r, text) {
+    if (isHelp(r) && r[2]) {   // a guide page keeps the English page's headings and links (apply.py checks too)
+      var heads = function (t) { return (t.match(/^#+ /gm) || []).map(function (h) { return h.trim(); }).join(" "); };
+      var links = function (t) { return (t.match(/\]\([^)\s]+\)/g) || []).join(" "); };
+      if (!/^\s*# /.test(text)) return "Start with the page's title: a line starting with “# ”.";
+      if (heads(r[2]) !== heads(text)) return "Keep the English page's headings, as many and at the same levels: " + heads(r[2]);
+      if (links(r[2]) !== links(text)) return "Keep each link's (file.md) part as in the English, in the same order; change only the words in [brackets].";
+      return "";
+    }
+    if (isList(r) || !r[2]) return "";
+    var marks = function (t) { return (t.match(/\{\w+\}/g) || []).sort().join(" "); };
+    if (marks(r[2]) !== marks(text)) return "Keep " + (marks(r[2]) || "no {curly brackets}") + " as in the English.";
+    var amp = function (t) { return /&(?!amp;)\w/.test(t); };
+    if (amp(r[2]) && !amp(text)) return "Put one & before the letter to press for this menu item.";
+    if (!amp(r[2]) && amp(text)) return "Only menu items have an & before a letter: write “and” or leave it out.";
+    if ((r[2].match(/\t/g) || []).length !== (text.match(/\t/g) || []).length) return "Keep the gap before the shortcut (copy it from the text that was there).";
+    if (!text.trim()) return "Empty: undo, or type the translation.";
+    return "";
+  }
+
+  function grow(t) { t.style.height = "auto"; t.style.height = (t.scrollHeight + 2) + "px"; }
+
+  // the box to change a translation in, the "Fine as it is" tick and the undo button, kept in step
+  function editor(r, tr, cls, rows) {
+    var s = saved[id(r)] || {};
+    var box = el("textarea", "edit " + cls);
+    box.rows = rows;
+    box.value = typeof s.text === "string" ? s.text : r[3];
+    box.spellcheck = true;
+    box.lang = r[0];
+    box.setAttribute("aria-label", "Translation of: " + (r[2] || r[1]).slice(0, 80));
+    var undo = el("button", "plain small undo", "Undo my change");
+    undo.type = "button";
+    var warn = el("span", "warn");
+    warn.setAttribute("role", "status");
+    var tick = el("label", "fine"), check = el("input");
+    check.type = "checkbox";
+    check.checked = !!s.fine;
+    tick.appendChild(check);
+    tick.appendChild(document.createTextNode(" Fine as it is"));
+    function show() {
+      var changed = edited(r);
+      tr.classList.toggle("changed", changed);
+      undo.hidden = !changed;
+      tick.hidden = changed;
+      warn.textContent = changed ? problem(r, box.value) : "";
+      warn.hidden = !warn.textContent;
+    }
+    box.addEventListener("input", function () {
+      update(r, "text", box.value);
+      if (cls === "short") grow(box);
+      show();
+    });
+    undo.addEventListener("click", function () { box.value = r[3]; update(r, "text", r[3]); show(); box.focus(); });
+    check.addEventListener("change", function () { update(r, "fine", check.checked); });
+    show();
+    return { box: box, undo: undo, tick: tick, warn: warn };
+  }
+
+  function badge(r) {
+    return r[4] ? el("span", "badge need", "needs review · " + r[4]) : el("span", "badge ok", "checked");
+  }
+
+  function why(r, cls) {
+    var inp = el("input", cls || "");
+    inp.type = "text";
+    inp.value = (saved[id(r)] || {}).why || "";
+    inp.placeholder = "Why (optional)";
+    inp.setAttribute("aria-label", "Why");
+    inp.addEventListener("input", function () { update(r, "why", inp.value); });
+    return inp;
+  }
+
+  function shortRow(r) {
+    var tr = el("tr");
+    var w = el("td", "where", r[1]);
+    if (codes.length > 1) w.appendChild(el("div", "lang", DATA.languages[r[0]]));
+    tr.appendChild(w);
+    tr.appendChild(el("td", "en", r[2]));
+    var ed = editor(r, tr, "short", 1), td = el("td");
+    td.appendChild(ed.box);
+    td.appendChild(ed.warn);
+    td.appendChild(ed.undo);
+    tr.appendChild(td);
+    var st = el("td");
+    st.appendChild(badge(r));
+    if (r[4]) st.appendChild(ed.tick);
+    tr.appendChild(st);
+    var c = el("td");
+    c.appendChild(why(r));
+    tr.appendChild(c);
+    return { tr: tr, box: ed.box };
+  }
+
+  function longRow(r) {
+    var tr = el("tr", "long"), td = el("td");
+    td.colSpan = 5;
+    var head = el("div", "long-head");
+    head.appendChild(el("strong", "", isHelp(r) ? "User guide: " + r[1].slice(6) : r[1]));
+    if (codes.length > 1) head.appendChild(el("span", "lang", DATA.languages[r[0]]));
+    head.appendChild(badge(r));
+    var ed = editor(r, tr, "page", 14);
+    var tools = el("div", "tools");
+    if (r[4]) tools.appendChild(ed.tick);
+    tools.appendChild(ed.undo);
+    var expand = el("button", "plain small", "Expand");
+    expand.type = "button";
+    expand.setAttribute("aria-expanded", "false");
+    expand.addEventListener("click", function () {
+      var on = !tr.classList.contains("expanded");
+      tr.classList.toggle("expanded", on);
+      expand.textContent = on ? "Side by side" : "Expand";
+      expand.setAttribute("aria-expanded", on ? "true" : "false");
+      if (on) grow(ed.box); else ed.box.style.height = "";
+    });
+    tools.appendChild(expand);
+    head.appendChild(tools);
+    td.appendChild(head);
+    var body = el("div", "long-body");
+    var left = el("div"), right = el("div");
+    left.appendChild(el("h4", "", "English"));
+    left.appendChild(r[2] ? markdown(r[2]) : el("p", "", "(written in the language, not translated)"));
+    right.appendChild(el("h4", "", "Translation (change it here)"));
+    right.appendChild(ed.warn);   // above the tall box, where it's seen
+    right.appendChild(ed.box);
+    body.appendChild(left);
+    body.appendChild(right);
+    td.appendChild(body);
+    td.appendChild(why(r, "comment"));
+    tr.appendChild(td);
+    return { tr: tr, box: null };
+  }
+
   function draw() {
     var q = $("q").value.trim().toLowerCase(), lang = langSel.value, where = $("where").value;
-    var needs = $("needs").checked, mine = $("mine").checked;
-    var body = $("rows"), shown = 0, total = 0;
+    var needs = $("needs").checked, onlyMine = $("mine").checked;
+    var body = $("rows"), shown = 0, total = 0, grown = [];
     body.textContent = "";
     var frag = document.createDocumentFragment();
     DATA.rows.forEach(function (r) {
-      if (!matches(r, q, lang, where, needs, mine)) return;
+      if (!matches(r, q, lang, where, needs, onlyMine)) return;
       total += 1;
       if (shown >= LIMIT) return;
       shown += 1;
-      var tr = el("tr");
-      var w = el("td", "where", r[1]);
-      if (codes.length > 1) { w.appendChild(el("div", "lang", DATA.languages[r[0]])); }
-      tr.appendChild(w);
-      tr.appendChild(el("td", "", r[2]));
-      tr.appendChild(el("td", "", r[3]));
-      var st = el("td");
-      st.appendChild(r[4] ? el("span", "badge need", "needs review · " + r[4]) : el("span", "badge ok", "checked"));
-      tr.appendChild(st);
-      var s = saved[id(r)] || {};
-      ["text", "why"].forEach(function (field) {
-        var td = el("td"), inp = el("input");
-        inp.type = "text";
-        inp.value = s[field] || "";
-        inp.placeholder = field === "text" ? "Better wording" : "Why (optional)";
-        inp.setAttribute("aria-label", field === "text" ? "Better wording for: " + r[3] : "Why");
-        inp.addEventListener("input", function () {
-          var cur = saved[id(r)] || {};
-          cur[field] = inp.value;
-          if (!cur.text && !cur.why) { delete saved[id(r)]; } else { saved[id(r)] = cur; }
-          persist();
-        });
-        td.appendChild(inp);
-        tr.appendChild(td);
-      });
-      frag.appendChild(tr);
+      var row = isLong(r) ? longRow(r) : shortRow(r);
+      if (row.box) grown.push(row.box);
+      frag.appendChild(row.tr);
     });
     body.appendChild(frag);
+    grown.forEach(grow);
     $("count").textContent = total > shown ? ("showing " + shown + " of " + total + " — search to narrow")
                                            : (total + (total === 1 ? " row" : " rows"));
+    progress();
   }
 
-  function csvCell(v) { v = String(v); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
-
-  $("copy").addEventListener("click", function () {
-    var lines = ["key,language,new_text,current_text,comment"];
+  // --- progress: per language, how many rows are checked, and what you've done here ---
+  function progress() {
+    var list = $("progress"), counts = {};
+    codes.forEach(function (c) { counts[c] = { done: 0, all: 0, mine: 0 }; });
     DATA.rows.forEach(function (r) {
-      var s = saved[id(r)];
-      if (s && (s.text || s.why)) lines.push([r[5], r[0], s.text || "", r[3], s.why || ""].map(csvCell).join(","));
+      var n = counts[r[0]];
+      n.all += 1;
+      if (!r[4]) n.done += 1;
+      if (edited(r) || fine(r)) n.mine += 1;
     });
+    list.textContent = "";
+    codes.forEach(function (c) {
+      var n = counts[c], li = el("li"), b = el(codes.length > 1 ? "button" : "div", codes.length > 1 ? "" : "one");
+      if (codes.length > 1) {
+        b.type = "button";
+        b.setAttribute("aria-pressed", langSel.value === c ? "true" : "false");
+        b.title = "Show only " + DATA.languages[c];
+      }
+      b.appendChild(el("span", "name", DATA.languages[c]));
+      var bar = el("span", "bar"), fill = el("span");
+      fill.style.width = (n.all ? Math.round(100 * n.done / n.all) : 0) + "%";
+      bar.appendChild(fill);
+      b.appendChild(bar);
+      b.appendChild(el("span", "nums", n.done + " of " + n.all + " reviewed" +
+                       (n.mine ? " · " + n.mine + " by you, not sent yet" : "")));
+      if (codes.length > 1) {
+        b.addEventListener("click", function () { langSel.value = langSel.value === c ? "" : c; draw(); });
+      }
+      li.appendChild(b);
+      list.appendChild(li);
+    });
+  }
+
+  // --- what to send: one key,language,new_text,current_text,comment line per row you changed or ticked ---
+  function csvCell(v) { v = String(v); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  function picked() { return DATA.rows.filter(mine); }
+  function suggestions(rows) {
+    var lines = ["key,language,new_text,current_text,comment"];
+    rows.forEach(function (r) {
+      var s = saved[id(r)] || {};
+      var text = edited(r) ? s.text.replace(/\r\n?/g, "\n") : "";
+      // a whole page's current text would double the length for nothing: apply.py reads the file itself
+      var current = isLong(r) ? "" : r[3];
+      lines.push([r[5], r[0], text, current, s.why || ""].map(csvCell).join(","));
+    });
+    return lines.join("\n") + "\n";
+  }
+  function tally() {
+    var rows = picked(), changed = rows.filter(edited).length, ok = rows.filter(fine).length;
+    var other = rows.length - changed - ok, parts = [];
+    if (changed) parts.push(changed + (changed === 1 ? " change" : " changes"));
+    if (ok) parts.push(ok + " marked fine");
+    if (other) parts.push(other + (other === 1 ? " comment" : " comments"));
+    $("tray-text").textContent = parts.length ? parts.join(", ") + " — not sent yet"
+                                              : "Nothing to send yet: change a translation, or tick Fine as it is.";
+    $("send").disabled = !rows.length;
+    $("clear").disabled = !rows.length;
+  }
+
+  function issueUrl(rows, withRows) {
+    var langs = [];
+    rows.forEach(function (r) { if (langs.indexOf(r[0]) < 0) langs.push(r[0]); });
+    var changed = rows.filter(edited).length;
+    var title = "Translation: " + langs.map(function (c) { return DATA.languages[c]; }).join(", ") +
+                " — " + (changed ? changed + (changed === 1 ? " change" : " changes") : "checked");
+    var url = DATA.issue + "&title=" + encodeURIComponent(title) + "&language=" +
+              encodeURIComponent(langs.map(function (c) { return DATA.form_names[c] || c; }).join(","));
+    return withRows ? url + "&rows=" + encodeURIComponent(suggestions(rows)) : url;
+  }
+
+  function copyText(text, then) {
     var out = $("out");
-    if (lines.length === 1) { out.style.display = "block"; out.value = "No suggestions yet: type a better wording beside a row first."; return; }
-    var text = lines.join("\n") + "\n";
-    out.style.display = "block";
-    out.value = text;
     out.focus();
     out.select();
-    var done = function () { $("copy").textContent = "Copied " + (lines.length - 1) + " — paste into the issue"; };
     try {
-      if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, function () { document.execCommand("copy"); done(); }); }
-      else { document.execCommand("copy"); done(); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(then, function () { document.execCommand("copy"); then(); });
+        return;
+      }
+      document.execCommand("copy");
     } catch (e) { /* the text is selected in the box: copy it by hand */ }
+    then();
+  }
+
+  function openSend() {
+    var rows = picked(), text = suggestions(rows), full = issueUrl(rows, true), fits = full.length <= URL_LIMIT;
+    var changed = rows.filter(edited).length, ok = rows.filter(fine).length;
+    $("send-summary").textContent = changed + (changed === 1 ? " change" : " changes") + " and " + ok +
+      " marked fine as they are. A free GitHub account is needed to send them; nothing else to install.";
+    var steps = $("send-steps"), open = $("open");
+    steps.textContent = "";
+    if (fits) {
+      open.href = full;
+      open.textContent = "Open GitHub with this filled in";
+      open.dataset.copy = "";
+      ["Press the button: GitHub opens a new issue with your changes already in it.",
+       "Read it over, then press Create (or Submit new issue)."].forEach(function (s) { steps.appendChild(el("li", "", s)); });
+      $("send-note").textContent = "";
+    } else {
+      open.href = issueUrl(rows, false);
+      open.textContent = "Copy and open GitHub";
+      open.dataset.copy = "1";
+      ["Press the button: your changes are copied and GitHub opens a new issue.",
+       "Click in the box “Several suggestions” and paste (Ctrl+V, or ⌘V on a Mac).",
+       "Press Create (or Submit new issue)."].forEach(function (s) { steps.appendChild(el("li", "", s)); });
+      $("send-note").textContent = "Your changes are too long to put in a link, so they're copied instead. " +
+        "If pasting doesn't work, copy them from the box above, or save them as a file and attach it to the issue.";
+    }
+    $("out").value = text;
+    $("sent").hidden = true;
+    var d = $("send-dialog");
+    if (d.showModal) { d.showModal(); } else { d.setAttribute("open", ""); }
+  }
+
+  $("send").addEventListener("click", openSend);
+  $("open").addEventListener("click", function () {
+    if (this.dataset.copy) copyText($("out").value, function () {});
+    $("sent").hidden = false;
+  });
+  $("sent").addEventListener("click", function () {   // only this page's rows: the others weren't in the issue
+    picked().forEach(function (r) { delete saved[id(r)]; });
+    persist();
+    $("close").click();
+    tally();
+    draw();
+  });
+  $("copy").addEventListener("click", function () {
+    var b = this;
+    copyText($("out").value, function () { b.textContent = "Copied — paste it into the issue"; });
+  });
+  $("download").addEventListener("click", function () {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([$("out").value], { type: "text/csv" }));
+    a.download = "inkline-translation-suggestions.csv";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+  });
+  $("close").addEventListener("click", function () {
+    var d = $("send-dialog");
+    if (d.close) { d.close(); } else { d.removeAttribute("open"); }
+    $("copy").textContent = "Copy my suggestions";
   });
   $("clear").addEventListener("click", function () {
-    if (!confirm("Clear every better wording you've typed on this page?")) return;
+    if (!confirm("Clear every change and tick you've made on this page?")) return;
     saved = {};
     persist();
-    $("out").style.display = "none";
+    tally();
     draw();
   });
   ["q", "lang", "where", "needs", "mine"].forEach(function (k) {
     $(k).addEventListener(k === "q" ? "input" : "change", draw);
   });
+  tally();
   draw();
 })();
 </script>

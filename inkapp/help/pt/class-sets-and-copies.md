@@ -10,6 +10,8 @@ Digite quantas em **Cópias** (até 100). **Um desenho novo em cada cópia** dá
 
 Digite os nomes das crianças em **Nomes**, separados por vírgulas: o Inkline faz uma cópia para cada nome e o escreve na linha para o nome (que se liga sozinha). Em um livreto, cada nome vai também na capa e nas linhas para o nome.
 
+![Imprimir: Cópias e nomes, com os nomes de uma turma digitados](img/copies.png)
+
 **Salvar como lista…** guarda os nomes para usar de novo; da próxima vez, escolha uma lista em **Listas salvas…**, ou **Excluir** para apagá-la.
 
 Veja as cópias com as setas abaixo das opções: a visualização mostra o desenho e o nome de cada cópia.

@@ -40,6 +40,21 @@ def startup_project(args):
                 None)
 
 
+def window_icon(QIcon, svg):
+    """The app's icon for windows and the About box: the PNG sizes packaging/make_icon.py draws (16 to 32 px from
+    its simplified drawing, for title bars) when they're beside this script, as in a source checkout; else
+    inkline.svg (installed copies: the desktop takes the small sizes from its icon theme)."""
+    pngs = [os.path.join(HERE, "icons", "hicolor", f"{n}x{n}", "apps", "inkline.png")
+            for n in (16, 22, 24, 32, 48, 64, 128, 256, 512)]
+    pngs = [p for p in pngs if os.path.exists(p)]
+    if not pngs:
+        return QIcon(svg)
+    icon = QIcon()
+    for png in pngs:
+        icon.addFile(png)
+    return icon
+
+
 def main():
     if sys.stdout is None:   # the Windows app has no console: messages (the self-test's) go nowhere, not to a crash
         sys.stdout = sys.stderr = open(os.devnull, "w", encoding="utf-8")
@@ -65,7 +80,7 @@ def main():
     gcguard.install(app)   # garbage collected on this thread only, never a worker's (Qt objects must die here)
     icon = os.path.join(HERE, "inkline.svg")
     if os.path.exists(icon):
-        app.setWindowIcon(QIcon(icon))
+        app.setWindowIcon(window_icon(QIcon, icon))
     if len(sys.argv) > 2 and sys.argv[1] == "--selftest":
         from inkapp import selftest
         sys.exit(selftest.main(sys.argv[2]))
@@ -78,7 +93,10 @@ def main():
     if i18n.LANG != "en":   # Qt's own words too (Save and Cancel buttons, a text field's right-click menu)
         from PySide6.QtCore import QLibraryInfo, QTranslator
         qt_words = QTranslator(app)
-        if qt_words.load(f"qtbase_{i18n.LANG}", QLibraryInfo.path(QLibraryInfo.LibraryPath.TranslationsPath)):
+        where = QLibraryInfo.path(QLibraryInfo.LibraryPath.TranslationsPath)
+        # Qt ships Portuguese only as Brazilian Portuguese (qtbase_pt_BR)
+        names = [f"qtbase_{i18n.LANG}"] + (["qtbase_pt_BR"] if i18n.LANG == "pt" else [])
+        if any(qt_words.load(name, where) for name in names):
             app.installTranslator(qt_words)
     if "--check-updates" in sys.argv[1:]:
         from inkapp import update_check

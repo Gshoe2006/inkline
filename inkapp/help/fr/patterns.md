@@ -24,6 +24,7 @@ Choisis un modèle dans **Créer** : dans la galerie, la liste **Modèle** ou *
 
 - **Fiche de calcul** : **Calculs** choisit additions, soustractions, tables de multiplication, compléments, partages, nombres manquants ou **Monnaie**.
 - **Test de rapidité des tables** : **Combien de calculs**, **Tables**, **Ordre**, **Multiplier ou partager**, et un tableau de progrès.
+- **Compléments** : un tout et ses deux parties, l'une laissée vide ; **Nombres**, **Manquant**, **Dessin** en cercles ou en barres, et **Combien**.
 - **Premiers calculs** : **Images** choisit cadres de dix, compléments, dizaines et unités, ou dénombrement, pour les 4–6 ans.
 - **Lire l'heure** : des **Horloges** à lire, des aiguilles à dessiner, ou les deux.
 - **Fractions et droites numériques** : **Fiche** choisit fractions de formes, droites numériques ou table de multiplication.
@@ -36,6 +37,9 @@ Choisis un modèle dans **Créer** : dans la galerie, la liste **Modèle** ou *
 - **Compréhension écrite** : un texte pour l'âge, avec des questions.
 - **Dessine ce que tu lis** : des **Phrases** avec un cadre pour dessiner.
 - **Échelle de mots** : change une lettre à la fois ; **Indice** peut marquer la lettre qui change.
+- **Tri de sons** : des mots à ranger en colonnes selon leurs sons ; **Sons** choisit l'étape et **Consigne** s'ils sont écrits ou découpés et collés (**Découper**).
+- **Mot du jour** : tape un **Mot**, ou laisse vide pour un mot adapté à l'âge ; **Cases** choisit ce qu'il y a sur la feuille.
+- **Texte à trous** : les **Phrases** d'Inkline, ou **Tes mots** : des mots, ou des phrases avec le mot manquant entre [crochets].
 
 ## Pour la classe
 

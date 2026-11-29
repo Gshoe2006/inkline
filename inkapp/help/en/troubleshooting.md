@@ -16,6 +16,8 @@ Print double-sided, flipping on the short edge, and keep the sheets in the order
 
 Word mazes and name pages use the fonts installed on your computer, so their letters can look slightly different from one computer to another. The handwriting and Easier to read fonts come with Inkline, and PDFs carry the fonts they use, so a PDF looks the same everywhere.
 
+Japanese text shows as empty boxes (□) when no Japanese font is found. Inkline comes with Noto Sans JP, but some packages leave it out: install a Japanese font such as Noto Sans CJK JP (on Linux, the fonts-noto-cjk package) and restart Inkline.
+
 ## Updates
 
 The first time Inkline starts, it asks whether to check for updates. **Help → Check for updates…** checks now, and **Help → Check for updates automatically** chooses when: **Never**, **When Inkline starts**, or also while Inkline is closed. When there's a new version, choose **Update now**, **What's new**, **Later** or **Skip this version**.

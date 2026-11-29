@@ -19,6 +19,7 @@ More screenshots: [a week's worksheet pack](docs/screenshots/worksheet-pack.png)
 - **Logic puzzles, cryptograms and word ladders:** grid logic puzzles (who has which pet, colour, fruit or sport: 3, 4 or 5 of each, with just enough clues for one answer), cryptograms (a saying, or your own text, with each letter as a number or a symbol and a few letters given in the key) and word ladders (change one letter at a time, every step a real word), each with an answer page and words in every language Inkline speaks.
 - **Spelling, speed tests and drawing:** look, say, cover, write, check sheets (fold along the line to cover the words), unscramble sheets with mixed-up or missing letters, times-table speed tests (25, 50 or 100 facts from the tables you choose, mixed up or in order, times, sharing or both, a time and score box and a progress chart to colour in, with an answer page) and draw what you read (sentences for each age, or your own, each over a box to draw in).
 - **Coordinates and memory cards:** plot the points to draw a picture (a house, a star, a cat… on a 0–10 grid, or in four quadrants for older children, joined up on the answer page), Battleships grids for two players, and memory cards to cut out (pictures, words and pictures, numbers and dots, or your own pairs, 8 to 24 a page) with an optional page of card backs that lands behind each card when printed double-sided.
+- **Number bonds, phonics, words of the day and gap fills:** number bonds as part-whole circles or bar models (up to 10, 20 or 100, the whole or a part missing, 6 to 16 a page, with an answer page), phonics sound sorts (columns headed by sounds, from first sounds and short vowels to each language's letter pairs and harder spellings, with a word bank to write in or cut out and stick, small pictures where Inkline has them, and an answer page), a word of the day sheet (your word or one for the age: write it, spell it, clap it, draw it, what it means, same and opposite, use it in a sentence, how well I know it) and fill in the blanks (Inkline's sentences, or your own words or sentences with the word in [brackets], with a word bank and an answer page), each written in every language Inkline speaks.
 - **Calendars and planners:** a month calendar for any month (next month to start with), weeks starting on Monday, on Sunday or as usual for the language, or a weekly planner with lines for each day, with a mandala, woven tiles, flow lines or contours to colour above it.
 - **Booklets:** turn any pattern (or every pattern but name pages, mixed) into a multi-page PDF with a cover, a title and name line, page numbers, difficulty that ramps up page by page, a *New design for this page* button to swap any single page (answers follow), and answer pages for mazes, dot-to-dots, sudoku, word search, nonograms, spot the difference and kakuro. Or build a booklet page by page: *Edit pages one by one* lists its pages, each with a small picture and its own pattern, options and complexity (so each word search page can have its own words, and each name page its own name), to add, drag into order, duplicate (with a new design) or remove.
 - **Projects:** *File → Save project* (Ctrl+S) keeps everything you're making in one `.inkline` file, with the photos inside it, so it opens again later or on another computer even if the original pictures have moved. *File → Open project…* (Ctrl+Shift+O) and *Open recent project* bring it back; the window title shows the project's name and whether it has unsaved changes. Installed from a package, project files get their own icon in your file manager and open in Inkline with a double-click; `python3 inkline.py book.inkline` does the same from a terminal. If Inkline closes unexpectedly, the next start offers to bring back the work you hadn't saved: while there's unsaved work, a copy is kept in the settings folder at most once a minute.
@@ -28,7 +29,7 @@ More screenshots: [a week's worksheet pack](docs/screenshots/worksheet-pack.png)
 - **Printer test page** (*View → Printer test page*): true-size squares and rulers, edge-margin marks, every dither style and dot size, and every line weight, to check your printer at a glance.
 - **Print-ready output:** Letter or A4 at 150/300 dpi, with Print, Save PNG and Save PDF at true paper size. Booklets and photo books can print or save only some pages (*Print → Paper → Print or save only*, e.g. `3-5, 8, cover`). The preview hatches the edge your printer can't reach and warns if the design runs into it.
 - **Posters:** print any design or photo big across 2×1 up to 4×4 sheets, with overlap strips, trim marks and sheet labels (A1, A2…) for assembly.
-- **English, Spanish, French, Portuguese, German, Italian, Dutch, Polish and Swedish:** Inkline uses your system's language, or choose one under *View → Language*. The window and everything printed are translated; word searches, crosswords and handwriting sheets use words and an alphabet in that language (Polish and Swedish puzzles keep their own letters, such as Ł, Ż, Å and Ö), and money sums use that country's money.
+- **English, Spanish, French, Portuguese, German, Italian, Dutch, Polish, Swedish and Japanese:** Inkline uses your system's language, or choose one under *View → Language*. The window and everything printed are translated; word searches, crosswords and handwriting sheets use words and an alphabet in that language (Polish and Swedish puzzles keep their own letters, such as Ł, Ż, Å and Ö; Japanese puzzles are in hiragana, one kana a square, and handwriting is practised in squares), and money sums use that country's money (yen in Japanese).
 - **SVG export:** generated designs save as true vector lines at real paper size, for Inkscape, Cricut/Silhouette cutting machines and laser cutters.
 
 ## Install
@@ -242,27 +243,37 @@ python packaging/windows/build.py         # dist/Inkline/, the -windows-setup.ex
 
 ## Translations
 
-Inkline is in English, Spanish (`es`), French (`fr`), Brazilian Portuguese (`pt`), German (`de`), Italian (`it`), Dutch (`nl`), Polish (`pl`) and Swedish (`sv`). Each translation is `inkengine/locale/<code>.json`: the
+Inkline is in English, Spanish (`es`), French (`fr`), Brazilian Portuguese (`pt`), German (`de`), Italian (`it`), Dutch (`nl`), Polish (`pl`), Swedish (`sv`) and Japanese (`ja`). Each translation is `inkengine/locale/<code>.json`: the
 English text as written in the code, and its translation. Word search themes, crossword words and clues, the logic
 puzzle's names and things, sayings, ladder words and the default handwriting words are written in each language in
 `inkengine/patterns/words.py`, `crossword.py`, `logic.py`, `cryptogram.py`, `ladder.py` and `trace.py`, and the
-reading passages in `inkengine/reading/<code>.json`. Japanese isn't there yet: [docs/japanese-plan.md](docs/japanese-plan.md)
-says what it needs.
+reading passages in `inkengine/reading/<code>.json`. [docs/japanese-notes.md](docs/japanese-notes.md) says how
+Japanese is laid out (line breaks without spaces, kana grids, fonts) and what still falls back.
+
+**Japanese fonts.** Pages in Japanese use Noto Sans CJK JP where it's installed, else the Noto Sans JP that ships
+in `inkengine/fonts` (kana and the 2,965 commonest kanji, about 1.1 MB per weight), then the system's own Japanese
+fonts (Yu Gothic and Meiryo on Windows, Hiragino on macOS, Noto Sans CJK on Android) for rarer kanji. Every package
+carries the bundled font, so Japanese works in the Flatpak, Snap, AppImage and `.run` installer too. A package
+that leaves `inkengine/fonts` out needs a Japanese font from the system: `fonts-noto-cjk` (Debian, Ubuntu),
+`google-noto-sans-cjk-fonts` (Fedora), `noto-fonts-cjk` (Arch); choosing 日本語 without one says so.
 
 To try a page in another language from the command line, add `--lang`: `python3 -m inkengine words --lang pl -o
 words.png`.
 
 **Check a translation.** The translations were written without a native speaker's review, so corrections are
-very welcome: see [docs/translating.md](docs/translating.md) (also *Help → Help translate Inkline…*). Open a
-[Suggest a better translation](https://github.com/Gshoe2006/inkline/issues/new?template=translation.yml) issue,
-or check the lot on the [review pages](https://gshoe2006.github.io/inkline/) (one per language, nothing to
-install: type better wordings, then copy them into the issue). Maintainers can make the pages or a spreadsheet
-themselves:
+very welcome. The [review pages](https://gshoe2006.github.io/inkline/) (also *Help → Help translate Inkline…*,
+which says which languages still need checking) show every string, word list and page of the user guide beside
+the English, one page per language with how much of it has been reviewed: change a translation in its box (a guide
+page in a big one, beside its English), or tick *Fine as it is*, then press *Send my changes* and GitHub opens a
+[Suggest a better translation](https://github.com/Gshoe2006/inkline/issues/new?template=translation.yml) issue with
+them filled in. Nothing to install. More in [docs/translating.md](docs/translating.md). Maintainers can make the
+pages or a spreadsheet themselves, and apply what comes back (guide pages included):
 
 ```sh
 python3 packaging/translation_sheet.py all inkline-review.html   # every language: search, filter, type better wording
 python3 packaging/translation_sheet.py fr --needs-review         # inkline-fr-review.csv: what nobody has checked yet
 python3 packaging/translations/apply.py suggestions.csv          # maintainers: put suggestions in, mark them reviewed
+python3 packaging/translations/apply.py issue.md --dry-run       # or an issue's text: shows each guide page's diff
 ```
 
 Which strings a native speaker has checked is kept in `packaging/translations/review.json`.
@@ -342,3 +353,5 @@ update check, and only after the person using it says yes to it ([Updates](#upda
 Inkline is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version (GPL-3.0-or-later). See [LICENSE](LICENSE).
 
 The joined-up handwriting fonts in `inkengine/fonts` are Playwrite GB J, US Trad, US Modern, AU NSW, NZ, IE, CA, ES, MX, FR Trad, BR, PT, DE VA, IT Moderna, NL and PL (copyright 2023 The Playwrite Project Authors), under the SIL Open Font License 1.1; see [inkengine/fonts/OFL.txt](inkengine/fonts/OFL.txt).
+
+The Japanese fonts in `inkengine/fonts` are Noto Sans JP (copyright 2014-2021 Adobe, with Reserved Font Name 'Source'; [OFL-NotoSansJP.txt](inkengine/fonts/OFL-NotoSansJP.txt)) and Klee One (copyright 2020 The Klee Project Authors; [OFL-KleeOne.txt](inkengine/fonts/OFL-KleeOne.txt)), subset to the characters Inkline prints, under the SIL Open Font License 1.1.

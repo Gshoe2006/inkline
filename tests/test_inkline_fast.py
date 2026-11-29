@@ -198,3 +198,53 @@ def test_new_functions_reject_wrong_sizes():
         inkline_fast.despeckle(bytes(10), 4, 4, 3)
     with pytest.raises(ValueError):
         inkline_fast.chamfer(f, 4, 4)
+
+
+# --- the sudoku solution counter (Bulk work in docs/performance.md) ------------------------------------------
+
+def _sudoku_grids():
+    """Grids a puzzle passes through as it's made (full, with pairs and single cells taken out, down to the
+    hardest), emptier grids with no single answer, an empty grid and grids whose givens clash."""
+    from inkengine.patterns import sudoku
+    out = [[0] * 81, [1, 2, 3, 4, 5, 6, 7, 8, 0] + [0] * 8 + [9] + [0] * 63]   # the last: nothing fits
+    for seed in range(40):
+        rnd = mulberry32(seed * 7919 + 1)
+        full = sudoku.make_sudoku(rnd, 1 + seed % 10)[1]
+        puzzle = list(full)
+        out.append(list(full))
+        order = list(range(81))
+        for i in range(80, 0, -1):
+            j = int(rnd() * (i + 1))
+            order[i], order[j] = order[j], order[i]
+        for k, cell in enumerate(order[:62]):
+            puzzle[cell] = 0
+            if k % 3 == 0:
+                out.append(list(puzzle))
+            if k < 20 and k % 5 == 0:   # and with two givens that clash
+                clash = list(puzzle)
+                given = [i for i in range(81) if clash[i]]
+                clash[given[0]] = clash[given[1]]
+                out.append(clash)
+    return out
+
+
+def test_sudoku_count_same_as_python(monkeypatch):
+    from inkengine.patterns import sudoku
+    grids = _sudoku_grids()
+    assert len(grids) > 800
+    for limit in (0, 1, 2, 5):
+        monkeypatch.setattr(sudoku, "_fast_count", inkline_fast.sudoku_count)
+        fast = [sudoku.count_solutions(g, limit) for g in grids]
+        monkeypatch.setattr(sudoku, "_fast_count", None)
+        slow = [sudoku.count_solutions(g, limit) for g in grids]
+        assert fast == slow
+        if limit:
+            assert {0, 1, limit} <= set(slow)   # none, one and several all come up
+    assert inkline_fast.sudoku_count(bytes(grids[3]), 2) == 1
+
+
+def test_sudoku_count_rejects_wrong_grids():
+    with pytest.raises(ValueError):
+        inkline_fast.sudoku_count(bytes(80), 2)
+    with pytest.raises(ValueError):
+        inkline_fast.sudoku_count(bytes([10] + [0] * 80), 2)

@@ -24,6 +24,7 @@ Elige un diseño en **Crear**: en la galería, en la lista **Diseño** o en **To
 
 - **Ficha de cálculo**: **Cuentas** elige sumar, restar, tablas de multiplicar, parejas de números, repartir, números que faltan o **Dinero**.
 - **Prueba rápida de tablas**: **Cuántas operaciones**, **Tablas**, **Orden**, **Multiplicar o repartir**, y una tabla de progreso.
+- **Parejas que suman**: un total y sus dos partes, con una vacía; **Números**, **Falta**, **Dibujo** en círculos o barras, y **Cuántos**.
 - **Primeras matemáticas**: **Imágenes** elige marcos de diez, parejas de números, decenas y unidades, o contar, para 4–6 años.
 - **La hora**: **Relojes** para leer, agujas para dibujar, o ambas cosas.
 - **Fracciones y rectas numéricas**: **Ficha** elige fracciones de figuras, rectas numéricas o una tabla de multiplicar.
@@ -36,6 +37,9 @@ Elige un diseño en **Crear**: en la galería, en la lista **Diseño** o en **To
 - **Comprensión lectora**: un texto para la edad, con preguntas.
 - **Dibuja lo que lees**: **Frases** con un recuadro para dibujar.
 - **Escalera de palabras**: cambia una letra cada vez; **Pista** puede marcar la letra que cambia.
+- **Clasificar sonidos**: palabras para clasificar en columnas por sus sonidos; **Sonidos** elige la etapa y **Tarea** si se escriben o se recortan y pegan (**Recortar**).
+- **Palabra del día**: escribe una **Palabra** o déjala vacía para que Inkline elija una para la edad; **Recuadros** elige lo que sale en la hoja.
+- **Completa los huecos**: las **Frases** de Inkline o **Tus palabras**: palabras, o frases con la palabra que falta entre [corchetes].
 
 ## Para la clase
 

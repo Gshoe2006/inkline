@@ -3,7 +3,6 @@ each pattern, Page text on Create, Print… the one primary button, three shortc
 Help, messages that go, and the "rendering…" pill and the tour's card with a background of their own."""
 
 import re
-import time
 
 import pytest
 from PySide6.QtCore import QPoint, Qt
@@ -11,6 +10,7 @@ from PySide6.QtGui import QColor, QPalette
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QLabel, QPushButton
 
+from helpers import settle_layouts, wait_preview
 from inkapp import layout, sidebar, theme
 from inkengine import cbn, i18n
 from inkengine.patterns import GENERATORS, NAMES
@@ -25,16 +25,9 @@ def make_win(tmp_path, monkeypatch):
         w = Window("6.2.0", remember=remember)
         w.resize(*size)
         w.show()
-        QApplication.processEvents()
+        wait_preview(w)   # the first preview drawn: its result lays the window out again
         return w
     return make
-
-
-def spin(seconds=0.3):
-    end = time.time() + seconds
-    while time.time() < end:
-        QApplication.processEvents()
-        time.sleep(0.01)
 
 
 def _set(w, **kw):
@@ -89,7 +82,7 @@ def test_the_rails_focus_ring_isnt_its_selection(make_win):
     chosen, focus = _rule(sheet, "QToolButton#railButton:checked"), _rule(sheet, "QToolButton#railButton:focus")
     assert f"border-left: 4px solid {t.accent}" in chosen and f"2px solid {t.ink}" in focus and t.accent not in focus
     w = make_win()
-    spin()
+    wait_preview(w)
     assert QApplication.focusWidget() not in w.sidebar.rail.buttons.values()   # nothing on the rail at the start
     rail = w.sidebar.rail.buttons
     QTest.mouseClick(rail["photo"], Qt.MouseButton.LeftButton)
@@ -106,7 +99,7 @@ def test_a_phone_opens_with_no_focus_ring_in_the_toolbar(make_win):
     w = make_win(size=(412, 860))
     w.set_touch(True, save=False)
     try:
-        spin()
+        wait_preview(w)
         f = QApplication.focusWidget()
         assert f is None or not (w.sidebar.toolbar.isAncestorOf(f) or f in w.sidebar.rail.buttons.values())
     finally:
@@ -181,7 +174,7 @@ def test_no_match_says_so_at_the_top(make_win):
     d = layout.show_all_patterns(w, NAMES, dict(sidebar.GEN_OPTIONS), "maze", lambda g: None)
     d.show()
     d.grid.search.setText("zzzz")
-    QApplication.processEvents()
+    settle_layouts()
     assert d.grid.empty.isVisible() and d.grid.empty.y() < 40
 
 
@@ -236,11 +229,12 @@ def test_the_rendering_pill_follows_the_window_and_has_its_own_background(make_w
     from inkapp.preview import Preview
     assert list(Preview.__dict__).count("resizeEvent") == 1
     w = make_win()
+    wait_preview(w)                                             # no drawing ends (and hides the pill) mid-test
     pv = w.preview
     pv.set_busy("rendering…")
     fresh = pv.busy.size()                                      # padded by the stylesheet
     w.resize(1100, 820)
-    spin(0.2)
+    settle_layouts()
     assert abs(pv.busy.geometry().right() - (pv._stage.width() - 34)) <= 2   # top right, after the resize too
     app = QApplication.instance()
     sheet, pal = app.styleSheet(), QPalette(app.palette())
@@ -250,7 +244,7 @@ def test_the_rendering_pill_follows_the_window_and_has_its_own_background(make_w
         own.setColor(QPalette.ColorRole.Window, QColor(30, 33, 38))
         app.setPalette(own)
         pv.set_busy("rendering…")
-        QApplication.processEvents()
+        settle_layouts()
         assert pv.busy.width() >= pv.busy.fontMetrics().horizontalAdvance("rendering…") + 20   # padded by itself
         img = pv.busy.grab().toImage()
         assert img.pixelColor(pv.busy.width() // 2, pv.busy.height() - 3) == QColor(30, 33, 38)
@@ -258,16 +252,18 @@ def test_the_rendering_pill_follows_the_window_and_has_its_own_background(make_w
         app.setPalette(pal)
         app.setStyleSheet(sheet)
     pv.set_busy("rendering…")                                    # Inkline's look again: the stylesheet pads it
-    QApplication.processEvents()
+    settle_layouts()
     m = pv.busy.contentsMargins()                               # the stylesheet's 10 × 4 padding and 1 px border
     assert (m.left(), m.top(), m.right(), m.bottom()) == (11, 5, 11, 5) and pv.busy.size() == fresh
     pv.set_busy("")
 
 
 def test_the_pill_is_padded_in_inklines_own_look(make_win):
-    pv = make_win().preview
+    w = make_win()
+    wait_preview(w)
+    pv = w.preview
     pv.set_busy("rendering…")
-    QApplication.processEvents()
+    settle_layouts()
     m = pv.busy.contentsMargins()
     assert (m.left(), m.top(), m.right(), m.bottom()) == (11, 5, 11, 5)
     fm = pv.busy.fontMetrics()                                   # 10 × 4 px padding and a 1 px border, each side
@@ -279,7 +275,7 @@ def test_settings_opens_at_its_full_size(make_win):
     from inkapp import settings
     d = settings.SettingsDialog(make_win())
     d.show()
-    QApplication.processEvents()
+    settle_layouts()
     assert d.height() >= d.sizeHint().height() and d.width() >= d.sizeHint().width()
     assert d.theme.height() >= d.theme.sizeHint().height()
 
@@ -289,7 +285,7 @@ def test_presets_fits_its_text(make_win, lang, ui_font):
     try:
         i18n.set_language(lang)
         w = make_win()
-        spin(0.2)
+        wait_preview(w)
         b = w.sidebar.presets_btn
         assert b.width() >= b.sizeHint().width(), (lang, b.width(), b.sizeHint().width())
     finally:
@@ -317,7 +313,7 @@ def test_gallery_names_wrap_rather_than_lose_their_middle(make_win):
     assert long == "Kreuzwort-\nrätsel"
     sb = make_win().sidebar
     _set(sb.window(), gen="clock")
-    spin(0.2)
+    wait_preview(sb.window())
     tile = sb.gallery.buttons[sb.gallery.gens.index("clock")]
     assert "…" not in tile.text().split("\n")[0] and tile.text().replace("\n", " ").startswith("Telling")
 
@@ -419,7 +415,7 @@ def test_the_footer_has_three_shortcuts_on_one_line(make_win, lang):
     try:
         i18n.set_language(lang)
         w = make_win(size=(1280, 820))
-        spin(0.2)
+        wait_preview(w)
         keys = w.sidebar.keys
         assert keys.text() == i18n.tr("Ctrl+P print · Ctrl+N new design · ← → pages")
         _set(w, mode="convert")                                 # a photo: no new design to make

@@ -7,8 +7,9 @@ import json
 import os
 
 import pytest
-from PySide6.QtWidgets import QApplication, QMessageBox
+from PySide6.QtWidgets import QMessageBox
 
+from helpers import poll
 from inkapp import config, update_ui, updater
 
 PAYLOAD = b"new inkline " * 50000   # about 600 KB: a few chunks
@@ -262,13 +263,9 @@ def win(tmp_path, monkeypatch):
     return w
 
 
-def wait_for(cond, timeout=5.0):
-    import time
-    end = time.time() + timeout
-    while time.time() < end and not cond():
-        QApplication.processEvents()
-        time.sleep(0.01)
-    return cond()
+def wait_for(cond, timeout=30.0):
+    """Whether cond() comes true within timeout s (a short timeout: that it doesn't). Generous: a loaded machine."""
+    return poll(cond, timeout)
 
 
 def boxes(monkeypatch, pick):

@@ -11,11 +11,18 @@ difficulty the slider promises.
 Grids are 81-cell lists (row by row), 0 = empty; candidates are bit masks over bits 1..9. The seed
 is only used by the fill and the shuffles, which follow the JavaScript exactly; the solution counter
 just has to give the same count, so it keeps row, column and box masks up to date instead of
-rescanning, which is several times faster in Python.
+rescanning and only looks through the cells still empty; the Rust module (rust/inkline_fast), when
+installed, counts in its place. A puzzle made again (its answer page, the preview drawn again) is
+remembered rather than made again (rng.remembered).
 """
 
-from ..rng import pick
+from ..rng import pick, remembered
 from ..i18n import tr
+
+try:   # optional: the solution counter in Rust (rust/inkline_fast); the Python below gives the same counts
+    from inkline_fast import sudoku_count as _fast_count
+except ImportError:   # not installed, or a build from before it had the counter
+    _fast_count = None
 
 _ROW = [i // 9 for i in range(81)]
 _COL = [i % 9 for i in range(81)]
@@ -70,26 +77,64 @@ class _Grid:
         return best, mask, n
 
 
-def count_solutions(cells, limit=2):
-    """Number of solutions, counting no further than limit."""
-    grid = _Grid(cells)
+_UNITS = [(_ROW[i], _COL[i], _BOX[i]) for i in range(81)]
 
-    def count(limit):
-        best, mask, n = grid.pick()
-        if best < 0:
+
+def count_solutions(cells, limit=2):
+    """Number of solutions, counting no further than limit (the givens' row, column and box digits are ruled out
+    of the empty cells; givens that clash with each other aren't looked for).
+
+    Only the count matters to the puzzle a seed gives, so this is free to search however is quickest: the Rust
+    module's (rust/inkline_fast) when it's installed, else the empty cells kept in a list, the cell with the
+    fewest candidates filled first."""
+    if limit <= 0:   # nothing to count up to: a full grid still says 1, as it always has
+        return 0 if 0 in cells else 1
+    if _fast_count is not None:
+        return _fast_count(bytes(cells), limit)
+    rows, cols, boxes = [0] * 9, [0] * 9, [0] * 9
+    empty = []
+    for i, d in enumerate(cells):
+        if d:
+            b = 1 << d
+            rows[_ROW[i]] |= b
+            cols[_COL[i]] |= b
+            boxes[_BOX[i]] |= b
+        else:
+            empty.append(_UNITS[i])
+    n_empty = len(empty)
+
+    def count(k, limit):
+        if k == n_empty:
             return 1
+        best, mask, n = k, 0, 10
+        for j in range(k, n_empty):   # the open cell with the fewest candidates
+            r, c, x = empty[j]
+            m = ~(rows[r] | cols[c] | boxes[x]) & FULL
+            bits = _BITS[m]
+            if bits < n:
+                best, mask, n = j, m, bits
+                if bits <= 1:
+                    break
         if n == 0:
             return 0
+        empty[k], empty[best] = empty[best], empty[k]
+        r, c, x = empty[k]
         total = 0
         for d in _DIGITS[mask]:
+            b = 1 << d
+            rows[r] |= b
+            cols[c] |= b
+            boxes[x] |= b
+            total += count(k + 1, limit - total)
+            rows[r] &= ~b
+            cols[c] &= ~b
+            boxes[x] &= ~b
             if total >= limit:
                 break
-            grid.set(best, d)
-            total += count(limit - total)
-            grid.clear(best)
+        empty[k], empty[best] = empty[best], empty[k]
         return total
 
-    return count(limit)
+    return count(0, limit)
 
 
 def _fill(grid, rnd):
@@ -114,6 +159,7 @@ def _shuffle(items, rnd):
         items[i], items[j] = items[j], items[i]
 
 
+@remembered()   # its answer page, and the preview drawn again, make the same puzzle
 def make_sudoku(rnd, c):
     """(puzzle, solution, clues) for complexity c."""
     grid = _Grid([0] * 81)

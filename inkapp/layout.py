@@ -6,6 +6,8 @@
   take turns, one open at a time, so a page fits without scrolling.
 - Gallery: the patterns used last as pictures, to choose one by sight (the Pattern list under it has them all).
 - Popup: a toolbar button whose panel holds real controls (Presets).
+- HelpButton: the small "?" at the right of a fold's heading (and beside Presets' list): the user guide at the page
+  and heading about that section.
 - Touch screens (theme.TOUCH): BottomBar, the rail's entries along the bottom of a phone-width window, with Preview
   (the options page and the preview take turns there); MenuButton, the menu bar's menus in the toolbar, as Android
   has no menu bar.
@@ -18,6 +20,7 @@ from PySide6.QtGui import QAction, QIcon, QPixmap
 from PySide6.QtWidgets import (QComboBox, QFrame, QGridLayout, QHBoxLayout, QMenu, QScrollArea, QStyle,
                                QStyleOptionComboBox, QToolButton, QVBoxLayout, QWidget)
 
+from inkengine import linebreak
 from inkengine.i18n import tr
 
 from . import theme
@@ -146,11 +149,32 @@ class MenuButton(QToolButton):
         self.setMenu(self.panel)
 
 
+class HelpButton(QToolButton):
+    """A small "?" for a section: wanted(page, anchor) asks for the user guide at that page and heading (guide.anchors).
+    A circle in the heading's muted colour, as quiet as the fold's own arrow, at a finger's size with touch (its
+    margin is part of what can be tapped); with the desktop's style, a plain raised-on-hover tool button. Reached
+    with Tab, after the heading it belongs to (as the heading itself is), never by a click."""
+    wanted = Signal(str, str)
+
+    def __init__(self, section, page, anchor=""):
+        super().__init__()
+        self.setObjectName("sectionHelp")
+        self.page, self.anchor = page, anchor
+        self.setText("?")
+        self.setAccessibleName(tr("Help: {section}").format(section=section))
+        self.setToolTip(tr("Read about this in the user guide"))
+        self.setAutoRaise(True)
+        self.setFocusPolicy(Qt.FocusPolicy.TabFocus)
+        self.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.clicked.connect(lambda: self.wanted.emit(self.page, self.anchor))
+
+
 class Fold(QWidget):
-    """A section that opens and closes (its heading is the button). Same .add() as widgets.Section."""
+    """A section that opens and closes (its heading is the button). Same .add() as widgets.Section. With guide=(page,
+    anchor), a HelpButton (.help) at the heading's right opens the user guide there."""
     opened = Signal()
 
-    def __init__(self, title, open_=False):
+    def __init__(self, title, open_=False, guide=None):
         super().__init__()
         outer = QVBoxLayout(self)
         outer.setContentsMargins(0, 0, 0, 0)
@@ -166,7 +190,16 @@ class Fold(QWidget):
         self.head.setCursor(Qt.CursorShape.PointingHandCursor)
         self.head.setSizePolicy(self.head.sizePolicy().horizontalPolicy().Expanding,
                                 self.head.sizePolicy().verticalPolicy())
-        outer.addWidget(self.head)
+        self.help = HelpButton(self.title, *guide) if guide else None
+        if self.help is None:
+            outer.addWidget(self.head)
+        else:
+            top = QHBoxLayout()
+            top.setContentsMargins(0, 0, 0, 0)
+            top.setSpacing(theme.PAIR_GAP)
+            top.addWidget(self.head, 1)
+            top.addWidget(self.help, 0, Qt.AlignmentFlag.AlignVCenter)
+            outer.addLayout(top)
         self.body = QWidget()
         lay = QVBoxLayout(self.body)
         lay.setContentsMargins(0, 0, 0, 0)
@@ -338,6 +371,12 @@ def _cut(word, metrics, width):
 def two_lines(text, metrics, width):
     """A picture button's name on up to two lines that fit width (px), broken between words; what doesn't fit on
     the second ends in …. A long name is no longer cut in the middle ("Tellin…e time")."""
+    if linebreak.has_cjk(text):   # Japanese: broken between characters where its rules allow (no hyphen)
+        lines = linebreak.wrap(metrics.horizontalAdvance, text, width)
+        if len(lines) <= 1:
+            return lines[0] if lines else text
+        rest = text[len(lines[0]):].strip()
+        return lines[0] + "\n" + metrics.elidedText(rest, Qt.TextElideMode.ElideRight, width)
     words, first = text.split(), ""
     for i, w in enumerate(words):
         t = f"{first} {w}".strip()
@@ -458,8 +497,8 @@ GROUP_NAMES = {"art": "Colouring and art", "puzzles": "Puzzles", "maths": "Maths
 GROUPS = [("art", ["mandala", "truchet", "contour", "flow", "name", "symmetry"]),
           ("puzzles", ["maze", "dots", "words", "crossword", "sudoku", "kakuro", "nonogram", "spot", "scramble", "logic",
                        "cryptogram"]),
-          ("maths", ["maths", "speed", "early", "clock", "fractions", "coords"]),
-          ("literacy", ["trace", "spelltest", "lscwc", "reading", "drawread", "ladder"]),
+          ("maths", ["maths", "speed", "bonds", "early", "clock", "fractions", "coords"]),
+          ("literacy", ["trace", "spelltest", "lscwc", "phonics", "wordday", "blanks", "reading", "drawread", "ladder"]),
           ("classroom", ["bingo", "memory", "reward", "ruled", "calendar"])]
 # more words a search finds a pattern by, besides its name and description (in this language or in English)
 KEYWORDS = {"logic": "Einstein, reasoning, deduction, clues", "cryptogram": "Secret code, cipher, decode, quote, proverb",
@@ -468,7 +507,11 @@ KEYWORDS = {"logic": "Einstein, reasoning, deduction, clues", "cryptogram": "Sec
             "speed": "Times tables, multiplication, division, timed, quick, facts, test, minute",
             "drawread": "Reading, drawing, sentences, comprehension, picture, understanding",
             "coords": "Coordinates, plot, points, axes, graph, Battleships, ships, game, quadrants",
-            "memory": "Pairs, matching, concentration, pelmanism, cards, game, cut out, numbers, dots"}
+            "memory": "Pairs, matching, concentration, pelmanism, cards, game, cut out, numbers, dots",
+            "bonds": "Part-whole, parts, whole, bar model, adding, number facts, addition, subtraction",
+            "phonics": "Phonics, sounds, letters, digraphs, vowels, sorting, cut and stick, columns",
+            "wordday": "Vocabulary, new word, meaning, definition, synonyms, opposites, syllables",
+            "blanks": "Gaps, cloze, missing words, sentences, word bank, grammar, your own words"}
 
 
 def _plain(text):
