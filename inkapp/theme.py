@@ -76,13 +76,14 @@ TOUCH = {"on": False}
 
 
 def _families(fams):
-    """A CSS font-family list; in Japanese, with the Japanese fonts (Inkline's own Noto Sans JP among them, registered
-    here) before the generic fallback, so the window's Japanese has a font wherever it runs."""
+    """A CSS font-family list; in Japanese, Chinese and Korean, with the language's fonts (Inkline's own Noto Sans JP,
+    SC or KR among them, registered here) before the generic fallback, so the window's text has a font wherever it
+    runs."""
     from inkengine import i18n
-    if i18n.LANG == "ja":
+    if i18n.LANG in ("ja", "zh", "ko"):
         from inkengine import qt
-        qt.japanese_family()
-        fams = fams[:-1] + qt.CJK_FAMILIES + fams[-1:]
+        qt.cjk_family(i18n.LANG)
+        fams = fams[:-1] + qt.cjk_families(i18n.LANG) + fams[-1:]
     return ", ".join(f'"{f}"' if " " in f else f for f in fams)
 
 

@@ -1,10 +1,13 @@
 """Breaking text into lines that fit a width: the one wrapping rule every page's sentences use.
 
 Text in languages written with spaces breaks at spaces, as it always has: a word wider than the line keeps a line
-to itself. Japanese (and Chinese) has no spaces between words, so it may break between any two characters, except
+to itself. Japanese and Chinese have no spaces between words, so they may break between any two characters, except
 where the line-breaking rules (kinsoku) say not to: a line never starts with a closing bracket, a full stop or comma,
 a small kana or the long-vowel mark (」。、ゃ ー...), and never ends with an opening bracket (「（...). A run of
 Latin letters or digits inside Japanese text (a name, "3D", 100) stays whole.
+
+Korean is written with spaces between its words (eojeol), so it breaks at spaces like Latin text; only a word too
+long for a line of its own breaks, between its hangul syllables (the end of this file).
 
 tokens() gives the pieces a line can break between, each with what joins it to the piece before (a space, or
 nothing inside Japanese text); wrap() fills lines with them, measuring with the function given: the page's own
@@ -33,7 +36,7 @@ def has_cjk(text):
 def _pieces(chunk):
     """A run of text without spaces, as the pieces a line may break between."""
     if not _CJK.search(chunk):
-        return [chunk]
+        return _hangul_pieces(chunk) if _HANGUL.search(chunk) else [chunk]
     units, latin = [], ""
     for ch in chunk:
         if _CJK.match(ch):
@@ -95,3 +98,37 @@ def wrap(measure, text, width, indent=""):
                 line = trial
     lines += [line] if line else []
     return lines[:1] + [indent + ln for ln in lines[1:]]
+
+
+# --- Korean ----------------------------------------------------------------------------------------------------------
+# Korean breaks at its spaces, as above. A word (eojeol) wider than a whole line breaks between hangul syllables, as
+# Korean typesetting allows: punctuation stays with the syllable before it (NO_START), opening brackets with the one
+# after (NO_END), and a run of Latin letters or digits stays whole.
+_HANGUL = re.compile("[가-힣ᄀ-ᇿㄱ-ㆎꥠ-꥿ힰ-퟿]")
+
+
+def _hangul_pieces(chunk):
+    """A Korean word as the pieces it may break between: its syllables."""
+    units, other = [], ""
+    for ch in chunk:
+        if _HANGUL.match(ch):
+            if other:
+                units.append(other)
+                other = ""
+            units.append(ch)
+        else:
+            other += ch
+    if other:
+        units.append(other)
+    out = []
+    for u in units:
+        if out and (u[0] in NO_START or out[-1][-1] in NO_END or not (_HANGUL.match(u[0]) or _HANGUL.match(out[-1][-1]))):
+            out[-1] += u
+        else:
+            out.append(u)
+    return out
+
+
+def has_east_asian(text):
+    """Whether text has Japanese, Chinese or Korean in it (an SVG writes such text as outlines)."""
+    return has_cjk(text) or bool(_HANGUL.search(text or ""))

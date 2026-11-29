@@ -23,7 +23,36 @@ LATIN_FAMILIES = ["Cantarell", "Noto Sans", "Inter", "DejaVu Sans"] + \
 CJK_FAMILIES = ["Noto Sans CJK JP", "Noto Sans JP", "Source Han Sans JP", "Source Han Sans", "Hiragino Sans",
                 "Hiragino Kaku Gothic ProN", "Yu Gothic", "Yu Gothic UI", "Meiryo", "IPAexGothic", "IPAGothic",
                 "TakaoGothic", "VL Gothic", "MS Gothic", "Droid Sans Fallback"]
-FONT_FAMILIES = LATIN_FAMILIES + CJK_FAMILIES + ["sans-serif"]
+# Simplified Chinese: the same Source Han design with Chinese shapes (Noto Sans SC, Inkline's subset of it among
+# them), then each system's own. Inkline's Noto Sans SC leaves out the hanzi its Noto Sans JP draws exactly alike, so
+# Chinese text has the Japanese list after this one (docs/cjk-notes.md)
+SC_FAMILIES = ["Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", "Source Han Sans CN", "PingFang SC",
+               "Hiragino Sans GB", "Microsoft YaHei", "Microsoft YaHei UI", "WenQuanYi Micro Hei", "WenQuanYi Zen Hei",
+               "SimHei", "Heiti SC"]
+# Korean: hangul in Noto Sans KR (Inkline's subset: the 2,350 syllables of KS X 1001 and the jamo), then each system's
+KR_FAMILIES = ["Noto Sans CJK KR", "Noto Sans KR", "Source Han Sans KR", "Source Han Sans K", "Apple SD Gothic Neo",
+               "Malgun Gothic", "NanumGothic", "Nanum Gothic", "NanumBarunGothic", "UnDotum", "Baekmuk Gulim"]
+
+
+def cjk_families(lang="ja"):
+    """The East Asian fonts in the order a language wants them: its own first (Chinese text gets Chinese shapes,
+    Korean its hangul), then the others, so every language can show the others' words (View → Language lists
+    日本語, 简体中文 and 한국어 whatever the language), and Droid Sans Fallback last."""
+    order = {"zh": (SC_FAMILIES, CJK_FAMILIES, KR_FAMILIES), "ko": (KR_FAMILIES, CJK_FAMILIES, SC_FAMILIES)}
+    own, *others = order.get(lang, (CJK_FAMILIES, SC_FAMILIES, KR_FAMILIES))
+    rest = [f for group in others for f in group]
+    # the others' Noto fonts before their systems' (a Chinese system font with hangul shouldn't draw Korean)
+    out = own + sorted(rest, key=lambda f: not f.startswith("Noto"))
+    return [f for f in out if f != "Droid Sans Fallback"] + ["Droid Sans Fallback"]
+
+
+def families(lang="ja"):
+    """Every family a page's text is drawn with, in order: the Latin fonts, then the East Asian ones as the language
+    wants them, then the generic fallback."""
+    return LATIN_FAMILIES + cjk_families(lang) + ["sans-serif"]
+
+
+FONT_FAMILIES = families()
 
 # Same drawing, same PDF bytes. Qt's PDF engine keeps the fonts a document uses in a QHash and writes
 # them out in hash order, which decides each font's object number and subset tag (QTAAAA+Inter-Bold...).
@@ -111,6 +140,11 @@ def easy_covers(lang=None):
 
 JAPANESE_FILES = ("NotoSansJP-Regular.ttf", "NotoSansJP-Bold.ttf")
 JAPANESE_HAND = "KleeOne-Regular.ttf"   # kana in a pen-written school style, for handwriting sheets
+CHINESE_FILES = ("NotoSansSC-Regular.ttf", "NotoSansSC-Bold.ttf")
+CHINESE_HAND = "InklineKai-Regular.ttf"   # LXGW WenKai (霞鹜文楷), renamed: a pen-written kai style, for 田字格 sheets
+KOREAN_FILES = ("NotoSansKR-Regular.ttf", "NotoSansKR-Bold.ttf")
+# what each language's text needs a font to have, to count as that language's font
+SAMPLES = {"ja": "あア日本", "zh": "汉语这们", "ko": "한국어"}
 
 
 def _register(key, files):
@@ -126,26 +160,54 @@ def _register(key, files):
     return _registered[key]
 
 
+def register_cjk():
+    """Inkline's Japanese, Chinese and Korean fonts, registered with Qt (once)."""
+    for key, files in (("ja", JAPANESE_FILES), ("zh", CHINESE_FILES), ("ko", KOREAN_FILES)):
+        _register(key, files)
+
+
 def japanese_hand_family():
     """Klee One (kana as Japanese schools teach them to be written), registered; "" if it couldn't be loaded."""
     ensure_app()
     return _register("ja-hand", (JAPANESE_HAND,))
 
 
-def japanese_family():
-    """The font Japanese text will be drawn in: the first of CJK_FAMILIES that this computer has (Inkline's own
-    Noto Sans JP among them, registered here), or "" if there's none (the window says so when Japanese is chosen)."""
-    from PySide6.QtGui import QFontDatabase
+def hand_family(lang):
+    """The font a language's handwriting squares are written in: Klee One for Japanese, Inkline Kai for Chinese
+    (both pen-written school styles), "" for Korean (its hangul in Inkline's usual Noto Sans KR) and the rest."""
     ensure_app()
-    _register("ja", JAPANESE_FILES)
-    from PySide6.QtGui import QRawFont
-    have = set(QFontDatabase.families())   # (by what each has: Qt's own Japanese list leaves out subset fonts)
-    for f in CJK_FAMILIES:
+    if lang == "ja":
+        return japanese_hand_family()
+    if lang == "zh":
+        return _register("zh-hand", (CHINESE_HAND,))
+    return ""
+
+
+def cjk_family(lang):
+    """The font a language's text will be drawn in: the first of its families (CJK_FAMILIES for Japanese, SC_FAMILIES
+    for Chinese, KR_FAMILIES for Korean) that this computer has, Inkline's own among them (registered here), or ""
+    if there's none (the window says so when the language is chosen). Languages without one of their own: "x"."""
+    from PySide6.QtGui import QFontDatabase, QRawFont
+    lists = {"ja": "CJK_FAMILIES", "zh": "SC_FAMILIES", "ko": "KR_FAMILIES"}
+    if lang not in lists:
+        return "x"
+    ensure_app()
+    register_cjk()
+    have = set(QFontDatabase.families())   # (by what each has: Qt's own lists by script leave out subset fonts)
+    for f in globals()[lists[lang]]:
         if f in have:
             raw = QRawFont.fromFont(QFont(f))
-            if all(raw.supportsCharacter(ord(ch)) for ch in "あア日本"):
+            if all(raw.supportsCharacter(ord(ch)) for ch in SAMPLES[lang]):
                 return f
     return ""
+
+
+def japanese_family():
+    """The font Japanese text will be drawn in (cjk_family), or "" if there's none."""
+    return cjk_family("ja")
+
+
+_FAMILIES = {}   # Chinese's and Korean's lists of families (families()), once made
 
 
 def make_font(size, weight=400, family="", easy=False):
@@ -153,11 +215,15 @@ def make_font(size, weight=400, family="", easy=False):
     clearer font with wider letter and word spacing (Page text → Easier to read), unless a family is asked for
     (joined-up handwriting keeps its own)."""
     ensure_app()
-    if "ja" not in _registered:   # Inkline's Japanese font, for any Japanese text on the page
-        _register("ja", JAPANESE_FILES)
+    if "ko" not in _registered:   # Inkline's East Asian fonts, for any Japanese, Chinese or Korean text on the page
+        register_cjk()
+    from . import i18n
+    lang = i18n.LANG
+    if lang in ("zh", "ko") and lang not in _FAMILIES:
+        _FAMILIES[lang] = families(lang)
     font = QFont()
     first = [family] if family else ([easy_family()] if easy and easy_family() and easy_covers() else [])
-    font.setFamilies(first + FONT_FAMILIES)
+    font.setFamilies(first + _FAMILIES.get(lang, FONT_FAMILIES))   # (Chinese and Korean put their own fonts first)
     font.setPixelSize(max(1, round(size)))
     font.setWeight(QFont.Weight(max(100, min(900, int(weight)))))
     if easy and not family:
