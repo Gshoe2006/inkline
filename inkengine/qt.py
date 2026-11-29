@@ -40,6 +40,8 @@ def cjk_families(lang="ja"):
     日本語, 简体中文 and 한국어 whatever the language), and Droid Sans Fallback last."""
     order = {"zh": (SC_FAMILIES, CJK_FAMILIES, KR_FAMILIES), "ko": (KR_FAMILIES, CJK_FAMILIES, SC_FAMILIES)}
     own, *others = order.get(lang, (CJK_FAMILIES, SC_FAMILIES, KR_FAMILIES))
+    if lang == "zh":   # the hanzi Inkline's Noto Sans SC leaves to Noto Sans JP come from it, before any system font
+        own = own[:4] + ["Noto Sans CJK JP", "Noto Sans JP"] + own[4:]
     rest = [f for group in others for f in group]
     # the others' Noto fonts before their systems' (a Chinese system font with hangul shouldn't draw Korean)
     out = own + sorted(rest, key=lambda f: not f.startswith("Noto"))

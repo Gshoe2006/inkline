@@ -20,7 +20,8 @@ TRANSLATED = [code for code in i18n.LANGUAGES if code != "en"]
 SAMPLES = {"es": ("&Archivo", "Copias"), "fr": ("&Fichier", "Exemplaires"), "pt": ("&Arquivo", "Cópias"),
            "de": ("&Datei", "Exemplare"), "it": ("&File", "Copie"), "nl": ("&Bestand", "Exemplaren"),
            "pl": ("&Plik", "Kopie"), "sv": ("&Arkiv", "Kopior"), "ja": ("ファイル(&F)", "部数"),
-           "uk": ("&Файл", "Копії"), "ru": ("&Файл", "Копии")}
+           "uk": ("&Файл", "Копії"), "ru": ("&Файл", "Копии"),
+           "zh": ("文件(&F)", "份数"), "ko": ("파일(&F)", "부수")}
 
 
 @pytest.fixture
@@ -38,7 +39,7 @@ def language(request):
 
 
 def test_every_language_has_a_file_and_samples():
-    assert TRANSLATED == ["es", "fr", "pt", "de", "it", "nl", "pl", "sv", "ja", "uk", "ru"]
+    assert TRANSLATED == ["es", "fr", "pt", "de", "it", "nl", "pl", "sv", "ja", "uk", "ru", "zh", "ko"]
     for code in TRANSLATED:
         assert os.path.isfile(os.path.join(ROOT, "inkengine", "locale", f"{code}.json")) and code in SAMPLES
 
@@ -318,7 +319,7 @@ def test_view_language_remembers_the_choice(tmp_path, monkeypatch):
     w = Window("5.0.0", remember=False)
     w.show()
     try:
-        assert set(w.lang_actions) == {"en", "es", "fr", "pt", "de", "it", "nl", "pl", "sv", "ja", "uk", "ru"} and w.lang_actions["en"].isChecked()
+        assert set(w.lang_actions) == {"en", "es", "fr", "pt", "de", "it", "nl", "pl", "sv", "ja", "uk", "ru", "zh", "ko"} and w.lang_actions["en"].isChecked()
         assert w.lang_actions["pl"].text() == "Polski" and w.lang_actions["sv"].text() == "Svenska"
         assert w.lang_actions["ja"].text() == "日本語"
         assert w.lang_actions["uk"].text() == "Українська" and w.lang_actions["ru"].text() == "Русский"

@@ -47,9 +47,10 @@ HELP = os.path.join(review.ROOT, "inkapp", "help")   # the user guide: HELP/<cod
 HELP_KEY = "@help: "
 
 NAMES = {"es": "Español", "fr": "Français", "pt": "Português", "de": "Deutsch", "it": "Italiano", "nl": "Nederlands",
-         "pl": "Polski", "sv": "Svenska", "ja": "日本語", "uk": "Українська", "ru": "Русский"}
+         "pl": "Polski", "sv": "Svenska", "ja": "日本語", "uk": "Українська", "ru": "Русский", "zh": "简体中文", "ko": "한국어"}
 ENGLISH_NAMES = {"es": "Spanish", "fr": "French", "pt": "Portuguese", "de": "German", "it": "Italian", "nl": "Dutch",
-                 "pl": "Polish", "sv": "Swedish", "ja": "Japanese", "uk": "Ukrainian", "ru": "Russian"}
+                 "pl": "Polish", "sv": "Swedish", "ja": "Japanese", "uk": "Ukrainian", "ru": "Russian",
+                 "zh": "Simplified Chinese", "ko": "Korean"}
 
 
 class Problem(Exception):

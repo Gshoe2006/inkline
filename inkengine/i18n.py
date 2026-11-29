@@ -15,7 +15,8 @@ import re
 import unicodedata
 
 LANGUAGES = {"en": "English", "es": "Español", "fr": "Français", "pt": "Português", "de": "Deutsch", "it": "Italiano",
-             "nl": "Nederlands", "pl": "Polski", "sv": "Svenska", "ja": "日本語", "uk": "Українська", "ru": "Русский"}
+             "nl": "Nederlands", "pl": "Polski", "sv": "Svenska", "ja": "日本語", "uk": "Українська", "ru": "Русский",
+             "zh": "简体中文", "ko": "한국어"}
 # letters a language's word puzzles keep as they are (others lose their accents: É → E); its alphabet for tracing
 # (Polish and Swedish letters with marks are letters of their own, with their own place in the alphabet)
 KEEP_LETTERS = {"es": "Ñ", "pl": "ĄĆĘŁŃÓŚŹŻ", "sv": "ÅÄÖ",
@@ -45,8 +46,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 
 def join_list(items):
-    """Items one after another as the language lists them: "a, b, c", in Japanese "a、b、c"."""
-    return ("、" if LANG == "ja" else ", ").join(items)
+    """Items one after another as the language lists them: "a, b, c", in Japanese and Chinese "a、b、c"."""
+    return ("、" if LANG in ("ja", "zh") else ", ").join(items)
 
 LANG = "en"
 MISSING = set()
@@ -78,9 +79,19 @@ def set_language(code):
     MISSING.clear()
 
 
+# Chinese written in Traditional characters (Taiwan, Hong Kong, Macau): Inkline's Chinese is Simplified, which those
+# readers can choose under View → Language but shouldn't be given unasked (docs/cjk-notes.md)
+TRADITIONAL = ("tw", "hk", "mo", "hant")
+
+
 def system_language(name):
-    """The language for a locale name such as "es_ES" or "en-GB": one Inkline has, else English."""
-    code = (name or "").replace("-", "_").split("_")[0].lower()
+    """The language for a locale name such as "es_ES" or "en-GB": one Inkline has, else English. Chinese is
+    Simplified Chinese for China, Singapore and Malaysia (zh_CN, zh_SG, zh_Hans...), English for Traditional
+    Chinese (zh_TW, zh_HK, zh_MO, zh_Hant...)."""
+    parts = (name or "").replace("-", "_").split(".")[0].lower().split("_")
+    code = parts[0]
+    if code == "zh" and any(p in TRADITIONAL for p in parts[1:]) and "hans" not in parts[1:]:
+        return "en"
     return code if code in LANGUAGES else "en"
 
 
@@ -101,12 +112,20 @@ def kana(text):
     return re.sub("[^ぁ-ゖ]", "", out.translate(_SMALL_KANA)).replace("ゔ", "う")
 
 
+# Chinese puzzles put one hanzi in a square, Korean ones one hangul syllable (as their crosswords do)
+HANZI = re.compile("[㐀-䶿一-鿿]")
+HANGUL = re.compile("[가-힣]")
+SQUARE_LETTERS = {"zh": HANZI, "ko": HANGUL}
+
+
 def grid_letters(word):
     """A word as puzzle letters in the current language: capitals A-Z, accents off (café → CAFE, œuf → OEUF),
     the language's own letters kept (Spanish NIÑO), anything else left out. In Japanese, full-size hiragana
-    (kana()), or the capitals of a word in Latin letters."""
+    (kana()); in Chinese its hanzi, in Korean its hangul syllables; or the capitals of a word in Latin letters."""
     if LANG == "ja" and kana(word):
         return kana(word)
+    if LANG in SQUARE_LETTERS and SQUARE_LETTERS[LANG].search(word or ""):
+        return "".join(SQUARE_LETTERS[LANG].findall(word))
     keep = KEEP_LETTERS.get(LANG, "")
     w = unicodedata.normalize("NFC", (word or "").upper()).replace("Œ", "OE").replace("Æ", "AE").replace("ß", "SS")
     for letter, two in SPELL_OUT.get(LANG, {}).items():

@@ -14,7 +14,7 @@ The answer page writes the words in their columns, in grey. All lists need a nat
 
 import math
 
-from .. import i18n, linebreak, pictures
+from .. import i18n, linebreak, pictures, words_ko, words_zh
 from ..i18n import tr
 from ..rng import pick
 
@@ -216,6 +216,8 @@ SOUNDS = {
                 "きょ": ["きょうりゅう", "きょうしつ", "きょり", "きょねん", "きょうだい", "きょうかい"]}),
     ],
 }
+SOUNDS["zh"] = words_zh.SOUNDS   # (inkengine/words_zh.py and words_ko.py)
+SOUNDS["ko"] = words_ko.SOUNDS
 
 
 def stage_for(c, settings=None):

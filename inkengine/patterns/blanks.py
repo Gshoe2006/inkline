@@ -14,7 +14,7 @@ What's typed is checked as other text fields are: control and direction-changing
 import re
 import unicodedata
 
-from .. import i18n
+from .. import i18n, words_ko, words_zh
 from ..i18n import tr
 from ..rng import pick
 
@@ -148,6 +148,8 @@ SENTENCES = {
            "うさぎは しげみの [した]に かくれました。", "いっしゅうかんは [なのか]です。",
            "こどもたちは おもしろい ピエロを みて [わらいました]。"],
 }
+SENTENCES["zh"] = words_zh.BLANKS   # (inkengine/words_zh.py and words_ko.py)
+SENTENCES["ko"] = words_ko.BLANKS
 # a plain sentence for a typed word Inkline has none for
 PLAIN = {"en": ["My word is [{}].", "Can you spell [{}]?", "I can read the word [{}]."],
          "es": ["Mi palabra es [{}].", "¿Sabes escribir [{}]?", "Sé leer la palabra [{}]."],
@@ -161,6 +163,8 @@ PLAIN = {"en": ["My word is [{}].", "Can you spell [{}]?", "I can read the word 
          "ja": ["わたしの ことばは [{}]です。", "[{}]を かけますか。", "[{}]と いう ことばが よめます。"],
          "uk": ["Моє слово — [{}].", "Чи вмієш ти написати [{}]?", "Я вмію прочитати слово [{}]."],
          "ru": ["Моё слово — [{}].", "Ты умеешь писать слово [{}]?", "Я умею читать слово [{}]."]}
+PLAIN["zh"] = words_zh.PLAIN   # (inkengine/words_zh.py and words_ko.py)
+PLAIN["ko"] = words_ko.PLAIN
 _HIDDEN = {"‎", "‏", "‪", "‫", "‬", "‭", "‮", "⁦", "⁧", "⁨", "⁩"}
 
 
@@ -198,8 +202,8 @@ def parse(text):
                 seen.add(got[1].lower())
                 out.append(f"{got[0]}[{got[1]}]{got[2]}")
             continue
-        for w in re.split(r"[\s,]+", part):
-            w = w.strip(".!?¿¡:\"'()。、！？「」")[:MAX_WORD]
+        for w in re.split(r"[\s,，、]+", part):
+            w = w.strip(".!?¿¡:\"'()。、！？「」，；：“”")[:MAX_WORD]
             if not w or not any(ch.isalpha() for ch in w) or w.lower() in seen:
                 continue
             seen.add(w.lower())
@@ -227,7 +231,7 @@ def note(settings):
         return tr("Type words, or sentences with the missing word in [brackets].")
     out = []
     if plain:
-        out.append(tr("No sentence for: {words}. Type your own with the word in [brackets].").format(words=", ".join(plain[:6])))
+        out.append(tr("No sentence for: {words}. Type your own with the word in [brackets].").format(words=i18n.join_list(plain[:6])))
     if len(sentences) > how_many(settings):
         out.append(tr("Only the first {n} are used.").format(n=how_many(settings)))
     return " ".join(out)

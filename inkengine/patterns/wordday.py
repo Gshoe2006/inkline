@@ -11,7 +11,7 @@ sentence, how well), or the meaning (no drawing: meaning, same and opposite, a s
 
 import unicodedata
 
-from .. import i18n
+from .. import i18n, words_ko, words_zh
 from ..i18n import tr
 from ..rng import pick
 
@@ -94,6 +94,8 @@ WORDS = {
            ["しんちょう", "すばらしい", "こわれやすい", "せっとく", "むかし", "けっしん", "どんより", "ゆたか",
             "ていねい", "あざやか", "おもいやり", "なぞめいた"]],
 }
+WORDS["zh"] = words_zh.WORDS_OF_THE_DAY   # (inkengine/words_zh.py and words_ko.py)
+WORDS["ko"] = words_ko.WORDS_OF_THE_DAY
 
 # each box: (heading, how tall it is, half the width)
 HEADINGS = {"write": "Write it", "spell": "Spell it", "syll": "Clap it: colour a circle for each syllable",

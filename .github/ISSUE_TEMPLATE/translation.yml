@@ -30,6 +30,8 @@ body:
         - 日本語 (Japanese)
         - Українська (Ukrainian)
         - Русский (Russian)
+        - 简体中文 (Simplified Chinese)
+        - 한국어 (Korean)
     validations:
       required: true
   - type: input

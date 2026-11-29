@@ -95,7 +95,8 @@ def main():
         qt_words = QTranslator(app)
         where = QLibraryInfo.path(QLibraryInfo.LibraryPath.TranslationsPath)
         # Qt ships Portuguese only as Brazilian Portuguese (qtbase_pt_BR)
-        names = [f"qtbase_{i18n.LANG}"] + (["qtbase_pt_BR"] if i18n.LANG == "pt" else [])
+        names = [f"qtbase_{i18n.LANG}"] + (["qtbase_pt_BR"] if i18n.LANG == "pt" else []) + \
+            (["qtbase_zh_CN"] if i18n.LANG == "zh" else [])   # and Chinese as qtbase_zh_CN
         if any(qt_words.load(name, where) for name in names):
             app.installTranslator(qt_words)
     if "--check-updates" in sys.argv[1:]:

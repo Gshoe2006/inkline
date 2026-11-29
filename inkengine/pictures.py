@@ -9,6 +9,8 @@ SIMPLE pictures have few points, for the youngest plotting; the others have more
 language, for the memory cards' word and picture pairs.
 """
 
+from . import words_ko, words_zh
+
 PICTURES = {
     "house": {"strokes": [[(2, 1), (2, 6), (5, 9), (8, 6), (8, 1), (2, 1)], [(2, 6), (8, 6)],
                           [(4, 1), (4, 4), (6, 4), (6, 1)]]},
@@ -80,6 +82,8 @@ WORDS = {
            "tree": "き", "cat": "ねこ", "crown": "おうかん", "kite": "たこ", "cup": "カップ", "car": "くるま",
            "umbrella": "かさ", "apple": "りんご", "gem": "ほうせき", "butterfly": "ちょうちょ"},
 }
+WORDS["zh"] = words_zh.PICTURES   # (inkengine/words_zh.py and words_ko.py)
+WORDS["ko"] = words_ko.PICTURES
 
 
 def word(name, lang="en"):

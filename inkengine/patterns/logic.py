@@ -18,7 +18,7 @@ and the words a clue uses (with "the" or "den" or "au" as that language needs, a
 form for the "does not" clues, whose case differs); the sentences are translated.
 """
 
-from .. import i18n, linebreak, rng
+from .. import i18n, linebreak, rng, words_ko, words_zh
 from ..fast import fn as _fast
 from ..i18n import tr
 from ..rng import pick, remembered
@@ -186,6 +186,8 @@ WORDS = {
                   ("たっきゅう", "たっきゅう"), ("バドミントン", "バドミントン")],
     },
 }
+WORDS["zh"] = words_zh.LOGIC   # (Chinese and Korean are written in inkengine/words_zh.py and words_ko.py)
+WORDS["ko"] = words_ko.LOGIC
 THINGS = ("pet", "colour", "fruit", "sport")
 INSTRUCTIONS = "Use the clues to work out who has what. Put a tick in a box for yes and a cross for no."
 

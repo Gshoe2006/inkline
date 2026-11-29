@@ -14,7 +14,7 @@ anything are left out and reported, as the word search does. The answer page sho
 import re
 
 from ..rng import pick
-from .. import i18n, linebreak
+from .. import i18n, linebreak, words_ko, words_zh
 from ..i18n import tr
 
 THEMES = {
@@ -883,7 +883,8 @@ THEMES_JA = {
               "かぜを おこします; ほたる: よるに ひかる むし; かぶとむし: つのの ある つよい むし",
 }
 THEMES_BY_LANGUAGE = {"es": THEMES_ES, "fr": THEMES_FR, "pt": THEMES_PT, "de": THEMES_DE, "it": THEMES_IT, "nl": THEMES_NL,
-                      "pl": THEMES_PL, "sv": THEMES_SV, "ja": THEMES_JA, "uk": THEMES_UK, "ru": THEMES_RU}
+                      "pl": THEMES_PL, "sv": THEMES_SV, "ja": THEMES_JA, "uk": THEMES_UK, "ru": THEMES_RU,
+                      "zh": words_zh.CROSSWORD, "ko": words_ko.CROSSWORD}
 THEME_NAMES = {"animals": "Animals", "food": "Food", "space": "Space", "ocean": "Ocean", "weather": "Weather",
                "sports": "Sports", "autumn": "Autumn", "halloween": "Halloween", "winter": "Winter", "spring": "Spring",
                "summer": "Summer", "custom": "Your own words and clues"}
@@ -925,11 +926,24 @@ def entries_for(rnd, settings):
             return mine[:MAX_OWN], True
         theme = "animals"   # none of them usable: the note says so
     themes = THEMES_BY_LANGUAGE.get(i18n.LANG, THEMES)
-    pool = parse_entries(themes.get(theme, themes["animals"]))
+    young = getattr(settings, "complexity", 5) <= PINYIN_UP_TO
+    pool = [(w, with_pinyin(clue, young)) for w, clue in parse_entries(themes.get(theme, themes["animals"]))]
     for i in range(len(pool) - 1, 0, -1):
         j = pick(rnd, i + 1)
         pool[i], pool[j] = pool[j], pool[i]
     return pool, False
+
+
+PINYIN_UP_TO = 4   # Chinese clues give the answer's pinyin up to this complexity (看拼音写词语), not above
+
+
+def with_pinyin(clue, young):
+    """A clue written "clue | pinyin" (Chinese themes) as printed: with the pinyin after it in brackets for the
+    youngest, without it from complexity 5."""
+    text, bar, pinyin = clue.partition("|")
+    if not bar:
+        return clue
+    return f"{text.strip()}（{pinyin.strip()}）" if young else text.strip()
 
 
 def _fits(grid, word, r, c, dr, dc):

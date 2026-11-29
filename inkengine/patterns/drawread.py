@@ -11,7 +11,7 @@ youngest and for the longest sentences. Every box has a frame to draw in. There'
 
 import re
 
-from .. import i18n, linebreak
+from .. import i18n, linebreak, words_ko, words_zh
 from ..i18n import tr
 from ..rng import pick
 
@@ -298,6 +298,8 @@ READ_SENTENCES = {
          "パンやさんの まどに ケーキが 三つ ならんでいます。いちばん 大きな ケーキの うえには さくらんぼが あります。"],
     ],
 }
+READ_SENTENCES["zh"] = words_zh.READ_SENTENCES   # (inkengine/words_zh.py and words_ko.py)
+READ_SENTENCES["ko"] = words_ko.READ_SENTENCES
 
 
 def level_for(c):

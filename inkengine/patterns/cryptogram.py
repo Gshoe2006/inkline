@@ -22,7 +22,7 @@ import math
 import re
 import unicodedata
 
-from .. import i18n
+from .. import i18n, words_ko, words_zh
 from ..i18n import tr
 from ..rng import pick
 
@@ -103,9 +103,20 @@ SAYINGS = {
            "やさしさは だれにでも つたわる ことば。"],
 }
 
+# Chinese and Korean: each hanzi (hangul syllable) of the saying is a letter; there are thousands, so the codes are
+# numbered for the letters of the text being coded only
+SAYINGS["zh"] = words_zh.SAYINGS
+SAYINGS["ko"] = words_ko.SAYINGS
 
-def _alphabet():
-    """The language's alphabet, then any of A-Z it leaves out (Polish has no Q, V or X, but your own text might)."""
+
+def _alphabet(text=None):
+    """The language's alphabet, then any of A-Z it leaves out (Polish has no Q, V or X, but your own text might). In
+    Chinese and Korean, the characters of the text, in order, and A-Z (more than the symbols, without a text)."""
+    if i18n.LANG in i18n.SQUARE_LETTERS:
+        if text is None:
+            return "?" * (SYMBOLS + 1)
+        # the text's own letters only (A-Z too where it has them), so the codes stay small numbers
+        return "".join(dict.fromkeys(t for t, _s in tokens(text) if t))
     alpha = i18n.grid_alphabet()
     if i18n.LANG in i18n.CYRILLIC:   # Ukrainian and Russian: their own letters only (Russian Ё is coded as Е)
         return alpha
@@ -119,6 +130,8 @@ def letters_of(ch):
         return i18n.kana(ch)
     if i18n.LANG in i18n.CYRILLIC:   # a Cyrillic letter (Russian ё as Е); Latin letters are printed as they are
         return i18n.grid_letters(ch) if ch.isalpha() else ""
+    if i18n.LANG in i18n.SQUARE_LETTERS and i18n.SQUARE_LETTERS[i18n.LANG].match(ch):   # a hanzi, a hangul syllable
+        return ch
     keep = i18n.KEEP_LETTERS.get(i18n.LANG, "")
     up = unicodedata.normalize("NFC", ch.upper()).replace("Œ", "OE").replace("Æ", "AE").replace("ß", "SS").replace("ẞ", "SS")
     out = "".join(c if c in keep else unicodedata.normalize("NFKD", c).encode("ascii", "ignore").decode("ascii") for c in up)
@@ -175,7 +188,7 @@ def make(rnd, c, settings=None):
     text = choose(rnd, c, settings)
     if not text:
         return None
-    alpha = _alphabet()
+    alpha = _alphabet(text)
     codes = _shuffle(list(range(len(alpha))), rnd)
     code = {a: codes[i] for i, a in enumerate(alpha)}   # numbers print code + 1; symbols draw shape code
     toks = tokens(text)

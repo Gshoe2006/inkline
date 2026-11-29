@@ -14,7 +14,7 @@ import math
 import re
 
 from ..rng import pick
-from .. import i18n
+from .. import i18n, words_ko, words_zh
 from ..i18n import tr
 
 THEMES = {
@@ -386,7 +386,8 @@ THEMES_JA = {
               "すみません だいじょうぶ まいにち いっしょに ほんとう おもしろい やさしい",
 }
 THEMES_BY_LANGUAGE = {"es": THEMES_ES, "fr": THEMES_FR, "pt": THEMES_PT, "de": THEMES_DE, "it": THEMES_IT, "nl": THEMES_NL,
-                      "pl": THEMES_PL, "sv": THEMES_SV, "ja": THEMES_JA, "uk": THEMES_UK, "ru": THEMES_RU}
+                      "pl": THEMES_PL, "sv": THEMES_SV, "ja": THEMES_JA, "uk": THEMES_UK, "ru": THEMES_RU,
+                      "zh": words_zh.THEMES, "ko": words_ko.THEMES}
 THEME_NAMES = {"animals": "Animals", "ocean": "Ocean", "space": "Space", "food": "Food", "weather": "Weather",
                "sports": "Sports", "autumn": "Autumn", "halloween": "Halloween", "winter": "Winter", "spring": "Spring",
                "summer": "Summer", "sight1": "Sight words: first", "sight2": "Sight words: next",
@@ -424,7 +425,22 @@ def _alphabet():
     hiragana."""
     if i18n.LANG == "ja":   # the 46 plain kana twice as often as those with dakuten, as in words
         return i18n.alphabet()[:46] * 2 + i18n.alphabet()[46:]
+    if i18n.LANG in i18n.SQUARE_LETTERS:   # Chinese, Korean: the characters (syllables) of the language's own words
+        return fill_letters()
     return i18n.grid_alphabet() if i18n.LANG in i18n.ALPHABETS else None   # (Russian grids write Ё as Е)
+
+
+_FILL = {}
+
+
+def fill_letters(lang=None):
+    """Chinese and Korean word searches' gaps: the hanzi (or hangul syllables) of all the language's word lists, each
+    as often as it comes in them, so a word's characters don't stand out among the others."""
+    lang = lang or i18n.LANG
+    if lang not in _FILL:
+        found = i18n.SQUARE_LETTERS[lang].findall(" ".join(THEMES_BY_LANGUAGE[lang].values()))
+        _FILL[lang] = "".join(found)
+    return _FILL[lang]
 
 
 def hidden_in(w, o):

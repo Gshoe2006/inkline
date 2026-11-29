@@ -19,7 +19,7 @@ from inkengine.patterns import GENERATORS, HAS_ANSWER, NAMES, coords, drawread, 
 from inkengine.rng import mulberry32
 
 NEW = ("lscwc", "speed", "drawread", "coords", "memory")
-LANGS = ["en", "es", "fr", "pt", "de", "it", "nl", "pl", "sv", "ja", "uk", "ru"]
+LANGS = ["en", "es", "fr", "pt", "de", "it", "nl", "pl", "sv", "ja", "uk", "ru", "zh", "ko"]
 ROOT = __import__("os").path.dirname(__import__("os").path.dirname(__import__("os").path.abspath(__file__)))
 
 
