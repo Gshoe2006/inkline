@@ -153,7 +153,8 @@ def write_html(codes, path, needs_review=False, site=False):
         page = f.read()
     title = "Inkline translations" if len(codes) > 1 else f"Inkline in {i18n.LANGUAGES[codes[0]]}"
     nav = '<p class="nav"><a href="index.html">← Every language</a></p>' if site else ""
-    page = page.replace("{{TITLE}}", escape(title)).replace("{{NAV}}", nav).replace("{{DATA}}", blob)
+    page = (page.replace("{{TITLE}}", escape(title)).replace("{{NAV}}", nav).replace("{{ICON}}", favicon())
+            .replace("{{DATA}}", blob))
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(page)
     counts = {c: [0, 0] for c in codes}
@@ -161,6 +162,14 @@ def write_html(codes, path, needs_review=False, site=False):
         counts[row[0]][1] += 1
         counts[row[0]][0] += bool(row[4])
     return {c: tuple(v) for c, v in counts.items()}
+
+
+def favicon():
+    """The app icon's small drawing (icons/inkline-small.svg, from packaging/make_icon.py) as a data: URL, for the
+    pages' <link rel="icon">: inside the page, so a page saved on its own keeps it."""
+    import base64
+    with open(os.path.join(ROOT, "icons", "inkline-small.svg"), "rb") as f:
+        return "data:image/svg+xml;base64," + base64.b64encode(f.read()).decode("ascii")
 
 
 # --- the review site (GitHub Pages: .github/workflows/translations-site.yml) ---------------------------------------
@@ -203,6 +212,7 @@ def index_page(counts, names, commit=None):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inkline translations</title>
+<link rel="icon" type="image/svg+xml" href="{favicon()}">
 <!-- Written by packaging/translation_sheet.py site. -->
 <style>
 :root {{ --bg: #fbfaf7; --fg: #1d1b18; --muted: #6b665e; --line: #e2ddd4; --card: #ffffff; --accent: #2f6db5;

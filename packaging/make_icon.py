@@ -3,6 +3,11 @@
 file managers show for a project file (icons/hicolor/scalable/mimetypes/application-x-inkline-project.svg) and for a
 template (application-x-inkline-template.svg).
 
+The mark: a pen nib drawing one continuous ink line, on a rounded-square (squircle) tile in Inkline's accent cyan,
+shaded from the dark theme's accent at the top to the light theme's at the bottom. One depth cue only: the nib's
+two halves in two inks and a soft shadow under it. Sizes 32 px and below use a simplified drawing (SMALL: no slit,
+a bigger breather hole, a thicker, simpler line) so it stays legible.
+
 Run from anywhere: python3 packaging/make_icon.py   (PNG export needs rsvg-convert, from librsvg)
 """
 import math
@@ -11,148 +16,149 @@ import shutil
 import subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-INK, PAPER, FOLD, CYAN = "#16181d", "#ffffff", "#cfd5dc", "#26b0dc"
-CX, CY, R = 128, 126, 50          # the emblem circle on the sheet
+INK, INK_LIT, PAPER, FOLD, EDGE = "#16181d", "#2c313a", "#ffffff", "#dfe4ea", "#9aa3ad"
+ACCENT_TOP, ACCENT = "#4dc2e6", "#0b7ea6"   # inkapp/theme.py's DARK and LIGHT accents (a test keeps them matched)
+SHADOW = "#00334a"                          # the nib's shadow: the accent, much darker
+SIZES = (16, 22, 24, 32, 48, 64, 128, 256, 512)
+SMALL_MAX = 32                              # this size and below draw SMALL
 
 
-def halftone_dots():
-    """Dots on a 45°-style offset grid, growing darker toward the left edge, like a real halftone screen."""
-    out, step = [], 9.0
-    y, row = CY - R - step, 0
-    while y < CY + R + step:
-        x = CX - R - step + (step / 2 if row % 2 else 0)
-        while x < CX + 2:
-            dark = min(1.0, max(0.0, (CX - x) / R)) ** 0.9 * (0.8 + 0.2 * (y - (CY - R)) / (2 * R))
-            r = 5.1 * math.sqrt(dark)
-            if r > 0.6:
-                out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.2f}"/>')
-            x += step
-        y += step * 0.866
-        row += 1
-    return "\n      ".join(out)
+def squircle(x0, y0, size, n=5.0, points=96):
+    """A superellipse |x|^n + |y|^n = 1 in the square at (x0, y0): the continuous-corner tile of current app icons."""
+    a = size / 2
+    out = []
+    for i in range(points):
+        t = 2 * math.pi * i / points
+        c, s = math.cos(t), math.sin(t)
+        out.append(f"{x0 + a + a * math.copysign(abs(c) ** (2 / n), c):.1f},"
+                   f"{y0 + a + a * math.copysign(abs(s) ** (2 / n), s):.1f}")
+    return "M" + " L".join(out) + " Z"
 
 
-def line_half():
-    """Concentric arcs and petal spokes on the right half: the 'make one up' line-art side."""
-    parts = []
-    for r in (R - 2, 37, 24):
-        parts.append(f'<path d="M{CX},{CY - r} A{r},{r} 0 0 1 {CX},{CY + r}"/>')
-    for k in range(1, 6):                 # petals between the two inner rings
-        a = -math.pi / 2 + k * math.pi / 6
-        x1, y1 = CX + 24 * math.cos(a), CY + 24 * math.sin(a)
-        x2, y2 = CX + 37 * math.cos(a), CY + 37 * math.sin(a)
-        parts.append(f'<path d="M{x1:.1f},{y1:.1f} L{x2:.1f},{y2:.1f}"/>')
-    for k in range(6):                    # beads in the outer band
-        a = -math.pi / 2 + (k + 0.5) * math.pi / 6
-        parts.append(f'<circle cx="{CX + 42.5 * math.cos(a):.1f}" cy="{CY + 42.5 * math.sin(a):.1f}" r="2.6"/>')
-    return "\n      ".join(parts)
+TILE = squircle(16, 16, 224)
+# The nib, pointing down with its tip at (0, 0); turned 45° it points down-left.
+NIB = ("M0,0 C-10,-16 -40,-46 -40,-72 L-40,-104 a8,8 0 0 1 8,-8 L32,-112 a8,8 0 0 1 8,8 L40,-72 "
+       "C40,-46 10,-16 0,0 Z")
 
 
-SHEET = "M70,34 H166 L198,66 V214 a8,8 0 0 1 -8,8 H70 a8,8 0 0 1 -8,-8 V42 a8,8 0 0 1 8,-8 Z"
+def _hole(r, cy):
+    return f"M{-r},{cy} a{r},{r} 0 1 0 {2 * r},0 a{r},{r} 0 1 0 {-2 * r},0 Z"
 
-SVG = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
-  <title>Inkline</title>
+
+SLIT = "M-3.5,-14 L3.5,-14 L3.5,-60 L-3.5,-60 Z"
+LINE = "M44,190 C58,152 80,146 92,170 C104,194 114,180 120,144"   # the ink line, ending at the nib's tip
+LINE_SMALL = "M44,192 C52,158 72,152 82,174 C92,196 110,186 118,148"   # one wave, wider apart
+TIP = (120, 144)
+
+
+def _defs(prefix=""):
+    """The tile's gradient and the nib's two inks (split down its slit), with ids prefixed for embedding."""
+    return (f'<linearGradient id="{prefix}fill" x1="0" y1="0" x2="0" y2="1">'
+            f'<stop offset="0" stop-color="{ACCENT_TOP}"/><stop offset="1" stop-color="{ACCENT}"/></linearGradient>\n'
+            f'    <linearGradient id="{prefix}nib" x1="0" y1="0" x2="1" y2="0">'
+            f'<stop offset="0" stop-color="{INK_LIT}"/><stop offset=".5" stop-color="{INK_LIT}"/>'
+            f'<stop offset=".5" stop-color="{INK}"/><stop offset="1" stop-color="{INK}"/></linearGradient>')
+
+
+def mark(small=False, prefix="", line=PAPER, dash=""):
+    """The ink line and the nib (no tile), in the 256-unit square."""
+    nib = NIB + " " + (_hole(14, -64) if small else _hole(10, -68) + " " + SLIT)
+    d = LINE_SMALL if small else LINE
+    w = 26 if small else 18
+    extra = f' stroke-dasharray="{dash}"' if dash else ""
+    return (f'<path d="{d}" fill="none" stroke="{line}" stroke-width="{w}" stroke-linecap="round" '
+            f'stroke-linejoin="round"{extra}/>\n'
+            f'  <g transform="translate({TIP[0]} {TIP[1]}) rotate(45)">\n'
+            f'    <path d="{NIB}" fill="{SHADOW}" opacity=".22" transform="translate(-5 3)"/>\n'
+            f'    <path d="{nib}" fill="url(#{prefix}nib)" fill-rule="evenodd"/>\n'
+            f'  </g>')
+
+
+def app_svg(small=False):
+    title = "" if small else "\n  <title>Inkline</title>"
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">{title}
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#2a2e36"/>
-      <stop offset="1" stop-color="#121418"/>
-    </linearGradient>
-    <clipPath id="left"><path d="M{CX},{CY - R} A{R},{R} 0 0 0 {CX},{CY + R} Z"/></clipPath>
+    {_defs()}
   </defs>
-  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#bg)"/>
-  <rect x="9" y="9" width="238" height="238" rx="55" fill="none" stroke="#ffffff" stroke-opacity=".14" stroke-width="2"/>
-  <g transform="rotate(-5 128 128)">
-    <path d="{SHEET}" fill="#000" opacity=".35" transform="translate(3 6)"/>
-    <path d="{SHEET}" fill="{PAPER}"/>
-    <path d="M166,34 V58 a8,8 0 0 0 8,8 H198 Z" fill="{FOLD}"/>
-    <g clip-path="url(#left)" fill="{INK}">
-      {halftone_dots()}
-    </g>
-    <g fill="none" stroke="{INK}" stroke-width="4.5" stroke-linecap="round">
-      {line_half()}
-    </g>
-    <circle cx="{CX}" cy="{CY}" r="{R}" fill="none" stroke="{INK}" stroke-width="5"/>
-    <path d="M{CX},{CY - R} V{CY + R}" stroke="{INK}" stroke-width="3"/>
-    <circle cx="{CX}" cy="{CY}" r="8" fill="{INK}"/>
-    <g fill="{INK}">
-      <circle cx="86" cy="200" r="7"/><circle cx="104" cy="200" r="5.6"/><circle cx="120" cy="200" r="4.3"/>
-      <circle cx="134" cy="200" r="3.1"/><circle cx="146" cy="200" r="2"/><circle cx="156" cy="200" r="1.1"/>
-    </g>
-    <g stroke="{CYAN}" stroke-width="3" fill="none">
-      <circle cx="84" cy="56" r="7"/><path d="M84,44 V68 M72,56 H96"/>
-    </g>
+  <g id="tile">
+    <path d="{TILE}" fill="url(#fill)"/>
+    <path d="{TILE}" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="2"/>
+  </g>
+  {mark(small)}
+</svg>
+'''
+
+
+SVG = app_svg()
+SMALL = app_svg(small=True)
+
+PAGE = "M60,20 H170 L210,60 V226 a10,10 0 0 1 -10,10 H60 a10,10 0 0 1 -10,-10 V30 a10,10 0 0 1 10,-10 Z"
+CORNER = "M170,20 V50 a10,10 0 0 0 10,10 H210 Z"
+BADGE = squircle(66, 82, 128)   # the app's tile, smaller, on the page
+BADGE_MARK = "translate(66 82) scale(.5)"   # the mark's 256 units onto the badge's 128
+
+# A project file: a sheet of paper with the app's tile on it (no app tile behind: file managers show documents as
+# pages).
+PROJECT = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Inkline project</title>
+  <defs>
+    {_defs("p")}
+  </defs>
+  <path d="{PAGE}" fill="#000" opacity=".18" transform="translate(2 4)"/>
+  <path d="{PAGE}" fill="{PAPER}" stroke="{EDGE}" stroke-width="4"/>
+  <path d="{CORNER}" fill="{FOLD}" stroke="{EDGE}" stroke-width="4" stroke-linejoin="round"/>
+  <path d="{BADGE}" fill="url(#pfill)"/>
+  <g transform="{BADGE_MARK}">
+  {mark(True, "p")}
   </g>
 </svg>
 '''
 
 
-SMALL = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
-  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2e36"/><stop offset="1" stop-color="#121418"/></linearGradient></defs>
-  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#bg)"/>
-  <rect x="9" y="9" width="238" height="238" rx="55" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="4"/>
-  <path d="M60,28 H170 L206,64 V220 a10,10 0 0 1 -10,10 H60 a10,10 0 0 1 -10,-10 V38 a10,10 0 0 1 10,-10 Z" fill="{PAPER}"/>
-  <path d="M170,28 V56 a8,8 0 0 0 8,8 H206 Z" fill="{FOLD}"/>
-  <path d="M128,64 A64,64 0 0 0 128,192 Z" fill="{INK}"/>
-  <circle cx="128" cy="128" r="64" fill="none" stroke="{INK}" stroke-width="14"/>
-  <path d="M128,94 A34,34 0 0 1 128,162" fill="none" stroke="{INK}" stroke-width="14"/>
-</svg>
-'''
-
-
-# A project file: a sheet of paper with the emblem on it (no app tile: file managers show documents as pages).
-PROJECT = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
-  <title>Inkline project</title>
-  <path d="M60,20 H170 L210,60 V226 a10,10 0 0 1 -10,10 H60 a10,10 0 0 1 -10,-10 V30 a10,10 0 0 1 10,-10 Z" fill="#000" opacity=".18" transform="translate(2 4)"/>
-  <path d="M60,20 H170 L210,60 V226 a10,10 0 0 1 -10,10 H60 a10,10 0 0 1 -10,-10 V30 a10,10 0 0 1 10,-10 Z" fill="{PAPER}" stroke="#9aa3ad" stroke-width="4"/>
-  <path d="M170,20 V50 a10,10 0 0 0 10,10 H210 Z" fill="{FOLD}" stroke="#9aa3ad" stroke-width="4" stroke-linejoin="round"/>
-  <path d="M130,78 A52,52 0 0 0 130,182 Z" fill="{INK}"/>
-  <circle cx="130" cy="130" r="52" fill="none" stroke="{INK}" stroke-width="12"/>
-  <path d="M130,102 A28,28 0 0 1 130,158" fill="none" stroke="{INK}" stroke-width="12"/>
-  <path d="M84,206 H176" stroke="{CYAN}" stroke-width="10" stroke-linecap="round"/>
-</svg>
-'''
-
-
-# A template: the project's sheet drawn as an outline to fill in (a dashed edge, the emblem in outline), so it reads
-# as a starting point rather than finished work.
+# A template: the project's sheet drawn to fill in (a dashed edge, the tile as a dashed outline, the line dashed), so
+# it reads as a starting point rather than finished work.
 TEMPLATE = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
   <title>Inkline template</title>
-  <path d="M60,20 H170 L210,60 V226 a10,10 0 0 1 -10,10 H60 a10,10 0 0 1 -10,-10 V30 a10,10 0 0 1 10,-10 Z" fill="#000" opacity=".12" transform="translate(2 4)"/>
-  <path d="M60,20 H170 L210,60 V226 a10,10 0 0 1 -10,10 H60 a10,10 0 0 1 -10,-10 V30 a10,10 0 0 1 10,-10 Z" fill="{PAPER}" stroke="#9aa3ad" stroke-width="4" stroke-dasharray="14 8"/>
-  <path d="M170,20 V50 a10,10 0 0 0 10,10 H210 Z" fill="{FOLD}" stroke="#9aa3ad" stroke-width="4" stroke-linejoin="round"/>
-  <circle cx="130" cy="130" r="52" fill="none" stroke="{INK}" stroke-width="12" stroke-dasharray="18 10"/>
-  <path d="M130,102 A28,28 0 0 1 130,158" fill="none" stroke="{INK}" stroke-width="12"/>
-  <path d="M84,206 H176" stroke="{CYAN}" stroke-width="10" stroke-linecap="round" stroke-dasharray="16 12"/>
+  <defs>
+    {_defs("t")}
+  </defs>
+  <path d="{PAGE}" fill="#000" opacity=".12" transform="translate(2 4)"/>
+  <path d="{PAGE}" fill="{PAPER}" stroke="{EDGE}" stroke-width="4" stroke-dasharray="14 8"/>
+  <path d="{CORNER}" fill="{FOLD}" stroke="{EDGE}" stroke-width="4" stroke-linejoin="round"/>
+  <path d="{BADGE}" fill="#e4f6fc" stroke="{ACCENT}" stroke-width="6" stroke-dasharray="14 9"/>
+  <g transform="{BADGE_MARK}">
+  {mark(True, "t", line=ACCENT, dash="30 22")}
+  </g>
 </svg>
 '''
+
+
+def png_path(n):
+    return os.path.join(ROOT, "icons", "hicolor", f"{n}x{n}", "apps", "inkline.png")
+
+
+def _write(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+    print("wrote", path)
 
 
 def main():
     svg_path = os.path.join(ROOT, "inkline.svg")
-    with open(svg_path, "w") as f:
-        f.write(SVG)
-    print("wrote", svg_path)
-    project_path = os.path.join(ROOT, "icons", "hicolor", "scalable", "mimetypes", "application-x-inkline-project.svg")
-    os.makedirs(os.path.dirname(project_path), exist_ok=True)
-    with open(project_path, "w") as f:
-        f.write(PROJECT)
-    print("wrote", project_path)
-    template_path = os.path.join(os.path.dirname(project_path), "application-x-inkline-template.svg")
-    with open(template_path, "w") as f:
-        f.write(TEMPLATE)
-    print("wrote", template_path)
+    _write(svg_path, SVG)
+    mime = os.path.join(ROOT, "icons", "hicolor", "scalable", "mimetypes")
+    _write(os.path.join(mime, "application-x-inkline-project.svg"), PROJECT)
+    _write(os.path.join(mime, "application-x-inkline-template.svg"), TEMPLATE)
+    small_path = os.path.join(ROOT, "icons", "inkline-small.svg")   # simplified drawing, legible at 16-32 px
+    _write(small_path, SMALL)
     if not shutil.which("rsvg-convert"):
         print("rsvg-convert not found, skipped PNG sizes")
         return
-    small_path = os.path.join(ROOT, "icons", "inkline-small.svg")   # simplified drawing, legible at 16-32 px
-    os.makedirs(os.path.dirname(small_path), exist_ok=True)
-    with open(small_path, "w") as f:
-        f.write(SMALL)
-    for n in (16, 22, 24, 32, 48, 64, 128, 256, 512):
-        d = os.path.join(ROOT, "icons", "hicolor", f"{n}x{n}", "apps")
-        os.makedirs(d, exist_ok=True)
-        src = small_path if n <= 32 else svg_path
-        subprocess.run(["rsvg-convert", "-w", str(n), "-h", str(n), "-o", os.path.join(d, "inkline.png"), src], check=True)
+    for n in SIZES:
+        os.makedirs(os.path.dirname(png_path(n)), exist_ok=True)
+        src = small_path if n <= SMALL_MAX else svg_path
+        subprocess.run(["rsvg-convert", "-w", str(n), "-h", str(n), "-o", png_path(n), src], check=True)
     print("wrote PNG sizes to icons/hicolor")
 
 

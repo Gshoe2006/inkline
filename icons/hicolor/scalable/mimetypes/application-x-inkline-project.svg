@@ -1,10 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
   <title>Inkline project</title>
+  <defs>
+    <linearGradient id="pfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4dc2e6"/><stop offset="1" stop-color="#0b7ea6"/></linearGradient>
+    <linearGradient id="pnib" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2c313a"/><stop offset=".5" stop-color="#2c313a"/><stop offset=".5" stop-color="#16181d"/><stop offset="1" stop-color="#16181d"/></linearGradient>
+  </defs>
   <path d="M60,20 H170 L210,60 V226 a10,10 0 0 1 -10,10 H60 a10,10 0 0 1 -10,-10 V30 a10,10 0 0 1 10,-10 Z" fill="#000" opacity=".18" transform="translate(2 4)"/>
   <path d="M60,20 H170 L210,60 V226 a10,10 0 0 1 -10,10 H60 a10,10 0 0 1 -10,-10 V30 a10,10 0 0 1 10,-10 Z" fill="#ffffff" stroke="#9aa3ad" stroke-width="4"/>
-  <path d="M170,20 V50 a10,10 0 0 0 10,10 H210 Z" fill="#cfd5dc" stroke="#9aa3ad" stroke-width="4" stroke-linejoin="round"/>
-  <path d="M130,78 A52,52 0 0 0 130,182 Z" fill="#16181d"/>
-  <circle cx="130" cy="130" r="52" fill="none" stroke="#16181d" stroke-width="12"/>
-  <path d="M130,102 A28,28 0 0 1 130,158" fill="none" stroke="#16181d" stroke-width="12"/>
-  <path d="M84,206 H176" stroke="#26b0dc" stroke-width="10" stroke-linecap="round"/>
+  <path d="M170,20 V50 a10,10 0 0 0 10,10 H210 Z" fill="#dfe4ea" stroke="#9aa3ad" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M194.0,146.0 L193.9,167.5 L193.8,174.3 L193.5,179.3 L193.1,183.3 L192.6,186.6 L192.0,189.6 L191.3,192.2 L190.4,194.5 L189.4,196.6 L188.3,198.5 L187.1,200.2 L185.7,201.7 L184.2,203.1 L182.5,204.3 L180.6,205.4 L178.5,206.4 L176.2,207.3 L173.6,208.0 L170.6,208.6 L167.3,209.1 L163.3,209.5 L158.3,209.8 L151.5,209.9 L130.0,210.0 L108.5,209.9 L101.7,209.8 L96.7,209.5 L92.7,209.1 L89.4,208.6 L86.4,208.0 L83.8,207.3 L81.5,206.4 L79.4,205.4 L77.5,204.3 L75.8,203.1 L74.3,201.7 L72.9,200.2 L71.7,198.5 L70.6,196.6 L69.6,194.5 L68.7,192.2 L68.0,189.6 L67.4,186.6 L66.9,183.3 L66.5,179.3 L66.2,174.3 L66.1,167.5 L66.0,146.0 L66.1,124.5 L66.2,117.7 L66.5,112.7 L66.9,108.7 L67.4,105.4 L68.0,102.4 L68.7,99.8 L69.6,97.5 L70.6,95.4 L71.7,93.5 L72.9,91.8 L74.3,90.3 L75.8,88.9 L77.5,87.7 L79.4,86.6 L81.5,85.6 L83.8,84.7 L86.4,84.0 L89.4,83.4 L92.7,82.9 L96.7,82.5 L101.7,82.2 L108.5,82.1 L130.0,82.0 L151.5,82.1 L158.3,82.2 L163.3,82.5 L167.3,82.9 L170.6,83.4 L173.6,84.0 L176.2,84.7 L178.5,85.6 L180.6,86.6 L182.5,87.7 L184.2,88.9 L185.7,90.3 L187.1,91.8 L188.3,93.5 L189.4,95.4 L190.4,97.5 L191.3,99.8 L192.0,102.4 L192.6,105.4 L193.1,108.7 L193.5,112.7 L193.8,117.7 L193.9,124.5 Z" fill="url(#pfill)"/>
+  <g transform="translate(66 82) scale(.5)">
+  <path d="M44,192 C52,158 72,152 82,174 C92,196 110,186 118,148" fill="none" stroke="#ffffff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(120 144) rotate(45)">
+    <path d="M0,0 C-10,-16 -40,-46 -40,-72 L-40,-104 a8,8 0 0 1 8,-8 L32,-112 a8,8 0 0 1 8,8 L40,-72 C40,-46 10,-16 0,0 Z" fill="#00334a" opacity=".22" transform="translate(-5 3)"/>
+    <path d="M0,0 C-10,-16 -40,-46 -40,-72 L-40,-104 a8,8 0 0 1 8,-8 L32,-112 a8,8 0 0 1 8,8 L40,-72 C40,-46 10,-16 0,0 Z M-14,-64 a14,14 0 1 0 28,0 a14,14 0 1 0 -28,0 Z" fill="url(#pnib)" fill-rule="evenodd"/>
+  </g>
+  </g>
 </svg>
