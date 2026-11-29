@@ -3,7 +3,7 @@
 import pytest
 from PySide6.QtWidgets import QApplication
 
-from helpers import settle_layouts
+from helpers import settle_layouts, wait_until
 from inkapp import config, settings, update_schedule
 
 
@@ -106,6 +106,7 @@ def test_ctrl_e_saves_the_chosen_format(make_win):
     w._changed("mode")
     settle_layouts()
     assert w.act_svg.shortcut().toString() == "Ctrl+E"
+    wait_until(lambda: not w._remember_timer.isActive())     # Create's settings saved, not the Photo ones before
     again = make_win()                                       # kept for the next start
     assert again.act_svg.shortcut().toString() == "Ctrl+E" and again.act_png.shortcut().toString() == "Ctrl+Shift+E"
 
