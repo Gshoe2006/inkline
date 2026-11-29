@@ -63,7 +63,7 @@ def test_the_rail_chooses_the_page_and_the_mode(make_win):
 
 # the patterns with the most options of their own (and the longest hints)
 TALL = ["maths", "calendar", "speed", "name", "trace", "reward", "cryptogram", "lscwc", "drawread", "crossword", "clock",
-        "nonogram", "bingo", "memory", "coords"]
+        "nonogram", "bingo", "memory", "coords", "bonds", "phonics", "wordday", "blanks"]
 MARGIN = 8   # px to spare: another font or a longer word still fits
 
 
@@ -394,7 +394,7 @@ def test_half_width_lists_show_their_entries_whole(make_win, lang, ui_font):
                     seen.add(c)
                     cut.extend((where, c.accessibleName(), t) for t in _cut_entries(c))
 
-        for gen in ("calendar", "speed"):                     # Age and On the sheet, and each one's own pairs
+        for gen in ("calendar", "speed", "bonds", "phonics", "wordday"):   # Age and On the sheet, and each one's own pairs
             w.state.update(gen=gen)
             sb.load()
             w._changed("gen")

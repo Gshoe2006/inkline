@@ -88,8 +88,11 @@ def _walk_states(w):
     for gen in ("mandala", "maze", "truchet", "contour", "flow", "dots", "sudoku", "name", "words", "nonogram",
                 "spot", "kakuro", "maths", "trace", "crossword", "clock", "scramble", "spelltest", "fractions", "symmetry",
                 "ruled", "reward", "reading", "bingo", "early", "logic", "cryptogram", "ladder", "calendar", "lscwc", "speed",
-                "drawread", "coords", "memory"):
+                "drawread", "coords", "memory", "bonds", "phonics", "wordday", "blanks"):
         go(gen=gen)
+    go(gen="blanks", blanks_source="custom", blanks_text="zzqx")
+    go(blanks_text="")
+    go(gen="phonics", phonics_stage="3")
     go(gen="speed", speed_tables="x", speed_chart=True)
     go(gen="drawread", draw_source="custom", draw_text="")
     go(gen="coords", coord_answer=True)
@@ -208,7 +211,8 @@ def test_the_window_in_each_language_asks_for_nothing_untranslated(language, tmp
                   Settings(gen="cryptogram", crypto_code="symbols", dpi=36), Settings(gen="ladder", ladder_kind="marked", dpi=36),
                   Settings(gen="calendar", dpi=36), Settings(gen="calendar", cal_kind="week", cal_art="flow", dpi=36),
                   Settings(gen="calendar", cal_month=5, cal_year=2027, orient="landscape", dpi=36),
-                  *[Settings(gen=g, dpi=36, complexity=c) for g in ("lscwc", "speed", "drawread", "coords", "memory") for c in (2, 9)],
+                  *[Settings(gen=g, dpi=36, complexity=c) for g in ("lscwc", "speed", "drawread", "coords", "memory", "bonds",
+                                                                     "phonics", "wordday", "blanks") for c in (2, 9)],
                   Settings(gen="speed", speed_chart=True, dpi=36), Settings(gen="coords", coord_kind="battle", dpi=36),
                   Settings(gen="memory", memory_kind="words", memory_backs=True, dpi=36),
                   Settings(gen="memory", memory_kind="dots", dpi=36), Settings(gen="scramble", scramble_kind="missing", dpi=36)):

@@ -24,6 +24,7 @@ Wähle eine Art unter **Gestalten**: in der Galerie, in der Liste **Art** oder u
 
 - **Rechenübungen**: **Aufgaben** wählt Plus, Minus, Einmaleins, Zahlenzerlegung, Teilen, fehlende Zahlen oder **Geld**.
 - **Einmaleins-Schnelltest**: **Wie viele Aufgaben**, **Reihen**, **Reihenfolge**, **Mal oder teilen**, und eine Fortschrittstabelle.
+- **Zahlzerlegung**: ein Ganzes und seine zwei Teile, eins bleibt leer; **Zahlen**, **Was fehlt**, **Darstellung** Kreise oder Balken, und **Wie viele**.
 - **Erste Mathe**: **Bilder** wählt Zehnerfelder, Zahlenzerlegung, Zehner und Einer, oder Zählen, für 4 bis 6 Jahre.
 - **Uhrzeit**: **Uhren** zum Ablesen, Zeiger zum Einzeichnen, oder beides.
 - **Brüche und Zahlenstrahl**: **Arbeitsblatt** wählt Brüche von Formen, Zahlenstrahlen oder eine Einmaleinstafel.
@@ -36,6 +37,9 @@ Wähle eine Art unter **Gestalten**: in der Galerie, in der Liste **Art** oder u
 - **Leseverständnis**: ein Text fürs Alter, mit Fragen.
 - **Lesen und malen**: **Sätze** mit einem Kasten zum Malen.
 - **Wortleiter**: immer einen Buchstaben ändern; **Hinweis** kann den Buchstaben markieren, der sich ändert.
+- **Laute sortieren**: Wörter nach ihren Lauten in Spalten sortieren; **Laute** wählt die Stufe, **Aufgabe**, ob sie geschrieben oder ausgeschnitten und eingeklebt werden (**Schneiden**).
+- **Wort des Tages**: tippe ein **Wort** oder lass es leer für eines fürs Alter; **Kästen** wählt, was auf dem Blatt steht.
+- **Lückentext**: **Sätze** von Inkline oder **Deine Wörter**: Wörter oder Sätze mit dem fehlenden Wort in [eckigen Klammern].
 
 ## Für die Klasse
 

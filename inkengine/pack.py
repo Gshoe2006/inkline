@@ -25,7 +25,7 @@ DAYS = ("maths", "trace", "crossword", "words", "maze")
 SPELLING_DAYS = ("lscwc", "words", "scramble", "crossword", "spelltest")   # Wednesday's unscramble: missing letters
 # what a day can be, when the teacher chooses the week's sheets (Booklet → Worksheet pack → the days)
 DAY_CHOICES = ("maths", "early", "trace", "crossword", "words", "maze", "clock", "scramble", "spelltest", "lscwc", "speed",
-               "fractions", "symmetry", "reading", "drawread", "coords", "bingo", "logic", "cryptogram", "ladder", "dots",
+               "bonds", "phonics", "wordday", "blanks", "fractions", "symmetry", "reading", "drawread", "coords", "bingo", "logic", "cryptogram", "ladder", "dots",
                "sudoku", "kakuro")
 THEMES = tuple(t for t in crossword.THEME_NAMES if t != "custom")   # themes the crossword and word search share
 SIGHT = ("sight1", "sight2", "sight3")   # sight words: a week of them, picked from the word search's lists
@@ -99,7 +99,8 @@ def week(s, seeds, theme=None, age=None, spelling=None):
         listed = ", ".join(spelling)
         clues = scramble.crossword_clues(mulberry32(seeds[1] ^ 0x5EED), [words.clean_word(w) for w in spelling])
         base.update(ws_theme="custom", ws_words=listed, cross_theme="custom", cross_words=clues,
-                    trace_source="words", trace_text=listed, scramble_kind="missing")
+                    trace_source="words", trace_text=listed, scramble_kind="missing",
+                    blanks_source="custom", blanks_text=listed[:600], wotd_word=spelling[0][:30])
     else:
         days = days_for(s, False)
         base.update(ws_theme=theme, cross_theme=theme, scramble_kind="mixed")

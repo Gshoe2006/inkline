@@ -24,6 +24,7 @@ Escolha um modelo em **Criar**: na galeria, na lista **Modelo** ou em **Todos os
 
 - **Contas de matemática**: **Contas** escolhe somar, subtrair, tabuada, pares que completam, repartir, números que faltam ou **Dinheiro**.
 - **Teste rápido de tabuada**: **Quantas contas**, **Tabuadas**, **Ordem**, **Multiplicar ou repartir**, e um quadro de progresso.
+- **Pares que somam**: um todo e suas duas partes, uma vazia; **Números**, **Falta**, **Desenho** círculos ou barras, e **Quantos**.
 - **Primeira matemática**: **Imagens** escolhe quadros de dez, pares que completam, dezenas e unidades, ou contagem, para 4 a 6 anos.
 - **Ver as horas**: **Relógios** para ler, ponteiros para desenhar, ou os dois.
 - **Frações e retas numéricas**: **Atividade** escolhe frações de figuras, retas numéricas ou uma tabela de multiplicação.
@@ -36,6 +37,9 @@ Escolha um modelo em **Criar**: na galeria, na lista **Modelo** ou em **Todos os
 - **Interpretação de texto**: um texto para a idade, com perguntas.
 - **Desenhe o que você lê**: **Frases** com um quadro para desenhar.
 - **Escada de palavras**: troque uma letra por vez; **Dica** pode marcar a letra que muda.
+- **Classificar sons**: palavras para separar em colunas pelos sons; **Sons** escolhe a etapa e **Tarefa** se são escritas ou recortadas e coladas (**Recortar**).
+- **Palavra do dia**: digite uma **Palavra** ou deixe vazio para uma da idade; **Quadros** escolhe o que vai na folha.
+- **Complete as lacunas**: as **Frases** do Inkline ou **Suas palavras**: palavras, ou frases com a palavra que falta entre [colchetes].
 
 ## Para a turma
 

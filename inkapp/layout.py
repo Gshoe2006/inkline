@@ -497,8 +497,8 @@ GROUP_NAMES = {"art": "Colouring and art", "puzzles": "Puzzles", "maths": "Maths
 GROUPS = [("art", ["mandala", "truchet", "contour", "flow", "name", "symmetry"]),
           ("puzzles", ["maze", "dots", "words", "crossword", "sudoku", "kakuro", "nonogram", "spot", "scramble", "logic",
                        "cryptogram"]),
-          ("maths", ["maths", "speed", "early", "clock", "fractions", "coords"]),
-          ("literacy", ["trace", "spelltest", "lscwc", "reading", "drawread", "ladder"]),
+          ("maths", ["maths", "speed", "bonds", "early", "clock", "fractions", "coords"]),
+          ("literacy", ["trace", "spelltest", "lscwc", "phonics", "wordday", "blanks", "reading", "drawread", "ladder"]),
           ("classroom", ["bingo", "memory", "reward", "ruled", "calendar"])]
 # more words a search finds a pattern by, besides its name and description (in this language or in English)
 KEYWORDS = {"logic": "Einstein, reasoning, deduction, clues", "cryptogram": "Secret code, cipher, decode, quote, proverb",
@@ -507,7 +507,11 @@ KEYWORDS = {"logic": "Einstein, reasoning, deduction, clues", "cryptogram": "Sec
             "speed": "Times tables, multiplication, division, timed, quick, facts, test, minute",
             "drawread": "Reading, drawing, sentences, comprehension, picture, understanding",
             "coords": "Coordinates, plot, points, axes, graph, Battleships, ships, game, quadrants",
-            "memory": "Pairs, matching, concentration, pelmanism, cards, game, cut out, numbers, dots"}
+            "memory": "Pairs, matching, concentration, pelmanism, cards, game, cut out, numbers, dots",
+            "bonds": "Part-whole, parts, whole, bar model, adding, number facts, addition, subtraction",
+            "phonics": "Phonics, sounds, letters, digraphs, vowels, sorting, cut and stick, columns",
+            "wordday": "Vocabulary, new word, meaning, definition, synonyms, opposites, syllables",
+            "blanks": "Gaps, cloze, missing words, sentences, word bank, grammar, your own words"}
 
 
 def _plain(text):

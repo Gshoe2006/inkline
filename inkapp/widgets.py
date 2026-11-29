@@ -29,7 +29,16 @@ OPTION_TIPS = {("sheet", "halves"): "Two, one above the other", ("sheet", "sides
                ("cal_art", "flow"): "Flow lines to colour", ("cal_art", "contour"): "Contours to colour",
                ("dpi", 150): "150 dpi (draft)",
                ("style", "cbn"): "Colour by number (with a crayon key)",
-               ("style", "dots"): "Dot-to-dot (numbered dots round the outline)"}
+               ("style", "dots"): "Dot-to-dot (numbered dots round the outline)",
+               ("bonds_to", "auto"): "As Complexity sets it: up to 10, 20 or 100",
+               ("bonds_missing", "mixed"): "The whole or a part, mixed",
+               ("phonics_stage", "auto"): "As Complexity sets it: stage 1, 2 or 3",
+               ("wotd_boxes", "auto"): "As Complexity sets it",
+               ("wotd_boxes", "all"): "Every box on the sheet",
+               ("phonics_task", "write"): "Write each word in its column",
+               ("phonics_task", "cut"): "Cut out the words and stick them in",
+               ("wotd_boxes", "young"): "Write, spell, clap, draw and a sentence",
+               ("wotd_boxes", "vocab"): "What it means, same and opposite, a sentence"}
 
 
 def _role(widget, role):

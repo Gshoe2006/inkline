@@ -24,6 +24,7 @@ Välj ett mönster under **Skapa**: i galleriet, i listan **Mönster** eller med
 
 - **Matteträning**: **Uppgifter** väljer addition, subtraktion, multiplikationstabeller, tals uppdelning, delning, saknade tal eller **Pengar**.
 - **Snabbtest i multiplikationstabellen**: **Hur många uppgifter**, **Tabeller**, **Ordning**, **Gånger eller delning** och ett framstegsdiagram.
+- **Tals uppdelning**: en helhet och dess två delar, en lämnas tom; **Tal**, **Saknas**, **Ritas som** cirklar eller staplar, och **Hur många**.
 - **Tidig matte**: **Bilder** väljer tiorutor, tals uppdelning, tiotal och ental, eller att räkna, för 4–6 år.
 - **Klockan**: **Klockor** att läsa av, visare att rita, eller båda.
 - **Bråk och tallinjer**: **Arbetsblad** väljer bråk av former, tallinjer eller ett multiplikationsrutnät.
@@ -36,6 +37,9 @@ Välj ett mönster under **Skapa**: i galleriet, i listan **Mönster** eller med
 - **Läsförståelse**: en text för åldern, med frågor.
 - **Rita det du läser**: **Meningar** med en ruta att rita i.
 - **Ordstege**: byt en bokstav i taget; **Ledtråd** kan markera bokstaven som ändras.
+- **Ljudsortering**: ord att sortera i kolumner efter sina ljud; **Ljud** väljer steget och **Uppgift** om orden skrivs in eller klipps ut och klistras in (**Klippa ut**).
+- **Dagens ord**: skriv ett **Ord**, eller lämna tomt för ett ord för åldern; **Rutor** väljer vad som finns på bladet.
+- **Fyll i luckorna**: **Meningar** från Inkline, eller **Dina ord**: ord, eller meningar med det saknade ordet inom [hakparenteser].
 
 ## Klassrummet
 

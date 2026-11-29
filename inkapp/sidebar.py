@@ -14,8 +14,8 @@ from PySide6.QtWidgets import (QStackedWidget, QAbstractItemView, QFrame, QHBoxL
 from inkengine import ages, book, cbn, pack, photo
 from inkengine.i18n import tr
 from inkengine.page import PAGE_KEYS, PANELS, SHEETS, has_answer, pattern_name, sheet_gens
-from inkengine.patterns import (NAMES, WRITES_NAME, bingo, clock, coords, drawread, early, crossword, cryptogram, fractions, ladder, lscwc, memory, planner,
-                                reward, ruled, maths, maze, money, name, scramble, speed, spot, trace, words)
+from inkengine.patterns import (NAMES, WRITES_NAME, blanks, bonds, bingo, clock, coords, drawread, early, crossword, cryptogram, fractions, ladder, lscwc, memory, phonics, planner,
+                                reward, ruled, maths, maze, money, name, scramble, speed, spot, trace, wordday, words)
 
 from . import jobs, theme, thumbs
 from .jobs import MAX_COPIES
@@ -46,7 +46,11 @@ GEN_OPTIONS = [("mandala", "Mandala (colouring page)"), ("maze", "Maze"), ("truc
                ("speed", "Times-table speed test (against the clock)"),
                ("drawread", "Draw what you read (a sentence and a box to draw in)"),
                ("coords", "Coordinate grid (plot the points, or Battleships)"),
-               ("memory", "Memory cards to cut out (find the pairs)")]
+               ("memory", "Memory cards to cut out (find the pairs)"),
+               ("bonds", "Number bonds (a whole and its two parts, as circles or bar models)"),
+               ("phonics", "Sound sort (sort words into columns by their sounds)"),
+               ("wordday", "Word of the day (write it, draw it, say what it means)"),
+               ("blanks", "Fill in the blanks (sentences with a word missing, and a word bank)")]
 GRID_OPTIONS = [("2x2", "2 × 2"), ("3x3", "3 × 3"), ("4x4", "4 × 4"), ("2x1", "2 across × 1"), ("3x2", "3 across × 2"),
                 ("1x2", "1 across × 2"), ("2x3", "2 across × 3")]
 CBN_PATTERN_NOTE = "Repeated spaces share a number, and spaces side by side get different colours."
@@ -75,6 +79,10 @@ COMPLEXITY_HINTS = {
     "coords/battle": "Complexity sets the grids: 6 × 6, 8 × 8 or 10 × 10, and the ships. Print one for each player.",
     "memory": "Complexity sets how many cards: 8 at 1, up to 24 at 10.",
     "memory/custom": "Your pairs set how many cards: up to 12 pairs on a page, the cards as big as they fit.",
+    "bonds": "With Numbers on Automatic: up to 10 at 1, 20 at 4 and 100 at 7 (in tens below 8).",
+    "phonics": "Complexity sets how many sounds (2 to 4) and words; with Sounds on Automatic, the stage too.",
+    "wordday": "Complexity sets Inkline's word for the age and, with Boxes on Automatic, the boxes.",
+    "blanks": "Complexity sets the sentences: shorter ones up to 3; from 7 the word bank has two words too many.",
     "clock": "Complexity goes from o'clock and half past to quarters, five minutes and any minute.",
 }
 # hints that say how to do something with a mouse, and how on a touch screen (Sidebar.set_touch)
@@ -1041,6 +1049,42 @@ class Sidebar(QFrame):
                                                            "back lands behind its card."))
         self.memory_no_backs_hint = self.memory_opts.add(Hint(MEMORY_NO_BACKS))
 
+    def _panel_bonds(self):
+        self.bonds_opts = SubOptions()
+        self.bonds_to = self._combo("bonds_to", list(bonds.RANGES.items()))
+        self.bonds_missing = self._combo("bonds_missing", list(bonds.MISSING.items()))
+        self.bonds_opts.add(Pair(OptionRow("Numbers", self.bonds_to), OptionRow("Missing number", self.bonds_missing)))
+        self.bonds_style = self._combo("bonds_style", list(bonds.DRAWN.items()))
+        self.bonds_count = self._combo("bonds_count", bonds.COUNTS)
+        self.bonds_opts.add(Pair(OptionRow("Drawn as", self.bonds_style), OptionRow("How many", self.bonds_count)))
+
+    def _panel_phonics(self):
+        self.phonics_opts = SubOptions()
+        self.phonics_stage = self._combo("phonics_stage", list(phonics.STAGES_NAMES.items()))
+        for k in range(3):   # each stage's sounds, in the language: its tooltip
+            self.phonics_stage.setItemData(k + 1, " · ".join(phonics.stage_sounds(k)), Qt.ItemDataRole.ToolTipRole)
+        self.phonics_task = self._combo("phonics_task", list(phonics.TASKS.items()))
+        self.phonics_opts.add(Pair(OptionRow("Sounds", self.phonics_stage), OptionRow("Task", self.phonics_task)))
+        self.phonics_note = self.phonics_opts.add(Hint())
+
+    def _panel_wordday(self):
+        self.wordday_opts = SubOptions()
+        self.wotd_word = self._text("wotd_word", "e.g. enormous", wordday.MAX_WORD)
+        self.wotd_boxes = self._combo("wotd_boxes", list(wordday.BOXES.items()))
+        self.wordday_opts.add(Pair(OptionRow("Word", self.wotd_word), OptionRow("Boxes", self.wotd_boxes)))
+        self.wotd_note = self.wordday_opts.add(Hint("With no word typed, Inkline picks one for the age."))
+
+    def _panel_blanks(self):
+        self.blanks_opts = SubOptions()
+        self.blanks_source = self._combo("blanks_source", list(blanks.SOURCES.items()))
+        self.blanks_count = self._combo("blanks_count", blanks.COUNTS)
+        self.blanks_opts.add(OptionRow("Sentences", self.blanks_source))
+        self.blanks_text = self._text("blanks_text", "e.g. jump, happy; The [dog] barked.", blanks.MAX_TEXT)
+        self.blanks_text_row = self.blanks_opts.add(OptionRow("Your words", self.blanks_text))
+        self.blanks_count_row = self.blanks_opts.add(OptionRow("How many", self.blanks_count))
+        self.blanks_bank_check = self.blanks_opts.add(self._check("blanks_bank", "A word bank to choose from"))
+        self.blanks_note = self.blanks_opts.add(Hint())
+
     def _panel_clock(self):
         self.clock_opts = SubOptions()
         self.clock_task = self._combo("clock_task", list(clock.TASKS.items()))
@@ -1186,6 +1230,15 @@ class Sidebar(QFrame):
         self.memory_no_backs_hint.setVisible(not backs_ok)
         self.memory_note.setText(memory.note(s))
         self.memory_note.setVisible(bool(self.memory_note.text()))
+
+    def _sync_phonics(self, s):
+        sounds = phonics.stage_sounds(phonics.stage_for(s.complexity, s))
+        self.phonics_note.setText(tr("Sounds: {list}").format(list=", ".join(sounds)))
+
+    def _sync_blanks(self, s):
+        self.blanks_text_row.setVisible(s.blanks_source == "custom")
+        self.blanks_note.setText(blanks.note(s))
+        self.blanks_note.setVisible(bool(self.blanks_note.text()))
 
     def _sync_cross(self, s):
         self.cross_words_row.setVisible(s.cross_theme == "custom")
@@ -1896,6 +1949,15 @@ def _page_detail(gen, p):
         return tr(coords.KINDS.get(p.get("coord_kind", "plot"), ""))
     if gen == "memory":
         return tr(memory.KINDS.get(p.get("memory_kind", "pictures"), ""))
+    if gen == "bonds":
+        return tr(bonds.DRAWN.get(p.get("bonds_style", "circles"), ""))
+    if gen == "phonics":
+        stage = p.get("phonics_stage", "auto")
+        return tr(phonics.STAGES_NAMES[stage]) if stage in ("1", "2", "3") else ""
+    if gen == "wordday":
+        return wordday.clean_word(p.get("wotd_word", ""))
+    if gen == "blanks":
+        return tr("Your words") if p.get("blanks_source") == "custom" else ""
     if gen == "maze" and p.get("maze_shape") == "word":
         return p.get("maze_word", "").strip()
     if gen == "name":
@@ -2007,6 +2069,10 @@ PATTERN_PANELS = {
     "draw": (("drawread",), "draw_note draw_opts draw_source draw_text draw_text_row"),
     "coord": (("coords",), "coord_answer_check coord_kind coord_opts"),
     "memory": (("memory",), "memory_backs_check memory_backs_hint memory_kind memory_no_backs_hint memory_note memory_opts memory_words memory_words_row"),
+    "bonds": (("bonds",), "bonds_count bonds_missing bonds_opts bonds_style bonds_to"),
+    "phonics": (("phonics",), "phonics_note phonics_opts phonics_stage phonics_task"),
+    "wordday": (("wordday",), "wordday_opts wotd_boxes wotd_note wotd_word"),
+    "blanks": (("blanks",), "blanks_bank_check blanks_count blanks_count_row blanks_note blanks_opts blanks_source blanks_text blanks_text_row"),
     "clock": (("clock",), "clock_opts clock_task"),
     "trace": (("trace",), "trace_hand trace_hand_row trace_hint trace_opts trace_source trace_style trace_text trace_text_row"),
     "cross": (("crossword",), "cross_note cross_opts cross_theme cross_words cross_words_hint cross_words_row"),

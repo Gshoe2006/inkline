@@ -24,6 +24,7 @@ Wybierz wzór w sekcji **Twórz**: z galerii, z listy **Wzór** albo przez **Wsz
 
 - **Ćwiczenia matematyczne**: **Działania** wybierają dodawanie, odejmowanie, tabliczkę mnożenia, rozkład liczb, dzielenie, brakujące liczby albo **Pieniądze**.
 - **Test z tabliczki mnożenia na czas**: **Ile działań**, **Tabliczki**, **Kolejność**, **Mnożenie lub dzielenie** i wykres postępów.
+- **Rozkład liczb**: całość i jej dwie części, jedna pusta; **Liczby**, **Brakuje**, **Rysunek** koła lub paski oraz **Ile**.
 - **Pierwsza matematyka**: **Obrazki** wybierają ramki dziesiątkowe, rozkład liczb, dziesiątki i jedności albo liczenie, dla dzieci w wieku 4–6 lat.
 - **Odczytywanie godzin**: **Zegary** do odczytania, wskazówki do narysowania albo jedno i drugie.
 - **Ułamki i osie liczbowe**: **Karta pracy** wybiera ułamki figur, osie liczbowe albo tabliczkę mnożenia.
@@ -36,6 +37,9 @@ Wybierz wzór w sekcji **Twórz**: z galerii, z listy **Wzór** albo przez **Wsz
 - **Czytanie ze zrozumieniem**: tekst dopasowany do wieku, z pytaniami.
 - **Narysuj, co czytasz**: **Zdania** z ramką do rysowania.
 - **Drabinka słów**: zmieniaj po jednej literze; **Wskazówka** może zaznaczać literę, która się zmienia.
+- **Sortowanie głosek**: słowa do posortowania w kolumnach według głosek; **Głoski** wybiera etap, a **Zadanie**, czy słowa się wpisuje, czy wycina i wkleja (**Wytnij**).
+- **Słowo dnia**: wpisz **Słowo** albo zostaw puste, a Inkline wybierze słowo dla wieku; **Pola** wybiera, co jest na kartce.
+- **Uzupełnij luki**: **Zdania** Inkline albo **Twoje słowa**: słowa lub zdania z brakującym słowem w [nawiasach].
 
 ## Klasa
 

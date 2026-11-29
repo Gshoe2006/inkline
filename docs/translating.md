@@ -160,8 +160,9 @@ or "every row in the attached sheet"): that's just as useful, since they can the
 after the colon), and in `packaging/translations/review.json` move each string you checked from `needs_review` to
 `reviewed` for your language, with the date. Keep the files sorted and indented as they are: the easiest way is to
 write your changes as a CSV and let `apply.py` (below) make the edit. Word lists are in
-`inkengine/patterns/words.py`, `crossword.py`, `logic.py`, `cryptogram.py`, `ladder.py`, `trace.py` and
-`drawread.py`, the memory cards' picture words in `inkengine/pictures.py`, and the reading passages in
+`inkengine/patterns/words.py`, `crossword.py`, `logic.py`, `cryptogram.py`, `ladder.py`, `trace.py`,
+`drawread.py`, `phonics.py` (the sound sort's sounds and words), `wordday.py` (the words of the day) and `blanks.py`
+(the fill in the blanks sentences), the memory cards' picture words in `inkengine/pictures.py`, and the reading passages in
 `inkengine/reading/<code>.json`.
 
 ## 4. For maintainers: applying suggestions

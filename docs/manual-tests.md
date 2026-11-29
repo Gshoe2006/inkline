@@ -135,8 +135,13 @@ Start Inkline from the package you're testing, not from the source checkout, unl
 - [ ] Edit → Settings → Printer: choose a printer; File → Print… starts with it. Its dead edges show on the preview
       after the first print.
 - [ ] Print a class set (Copies 3, Names) and a fold-and-staple booklet (double-sided, short edge) on paper.
+- [ ] Print a sound sort with **Task → Cut and stick**: the dashed word cards cut out and fit the columns; a number
+      bonds sheet as a bar model, a word of the day and a fill in the blanks sheet are easy to write on at your
+      printer's size, and their answer pages (not the word of the day's) show the missing numbers and words.
 
 ## Languages
 
 - [ ] View → Language → each language, restart: no English left in the window, the menus' underlined letters are
       different in each menu, and nothing is cut off (Booklet and Create on the rail, toolbar buttons, Settings).
+- [ ] In each language, Sound sort's columns and words, the word of the day and the fill in the blanks sentences
+      are that language's own (not English), and a native speaker finds them right for children.
