@@ -970,7 +970,8 @@ class Window(QMainWindow):
         phone = touch and self._narrow
         sb.pdf_btn.setVisible(not phone)
         sb.presets_btn.setVisible(not phone)   # in the Menu button instead
-        self.menu_btn.presets.setVisible(phone)
+        if hasattr(self, "menu_btn"):   # not yet while the window is built (set_touch fits it again once it is)
+            self.menu_btn.presets.setVisible(phone)
         m = 8 if touch and self._narrow else 14
         sb.toolbar.layout().setContentsMargins(m, 8, m, 8)
         if touch and not phone and make:   # a tablet: More designs too, when the toolbar has room for it
