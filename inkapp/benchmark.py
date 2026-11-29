@@ -19,7 +19,9 @@ With --bulk (or --only-bulk) it also times the big jobs a teacher makes (docs/pe
   split      contour and spot pages: their Python (unpainted), and the rest (Qt painting and the PNG), worked out
              as the whole page's time less the Python's
 
-Each item is the median of N runs (3 by default), in seconds. It prints a table, slowest first, and with OUT.json
+--engine 1 makes the puzzles with puzzle engine 1 (projects saved before 7.0), to compare with today's; set
+INKLINE_NO_FAST=1 to time without the Rust module (inkengine/fast.py). Each item is the median of N runs (3 by default),
+in seconds. It prints a table, slowest first, and with OUT.json
 also writes the numbers and what machine they came from. docs/performance.md says what the numbers mean.
 """
 
@@ -44,6 +46,14 @@ BULK_COPIES = 30
 BULK_BOOK_PAGES = 40
 BULK_AGES = ("4-6", "7-9", "10+")
 BULK_SPLIT = ["contour", "spot"]
+ENGINE = None   # the puzzle engine (inkengine/engine.py) the designs are made with: None for today's; --engine 1 times
+                # puzzles as projects saved before 7.0 make them
+
+
+def _settings(**kw):
+    """Settings for a timed item, made by the puzzle engine chosen (ENGINE)."""
+    from inkengine.page import Settings
+    return Settings(**kw, **({"engine": ENGINE} if ENGINE else {}))
 
 # One fresh interpreter per run: imports are only slow the first time in a process.
 _STARTUP = r"""
@@ -177,7 +187,7 @@ def bulk_jobs(dpi=300, gens=None, complexities=BULK_COMPLEXITIES, copies=BULK_CO
     out = []
     for gen in (BULK_GENS if gens is None else gens):
         for c in complexities:
-            s = Settings(gen=gen, seed=SEED, complexity=c, paper="letter", dpi=dpi)
+            s = _settings(gen=gen, seed=SEED, complexity=c, paper="letter", dpi=dpi)
             shown = State(s, class_set=ClassSet(count=copies, vary=True), copy=copies // 4)
             out.append((f"class set: {copies} {gen} c{c}", "classset", s, jobs.job(State(s), copies=copies, vary=True),
                         shown))
@@ -185,14 +195,14 @@ def bulk_jobs(dpi=300, gens=None, complexities=BULK_COMPLEXITIES, copies=BULK_CO
         mixed = [{"gen": BULK_GENS[i % len(BULK_GENS)], "seed": (SEED + i * 7919) & 0xFFFFFFFF, "complexity": 10}
                  for i in range(book_pages)]
         for name, s in ((f"booklet: {book_pages} mixed puzzles c10 + answers",
-                         Settings(gen=BULK_GENS[0], seed=SEED, complexity=10, paper="letter", dpi=dpi, booklet=True,
+                         _settings(gen=BULK_GENS[0], seed=SEED, complexity=10, paper="letter", dpi=dpi, booklet=True,
                                   pages=book_pages, page_list=mixed, key=True)),
                         (f"booklet: {book_pages} sudoku c10 + answers",
-                         Settings(gen="sudoku", seed=SEED, complexity=10, paper="letter", dpi=dpi, booklet=True,
+                         _settings(gen="sudoku", seed=SEED, complexity=10, paper="letter", dpi=dpi, booklet=True,
                                   pages=book_pages, key=True))):
             out.append((name, "bulkbook", s, jobs.job(State(s)), None))
     for age in ages:
-        base = Settings(age=age, seed=SEED, paper="letter", dpi=dpi)
+        base = _settings(age=age, seed=SEED, paper="letter", dpi=dpi)
         s = Settings.from_dict({**base.to_dict(), **pack.week(base, [SEED + k for k in range(5)])})
         out.append((f"pack: ages {age}", "pack", s, jobs.job(State(s)), None))
     return out
@@ -203,7 +213,7 @@ def run_bulk(add, tmp, runs=3, dpi=300, gens=None, complexities=BULK_COMPLEXITIE
     """Time the --bulk items, each passed to add(name, group, median, runs); tmp is a folder for the PDFs."""
     from inkapp.render import render_view
     from inkengine import output
-    from inkengine.page import Settings, draw_page, geometry, single_page
+    from inkengine.page import draw_page, geometry, single_page
     path = os.path.join(tmp, "bulk.pdf")
     for name, group, s, j, shown in bulk_jobs(dpi, gens, complexities, copies, book_pages, ages):
         med, times = median_time(lambda: job_pdf(j, s, path), runs)
@@ -214,7 +224,7 @@ def run_bulk(add, tmp, runs=3, dpi=300, gens=None, complexities=BULK_COMPLEXITIE
             med, times = median_time(lambda: render_view(shown), runs)
             add(f"{name}, preview of one copy", group, med, times)
     for gen in split:
-        s = Settings(gen=gen, seed=SEED, complexity=5, paper="letter", dpi=dpi)
+        s = _settings(gen=gen, seed=SEED, complexity=5, paper="letter", dpi=dpi)
         g = geometry(s)
         whole, wt = median_time(lambda: _png_bytes(output.render_image(s)), runs)
         py, pt = median_time(lambda: draw_page(null_canvas(g.W, g.H), g, single_page(s), s), runs)
@@ -258,7 +268,7 @@ def run(runs=3, dpi=300, patterns=None, photo_styles=None, booklet_pages=BOOKLET
             med, times = median_time(blank, runs)
             add("page: blank sheet (fill + PNG only)", "pattern", med, times)
         for gen in (patterns if patterns is not None else list(GENERATORS)):
-            s = Settings(gen=gen, seed=SEED, complexity=5, paper="letter", dpi=dpi)
+            s = _settings(gen=gen, seed=SEED, complexity=5, paper="letter", dpi=dpi)
             med, times = median_time(lambda: _png_bytes(output.render_image(s)), runs)
             add(f"page: {gen}", "pattern", med, times)
             if pdf:
@@ -280,7 +290,7 @@ def run(runs=3, dpi=300, patterns=None, photo_styles=None, booklet_pages=BOOKLET
             photo.clear_cache()
 
         if booklet_pages:
-            s = Settings(gen=BOOKLET_GEN, seed=SEED, complexity=5, paper="letter", dpi=dpi, pages=booklet_pages)
+            s = _settings(gen=BOOKLET_GEN, seed=SEED, complexity=5, paper="letter", dpi=dpi, pages=booklet_pages)
             path = os.path.join(tmp, "booklet.pdf")
             med, times = median_time(lambda: output.write_book_pdf(path, s), runs)
             add(f"booklet: {booklet_pages} pages of {BOOKLET_GEN} (PDF)", "booklet", med, times)
@@ -299,11 +309,13 @@ def machine():
             version = f.read().strip()
     except OSError:
         version = "dev"
+    from inkengine import engine, fast
     from inkengine.patterns import contour
     return {"inkline": version, "platform": platform.platform(), "system": platform.system(),
             "machine": platform.machine(), "processor": platform.processor(), "python": platform.python_version(),
             "pyside6": PySide6.__version__, "qt": qVersion(), "numpy": numpy.__version__, "cpu_count": os.cpu_count(),
-            "inkline_fast": getattr(contour, "inkline_fast", None) is not None}
+            "inkline_fast": getattr(contour, "inkline_fast", None) is not None,
+            "inkline_fast_puzzles": fast.fn("kakuro_make") is not None, "puzzle_engine": ENGINE or engine.CURRENT}
 
 
 def table(report):
@@ -327,7 +339,10 @@ def main(argv=None):
     ap.add_argument("--no-startup", action="store_true", help="skip the start-up timings")
     ap.add_argument("--bulk", action="store_true", help="also time class sets, 40-page booklets and worksheet packs")
     ap.add_argument("--only-bulk", action="store_true", help="time only the --bulk items")
+    ap.add_argument("--engine", type=int, choices=(1, 2), help="the puzzle engine to make puzzles with (default: today's)")
     a = ap.parse_args(argv)
+    global ENGINE
+    ENGINE = a.engine
     os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
     pats = [p.strip() for p in a.patterns.split(",") if p.strip()] if a.patterns else None
     from inkengine.patterns import GENERATORS
@@ -336,7 +351,8 @@ def main(argv=None):
         ap.error(f"unknown pattern(s): {', '.join(bad)}")
     m = machine()
     print(f"Inkline {m['inkline']} benchmark: {m['platform']}, {m['cpu_count']} CPUs, Python {m['python']}, "
-          f"Qt {m['qt']}, inkline_fast {'on' if m['inkline_fast'] else 'off'}; median of {a.runs} run(s) at {a.dpi} dpi"
+          f"Qt {m['qt']}, inkline_fast {'on' if m['inkline_fast'] else 'off'}, puzzle engine {m['puzzle_engine']}; "
+          f"median of {a.runs} run(s) at {a.dpi} dpi"
           f"{', with the bulk jobs' if a.bulk or a.only_bulk else ''}")
     if a.only_bulk:
         report = run(runs=a.runs, dpi=a.dpi, patterns=[], photo_styles=[], booklet_pages=0, startup=False, bulk=True)
