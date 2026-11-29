@@ -1,10 +1,9 @@
 """More designs…: six designs for what New design would change, to choose one."""
 
-import time
-
 import pytest
 from PySide6.QtWidgets import QApplication
 
+from helpers import settle_layouts, wait_thumbs
 from inkengine import book
 
 
@@ -27,13 +26,8 @@ def _set(w, **kw):
         w._changed(key)
 
 
-def _drawn(dlg, ms=15000):
-    app = QApplication.instance()
-    end = time.time() + ms / 1000
-    while time.time() < end and not dlg.thumbs.idle:
-        app.processEvents()
-        time.sleep(0.02)
-    app.processEvents()
+def _drawn(dlg):
+    wait_thumbs(dlg.thumbs)
 
 
 def test_a_single_page_offers_six_designs_and_takes_the_one_chosen(win):
@@ -109,7 +103,7 @@ def test_enter_chooses_the_design_with_the_focus(win):
     dlg = Options(win, *win.design_options())
     dlg.show()
     dlg.buttons[2].setFocus()
-    QApplication.instance().processEvents()
+    settle_layouts()
     pick = dlg.seeds[2]
     QApplication.sendEvent(dlg, QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_Return, Qt.KeyboardModifier.NoModifier))
     assert win.state.settings.seed == pick

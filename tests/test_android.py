@@ -69,8 +69,6 @@ def test_print_hands_the_pdf_to_androids_print_service(tmp_path):
 
 
 def test_print_on_android_writes_a_pdf_then_opens_androids_dialog(tmp_path, monkeypatch):
-    import time
-    from PySide6.QtWidgets import QApplication
     from inkapp import android_print
     from inkapp.window import Window
     monkeypatch.setenv("INKLINE_CONFIG_DIR", str(tmp_path))
@@ -81,10 +79,8 @@ def test_print_on_android_writes_a_pdf_then_opens_androids_dialog(tmp_path, monk
     w = Window("6.0.0", remember=False)
     w.show()
     w.print_()
-    end = time.time() + 30
-    while not opened and time.time() < end:
-        QApplication.processEvents()
-        time.sleep(0.02)
+    from helpers import wait_until
+    wait_until(lambda: opened, message="the PDF to be handed to Android's print dialog")
     assert opened == [(str(tmp_path / "job.pdf"), False)]
     assert (tmp_path / "job.pdf").read_bytes()[:5] == b"%PDF-"
     assert "print dialog" in w.sidebar.status.text()
@@ -321,7 +317,7 @@ def test_the_screenshot_pass_shows_each_page_and_waits_for_each_picture(tmp_path
     d = screens.Driver(object(), folder, steps, settle=5, wait=20000, poll=5)
     d.start()
     now, ack = os.path.join(folder, "now"), os.path.join(folder, "ack")
-    end = time.time() + 20
+    end = time.time() + 60   # a bound only: the loop ends at "done"
     while time.time() < end:
         QApplication.processEvents()
         current = open(now, encoding="utf-8").read().strip() if os.path.exists(now) else ""

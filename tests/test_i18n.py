@@ -8,6 +8,7 @@ import sys
 import pytest
 from PySide6.QtWidgets import QApplication
 
+from helpers import settle_layouts
 from inkengine import i18n
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -153,8 +154,7 @@ def _walk_states(w):
     sb.only_pages.setText("99")
     go(fold=True)
     go(fold=False, mix=True)
-    for _ in range(3):
-        QApplication.processEvents()   # the layouts settle
+    settle_layouts()
     sb.fit_width()
     assert sb.width() == theme.SIDEBAR_WIDTH   # longer words wrap rather than widen the sidebar
     w.history.undo()

@@ -1,9 +1,8 @@
 """Worksheet packs: a week of worksheets for one age and theme, as a booklet built page by page."""
 
 import pytest
-from PySide6.QtWidgets import QApplication
 
-from conftest import settle
+from helpers import settle, settle_layouts
 from inkapp import jobs
 from inkengine import ages, book, i18n, pack
 from inkengine.page import Settings
@@ -64,7 +63,7 @@ def test_the_pack_hint_and_message_keep_german_nouns_capitalised(tmp_path, monke
         settle(w)
         w.state.update(age="7-9")
         w.sidebar.load()
-        QApplication.processEvents()
+        settle_layouts()
         hint = w.sidebar.pack_hint.text()
         assert "7–9 Jahren" in hint and "jahre" not in hint, hint
         w.sidebar.pack_btn.click()
@@ -132,12 +131,12 @@ def test_the_booklet_section_makes_a_pack_from_its_own_controls(win):
     win.state.update(age="10+")
     sb.load()
     sb.pack_theme.set_value("spelling")
-    QApplication.processEvents()
+    settle_layouts()
     assert win.sidebar.shown(sb.pack_words_row) and not sb.pack_btn.isEnabled()   # no words yet, and it says so
     assert sb.pack_hint.text() == "Type this week's spelling words to make the pack."
     sb.pack_words.setText("rain, cloud, thunder")
     sb.pack_words.editingFinished.emit()
-    QApplication.processEvents()
+    settle_layouts()
     assert sb.pack_btn.isEnabled() and "missing letters" in sb.pack_hint.text() and "ages 10+" in sb.pack_hint.text()
     sb.pack_btn.click()
     settle(win)
@@ -165,7 +164,7 @@ def test_choosing_the_days_in_the_booklet_section(win):
     sb = win.sidebar
     assert [c.value() for c in sb.pack_day_combos] == list(pack.DAYS) and not sb.pack_days_reset.isEnabled()
     sb.pack_day_combos[4].set_value("bingo")                 # Friday: bingo
-    QApplication.processEvents()
+    settle_layouts()
     assert win.state.settings.pack_days == "maths,trace,crossword,words,bingo"
     assert "This week:" in sb.pack_hint.text() and "Bingo" in sb.pack_hint.text() and sb.pack_days_reset.isEnabled()
     assert win.state.preset_values()["pack_days"] == "maths,trace,crossword,words,bingo"   # kept in presets
@@ -173,10 +172,10 @@ def test_choosing_the_days_in_the_booklet_section(win):
     settle(win)
     assert [p["gen"] for p in win.state.settings.page_list][-1] == "bingo"
     sb.pack_theme.set_value("spelling")                      # the teacher's days stay, whatever the theme
-    QApplication.processEvents()
+    settle_layouts()
     assert sb.pack_day_combos[4].value() == "bingo"
     sb.pack_days_reset.click()                               # Usual days: the spelling week's own
-    QApplication.processEvents()
+    settle_layouts()
     assert win.state.settings.pack_days == "" and [c.value() for c in sb.pack_day_combos] == list(pack.SPELLING_DAYS)
     sb.pack_day_combos[0].set_value("lscwc")                 # choosing the usual day again isn't a choice
     assert win.state.settings.pack_days == ""

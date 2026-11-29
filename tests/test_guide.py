@@ -9,6 +9,7 @@ import re
 import pytest
 from PySide6.QtWidgets import QApplication
 
+from helpers import settle_layouts, wait_preview
 from inkapp import guide, theme
 from inkengine import i18n
 
@@ -186,7 +187,7 @@ def win(tmp_path, monkeypatch):
     w = Window("6.4.0", remember=False)
     w.resize(1280, 820)
     w.show()
-    QApplication.processEvents()
+    wait_preview(w)   # the first preview drawn: its result lays the window out again
     yield w
     w.set_touch(False, save=False)
     theme.TOUCH["on"] = False
@@ -212,7 +213,7 @@ def test_f1_opens_the_page_for_whats_shown(win, rail, page):
     win.sidebar.show_page(rail)
     win.activateWindow()
     QTest.keyClick(win, Qt.Key.Key_F1)
-    QApplication.processEvents()
+    settle_layouts()
     assert win._guide.page == page
     assert win._guide.view.toPlainText().startswith(guide.title(guide.page_text(page)))
 
@@ -284,11 +285,11 @@ def test_on_a_phone_the_guide_fills_the_window_in_one_column(win):
     from PySide6.QtCore import Qt
     win.set_touch(True, save=False)
     win.resize(420, 820)
-    QApplication.processEvents()
+    settle_layouts()
     g = win.show_guide("index")
     assert g.split.orientation() == Qt.Orientation.Vertical and g.geometry() == win.geometry()
     win.resize(1280, 820)
-    QApplication.processEvents()
+    settle_layouts()
     win.set_touch(False, save=False)
     win.show_guide("index")
     assert g.split.orientation() == Qt.Orientation.Horizontal
@@ -301,31 +302,31 @@ def test_the_guide_follows_touch_and_the_windows_width_while_open(win):
     g = win.show_guide("printing")
     assert g.split.orientation() == Qt.Orientation.Horizontal
     win.resize(420, 820)
-    QApplication.processEvents()
+    settle_layouts()
     assert g.split.orientation() == Qt.Orientation.Horizontal     # the desktop: a narrow window keeps two columns
     win.set_touch(True, save=False)
-    QApplication.processEvents()
+    settle_layouts()
     assert g.split.orientation() == Qt.Orientation.Vertical and g.geometry() == win.geometry()
     win.resize(400, 700)                                         # one column, another size: still filling it
-    QApplication.processEvents()
+    settle_layouts()
     assert g.geometry() == win.geometry()
     win.resize(1280, 820)                                        # a tablet's width: beside the page again
-    QApplication.processEvents()
+    settle_layouts()
     assert g.split.orientation() == Qt.Orientation.Horizontal and g.width() < win.width()
     win.resize(420, 820)
-    QApplication.processEvents()
+    settle_layouts()
     assert g.split.orientation() == Qt.Orientation.Vertical
     win.set_touch(False, save=False)                             # touch off: two columns
-    QApplication.processEvents()
+    settle_layouts()
     assert g.split.orientation() == Qt.Orientation.Horizontal and g.page == "printing"
 
 
 @pytest.mark.parametrize("touch", [False, True])
 def test_the_contents_rows_are_a_fingers_height_with_touch(win, touch):
     win.set_touch(touch, save=False)
-    QApplication.processEvents()
+    settle_layouts()
     g = win.show_guide("index")
-    QApplication.processEvents()
+    settle_layouts()
     margin = 4   # under each row (the stylesheet's margin-bottom), not part of the row's box
     rows = [g.contents.visualItemRect(g.contents.item(i)).height() - margin for i in range(g.contents.count())]
     if touch:
@@ -342,14 +343,14 @@ def test_no_page_found_says_so_where_the_list_was(win, name):
     win.set_theme(name)
     g = win.show_guide("index")
     g.search.setText("zzzz")
-    QApplication.processEvents()
+    settle_layouts()
     assert g.contents.isHidden() and g.empty.isVisible()
     top = g.empty.mapTo(g, g.empty.rect().topLeft()).y()
     assert top - (g.search.mapTo(g, g.search.rect().bottomLeft()).y()) < 40   # right under the search box
     assert g.empty.alignment() & Qt.AlignmentFlag.AlignTop   # its text at the top of the room the list had
     assert g.empty.palette().color(g.empty.foregroundRole()).name() == theme.THEMES[name].muted.lower()
     g.search.clear()
-    QApplication.processEvents()
+    settle_layouts()
     assert g.contents.isVisible() and g.empty.isHidden()
 
 

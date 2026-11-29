@@ -4,6 +4,7 @@ import pytest
 from dataclasses import replace
 from PySide6.QtWidgets import QApplication
 
+from helpers import wait_preview, wait_until
 from inkapp import jobs
 from inkapp.state import State
 from inkengine.page import Settings
@@ -318,7 +319,6 @@ def test_run_stops_a_pdf_when_cancelled():
 def test_cancel_stops_a_pdf_and_deletes_it(win, tmp_path, monkeypatch):
     import threading
     import time
-    from PySide6.QtCore import QCoreApplication
     sb = win.sidebar
     sb.copies.setText("40")
     path = str(tmp_path / "set.pdf")
@@ -330,7 +330,7 @@ def test_cancel_stops_a_pdf_and_deletes_it(win, tmp_path, monkeypatch):
         def prog(i):
             if i == 1:
                 reached.set()
-                deadline = time.time() + 10
+                deadline = time.time() + 60   # the UI thread clicks Cancel: give a loaded machine time
                 while not cancelled() and time.time() < deadline:
                     time.sleep(0.01)
             progress(i)
@@ -338,14 +338,13 @@ def test_cancel_stops_a_pdf_and_deletes_it(win, tmp_path, monkeypatch):
     monkeypatch.setattr(jobs, "run", slow_run)
     win.save("pdf")
     assert sb.shown(sb.progress_row) and sb.cancel_btn.isEnabled()
-    deadline = time.time() + 30
-    while win._busy_saving and time.time() < deadline:
-        QCoreApplication.processEvents()
+
+    def cancelled_and_done():
         if reached.is_set() and sb.cancel_btn.isEnabled():
             sb.cancel_btn.click()                                           # the button, as a person would
             assert not sb.cancel_btn.isEnabled() and sb.status.text() == "Cancelling after this page…"
-        time.sleep(0.01)
-    assert not win._busy_saving
+        return not win._busy_saving
+    wait_until(cancelled_and_done, 60, "the cancelled save to finish")
     assert sb.status.text() == "Save cancelled: the PDF wasn't kept."
     assert not (tmp_path / "set.pdf").exists() and not sb.shown(sb.progress_row)
     win.cancel_job()                                                        # nothing running: nothing happens
@@ -412,7 +411,6 @@ def _print_and_cancel(win, monkeypatch, at, file=None):
     """Print the sidebar's copies, pressing Cancel as page at+1 starts; returns the status line."""
     import threading
     import time
-    from PySide6.QtCore import QCoreApplication
     from PySide6.QtPrintSupport import QPrintDialog, QPrinter
     def accept(d):
         if file:
@@ -426,7 +424,7 @@ def _print_and_cancel(win, monkeypatch, at, file=None):
         def prog(i):
             if i == at:
                 reached.set()
-                deadline = time.time() + 10
+                deadline = time.time() + 60   # the UI thread clicks Cancel: give a loaded machine time
                 while not cancelled() and time.time() < deadline:
                     time.sleep(0.01)
             progress(i)
@@ -438,12 +436,12 @@ def _print_and_cancel(win, monkeypatch, at, file=None):
     if not file:   # so the printer isn't treated as "Print to file" afterwards
         monkeypatch.setattr(QPrinter, "outputFileName", lambda p: "")
     win.print_()
-    deadline = time.time() + 30
-    while win._busy_saving and time.time() < deadline:
-        QCoreApplication.processEvents()
+
+    def cancelled_and_done():
         if reached.is_set() and win.sidebar.cancel_btn.isEnabled():
             win.sidebar.cancel_btn.click()
-        time.sleep(0.01)
+        return not win._busy_saving
+    wait_until(cancelled_and_done, 60, "the cancelled print to finish")
     return win.sidebar.status.text()
 
 
@@ -747,13 +745,6 @@ def test_class_names_reach_a_sticker_chart_without_the_name_line(win):
     assert not classset.takes_names(s) and not classset.writes_names(s)
     # another pattern: the names typed on the sticker chart now need the page's Name line, which turns on by itself
     _set(win, gen="maze")
-    spin_events()
+    wait_preview(win)
     assert not sb.name_line_check.isHidden() and win.state.settings.name_line
     assert sb.copies_names_list() == ["Ana", "Ben"]
-
-
-def spin_events():
-    import time
-    end = time.time() + 0.2
-    while time.time() < end:
-        QApplication.processEvents()

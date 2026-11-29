@@ -3,6 +3,7 @@
 import pytest
 from PySide6.QtWidgets import QApplication
 
+from helpers import settle_layouts
 from inkapp import config, theme
 
 
@@ -85,16 +86,14 @@ def test_a_style_with_wider_controls_widens_the_sidebar_instead_of_cutting_them_
     w = win()
     sb = w.sidebar
     sb.reveal(sb.class_list_row)   # a page with buttons side by side (a saved list and Delete)
-    app.processEvents()
+    settle_layouts()
     assert sb.width() == theme.SIDEBAR_WIDTH
     w.act_desktop.trigger()
     app.setStyle(Wide(QStyleFactory.create("Fusion")))
-    for _ in range(3):
-        app.processEvents()
+    settle_layouts()
     sc = sb._scroll
     assert theme.SIDEBAR_WIDTH < sb.width() <= theme.MAX_SIDEBAR_WIDTH
     assert sc.widget().width() <= sc.viewport().width()                     # nothing runs past the right edge
     w.act_desktop.trigger()                                                  # Inkline's look: its own width again
-    for _ in range(3):
-        app.processEvents()
+    settle_layouts()
     assert sb.width() == theme.SIDEBAR_WIDTH

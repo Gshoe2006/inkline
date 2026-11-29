@@ -7,6 +7,7 @@ import pytest
 from PySide6.QtGui import QColor, QImage
 from PySide6.QtWidgets import QApplication, QMessageBox
 
+from helpers import wait_keeper
 from inkapp import config, project, recovery
 from inkapp.state import State
 from inkengine.page import Settings
@@ -50,9 +51,7 @@ def make(tmp_path, monkeypatch):
 
 
 def _settle(w):
-    end = time.time() + 5
-    while time.time() < end and not w.keeper.idle:
-        _wait(20)
+    wait_keeper(w)   # not a 5 s limit that quietly runs out (a loaded CI runner found no copy yet)
 
 
 def _answer(monkeypatch, recover):

@@ -1,12 +1,9 @@
 """6.0's layout: the rail chooses a page of options, the folds take turns, the gallery picks a pattern by sight, and
 the toolbar holds what's used most."""
 
-import time
-
 import pytest
-from PySide6.QtCore import QEvent
-from PySide6.QtWidgets import QApplication
 
+from helpers import settle_layouts, wait_icons, wait_preview
 from inkapp import config, layout
 
 
@@ -19,26 +16,9 @@ def make_win(tmp_path, monkeypatch):
         w = Window("6.0.0", remember=remember)
         w.resize(*size)
         w.show()
-        QApplication.processEvents()
+        wait_preview(w)   # the first preview drawn: its result lays the window out again
         return w
     return make
-
-
-def spin(seconds=0.3):
-    end = time.time() + seconds
-    while time.time() < end:
-        QApplication.processEvents()
-        time.sleep(0.01)
-    settle_layouts()
-
-
-def settle_layouts():
-    """Every pending layout done. Each nested box lays itself out in its own event pass, so a busy machine can get
-    fewer passes into a timed spin than the sidebar's depth: a measure then still counts the panel just hidden
-    (cryptogram after the sticker chart read 810 px, not 714, now and then on CI)."""
-    for _ in range(32):
-        QApplication.sendPostedEvents(None, QEvent.Type.LayoutRequest)
-        QApplication.processEvents()
 
 
 def test_the_rail_chooses_the_page_and_the_mode(make_win):
@@ -48,16 +28,16 @@ def test_the_rail_chooses_the_page_and_the_mode(make_win):
     sb.rail.buttons["print"].click()
     assert sb.page_key() == "print" and w.state.settings.mode == "make"
     sb.rail.buttons["photo"].click()                         # Photo is the other mode
-    spin()
+    wait_preview(w)
     assert w.state.settings.mode == "convert" and sb.page_key() == "photo"
     assert not sb.rail.buttons["booklet"].isEnabled()        # a photo book is on the Photo page
     sb.rail.buttons["make"].click()
-    spin()
+    wait_preview(w)
     assert w.state.settings.mode == "make" and sb.page_key() == "make" and sb.rail.buttons["booklet"].isEnabled()
     sb.rail.buttons["booklet"].click()
     assert sb.page_key() == "booklet"
     w.history.undo()                                         # back to the photo: its page follows the mode
-    spin()
+    wait_preview(w)
     assert w.state.settings.mode == "convert" and sb.page_key() == "photo"
 
 
@@ -80,7 +60,7 @@ def test_every_page_fits_without_scrolling(make_win, lang, ui_font):
             w.state.update(gen=gen)
             sb.load()
             w._changed("gen")
-            spin(0.15)
+            wait_preview(w)                                  # drawn (its note shown), every box laid out
             col, view = sb._columns["make"], sb._scrolls["make"].viewport()
             assert col.sizeHint().height() + MARGIN <= view.height(), (lang, ui_font, gen, col.sizeHint().height())
         w.state.update(gen="maths")
@@ -96,16 +76,16 @@ def test_every_page_fits_without_scrolling(make_win, lang, ui_font):
             sb.show_page(page)
             if fold:
                 sb.folds[fold].set_open(True)
-            spin(0.2)
+            wait_preview(w)
             col, view = sb._columns[page], sb._scrolls[page].viewport()
             assert col.sizeHint().height() + MARGIN <= view.height(), (lang, ui_font, page, fold,
                                                                         col.sizeHint().height(), view.height())
         sb.show_page("booklet")
         sb.book_folds["pack"].set_open(True)                 # the Worksheet pack with its five days
-        spin(0.2)
+        wait_preview(w)
         assert sb._columns["booklet"].sizeHint().height() <= sb._scrolls["booklet"].viewport().height(), lang
         sb.rail.buttons["photo"].click()
-        spin(0.3)
+        wait_preview(w)
         assert sb._columns["photo"].sizeHint().height() <= sb._scrolls["photo"].viewport().height()
     finally:
         i18n.set_language("en")
@@ -117,19 +97,18 @@ def test_the_gallery_picks_and_remembers_patterns(make_win):
     assert sb.gallery.gens == layout.GALLERY_START
     i = layout.GALLERY_START.index("bingo")
     sb.gallery.buttons[i].click()
-    spin()
+    wait_preview(w)
     assert w.state.settings.gen == "bingo" and sb.gallery.gens == layout.GALLERY_START   # nothing moves under the cursor
     assert sb.gallery.buttons[i].isChecked()
     sb.gallery.buttons[i].click()                            # clicked again: still the one chosen
     assert sb.gallery.buttons[i].isChecked()
     sb.gen.set_value("sudoku")                               # the Pattern list has the rest: a new one comes first
-    spin()
+    wait_preview(w)
     assert sb.gallery.gens[:2] == ["sudoku", "bingo"] and len(sb.gallery.gens) == layout.GALLERY
     assert config.read("preferences.json")["recent_patterns"][:2] == ["sudoku", "bingo"]
     again = make_win(remember=True)                          # kept for the next start
     assert again.sidebar.gallery.gens[:2] == ["sudoku", "bingo"]
-    spin(3)                                                  # its pictures arrive
-    assert any(not b.icon().isNull() for b in again.sidebar.gallery.buttons)
+    wait_icons(again.sidebar.gallery.buttons)                # its pictures arrive
 
 
 def test_recent_patterns():
@@ -178,7 +157,7 @@ def test_arrow_keys_on_the_rail_dont_change_the_mode(make_win):
     b.setFocus()
     for key in (Qt.Key.Key_Down, Qt.Key.Key_Right, Qt.Key.Key_Down):
         QTest.keyClick(b, key)
-        spin(0.05)
+        settle_layouts()
     assert w.state.settings.mode == "make" and w.sidebar.page_key() == "make"
     w.sidebar.rail.buttons["make"].click()                   # clicking the one chosen keeps it chosen
     assert w.sidebar.rail.buttons["make"].isChecked()
@@ -189,7 +168,7 @@ def test_the_presets_panel_opens_for_a_name(make_win):
     sb = w.sidebar
     assert not sb.presets_btn.frame.isVisible()
     w._save_preset("")                                       # Save with no name: the panel opens at the name
-    spin()
+    settle_layouts()
     assert sb.presets_btn.frame.isVisible() and sb.presets_btn.frame.isAncestorOf(sb.preset_name)
     assert sb.preset_name.focusPolicy() != sb.preset_name.focusPolicy().NoFocus
     focusable = [c for c in (sb.preset, sb.preset_del, sb.preset_name) if c.focusPolicy() & c.focusPolicy().TabFocus]
@@ -203,7 +182,7 @@ def test_new_design_is_for_made_up_designs(make_win):
     sb = w.sidebar
     assert sb.new_design.isEnabled() and sb.more_btn.isEnabled()
     sb.rail.buttons["photo"].click()
-    spin()
+    wait_preview(w)
     assert not sb.new_design.isEnabled() and not sb.more_btn.isEnabled()
 
 
@@ -254,8 +233,7 @@ def test_all_patterns_by_kind_and_search(make_win):
     assert grid.filter("") == len(GENERATORS)
     grid.buttons["bingo"].click()
     assert w.state.settings.gen == "bingo" and d.result() == d.DialogCode.Accepted
-    spin(3)
-    assert sum(not b.icon().isNull() for b in grid.buttons.values()) > 0   # pictures arrive
+    wait_icons(grid.buttons.values())                        # pictures arrive
 
 
 def test_searching_in_another_language():
@@ -280,12 +258,12 @@ def test_changing_a_booklet_page_on_the_booklet_page(make_win, ui_font):
     sb.reveal(sb.page_list)
     assert sb.shown(sb.page_change_btn)
     sb.page_list.setCurrentRow(2)
-    spin()
+    wait_preview(w)
     sb.page_change_btn.click()
     assert sb.page_key() == "booklet" and sb.page_editor.isVisibleTo(sb) and not sb.book_list_view.isVisibleTo(sb)
     assert sb.page_editor.isAncestorOf(sb.gen) and "PAGE 3" in sb.page_editing.text()
     sb.gen.set_value("words")                                # changes page 3, here on the Booklet page
-    spin()
+    wait_preview(w)
     assert w.state.settings.page_list[2]["gen"] == "words" and "WORD SEARCH" in sb.page_editing.text()
     assert sb._columns["booklet"].sizeHint().height() <= sb._scrolls["booklet"].viewport().height()
     sb.page_back.click()                                     # the list again; Create's controls go home
@@ -295,7 +273,7 @@ def test_changing_a_booklet_page_on_the_booklet_page(make_win, ui_font):
     assert sb._columns["make"].isAncestorOf(sb.gen) and sb.page_editor.isHidden()
     sb.edit_page()
     sb.pages_edit.emit(False)                                # back to a quick booklet: nothing to change
-    spin()
+    wait_preview(w)
     assert sb._columns["make"].isAncestorOf(sb.gen) and sb.page_editor.isHidden()
 
 
@@ -331,14 +309,14 @@ def test_ctrl_1_to_5_choose_the_rail(make_win):
     QTest.keyClick(w, Qt.Key.Key_3, mod)
     assert sb.page_key() == "booklet"
     QTest.keyClick(w, Qt.Key.Key_2, mod)
-    spin()
+    wait_preview(w)
     assert w.state.settings.mode == "convert" and sb.page_key() == "photo"
     msgs = []
     w._msg = msgs.append
     QTest.keyClick(w, Qt.Key.Key_3, mod)                     # no Booklet for a photo: it says where
     assert sb.page_key() == "photo" and "Photo page" in msgs[-1]
     QTest.keyClick(w, Qt.Key.Key_1, mod)
-    spin()
+    wait_preview(w)
     assert w.state.settings.mode == "make" and sb.page_key() == "make"
 
 
@@ -399,22 +377,22 @@ def test_half_width_lists_show_their_entries_whole(make_win, lang, ui_font):
             sb.load()
             w._changed("gen")
             sb.show_page("make")
-            spin(0.15)
+            wait_preview(w)
             look(gen, sb)
         sb.show_page("print")
         sb.folds["paper"].set_open(True)
-        spin(0.1)
+        settle_layouts()
         look("print", sb)
         w.state.update(poster=True)
         sb.load()
         w._changed("poster")
         sb.show_page("poster")
-        spin(0.1)
+        wait_preview(w)
         look("poster", sb)
         assert seen == halves, sorted(c.accessibleName() for c in halves - seen)   # a new pair: show it above
         d = settings.SettingsDialog(w)                       # Settings → Printing has pairs too
         d.show()
-        spin(0.1)
+        settle_layouts()
         dialog_halves = [c for c in d.findChildren(QComboBox) if _in_pair(c)]
         assert dialog_halves
         halves = set(dialog_halves)

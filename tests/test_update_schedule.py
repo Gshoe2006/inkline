@@ -11,6 +11,7 @@ import xml.etree.ElementTree as ET
 import pytest
 from PySide6.QtWidgets import QApplication
 
+from helpers import poll
 from inkapp import config, update_check, update_schedule, updater
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -232,13 +233,9 @@ def test_the_command_line_check_runs(tmp_path):
     assert p.returncode == 0, p.stderr
 
 
-def wait_for(cond, timeout=5.0):
-    import time
-    end = time.time() + timeout
-    while time.time() < end and not cond():
-        QApplication.processEvents()
-        time.sleep(0.01)
-    return cond()
+def wait_for(cond, timeout=30.0):
+    """Whether cond() comes true within timeout s (a short timeout: that it doesn't). Generous: a loaded machine."""
+    return poll(cond, timeout)
 
 
 # --- the Help menu ---------------------------------------------------------------------------------------------------

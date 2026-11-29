@@ -7,6 +7,7 @@ import pytest
 
 from PySide6.QtWidgets import QApplication
 
+from helpers import wait_preview
 from inkapp import jobs
 
 
@@ -42,16 +43,10 @@ def win(tmp_path, monkeypatch):
     _wait(50)
 
 
-def _settled(w, timeout=20):
-    """Wait until the preview has really been drawn again: nothing scheduled, and the busy note gone.
+def _settled(w):
+    """Wait until the preview has really been drawn again: nothing scheduled, and the result handled.
     A fixed wait isn't enough on a slow machine (CI drew the test page after 0.7 s had passed)."""
-    end = time.time() + timeout
-    _wait(60)
-    while time.time() < end:
-        if w.preview_settled:   # drawn, and the result handled (it reaches the window after the worker is idle)
-            return
-        _wait(20)
-    raise AssertionError("the preview didn't finish drawing")
+    wait_preview(w)
 
 
 def _redraw(w, **kw):

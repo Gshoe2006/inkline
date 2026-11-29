@@ -39,19 +39,8 @@ def _no_windows_left():
     gcguard.collect()   # what the closed windows left in cycles, freed here, on the UI thread
 
 
-def settle(window, timeout=20):
-    """Wait until the window's preview has been drawn and shown, and its recovery copy written: a fixed wait
-    passes on a quiet machine and fails on a busy one (the result reaches the window after the worker is idle)."""
-    import time
-    end = time.time() + timeout
-    while time.time() < end:
-        _APP.processEvents()
-        keeper = getattr(window, "keeper", None)
-        if window.preview_settled and (keeper is None or keeper.idle):
-            _APP.processEvents()
-            return
-        time.sleep(0.01)
-    raise AssertionError("the window didn't settle")
+# the shared waits (tests/helpers.py); settle is imported from here by older tests: ``from conftest import settle``
+from helpers import settle, settle_layouts, spin, wait_until  # noqa: E402,F401
 
 
 @pytest.fixture(params=[None, "DejaVu Sans"])

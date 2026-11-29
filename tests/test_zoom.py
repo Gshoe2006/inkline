@@ -8,6 +8,7 @@ from PySide6.QtGui import QImage, QNativeGestureEvent, QPointingDevice, QWheelEv
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
+from helpers import settle_layouts
 from inkapp.preview import MAX_VIEW_ZOOM, ZOOM_STEP, Page
 
 
@@ -19,7 +20,7 @@ def page():
     img.fill(Qt.GlobalColor.white)
     p.set_image(img)
     p.show()
-    QApplication.processEvents()
+    settle_layouts()
     yield p
     p.close()
 
