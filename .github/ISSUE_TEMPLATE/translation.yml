@@ -8,8 +8,8 @@ body:
       value: |
         Thank you! Inkline's translations were written without a native speaker, so suggestions from people who
         speak the language are the best way to improve them. Every string, beside the English, is on the
-        [review pages](https://gshoe2006.github.io/inkline/) (one per language: type better wordings there, then
-        press "Copy my suggestions"), and the guide is
+        [review pages](https://gshoe2006.github.io/inkline/) (one per language: change translations there, then
+        press "Send my changes", which fills this form in for you), and the guide is
         [docs/translating.md](https://github.com/Gshoe2006/inkline/blob/main/docs/translating.md).
         Fill in either one suggestion (the boxes below) or paste several rows at the end, or both.
   - type: dropdown
@@ -54,8 +54,9 @@ body:
     attributes:
       label: Several suggestions (optional)
       description: |
-        Paste what "Copy my suggestions" gives on the review page, or rows from the review sheet, one per line:
-        key,language,new_text (for example: Copies,fr,Exemplaires). Or attach the filled-in sheet.
+        Filled in by "Send my changes" on the review page, or paste what it copied here, or rows from the review
+        sheet, one per line: key,language,new_text (for example: Copies,fr,Exemplaires). A whole page of the user
+        guide is one row, in quotes. Or attach the filled-in sheet or the file "Save as a file" made.
       render: csv
   - type: markdown
     attributes:

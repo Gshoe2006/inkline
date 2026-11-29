@@ -15,10 +15,10 @@ La langue change plus que la fenêtre :
 
 ## Aide à améliorer les traductions
 
-Les traductions ont été écrites sans relecture par un locuteur natif, donc les corrections sont les bienvenues. **Aide → Aider à traduire Inkline…** ouvre le guide dans ton navigateur. En bref :
+Les traductions ont été écrites sans relecture par un locuteur natif, donc les corrections sont les bienvenues. **Aide → Aider à traduire Inkline…** indique les langues qui doivent encore être relues, et **Ouvrir les pages de relecture** les ouvre dans ton navigateur, à la page de ta langue. En bref :
 
-- Les pages de relecture listent chaque texte, liste de mots et page de ce guide à côté de l'anglais, avec une case pour taper une meilleure formulation. Il n'y a rien à installer.
-- Copie tes formulations dans un ticket « Suggest a better translation » sur GitHub.
+- Les pages de relecture listent chaque texte, liste de mots et page de ce guide à côté de l'anglais. Modifie une traduction directement dans sa case (une page de ce guide en a une grande, à côté de l'anglais), ou coche « Fine as it is » (c'est bien comme ça). Il n'y a rien à installer.
+- Appuie sur « Send my changes » (envoyer mes modifications) : GitHub ouvre un ticket « Suggest a better translation » avec tes modifications déjà remplies. Il faut un compte GitHub gratuit.
 
 Inkline n'envoie rien de lui-même : c'est toi qui choisis ce que tu partages.
 

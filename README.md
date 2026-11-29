@@ -253,16 +253,19 @@ To try a page in another language from the command line, add `--lang`: `python3 
 words.png`.
 
 **Check a translation.** The translations were written without a native speaker's review, so corrections are
-very welcome: see [docs/translating.md](docs/translating.md) (also *Help → Help translate Inkline…*). Open a
-[Suggest a better translation](https://github.com/Gshoe2006/inkline/issues/new?template=translation.yml) issue,
-or check the lot on the [review pages](https://gshoe2006.github.io/inkline/) (one per language, nothing to
-install: type better wordings, then copy them into the issue). Maintainers can make the pages or a spreadsheet
-themselves:
+very welcome. The [review pages](https://gshoe2006.github.io/inkline/) (also *Help → Help translate Inkline…*,
+which says which languages still need checking) show every string, word list and page of the user guide beside
+the English, one page per language with how much of it has been reviewed: change a translation in its box (a guide
+page in a big one, beside its English), or tick *Fine as it is*, then press *Send my changes* and GitHub opens a
+[Suggest a better translation](https://github.com/Gshoe2006/inkline/issues/new?template=translation.yml) issue with
+them filled in. Nothing to install. More in [docs/translating.md](docs/translating.md). Maintainers can make the
+pages or a spreadsheet themselves, and apply what comes back (guide pages included):
 
 ```sh
 python3 packaging/translation_sheet.py all inkline-review.html   # every language: search, filter, type better wording
 python3 packaging/translation_sheet.py fr --needs-review         # inkline-fr-review.csv: what nobody has checked yet
 python3 packaging/translations/apply.py suggestions.csv          # maintainers: put suggestions in, mark them reviewed
+python3 packaging/translations/apply.py issue.md --dry-run       # or an issue's text: shows each guide page's diff
 ```
 
 Which strings a native speaker has checked is kept in `packaging/translations/review.json`.

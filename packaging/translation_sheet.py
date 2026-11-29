@@ -19,12 +19,14 @@ packaging/translations/apply.py uses to put a better wording in. After the inter
 search themes, the crossword words and clues, the logic puzzle's names and things, the cryptogram's sayings, the
 word ladder's words, the handwriting words, the draw-what-you-read sentences and the memory cards' picture words, which are written in the language rather than translated from
 English, so they're checked too, and then each page of the user guide (Help → User guide, inkapp/help/<code>/), whole. The CSV is UTF-8 with a byte order mark, so Excel, LibreOffice and Google Sheets
-open the accents correctly. The web page needs nothing else (no internet either): open it in any browser, type
-better wordings into it, and copy them into a "Suggest a better translation" issue.
+open the accents correctly. The web page needs nothing else (no internet either): open it in any browser, change
+translations in it (a guide page in a big box beside its English), and press "Send my changes", which opens a
+"Suggest a better translation" issue with them filled in (or copies them, when they're too long for a link).
 
 To use a reviewed sheet: python3 packaging/translations/apply.py SHEET.csv (see docs/translating.md). The word
 lists are in inkengine/patterns/words.py, crossword.py, logic.py, cryptogram.py, ladder.py, trace.py, drawread.py and inkengine/pictures.py, and the
-guide's pages in inkapp/help/<code>/*.md; they are edited by hand; keep every {placeholder} and the & of a menu item.
+guide's pages in inkapp/help/<code>/*.md. apply.py puts a guide page's new text in for you (after checking its
+headings, links and bold names against the English); the word lists are edited by hand. Keep every {placeholder} and the & of a menu item.
 """
 
 import csv
@@ -132,11 +134,16 @@ def write_csv(code, path, needs_review=False):
             w.writerow([r["where"], r["english"], r["text"], needs_review_text(r["note"]), "", "", r["key"]])
 
 
-def write_html(codes, path, needs_review=False):
-    """One web page, CSS and script inside it: search, filters, a box for a better wording on each row, and a
-    button that copies the better wordings as key,language,new_text lines for an issue or apply.py."""
+def write_html(codes, path, needs_review=False, site=False):
+    """One web page, CSS and script inside it: progress per language, search and filters, each translation in a box
+    to change it in (a whole guide page beside its English, readable), a "Fine as it is" tick, and "Send my changes",
+    which opens a GitHub issue with them filled in as key,language,new_text,current_text,comment lines (or, when
+    they're too long for a link, copies them and opens the form) for packaging/translations/apply.py. site: a page
+    of the review site, with a link back to its index.html."""
+    from html import escape
     from inkengine import i18n
-    data = {"languages": {c: i18n.LANGUAGES[c] for c in codes}, "rows": []}
+    data = {"languages": {c: i18n.LANGUAGES[c] for c in codes}, "rows": [], "issue": ISSUE_URL,
+            "form_names": {c: form_name(c, i18n.LANGUAGES[c]) for c in codes}}
     for c in codes:
         for r in sheet(c, needs_review):
             data["rows"].append([c, r["where"], r["english"], r["text"], r["note"] or "", r["key"]])
@@ -145,7 +152,8 @@ def write_html(codes, path, needs_review=False):
     with open(os.path.join(ROOT, "packaging", "translations", "sheet.html"), encoding="utf-8") as f:
         page = f.read()
     title = "Inkline translations" if len(codes) > 1 else f"Inkline in {i18n.LANGUAGES[codes[0]]}"
-    page = page.replace("{{TITLE}}", title).replace("{{DATA}}", blob)
+    nav = '<p class="nav"><a href="index.html">← Every language</a></p>' if site else ""
+    page = page.replace("{{TITLE}}", escape(title)).replace("{{NAV}}", nav).replace("{{DATA}}", blob)
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(page)
     counts = {c: [0, 0] for c in codes}
@@ -162,6 +170,12 @@ ISSUE_URL = "https://github.com/Gshoe2006/inkline/issues/new?template=translatio
 GUIDE_URL = "https://github.com/Gshoe2006/inkline/blob/main/docs/translating.md"
 ENGLISH_NAMES = {"es": "Spanish", "fr": "French", "pt": "Brazilian Portuguese", "de": "German", "it": "Italian",
                  "nl": "Dutch", "pl": "Polish", "sv": "Swedish"}
+
+
+def form_name(code, own):
+    """The language as the issue form's Language list names it, e.g. "Français (French)"."""
+    english = ENGLISH_NAMES.get(code)
+    return f"{own} ({english})" if english and english != own else own
 
 
 def index_page(counts, names, commit=None):
@@ -218,10 +232,10 @@ li a {{ font-weight: 600; text-decoration: none; }}
 <main>
 <h1>Inkline translations</h1>
 <p>Inkline's translations were written without a native speaker. If you speak one of these languages, open its
-   page, read the translations beside the English and type a better wording beside any that sound wrong or
-   unnatural. Then press <b>Copy my suggestions</b> and paste them into a
-   <a href="{ISSUE_URL}">Suggest a better translation</a> issue. No programming or installing needed: what you type
-   stays in your browser until you send it.</p>
+   page, read the translations beside the English and change any that sound wrong or unnatural right in its box,
+   or tick <b>Fine as it is</b>; each page of the user guide is there too, beside its English. Then press
+   <b>Send my changes</b>: a <a href="{ISSUE_URL}">Suggest a better translation</a> issue opens on GitHub with them
+   filled in. No programming or installing needed: what you type stays in your browser until you send it.</p>
 <ul>
 {chr(10).join(items)}
   <li><a href="all.html">Every language on one page</a> <span class="badge need">{need_all} of {total_all} need review</span></li>
@@ -241,8 +255,8 @@ def write_site(folder, commit=None):
     codes = [c for c in i18n.LANGUAGES if c != "en"]
     counts = {}
     for code in codes:
-        counts.update(write_html([code], os.path.join(folder, f"{code}.html")))
-    write_html(codes, os.path.join(folder, "all.html"))
+        counts.update(write_html([code], os.path.join(folder, f"{code}.html"), site=True))
+    write_html(codes, os.path.join(folder, "all.html"), site=True)
     with open(os.path.join(folder, "index.html"), "w", encoding="utf-8", newline="\n") as f:
         f.write(index_page(counts, i18n.LANGUAGES, commit))
     return counts

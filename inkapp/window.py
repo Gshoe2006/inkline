@@ -37,7 +37,8 @@ from .state import BUILTIN_PRESETS, State, new_seed
 
 IMAGE_FILTER = "Images (*.png *.jpg *.jpeg *.webp *.bmp *.gif *.tif *.tiff)"
 MAX_RECENT = 10      # File → Open recent lists this many photos
-TRANSLATE_URL = "https://github.com/Gshoe2006/inkline/blob/main/docs/translating.md"   # Help → Help translate Inkline
+# Help → Help translate Inkline: the review site (packaging/translation_sheet.py site), a page per language
+TRANSLATE_URL = "https://gshoe2006.github.io/inkline/"
 
 # What Edit → Undo says for a change to each setting ("Undo Complexity"); others use the setting's name.
 STEP_NAMES = {"gen": "Pattern", "complexity": "Complexity", "weight": "Line weight", "frame": "Border", "cbn": "Colour by number",
@@ -2279,8 +2280,23 @@ class Window(QMainWindow):
         return True
 
     def _help_translate(self):
-        """The guide to checking and improving the translations, on GitHub, in the browser."""
-        QDesktopServices.openUrl(QUrl(TRANSLATE_URL))
+        """Which languages still need a native speaker's check, then the review site in the browser: the page for
+        Inkline's language when it's one of them, else the list of languages."""
+        waiting = i18n.needs_review()
+        box = QMessageBox(QMessageBox.Icon.Information, tr("Help translate Inkline"), (
+            tr("No native speaker has checked Inkline's translations into these languages yet: {languages}.").format(
+                languages=", ".join(i18n.LANGUAGES[c] for c in waiting))
+            if waiting else tr("Every translation has been checked by a native speaker.")),
+            QMessageBox.StandardButton.Cancel, self)
+        box.setInformativeText(tr("The review pages show each translation beside the English, with a box to change "
+                                  "it in, and send what you change to GitHub for you. Nothing is sent from Inkline "
+                                  "itself."))
+        go = box.addButton(tr("Open the review pages"), QMessageBox.ButtonRole.AcceptRole)
+        box.setDefaultButton(go)
+        box.exec()
+        if box.clickedButton() is go:
+            page = f"{i18n.LANG}.html" if i18n.LANG in waiting else ""
+            QDesktopServices.openUrl(QUrl(TRANSLATE_URL + page))
 
     def _about(self):
         QMessageBox.about(self, tr("About Inkline"), f"<b>Inkline {self.version}</b><br>" + tr(

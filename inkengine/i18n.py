@@ -23,6 +23,9 @@ KEEP_LETTERS = {"es": "Ñ", "pl": "ĄĆĘŁŃÓŚŹŻ", "sv": "ÅÄÖ"}
 SPELL_OUT = {"de": {"Ä": "AE", "Ö": "OE", "Ü": "UE"}}
 ALPHABETS = {"es": "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ", "pl": "AĄBCĆDEĘFGHIJKLŁMNŃOÓPRSŚTUWYZŹŻ",   # Polish: no Q, V, X
              "sv": "ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ"}
+# languages a native speaker has checked throughout (packaging/translations/review.json says so; a test keeps
+# this in step with it): Help → Help translate Inkline names the others
+CHECKED = ()
 HERE = os.path.dirname(os.path.abspath(__file__))
 LANG = "en"
 MISSING = set()
@@ -39,6 +42,11 @@ def catalog(code):
         return {k: v for k, v in data.items() if isinstance(k, str) and isinstance(v, str) and v}
     except (OSError, ValueError):
         return {}
+
+
+def needs_review():
+    """The translations no native speaker has checked throughout yet, as language codes."""
+    return [c for c in LANGUAGES if c != "en" and c not in CHECKED]
 
 
 def set_language(code):

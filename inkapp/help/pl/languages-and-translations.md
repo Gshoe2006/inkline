@@ -15,10 +15,10 @@ Język zmienia więcej niż samo okno:
 
 ## Pomóż ulepszyć tłumaczenia
 
-Tłumaczenia powstały bez sprawdzenia przez rodzimego użytkownika języka, więc poprawki są bardzo mile widziane. **Pomoc → Pomóż przetłumaczyć Inkline…** otwiera w przeglądarce poradnik na ten temat. W skrócie:
+Tłumaczenia powstały bez sprawdzenia przez rodzimego użytkownika języka, więc poprawki są bardzo mile widziane. **Pomoc → Pomóż przetłumaczyć Inkline…** pokazuje, które języki wciąż czekają na sprawdzenie, a **Otwórz strony do przeglądu** otwiera je w przeglądarce, na stronie twojego języka. W skrócie:
 
-- Strony do przeglądu pokazują każdy tekst, listę słów i stronę tego podręcznika obok wersji angielskiej, z polem na lepsze sformułowanie. Nie trzeba niczego instalować.
-- Skopiuj swoje lepsze sformułowania do zgłoszenia „Suggest a better translation” na GitHubie.
+- Strony do przeglądu pokazują każdy tekst, listę słów i stronę tego podręcznika obok wersji angielskiej. Zmień tłumaczenie bezpośrednio w jego polu (strona tego podręcznika ma duże pole, obok wersji angielskiej) albo zaznacz „Fine as it is” (jest dobrze). Nie trzeba niczego instalować.
+- Naciśnij „Send my changes” (wyślij moje zmiany): GitHub otworzy zgłoszenie „Suggest a better translation” z już wpisanymi zmianami. Potrzebne jest darmowe konto na GitHubie.
 
 Inkline sam niczego nie wysyła: ty decydujesz, czym się dzielisz.
 

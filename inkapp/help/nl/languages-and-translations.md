@@ -15,10 +15,10 @@ De taal verandert meer dan het venster:
 
 ## Help de vertalingen beter te maken
 
-De vertalingen zijn geschreven zonder controle door een moedertaalspreker, dus verbeteringen zijn heel welkom. **Help → Help Inkline vertalen…** opent de uitleg daarover in je browser. In het kort:
+De vertalingen zijn geschreven zonder controle door een moedertaalspreker, dus verbeteringen zijn heel welkom. **Help → Help Inkline vertalen…** laat zien welke talen nog gecontroleerd moeten worden, en **Controlepagina's openen** opent ze in je browser, op de pagina van jouw taal. In het kort:
 
-- De controlepagina's tonen elke tekst, woordenlijst en pagina van deze handleiding naast het Engels, met een vak om een betere formulering te typen. Je hoeft niets te installeren.
-- Kopieer je verbeteringen in een issue "Suggest a better translation" op GitHub.
+- De controlepagina's tonen elke tekst, woordenlijst en pagina van deze handleiding naast het Engels. Wijzig een vertaling direct in het vak ervan (een pagina van deze handleiding heeft een groot vak, naast het Engels) of vink "Fine as it is" (zo is het goed) aan. Je hoeft niets te installeren.
+- Druk op "Send my changes" (mijn wijzigingen versturen): GitHub opent een issue "Suggest a better translation" met je wijzigingen al ingevuld. Je hebt een gratis GitHub-account nodig.
 
 Inkline stuurt zelf niets op: jij kiest wat je deelt.
 
