@@ -14,7 +14,7 @@ from PySide6.QtWidgets import (QStackedWidget, QAbstractItemView, QFrame, QHBoxL
 from inkengine import ages, book, cbn, pack, photo
 from inkengine.i18n import tr
 from inkengine.page import PAGE_KEYS, PANELS, SHEETS, has_answer, pattern_name, sheet_gens
-from inkengine.patterns import (NAMES, bingo, clock, coords, drawread, early, crossword, cryptogram, fractions, ladder, lscwc, memory, planner,
+from inkengine.patterns import (NAMES, WRITES_NAME, bingo, clock, coords, drawread, early, crossword, cryptogram, fractions, ladder, lscwc, memory, planner,
                                 reward, ruled, maths, maze, money, name, scramble, speed, spot, trace, words)
 
 from . import jobs, theme, thumbs
@@ -827,6 +827,7 @@ class Sidebar(QFrame):
         self.copies_names.setAccessibleName(tr("Names: one copy for each, written on its Name line"))
         # the first names typed turn the Name line on, once for each project (set_class_set starts again)
         self._had_names, self._auto_name_line, self._name_line_done = False, True, False
+        self._names_were_own = False   # names typed on a sticker chart (its own line): another pattern turns the line on
         self.copies_names.textChanged.connect(lambda _t: (self._names_typed(), self.sync(), self.class_set_changed.emit()))
         self.copies_names_row = sec.add(OptionRow("Names", self.copies_names))
         # class lists kept in the settings folder (class-lists.json), to use again
@@ -1593,7 +1594,10 @@ class Sidebar(QFrame):
         self.complexity_hint.setVisible(bool(hint))
         self.age_hint.setVisible(s.age != "any")
         # a sticker chart or certificate has its own Name line (class names go there): the page's would do nothing
-        self.name_line_check.setVisible(not (jobs.writes_names(s) and not s.booklet))
+        own_line = make and not s.booklet and s.gen in WRITES_NAME
+        self.name_line_check.setVisible(not own_line)
+        if not own_line and self._names_were_own and not s.name_line and self._auto_name_line and not self._name_line_done:
+            QTimer.singleShot(0, self, self._names_typed)   # names typed on a sticker chart: now they need the line
         sheet_ok = make and not s.booklet and not s.poster and not s.testpage   # single designs only
         self.sheet_row.setVisible(sheet_ok)
         n_panels = PANELS.get(s.sheet, 1) if sheet_ok else 1
@@ -1835,9 +1839,9 @@ class Sidebar(QFrame):
         (once for the project: turned off again, even after the names are cleared and typed again, the hint says how
         to turn it back on)."""
         typed = bool(jobs.parse_names(self.copies_names.text()))
-        own_line = jobs.writes_names(self.state.settings) and not self.state.settings.booklet   # a sticker chart's
-        if typed and not self._had_names and self._auto_name_line and not self._name_line_done \
-                and not self.state.settings.name_line and not own_line:
+        own_line = jobs.writes_names(self.state.settings)   # a sticker chart's: the names go there
+        if typed and (not self._had_names or self._names_were_own) and self._auto_name_line \
+                and not self._name_line_done and not self.state.settings.name_line and not own_line:
             self._name_line_done = True
             self.state.update(name_line=True)
             control, write = self._binds["name_line"]
@@ -1847,6 +1851,7 @@ class Sidebar(QFrame):
             self.changed.emit("name_line")
             self.notice.emit(tr('Turned on Add a "Name ______" line, so each name is written on its page.'))
         self._had_names = typed
+        self._names_were_own = typed and own_line
 
 
 class _CopiesValidator(QIntValidator):

@@ -22,7 +22,7 @@ Blättere mit den Pfeilen unter den Optionen durch die Exemplare: Die Vorschau z
 ## Gut zu wissen
 
 - **Bingo**-Karten sind mit Exemplaren alle verschieden, und die Lösungsseite ist das Blatt für die Spielleitung.
-- Urkunden der **Belohnungstafel** bekommen den Namen jedes Kindes.
+- Stickertafeln und Urkunden der **Belohnungstafel** schreiben den Namen jedes Kindes auf eine eigene Linie und brauchen die Namenszeile der Seite nicht (ihr Kästchen wird ausgeblendet).
 - Exemplare und Namen werden im Projekt gespeichert, aber nicht in deinen Einstellungen, damit dich ein Klassensatz am nächsten Tag nicht überrascht.
 - PDF und Drucken machen alle Exemplare; PNG und SVG speichern das gezeigte.
 

@@ -22,7 +22,7 @@ Bläddra bland kopiorna med pilarna under alternativen: förhandsvisningen visar
 ## Bra att veta
 
 - **Bingo**brickor blir alla olika med kopior, och facitsidan är utroparens lista.
-- Diplom i **Belöningsschema** får varje barns namn.
+- Klistermärkesscheman och diplom i **Belöningsschema** skriver varje barns namn på en egen rad, så de behöver inte sidans namnrad (dess ruta döljs).
 - Kopior och namn sparas i ett projekt, men inte i dina inställningar, så en klassuppsättning överraskar dig inte nästa dag.
 - PDF och Skriv ut gör alla kopior; PNG och SVG sparar den som visas.
 

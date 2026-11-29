@@ -22,7 +22,7 @@ Blader met de pijlen onder de opties door de exemplaren: het voorbeeld toont het
 ## Goed om te weten
 
 - **Bingo**-kaarten zijn met exemplaren allemaal verschillend, en de antwoordpagina is het blad voor wie omroept.
-- Oorkondes van de **Beloningskaart** krijgen de naam van elk kind.
+- Stickerkaarten en oorkondes van de **Beloningskaart** schrijven de naam van elk kind op een eigen regel, dus de naamregel van de pagina is niet nodig (het vakje ervan wordt verborgen).
 - Exemplaren en namen worden in het project bewaard, maar niet in je instellingen, zodat een klassenset je de volgende dag niet verrast.
 - PDF en Afdrukken maken alle exemplaren; PNG en SVG slaan het getoonde op.
 

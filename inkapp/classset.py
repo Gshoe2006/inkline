@@ -62,14 +62,10 @@ def copies_have_answers(s):
 
 
 def writes_names(s):
-    """Whether the design writes each child's name itself, on its own line (a sticker chart, a certificate), so a
-    class set's names reach it without the page's Name line."""
-    if s.mode != "make" or s.poster or s.testpage:
-        return False
-    if s.booklet:
-        gens = {p.get("gen") for p in s.page_list} if s.page_list else {s.gen}
-        return bool(gens & WRITES_NAME)
-    return s.gen in WRITES_NAME
+    """Whether a single page's design writes each child's name itself, on its own line (a sticker chart, a
+    certificate), so a class set's names reach it without the page's Name line. A booklet's other pages still need
+    the Name line, so a booklet always does."""
+    return s.mode == "make" and not s.booklet and not s.poster and not s.testpage and s.gen in WRITES_NAME
 
 
 def takes_names(s):

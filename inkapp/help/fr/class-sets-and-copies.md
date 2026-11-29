@@ -22,7 +22,7 @@ Parcours les exemplaires avec les flèches sous les options : l'aperçu montre 
 ## Bon à savoir
 
 - Les cartons de **Bingo** sont tous différents avec des exemplaires, et la page de solutions est la feuille de l'animateur.
-- Les diplômes du **Tableau de récompenses** portent le prénom de chaque enfant.
+- Les tableaux d'autocollants et les diplômes du **Tableau de récompenses** écrivent le prénom de chaque enfant sur leur propre ligne : ils n'ont pas besoin de la ligne de nom de la page (sa case est masquée).
 - Les exemplaires et les prénoms sont gardés dans un projet, mais pas dans tes réglages, pour qu'une série pour la classe ne te surprenne pas le lendemain.
 - PDF et Imprimer créent tous les exemplaires ; PNG et SVG enregistrent celui qui est affiché.
 

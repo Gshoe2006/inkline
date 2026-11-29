@@ -742,9 +742,18 @@ def test_class_names_reach_a_sticker_chart_without_the_name_line(win):
     finally:
         reward.draw = real
     assert j.count == 2 and seen == ["Ana", "Ben"]
-    # a booklet with a sticker chart page takes the names too; its other pages still need the Name line to show them
+    # a booklet's other pages need the Name line, so a booklet with a sticker chart page asks for it as before
     s = replace(win.state.settings, booklet=True, page_list=[{"gen": "reward"}, {"gen": "maze"}])
-    assert classset.takes_names(s) and classset.writes_names(s)
+    assert not classset.takes_names(s) and not classset.writes_names(s)
+    # another pattern: the names typed on the sticker chart now need the page's Name line, which turns on by itself
     _set(win, gen="maze")
-    assert not sb.name_line_check.isHidden()
-    assert not classset.takes_names(win.state.settings) and sb.copies_names_list() == []
+    spin_events()
+    assert not sb.name_line_check.isHidden() and win.state.settings.name_line
+    assert sb.copies_names_list() == ["Ana", "Ben"]
+
+
+def spin_events():
+    import time
+    end = time.time() + 0.2
+    while time.time() < end:
+        QApplication.processEvents()

@@ -22,7 +22,7 @@ Przeglądaj kopie strzałkami pod opcjami: podgląd pokazuje wzór i imię każd
 ## Dobrze wiedzieć
 
 - Karty **Bingo** z kopiami są wszystkie różne, a strona z rozwiązaniami to lista prowadzącego.
-- Dyplomy z **Tabela nagród** dostają imię każdego dziecka.
+- Tabele naklejek i dyplomy z **Tabela nagród** wpisują imię każdego dziecka w swoją własną linię, więc nie potrzebują linii na imię na stronie (jej pole jest ukryte).
 - Kopie i imiona są zapisywane w projekcie, ale nie w twoich ustawieniach, więc komplet dla klasy nie zaskoczy cię następnego dnia.
 - PDF i Drukuj tworzą wszystkie kopie; PNG i SVG zapisują tę pokazaną.
 

@@ -22,7 +22,7 @@ Sfoglia le copie con le frecce sotto le opzioni: l'anteprima mostra il disegno e
 ## Buono a sapersi
 
 - Le cartelle del **Bingo** sono tutte diverse con le copie, e la pagina delle soluzioni è il foglio di chi estrae.
-- Gli attestati della **Tabella dei premi** riportano il nome di ogni bambino.
+- Le tabelle degli adesivi e gli attestati della **Tabella dei premi** scrivono il nome di ogni bambino su una riga propria, quindi non serve la riga del nome della pagina (la sua casella viene nascosta).
 - Copie e nomi si salvano nel progetto, ma non nelle tue impostazioni, così una serie per la classe non ti sorprende il giorno dopo.
 - PDF e Stampa creano tutte le copie; PNG e SVG salvano quella mostrata.
 

@@ -22,7 +22,7 @@ Look through the copies with the arrows under the options: the preview shows eac
 ## Good to know
 
 - **Bingo** cards are all different with copies, and the answer page is the caller's sheet.
-- **Reward chart** certificates get each child's name.
+- **Reward chart** sticker charts and certificates write each child's name on their own name line, so they don't need the page's Name line (its check box is hidden for them).
 - Copies and names are kept in a project, but not in your settings, so a class set doesn't surprise you the next day.
 - PDF and Print make all the copies; PNG and SVG save the one shown.
 

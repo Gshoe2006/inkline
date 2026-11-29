@@ -22,7 +22,7 @@ Recorre las copias con las flechas bajo las opciones: la vista previa muestra el
 ## Conviene saber
 
 - Los cartones de **Bingo** son todos distintos con copias, y la página de soluciones es la hoja de quien canta.
-- Los diplomas de la **Tabla de premios** llevan el nombre de cada niño.
+- Las tablas de pegatinas y los diplomas de la **Tabla de premios** escriben el nombre de cada niño en su propia línea, así que no necesitan la línea de nombre de la página (su casilla se oculta).
 - Las copias y los nombres se guardan en el proyecto, pero no en tus ajustes, para que un juego de la clase no te sorprenda al día siguiente.
 - PDF e Imprimir hacen todas las copias; PNG y SVG guardan la que se ve.
 

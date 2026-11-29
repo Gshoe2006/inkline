@@ -22,7 +22,7 @@ Veja as cópias com as setas abaixo das opções: a visualização mostra o dese
 ## Bom saber
 
 - As cartelas de **Bingo** são todas diferentes com cópias, e a página de respostas é a folha de quem canta.
-- Os certificados do **Quadro de recompensas** levam o nome de cada criança.
+- Os quadros de adesivos e os certificados do **Quadro de recompensas** escrevem o nome de cada criança na própria linha, então não precisam da linha de nome da página (a caixa dela fica oculta).
 - As cópias e os nomes ficam guardados no projeto, mas não nas suas configurações, para que um conjunto para a turma não surpreenda você no dia seguinte.
 - PDF e Imprimir fazem todas as cópias; PNG e SVG salvam a que está sendo mostrada.
 
