@@ -227,10 +227,10 @@ def test_the_manager_renames_edits_deletes_and_makes_new_lists(win):
 
 def test_export_then_import_shares_a_list(win, tmp_path, monkeypatch):
     path = str(tmp_path / "shared.inklinewords")
-    monkeypatch.setattr(QFileDialog, "getSaveFileName", lambda *a, **k: (str(tmp_path / "shared"), ""))
+    monkeypatch.setattr(QFileDialog, "getSaveFileName", lambda *a, **k: (str(tmp_path / "shared"), ""), raising=False)
     assert win.export_word_list("Week 3")
     assert wordlists.load(path).words == WORDS
-    monkeypatch.setattr(QFileDialog, "getOpenFileName", lambda *a, **k: (path, ""))
+    monkeypatch.setattr(QFileDialog, "getOpenFileName", lambda *a, **k: (path, ""), raising=False)
     assert win.import_word_list() == "Week 3 (2)"   # the name taken: a new one beside it
     assert win.word_lists["Week 3 (2)"] == WORDS
     # opened from the file manager or dropped on the window: into My word lists too
