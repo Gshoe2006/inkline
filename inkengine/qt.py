@@ -261,12 +261,36 @@ def make_font(size, weight=400, family="", easy=False):
         register_cjk()
     if "rtl" not in _registered:   # and its Arabic and Hebrew ones
         _register("rtl", RTL_FILES)
-    font = QFont()
+    from . import i18n
     first = [family] if family else ([easy_family()] if easy and easy_family() and easy_covers() else [])
-    font.setFamilies(first + font_families())   # (in the order the language wants them)
-    font.setPixelSize(max(1, round(size)))
-    font.setWeight(QFont.Weight(max(100, min(900, int(weight)))))
-    if easy and not family:
-        font.setLetterSpacing(QFont.SpacingType.PercentageSpacing, EASY_LETTERS)
-        font.setWordSpacing(size * EASY_WORDS)
-    return font
+    key = (size, weight, tuple(first), bool(easy and not family), i18n.LANG)
+    font = _FONTS.get(key)
+    if font is None:   # (pages ask for the same few fonts thousands of times)
+        font = QFont()
+        font.setFamilies(first + _present(font_families()))   # (in the order the language wants them)
+        font.setPixelSize(max(1, round(size)))
+        font.setWeight(QFont.Weight(max(100, min(900, int(weight)))))
+        if easy and not family:
+            font.setLetterSpacing(QFont.SpacingType.PercentageSpacing, EASY_LETTERS)
+            font.setWordSpacing(size * EASY_WORDS)
+        _FONTS[key] = font
+    return QFont(font)   # (a copy: callers change theirs)
+
+
+_FONTS = {}
+_PRESENT = {}
+
+
+def _present(fams):
+    """The families this computer has, in the same order, on macOS and iOS; every one elsewhere. Core Text looks up each
+    missing name again whenever text is laid out, and with 7.0's longer lists (Chinese, Korean, Arabic, Hebrew) that
+    made drawing a page on a Mac about 90 times slower. Linux and Windows skip a missing name at no cost, and their
+    output stays exactly as it was. Called after Inkline's own fonts are registered, so they're among the ones kept."""
+    if sys.platform not in ("darwin", "ios"):
+        return fams
+    key = tuple(fams)
+    if key not in _PRESENT:
+        from PySide6.QtGui import QFontDatabase
+        have = set(QFontDatabase.families())
+        _PRESENT[key] = [f for f in fams if f in have] or fams
+    return _PRESENT[key]

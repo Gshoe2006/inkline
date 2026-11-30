@@ -109,13 +109,14 @@ def run(window, outdir, app):
     fails = []
 
     def step(name, fn):
+        t0 = time.time()
         try:
             fn()
-            print(f"selftest: ok {name}")
+            print(f"selftest: ok {name} ({time.time() - t0:.1f} s)", flush=True)
         except Exception as e:   # noqa: BLE001 — every failure is reported, then the run goes on
             traceback.print_exc()
             fails.append(f"{name}: {e}")
-            print(f"selftest: FAIL {name}: {e}")
+            print(f"selftest: FAIL {name}: {e}", flush=True)
 
     # the window starts and draws its first preview
     def first_preview():
