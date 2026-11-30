@@ -1,6 +1,6 @@
 # Languages and translations
 
-Inkline speaks English, Spanish, French, Portuguese, German, Italian, Dutch, Polish, Swedish, Japanese, Ukrainian, Russian, Simplified Chinese and Korean. It uses your system's language at first.
+Inkline speaks English, Spanish, French, Portuguese, German, Italian, Dutch, Polish, Swedish, Japanese, Ukrainian, Russian, Simplified Chinese, Korean, Arabic and Hebrew. It uses your system's language at first. Arabic and Hebrew are written from right to left: the whole window is mirrored, and pages of text start at the right.
 
 ## Choosing a language
 
