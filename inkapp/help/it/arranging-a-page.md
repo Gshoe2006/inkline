@@ -15,6 +15,7 @@ Scegliere un’altra disposizione in **Sul foglio** torna a un foglio fisso. **M
 - Fai clic su un riquadro dell’anteprima per sceglierlo. Trascinalo per spostarlo, oppure trascina i quadratini sui bordi e sugli angoli per ridimensionarlo.
 - I riquadri si allineano a una griglia e ai bordi e al centro degli altri riquadri. Tieni premuto Maiusc mentre trascini per posizionare un riquadro liberamente.
 - Le frecce spostano di poco il riquadro scelto (Maiusc e una freccia, un passo più piccolo). **Elimina** (il tasto Canc) lo toglie e Ctrl+D lo duplica.
+- Alt e una freccia rendono il riquadro scelto più largo, più stretto, più alto o più basso, dai bordi destro e inferiore (Alt+Maiusc e una freccia, un passo più piccolo). In arabo ed ebraico, Alt+← e Alt+→ spostano il bordo sinistro. Il menu del riquadro ha lo stesso in **Dimensioni del riquadro**.
 - Clic destro su un riquadro per il suo menu: **Duplica**, **Elimina**, **Porta in primo piano** e **Porta sullo sfondo**. I riquadri possono sovrapporsi; quello davanti viene disegnato per ultimo.
 - Ogni trascinamento è un solo passo per **Modifica → Annulla**.
 

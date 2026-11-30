@@ -15,6 +15,7 @@ Choisir une autre disposition sous **Sur la feuille** revient à une feuille fix
 - Clique sur un cadre de l’aperçu pour le choisir. Fais-le glisser pour le déplacer, ou fais glisser les petits carrés de ses bords et de ses coins pour le redimensionner.
 - Les cadres s’alignent sur une grille et sur les bords et le milieu des autres cadres. Maintiens Maj pendant que tu fais glisser pour placer un cadre librement.
 - Les flèches décalent un peu le cadre choisi (Maj et une flèche : un pas plus petit). **Supprimer** (la touche Suppr) l’enlève et Ctrl+D le duplique.
+- Alt et une flèche élargissent, rétrécissent, allongent ou raccourcissent le cadre choisi, depuis ses bords droit et inférieur (Alt+Maj et une flèche : un pas plus petit). En arabe et en hébreu, Alt+← et Alt+→ déplacent son bord gauche. Le menu du cadre propose la même chose sous **Taille du cadre**.
 - Clic droit sur un cadre pour son menu : **Dupliquer**, **Supprimer**, **Mettre au premier plan** et **Mettre à l’arrière-plan**. Les cadres peuvent se chevaucher ; celui de devant est dessiné en dernier.
 - Chaque glissement compte pour une seule étape d’**Édition → Annuler**.
 

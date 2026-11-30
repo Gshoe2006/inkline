@@ -15,6 +15,7 @@ Eine andere Wahl bei **Auf dem Blatt** führt zurück zu einem festen Blatt. **B
 - Klicke in der Vorschau auf ein Feld, um es zu wählen. Ziehe es, um es zu verschieben, oder ziehe an den kleinen Quadraten an Kanten und Ecken, um die Größe zu ändern.
 - Felder richten sich an einem Raster und an den Kanten und Mitten der anderen Felder aus. Halte beim Ziehen die Umschalttaste gedrückt, um ein Feld frei zu setzen.
 - Die Pfeiltasten schieben das gewählte Feld ein Stück (Umschalt und Pfeil: ein kleinerer Schritt). **Löschen** (die Entf-Taste) entfernt es, Strg+D dupliziert es.
+- Alt und eine Pfeiltaste machen das gewählte Feld breiter, schmaler, höher oder niedriger, an seiner rechten und unteren Kante (Alt+Umschalt und Pfeil: ein kleinerer Schritt). Auf Arabisch und Hebräisch bewegen Alt+← und Alt+→ seine linke Kante. Das Menü des Felds hat dasselbe unter **Feldgröße**.
 - Rechtsklick auf ein Feld öffnet sein Menü: **Duplizieren**, **Löschen**, **In den Vordergrund** und **In den Hintergrund**. Felder dürfen sich überlappen; das vordere wird zuletzt gezeichnet.
 - Jedes Ziehen ist ein Schritt für **Bearbeiten → Rückgängig**.
 

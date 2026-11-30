@@ -15,6 +15,7 @@ Een andere keuze bij **Op het vel** gaat terug naar een vast vel. **Bewerken →
 - Klik op een vak in het voorbeeld om het te kiezen. Sleep het om het te verplaatsen, of sleep aan de vierkantjes op de randen en hoeken om het groter of kleiner te maken.
 - Vakken lijnen uit op een raster en op de randen en het midden van de andere vakken. Houd Shift ingedrukt tijdens het slepen om een vak vrij te plaatsen.
 - De pijltjestoetsen schuiven het gekozen vak een stukje op (Shift en een pijltje: een kleinere stap). **Verwijderen** (de Delete-toets) haalt het weg en Ctrl+D dupliceert het.
+- Alt en een pijltje maken het gekozen vak breder, smaller, hoger of lager, vanaf de rechter- en onderrand (Alt+Shift en een pijltje: een kleinere stap). In het Arabisch en Hebreeuws verschuiven Alt+← en Alt+→ de linkerrand. Het menu van het vak heeft hetzelfde onder **Vakgrootte**.
 - Klik met de rechtermuisknop op een vak voor het menu: **Dupliceren**, **Verwijderen**, **Naar voren halen** en **Naar achteren sturen**. Vakken mogen overlappen; het voorste wordt als laatste getekend.
 - Elke keer slepen is één stap voor **Bewerken → Ongedaan maken**.
 

@@ -15,6 +15,7 @@ Elegir otra opción en **En la hoja** vuelve a una hoja fija. **Editar → Desha
 - Haz clic en un cuadro de la vista previa para elegirlo. Arrástralo para moverlo, o arrastra los cuadraditos de sus bordes y esquinas para cambiar su tamaño.
 - Los cuadros se alinean con una cuadrícula y con los bordes y el centro de los demás cuadros. Mantén Mayús mientras arrastras para colocar un cuadro libremente.
 - Las flechas desplazan un poco el cuadro elegido (Mayús y una flecha, un paso más pequeño). **Borrar** (la tecla Supr) lo quita y Ctrl+D lo duplica.
+- Alt y una flecha hacen el cuadro elegido más ancho, más estrecho, más alto o más bajo, desde sus bordes derecho e inferior (Alt+Mayús y una flecha, un paso más pequeño). En árabe y hebreo, Alt+← y Alt+→ mueven su borde izquierdo. El menú del cuadro tiene lo mismo en **Tamaño del cuadro**.
 - Haz clic derecho en un cuadro para su menú: **Duplicar**, **Borrar**, **Traer al frente** y **Enviar al fondo**. Los cuadros pueden solaparse; el de delante se dibuja el último.
 - Cada arrastre es un solo paso para **Editar → Deshacer**.
 

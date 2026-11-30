@@ -15,6 +15,7 @@ Inny wybór w **Na arkuszu** wraca do stałego arkusza. **Edycja → Cofnij** pr
 - Kliknij pole na podglądzie, aby je wybrać. Przeciągnij je, aby je przesunąć, albo przeciągnij małe kwadraty na krawędziach i w rogach, aby zmienić rozmiar.
 - Pola przyciągają się do siatki oraz do krawędzi i środków innych pól. Przytrzymaj Shift podczas przeciągania, aby umieścić pole swobodnie.
 - Strzałki lekko przesuwają wybrane pole (Shift i strzałka: mniejszy krok). **Usuń** (klawisz Delete) je usuwa, a Ctrl+D je powiela.
+- Alt i strzałka poszerzają, zwężają, wydłużają lub skracają wybrane pole od jego prawej i dolnej krawędzi (Alt+Shift i strzałka: mniejszy krok). Po arabsku i hebrajsku Alt+← i Alt+→ przesuwają jego lewą krawędź. Menu pola ma to samo w **Rozmiar pola**.
 - Kliknij pole prawym przyciskiem, aby otworzyć jego menu: **Powiel**, **Usuń**, **Przenieś na wierzch** i **Przenieś pod spód**. Pola mogą na siebie zachodzić; to z przodu jest rysowane jako ostatnie.
 - Każde przeciągnięcie to jeden krok dla **Edycja → Cofnij**.
 

@@ -15,6 +15,7 @@ Choosing another layout under **On the sheet** goes back to a fixed sheet. **Edi
 - Click a box on the preview to choose it. Drag it to move it, or drag the small squares on its edges and corners to resize it.
 - Boxes line up with a grid and with the edges and middles of the other boxes. Hold Shift while you drag to place a box freely.
 - The arrow keys nudge the chosen box (Shift and an arrow, a smaller step). **Delete** removes it and Ctrl+D duplicates it.
+- Alt and an arrow key make the chosen box wider, narrower, taller or shorter, from its right and bottom edges (Alt+Shift and an arrow, a smaller step). In Arabic and Hebrew, Alt+← and Alt+→ move its left edge. The box's menu has the same under **Box size**.
 - Right-click a box for its menu: **Duplicate**, **Delete**, **Bring to front** and **Send to back**. Boxes may overlap; the one in front is drawn last.
 - Each drag is one step for **Edit → Undo**.
 

@@ -15,6 +15,7 @@ Ett annat val under **På arket** går tillbaka till ett fast ark. **Redigera �
 - Klicka på en ruta i förhandsvisningen för att välja den. Dra den för att flytta den, eller dra i de små fyrkanterna på kanter och hörn för att ändra storlek.
 - Rutor fäster mot ett rutnät och mot de andra rutornas kanter och mitt. Håll ned Skift medan du drar för att placera en ruta fritt.
 - Piltangenterna flyttar den valda rutan en bit (Skift och en pil: ett mindre steg). **Ta bort** (Delete-tangenten) tar bort den och Ctrl+D duplicerar den.
+- Alt och en piltangent gör den valda rutan bredare, smalare, högre eller lägre, från dess högra och nedre kant (Alt+Skift och en pil: ett mindre steg). På arabiska och hebreiska flyttar Alt+← och Alt+→ dess vänstra kant. Rutans meny har detsamma under **Rutans storlek**.
 - Högerklicka på en ruta för dess meny: **Duplicera**, **Ta bort**, **Flytta längst fram** och **Flytta längst bak**. Rutor får överlappa; den som ligger främst ritas sist.
 - Varje dragning är ett enda steg för **Redigera → Ångra**.
 

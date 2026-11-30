@@ -15,6 +15,7 @@ Escolher outra opção em **Na folha** volta para uma folha fixa. **Editar → D
 - Clique numa caixa da pré-visualização para escolhê-la. Arraste-a para movê-la, ou arraste os quadradinhos das bordas e dos cantos para mudar o tamanho.
 - As caixas se alinham a uma grade e às bordas e ao meio das outras caixas. Segure Shift enquanto arrasta para colocar uma caixa livremente.
 - As setas deslocam um pouco a caixa escolhida (Shift e uma seta, um passo menor). **Excluir** (a tecla Delete) a remove e Ctrl+D a duplica.
+- Alt e uma seta deixam a caixa escolhida mais larga, mais estreita, mais alta ou mais baixa, a partir das bordas direita e inferior (Alt+Shift e uma seta, um passo menor). Em árabe e hebraico, Alt+← e Alt+→ movem a borda esquerda. O menu da caixa tem o mesmo em **Tamanho da caixa**.
 - Clique com o botão direito numa caixa para o menu dela: **Duplicar**, **Excluir**, **Trazer para a frente** e **Enviar para trás**. As caixas podem se sobrepor; a da frente é desenhada por último.
 - Cada arrasto é um só passo para **Editar → Desfazer**.
 
