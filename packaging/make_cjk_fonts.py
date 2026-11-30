@@ -93,7 +93,7 @@ def _texts(lang):
                                                          for m in pkgutil.iter_modules(patterns.__path__)]
     for name in names:
         for value in vars(importlib.import_module(name)).values():
-            if isinstance(value, dict) and lang in value:
+            if isinstance(value, dict) and lang in value and not isinstance(value[lang], re.Pattern):
                 out.append(repr(value[lang]))
     out.append(i18n.LANGUAGES.get(lang, ""))
     return "".join(out)
