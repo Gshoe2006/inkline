@@ -136,10 +136,11 @@ def test_the_task_is_well_formed():
     xml = update_schedule.task_xml("weekly", [r"C:\Program Files\R&D\Inkline.exe"])
     root = ET.fromstring(xml.replace('encoding="UTF-16"', ""))
     ns = {"t": "http://schemas.microsoft.com/windows/2004/02/mit/task"}
-    assert root.find(".//t:Command", ns).text == r"%SystemRoot%\System32\cmd.exe"
+    assert root.find(".//t:Command", ns).text == r"%SystemRoot%\System32\conhost.exe"   # a console with no window
     assert root.find(".//t:Arguments", ns).text == (
-        r'/d /c if exist "C:\Program Files\R&D\Inkline.exe" (start "" "C:\Program Files\R&D\Inkline.exe" '
-        r'--check-updates) else (schtasks /Delete /TN "Inkline update check" /F)')   # gone: the task deletes itself
+        r'--headless cmd.exe /d /c if exist "C:\Program Files\R&D\Inkline.exe" (start "" '
+        r'"C:\Program Files\R&D\Inkline.exe" --check-updates) else (schtasks /Delete /TN "Inkline update check" /F)')
+    # (gone: the task deletes itself)
     assert root.find(".//t:ScheduleByWeek", ns) is not None
     assert root.find(".//t:RunLevel", ns).text == "LeastPrivilege"            # no administrator
 
@@ -482,7 +483,8 @@ def test_the_windows_checks_remove_themselves():
     isn't there. The Run value names the program once, to stay under the 260 characters Windows reads."""
     exe = r"C:\Users\someone-with-a-long-name\AppData\Local\Programs\Inkline\Inkline.exe"
     value = update_schedule.run_value([exe])
-    assert value.startswith(f'cmd /d /c for %p in ("{exe}") do if exist %p (start "" %p --check-updates) else ')
+    assert value.startswith(f'conhost --headless cmd /d /c for %p in ("{exe}") do if exist %p '
+                            f'(start "" %p --check-updates) else ')   # no console window flashes at login
     assert value.endswith(r'reg delete HKCU\Software\Microsoft\Windows\CurrentVersion\Run /v "Inkline update check" /f')
     assert len(value) <= update_schedule.RUN_MAX and value.count(exe) == 1
     huge = "C:\\" + "x" * 200 + "\\Inkline.exe"

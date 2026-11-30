@@ -5,7 +5,9 @@ password), whichever way it was installed:
 - Linux: a systemd user timer, ~/.config/systemd/user/inkline-update.{timer,service}. It runs `inkline
   --check-updates` at login and/or on the interval, catching up after the computer was off.
 - Windows: "At login" is a value under the user's Run key; every day or week, a Task Scheduler task of the user's
-  own, started late if the computer was off when it was due.
+  own, started late if the computer was off when it was due. Both run cmd.exe (to see that Inkline is still there)
+  inside a console host with no window (`conhost --headless`, in Windows 10 since 1809 and in 11; Inkline needs
+  10 or 11), so nothing flashes on the screen at login or when the task runs.
 - macOS: a launchd agent of the user's own, ~/Library/LaunchAgents/io.github.gshoe2006.Inkline.update.plist.
 
 Each removes itself once the Inkline it starts is gone: a package removed, Inkline.app dragged to the Trash, the
@@ -93,9 +95,15 @@ def _cmd_quote(arg):
     return f'"{arg}"'
 
 
+# cmd.exe in a console host that opens no window: a console program started by Task Scheduler or the Run key would
+# otherwise flash a black window. (Windows Script Host's hidden Run would do too, but VBScript is on its way out of
+# Windows; conhost.exe is part of every Windows 10 since 1809 and every Windows 11.)
+HEADLESS = "conhost --headless"   # (the short name, found in System32: a Run value has only 260 characters)
+
+
 def windows_command(cmd, gone):
     """cmd.exe's arguments that start Inkline (with --check-updates) if its program is still there, else run gone
-    (what removes the task). `start` leaves cmd at once, so its console only blinks."""
+    (what removes the task). `start` leaves cmd at once; it runs in a windowless console host (task_xml)."""
     run = " ".join(_cmd_quote(a) for a in cmd[1:]) + (" " if len(cmd) > 1 else "") + "--check-updates"
     return f'/d /c if exist {_cmd_quote(cmd[0])} (start "" {_cmd_quote(cmd[0])} {run}) else ({gone})'
 
@@ -106,20 +114,21 @@ RUN_MAX = 260   # characters: Windows ignores a longer Run value
 
 
 def run_value(cmd):
-    """The Run key's value for "At login": through cmd.exe, removing itself once Inkline is gone (the program's path
-    named once, as %p, to keep under RUN_MAX); Inkline itself where even that is longer (a very long folder)."""
+    """The Run key's value for "At login": through cmd.exe in a console host with no window (HEADLESS: nothing
+    flashes at login), removing itself once Inkline is gone (the program's path named once, as %p, to keep under
+    RUN_MAX); Inkline itself where even that is longer (a very long folder: a windowed program, no console either)."""
     rest = " ".join(_cmd_quote(a) for a in cmd[1:]) + (" " if len(cmd) > 1 else "") + "--check-updates"
-    value = (f'cmd /d /c for %p in ({_cmd_quote(cmd[0])}) do if exist %p (start "" %p {rest}) '
+    value = (f'{HEADLESS} cmd /d /c for %p in ({_cmd_quote(cmd[0])}) do if exist %p (start "" %p {rest}) '
              f'else {RUN_GONE}')
     return value if len(value) <= RUN_MAX else " ".join(_cmd_quote(a) for a in cmd + ["--check-updates"])
 
 
 def task_xml(schedule, cmd, start="2026-01-01T12:00:00"):
     """A Task Scheduler task for the user: every day or week at noon, run late if the computer was off; through
-    cmd.exe, which deletes the task once Inkline is gone."""
+    cmd.exe, which deletes the task once Inkline is gone, in a console host with no window (HEADLESS)."""
     trigger = ("<ScheduleByDay><DaysInterval>1</DaysInterval></ScheduleByDay>" if schedule == "daily" else
                "<ScheduleByWeek><WeeksInterval>1</WeeksInterval><DaysOfWeek><Monday /></DaysOfWeek></ScheduleByWeek>")
-    args = windows_command(cmd, TASK_GONE)
+    args = "--headless cmd.exe " + windows_command(cmd, TASK_GONE)   # (Command is conhost.exe, by its full path)
     esc = lambda s: s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
     return f"""<?xml version="1.0" encoding="UTF-16"?>
 <Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
@@ -134,7 +143,7 @@ def task_xml(schedule, cmd, start="2026-01-01T12:00:00"):
     <ExecutionTimeLimit>PT1H</ExecutionTimeLimit>
     <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
   </Settings>
-  <Actions Context="Author"><Exec><Command>%SystemRoot%\\System32\\cmd.exe</Command><Arguments>{esc(args)}</Arguments></Exec></Actions>
+  <Actions Context="Author"><Exec><Command>%SystemRoot%\\System32\\conhost.exe</Command><Arguments>{esc(args)}</Arguments></Exec></Actions>
 </Task>
 """
 
