@@ -849,7 +849,7 @@
  "Saved {name}": "{name} 저장함",
  "Saved {name}.": "{name}을(를) 저장했어요.",
  "Saved {what} as {name}": "{what}을(를) {name}(으)로 저장함",
- "Saving": "저장 중",
+ "Saving": "저장",
  "Saving progress": "저장 진행",
  "Sayings": "속담",
  "Score:": "점수:",

@@ -32,9 +32,9 @@ Choose a pattern on **Create**, from the gallery, the **Pattern** list or **All 
 
 ## Reading and writing
 
-- **Handwriting**: **Trace** letters, numbers, your words or a name, in print or joined-up letters, in your country's school **Style**.
+- **Handwriting**: **Trace** letters, numbers, your words or a name, in print or joined-up letters, in your country's school **Style**. In Japanese and Chinese, **Stroke order** shows each kanji or hanzi with its strokes numbered, then built up a stroke at a time.
 - **Spelling test** and **Look, say, cover, write, check**: lines for spelling words; fold along the dashed line to cover them.
-- **Reading comprehension**: a passage for the age, with questions.
+- **Reading comprehension**: a passage for the age, with questions; in Japanese and Chinese, **Writing direction** can write it down in columns.
 - **Draw what you read**: **Sentences** with a box to draw in.
 - **Word ladder**: change one letter at a time; **Clue** can mark the letter that changes.
 - **Sound sort**: words to sort into columns by their sounds; **Sounds** chooses the stage, and **Task** whether they're written in or cut out and stuck (**Cut and stick**).
