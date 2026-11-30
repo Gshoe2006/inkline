@@ -199,7 +199,7 @@ def test_a_wrong_page_range_shows_the_field(make_win):
     assert sb.page_key() == "print" and sb.folds["paper"].is_open()
 
 
-@pytest.mark.parametrize("lang", ["en", "es", "fr", "pt", "de", "it", "nl", "pl", "sv", "ja", "uk", "ru", "zh", "ko"])
+@pytest.mark.parametrize("lang", ["en", "es", "fr", "pt", "de", "it", "nl", "pl", "sv", "ja", "uk", "ru", "zh", "ko", "ar", "he"])
 def test_the_rail_labels_fit(make_win, lang):
     from inkengine import i18n
     try:
@@ -349,7 +349,7 @@ def _cut_entries(c):
     return [c.itemText(i) for i in range(c.count()) if fm.horizontalAdvance(c.itemText(i)) > room - 2]
 
 
-@pytest.mark.parametrize("lang", ["en", "es", "fr", "pt", "de", "it", "nl", "pl", "sv", "ja", "uk", "ru", "zh", "ko"])
+@pytest.mark.parametrize("lang", ["en", "es", "fr", "pt", "de", "it", "nl", "pl", "sv", "ja", "uk", "ru", "zh", "ko", "ar", "he"])
 def test_half_width_lists_show_their_entries_whole(make_win, lang, ui_font):
     """A list in half the sidebar's width (a Pair: Age | On the sheet, Week starts on | Picture, Times or sharing |
     Order, Sheets | Overlap, Size | Orientation...) shows every entry whole, in each language and in Inkline's font and

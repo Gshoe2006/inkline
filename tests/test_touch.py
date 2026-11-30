@@ -191,7 +191,7 @@ def test_what_the_independent_check_found(make_win, monkeypatch):
     d.close()
 
 
-@pytest.mark.parametrize("lang", ["en", "es", "fr", "pt", "de", "it", "nl", "pl", "sv", "ja", "uk", "ru", "zh", "ko"])
+@pytest.mark.parametrize("lang", ["en", "es", "fr", "pt", "de", "it", "nl", "pl", "sv", "ja", "uk", "ru", "zh", "ko", "ar", "he"])
 def test_the_presets_panel_shows_everything_whole_on_the_desktop_and_with_touch(make_win, lang, ui_font):
     """The Presets panel's list ("Choose a preset…") and its buttons, whole in every language, on the desktop and with
     touch switched on after the window was built and the panel already opened once (its sizes measured again)."""

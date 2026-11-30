@@ -1,7 +1,7 @@
 # Helping translate Inkline
 
 Inkline is in English, Spanish, French, Brazilian Portuguese, German, Italian, Dutch, Polish, Swedish, Japanese, Ukrainian,
-Russian, Simplified Chinese and Korean. The
+Russian, Simplified Chinese, Korean, Arabic and Hebrew. The
 translations were written without a native speaker, so they're probably understandable but not always natural, and
 some may be plain wrong. If you speak one of these languages, you can help a lot by reading through them and
 suggesting better wording. You don't need to know any programming.
@@ -155,6 +155,14 @@ English. They're printed for children to solve, so:
   Handwriting is in print letters: Playwrite has no Cyrillic. Plurals in the window avoid number agreement
   ("копій: 3" rather than "3 копії").
 - **Simplified Chinese** and **Korean**: menu letters as in Japanese (文件(&F), 파일(&F)). Their word lists, clues, sayings and sentences are in `inkengine/words_zh.py` and `words_ko.py`. Chinese crossword clues end with the answer's pinyin after a `|` (printed for the youngest only); "Capital letters" and "Small letters" mean hanzi and pinyin in Chinese, jamo and syllables in Korean. Korean clue forms carry their particle (사과를, 귤을), and the logic puzzle's names end in a vowel so 는 and 예요 fit; keep it so. "There are more kana than symbols" is translated for each language's own characters. See [cjk-notes.md](cjk-notes.md).
+- **Arabic and Hebrew** are written right to left; the review pages' boxes are too. Menu letters are Arabic or
+  Hebrew letters (&ملف, &קובץ), each different within its menu. Menu paths are written with ← (عرض ← اللغة).
+  Arabic is Modern Standard Arabic, with commands as verbal nouns (حفظ) and instructions in the imperative;
+  Hebrew uses infinitives or impersonal plurals for instructions (מקלידים, לבחור) to avoid writing for one
+  gender. The logic puzzle's clues are built so nothing changes with the child's gender (عند سارة الكلب,
+  הכלב גר אצל נועה). Arabic grids write each letter unjoined, without vowel marks; Hebrew grids write the
+  final letters in their usual form. Arabic money is the Saudi riyal (12.50 ر.س), Hebrew the shekel (12.50 ₪).
+  The word ladder uses English words. See [rtl-notes.md](rtl-notes.md).
 
 ## 3. Suggest changes
 
