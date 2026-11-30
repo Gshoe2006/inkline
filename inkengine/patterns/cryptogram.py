@@ -192,10 +192,12 @@ def choose(rnd, c, settings=None):
 
 def tokens(text):
     """The text as [(letter, shown)]: a letter to code (shown is ""), or something printed as it is (letter "")."""
-    out, alpha = [], _alphabet()
+    # (Chinese and Korean have no alphabet to check against: their codes are made from the text's own letters)
+    out, alpha = [], None if i18n.LANG in i18n.SQUARE_LETTERS else _alphabet()
     for ch in text:
         ls = letters_of(ch)
-        if ls and all(x in alpha for x in ls):   # (Latin letters in Arabic or Hebrew text are printed as they are)
+        # (Latin letters in Arabic or Hebrew text are printed as they are)
+        if ls and (alpha is None or all(x in alpha for x in ls)):
             out.extend((x, "") for x in ls)
         else:
             out.append(("", ch))
