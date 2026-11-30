@@ -15,7 +15,11 @@ with its own (any of page.PAGE_KEYS) on top, like a booklet page built page by p
 n × 7919 (the same step a sheet of several designs takes), so a new design for the page gives every design on it a
 new one, and deleting an item never changes the others. An item may carry its own "seed" instead.
 
-A text box's "start" and "end" alignment follow the language's direction: start is the left in English.
+A text box's "start" and "end" alignment follow the language's direction: start is the left in English, the right in
+Arabic and Hebrew. In those languages the whole arranged page is drawn mirrored too, as page.py mirrors its own
+layouts (the title on the right, the first design of a sheet on the right): each box at the other side (page_box()),
+its contents the right way round. The layout itself is kept as it is, so a template made in English puts its title on
+the right in Arabic and back on the left in English; the preview's boxes show (and are dragged) where they're drawn.
 
 Everything read from a file goes through clean_layout(): unknown kinds are dropped, boxes are brought inside the
 page, numbers into their range and text to its length; at most MAX_ITEMS items. Overlapping boxes are allowed.
@@ -35,7 +39,6 @@ TEXT_SIZE = 16
 ALIGNS = ("start", "center", "end")
 MAX_SLOT = 999
 SEED_STEP = 7919         # as page.panel_specs: a sheet laid out the same way keeps its designs
-RTL_LANGS = ("ar", "he", "fa", "ur", "yi")   # written right to left: a text box's start is its right
 
 
 def _num(v):
@@ -144,8 +147,19 @@ def to_share(area, b):
 
 
 def mirrored(items):
-    """The layout flipped left to right (for a language written right to left): each box at the other side."""
+    """The layout flipped left to right (for a language written right to left): each box at the other side. (Its own
+    inverse: mirrored(mirrored(items)) is items.)"""
     return [{**it, "box": [round(1 - it["box"][0] - it["box"][2], 5), *it["box"][1:]]} for it in items]
+
+
+def page_box(box):
+    """Where an item's box is drawn: as arranged, or at the other side in a language written right to left."""
+    return [round(1 - box[0] - box[2], 5), *box[1:]] if rtl() else box
+
+
+def shown(items):
+    """The layout as it's drawn (mirrored in Arabic and Hebrew): what the preview's boxes show."""
+    return mirrored(items) if rtl() else items
 
 
 # --- starting layouts -------------------------------------------------------------------------------------------
@@ -220,8 +234,9 @@ def new_item(kind, items, gen=None, box=None):
 
 # --- drawing ----------------------------------------------------------------------------------------------------
 def rtl():
+    """Whether the page is written right to left (Arabic, Hebrew: i18n.is_rtl)."""
     from . import i18n
-    return getattr(i18n, "LANG", "en").split("-")[0] in RTL_LANGS
+    return i18n.is_rtl()
 
 
 def frame_inset(s, g):
@@ -245,7 +260,7 @@ def design_specs(g, spec, s, items=None):
         opts = {**(spec.opts or {}), **item_opts(it)}
         name = tr(pattern_name(gen, s, opts))
         out.append(PageSpec(kind="design", gen=gen, seed=item_seed(it, spec.seed), c=int(it.get("complexity", spec.c)),
-                            header=False, title="", name=False, opts=opts, panel_box=item_rect(area, it["box"]).inset(inset),
+                            header=False, title="", name=False, opts=opts, panel_box=item_rect(area, page_box(it["box"])).inset(inset),
                             label=name, idx=k, filled_name=spec.filled_name,
                             key_label=f"{spec.key_label} · {name}" if spec.key_label else ""))
     return out
@@ -325,6 +340,8 @@ def draw_name(ctx, g, b, filled=""):
     from .i18n import tr
     from .page import name_line
     fs = b.h * 0.44
+    if rtl():   # "Name" at the box's right, the line to its left (as page.py's band draws it)
+        ctx.mirror(b.x + b.w / 2)
     ctx.fill_style, ctx.text_baseline, ctx.text_align = "#000", "alphabetic", "left"
     name_line(ctx, g, b.x, b.y + fs, b.x + b.w, fs, filled)
 
@@ -338,7 +355,7 @@ def draw_layout(ctx, g, spec, s, lw):
     specs = {d.idx: d for d in design_specs(g, spec, s)}
     out = []
     for k, it in enumerate(spec.layout):
-        b = item_rect(area, it["box"])
+        b = item_rect(area, page_box(it["box"]))
         kind = it["kind"]
         ctx.save()
         ctx.stroke_style = ctx.fill_style = "#000"
@@ -385,7 +402,7 @@ def draw_layout_answers(ctx, g, spec, s, lw):
                       g.box.w)
     ctx.restore()
     for k, it in enumerate(page.layout):
-        b = item_rect(area, it["box"])
+        b = item_rect(area, page_box(it["box"]))
         ctx.save()
         ctx.stroke_style = ctx.fill_style = "#000"
         ctx.line_width = lw

@@ -986,7 +986,7 @@ class Window(QMainWindow):
     def _layout_changed(self, items, how):
         """A box moved or resized on the preview: one undo step for a whole drag; nudges close together join."""
         st = self.state
-        st.set_layout(items)
+        st.set_layout(arrange.shown(items))   # (the boxes as drawn: mirrored back in Arabic and Hebrew)
         self._step_name = {"move": tr("Move box"), "resize": tr("Resize box"), "nudge": tr("Move box")}[how]
         self._timed = how == "nudge"
         self.schedule()
@@ -1017,6 +1017,7 @@ class Window(QMainWindow):
             return
         x, y, w, h = items[k]["box"]
         copy = {key: v for key, v in items[k].items() if key != "seed"}
+        # down and along, towards the line's end as it's drawn (to the left in Arabic and Hebrew: page_box)
         copy["box"] = arrange.clean_box([x + 0.03, y + 0.03, w, h])
         if copy["kind"] == "design":   # the same settings, its own design
             copy["n"] = arrange.free_slot(items)
@@ -1097,7 +1098,7 @@ class Window(QMainWindow):
             return
         g = geometry(self.state.settings, PREVIEW_DPI)
         a = arrange.layout_area(g, spec)
-        page.arranger.set_items(self.state.layout, QRectF(a.x / g.W, a.y / g.H, a.w / g.W, a.h / g.H),
+        page.arranger.set_items(arrange.shown(self.state.layout), QRectF(a.x / g.W, a.y / g.H, a.w / g.W, a.h / g.H),
                                 self.state.layout_sel)
 
     def _focus_moved(self, *_a):
