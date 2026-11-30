@@ -64,6 +64,7 @@ class Updates(QObject):
         """At start: ask once whether to check for updates; then check if a day has passed since the last."""
         if not self.window.remember or self.kind in STORE_UPDATED:
             return
+        updater.clean_stale_downloads(self.kind)   # what earlier updates left in the temporary folder
         prefs = config.read("preferences.json")
         if prefs.get("update_check") is None:
             box = QMessageBox(QMessageBox.Icon.Question, tr("Check for updates?"),
@@ -267,6 +268,7 @@ class Updates(QObject):
         self.install(path)
 
     def install(self, path):
+        self._path = path   # its temporary folder goes once it's installed, or failed to
         cmd, after = updater.install_steps(self.kind, path)
         version = self.release["version"] if self.release else ""
         if after == "manual":   # no way to ask for the administrator password here: the person installs it
@@ -302,6 +304,7 @@ class Updates(QObject):
         threading.Thread(target=work, daemon=True).start()
 
     def _installed(self, ok, out):
+        updater.clean_download(getattr(self, "_path", None))
         version = self.release["version"] if self.release else ""
         if not ok:
             # a box, not the status bar: the installer's own words are what tells what went wrong

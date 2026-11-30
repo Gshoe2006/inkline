@@ -193,7 +193,57 @@ def download(url, sha256, dest_dir=None, progress=None, cancelled=None, opener=N
     """The file at url, saved in dest_dir (a new temporary folder by default), checked against its SHA-256.
     progress(done, total) is called as it comes; cancelled() returning True stops it (None is returned).
     Raises OSError if it can't be fetched or doesn't match."""
-    dest_dir = dest_dir or tempfile.mkdtemp(prefix="inkline-update-")
+    own = dest_dir is None
+    dest_dir = dest_dir or tempfile.mkdtemp(prefix=DOWNLOAD_PREFIX)
+    try:
+        path = _download(url, sha256, dest_dir, progress, cancelled, opener, timeout)
+    except BaseException:
+        if own:   # a failed download leaves nothing behind
+            shutil.rmtree(dest_dir, ignore_errors=True)
+        raise
+    if path is None and own:   # cancelled
+        shutil.rmtree(dest_dir, ignore_errors=True)
+    return path
+
+
+DOWNLOAD_PREFIX = "inkline-update-"   # each download's temporary folder: tempfile's folder/inkline-update-XXXX
+KEEP_MANUAL = 7 * DAY   # a download the person installs themselves (a .deb, the portable .zip) is kept this long
+
+
+def clean_download(path):
+    """Remove a downloaded update's temporary folder, once it's installed (or failed to)."""
+    folder = os.path.dirname(path or "")
+    if os.path.basename(folder).startswith(DOWNLOAD_PREFIX):
+        shutil.rmtree(folder, ignore_errors=True)
+
+
+def clean_stale_downloads(kind, now=None, tmp=None):
+    """At start: remove the temporary folders earlier downloads left (the Windows installer can't delete its own
+    folder while it runs; a closed Inkline can't tidy up). Those the person installs themselves (install_steps says
+    "manual") are kept for KEEP_MANUAL first. Returns the folders removed."""
+    now = time.time() if now is None else now
+    tmp = tmp or tempfile.gettempdir()
+    keep = KEEP_MANUAL if install_steps(kind, "")[1] == "manual" else 0
+    gone = []
+    try:
+        names = os.listdir(tmp)
+    except OSError:
+        return gone
+    for name in names:
+        folder = os.path.join(tmp, name)
+        if not name.startswith(DOWNLOAD_PREFIX) or not os.path.isdir(folder) or os.path.islink(folder):
+            continue
+        try:
+            age = now - os.path.getmtime(folder)
+        except OSError:
+            continue
+        if age >= keep:
+            shutil.rmtree(folder, ignore_errors=True)
+            gone.append(folder)
+    return gone
+
+
+def _download(url, sha256, dest_dir, progress, cancelled, opener, timeout):
     path = os.path.join(dest_dir, os.path.basename(url.split("?", 1)[0]))
     import urllib.request
     req = urllib.request.Request(url, headers={"User-Agent": "Inkline-update-check"})

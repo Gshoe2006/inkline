@@ -148,7 +148,7 @@ templates are checked and added, and what Inkline does with what it downloads: [
 
 The first time Inkline starts, it asks whether to check for updates. If you say yes, it asks GitHub for the latest release at most once a day, and when there's a newer version it says so: **Update now**, **What's new**, **Later** or **Skip this version**. **What's new** shows that release's notes in Inkline before you decide. **Help → Check for updates…** checks at any time, and **Help → Check for updates automatically** chooses when Inkline checks by itself: **Never**, **When Inkline starts** (at most once a day), or also while Inkline is closed, **At login**, **Every day** or **Every week**.
 
-Checking while Inkline is closed is set up for you alone, with no administrator password: on Linux a systemd user timer (`~/.config/systemd/user/inkline-update.timer`), on Windows a Task Scheduler task of your own (or, for **At login**, an entry under your user's Run key). It runs `inkline --check-updates`, which shows a notification when there's a new version; its **Update now** button opens Inkline's update box, and if you miss the notification Inkline offers the update when you next open it. Choosing **Never** or **When Inkline starts** removes the timer or task, and so does uninstalling the Windows app, the `.run` installed for you, or the Homebrew cask; after removing the `.deb` or Arch package, the timer stays in your home folder but does nothing. A Flatpak checks only while it's open.
+Checking while Inkline is closed is set up for you alone, with no administrator password: on Linux a systemd user timer (`~/.config/systemd/user/inkline-update.timer`), on Windows a Task Scheduler task of your own (or, for **At login**, an entry under your user's Run key). It runs `inkline --check-updates`, which shows a notification when there's a new version; its **Update now** button opens Inkline's update box, and if you miss the notification Inkline offers the update when you next open it. On macOS it's a launch agent of your own (`~/Library/LaunchAgents/io.github.gshoe2006.Inkline.update.plist`). Choosing **Never** or **When Inkline starts** removes the timer, task or agent, and so does uninstalling the Windows app, the `.run` installed for you, or the Homebrew cask. However Inkline goes otherwise (a package removed, the app dragged to the Trash, the portable folder deleted, or another user's uninstall), the check looks for Inkline first each time it's due, and when Inkline isn't there it deletes its own timer, task, Run entry or launch agent rather than fail every time. A Flatpak checks only while it's open.
 
 **Update now** downloads the package for how you installed Inkline, checks it against the SHA-256 digest GitHub lists for the release (a file that doesn't match is deleted, not installed), and installs it:
 
@@ -169,9 +169,11 @@ The request sends nothing about you or your work: GitHub sees an ordinary web re
 ## Uninstalling
 
 Removing Inkline doesn't remove your work: projects, templates and saved pictures are wherever you saved them. If
-Inkline checks for updates while it's closed, turn that off first (**Help → Check for updates automatically →
-Never**): the Windows uninstaller, the `.run`'s and the Homebrew cask remove that check themselves, but the others
-leave it behind (on Linux it then does nothing; on macOS launchd keeps trying to start an app that's gone).
+Inkline checks for updates while it's closed, the Windows uninstaller, the `.run`'s and the Homebrew cask remove that
+check for the user who uninstalls; anywhere else (the `.run --system` uninstall, dragging the app to the Trash, deleting the portable folder or the
+AppImage, removing a package, and other users' checks after an uninstall for everyone) the check removes itself the next
+time it's due, once it finds Inkline gone. To leave nothing behind at all, choose **Help → Check for updates
+automatically → Never** before removing Inkline.
 
 | Installed from | Remove it with |
 | --- | --- |
@@ -183,7 +185,7 @@ leave it behind (on Linux it then does nothing; on macOS launchd keeps trying to
 | `.rpm` | `sudo dnf remove inkline` (openSUSE: `sudo zypper remove inkline`) |
 | Arch package or AUR | `sudo pacman -R inkline` |
 | `.run` (for you) | `sh ~/.local/share/inkline/uninstall.sh` (or `sh inkline-<version>.run --uninstall`); also removes the update check's timer |
-| `.run --system` | `sudo sh /usr/local/share/inkline/uninstall.sh` (or `sudo sh inkline-<version>.run --uninstall --system`) |
+| `.run --system` | `sudo sh /usr/local/share/inkline/uninstall.sh` (or `sudo sh inkline-<version>.run --uninstall --system`); each user's update check timer removes itself when it's next due |
 | AppImage | Delete the `.AppImage` file (and, if an AppImage manager added it to your menu, remove it there) |
 | Flatpak | `flatpak uninstall --user io.github.gshoe2006.Inkline`; add `--delete-data` to delete its settings too |
 | Snap | `sudo snap remove inkline` (Snap deletes its settings and keeps a snapshot of them for 31 days; `--purge` keeps none) |

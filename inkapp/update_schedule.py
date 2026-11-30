@@ -3,10 +3,15 @@ under Help → Check for updates automatically. Inkline sets it up itself, for t
 password), whichever way it was installed:
 
 - Linux: a systemd user timer, ~/.config/systemd/user/inkline-update.{timer,service}. It runs `inkline
-  --check-updates` at login and/or on the interval, catching up after the computer was off; the service is
-  skipped once the Inkline it runs is gone (a package removed leaves the files in the person's home folder).
+  --check-updates` at login and/or on the interval, catching up after the computer was off.
 - Windows: "At login" is a value under the user's Run key; every day or week, a Task Scheduler task of the user's
   own, started late if the computer was off when it was due.
+- macOS: a launchd agent of the user's own, ~/Library/LaunchAgents/io.github.gshoe2006.Inkline.update.plist.
+
+Each removes itself once the Inkline it starts is gone: a package removed, Inkline.app dragged to the Trash, the
+portable folder deleted, or another user's uninstall (`.run --system`, the Windows installer for all users) that could
+only remove its own user's check. It first looks for the program; if it isn't there, it deletes its own files (the
+units, the plist, the task or Run value) and stops, rather than fail at every login or every day for ever.
 - Flatpak and Snap: none (a sandbox can't set either up, and they update the app themselves); Inkline still checks
   when it starts.
 
@@ -51,17 +56,25 @@ def command(kind=None, env=None, root=updater.ROOT):
 
 
 def _quote(arg):
-    """An argument as systemd's ExecStart= reads it."""
+    """An argument as systemd's ExecStart= reads it (% and $ doubled: a unit's specifiers and variables)."""
+    arg = arg.replace("%", "%%").replace("$", "$$")
     return '"' + arg.replace("\\", "\\\\").replace('"', '\\"') + '"' if any(c in arg for c in ' "\\\'') else arg
 
 
-def systemd_units(schedule, cmd):
-    """{file name: contents} for the user timer and the service it starts."""
-    program = cmd[0]
-    service = ("[Unit]\nDescription=Check for a new version of Inkline\n"
-               f"ConditionPathExists={program}\n\n"
+# the service's shell: start Inkline if it's still there, else turn the timer off and delete both units ($1 is their
+# folder, then the command; "$$" is how a unit writes "$")
+GONE_LINUX = ('d=$$1; shift; if [ -x "$$1" ]; then exec "$$@" --check-updates; fi; '
+              f'systemctl --user disable {UNIT}.timer; rm -f "$$d/{UNIT}.timer" "$$d/{UNIT}.service"; '
+              'systemctl --user daemon-reload')
+
+
+def systemd_units(schedule, cmd, folder=None):
+    """{file name: contents} for the user timer and the service it starts (the units live in folder, unit_dir())."""
+    folder = folder or unit_dir()
+    service = ("[Unit]\nDescription=Check for a new version of Inkline\n\n"
                "[Service]\nType=oneshot\n"
-               f"ExecStart={' '.join(_quote(a) for a in cmd + ['--check-updates'])}\n")
+               f"ExecStart=/bin/sh -c '{GONE_LINUX}' inkline-update "
+               f"{' '.join(_quote(a) for a in [folder] + list(cmd))}\n")
     when = {"login": "OnStartupSec=2min\n",   # the user's systemd starts at login
             "daily": "OnStartupSec=5min\nOnCalendar=daily\nPersistent=true\nRandomizedDelaySec=1h\n",
             "weekly": "OnCalendar=weekly\nPersistent=true\nRandomizedDelaySec=1h\n"}[schedule]
@@ -76,11 +89,37 @@ def unit_dir(env=None):
     return os.path.join(base, "systemd", "user")
 
 
+def _cmd_quote(arg):
+    return f'"{arg}"'
+
+
+def windows_command(cmd, gone):
+    """cmd.exe's arguments that start Inkline (with --check-updates) if its program is still there, else run gone
+    (what removes the task). `start` leaves cmd at once, so its console only blinks."""
+    run = " ".join(_cmd_quote(a) for a in cmd[1:]) + (" " if len(cmd) > 1 else "") + "--check-updates"
+    return f'/d /c if exist {_cmd_quote(cmd[0])} (start "" {_cmd_quote(cmd[0])} {run}) else ({gone})'
+
+
+TASK_GONE = f'schtasks /Delete /TN "{TASK}" /F'
+RUN_GONE = f'reg delete HKCU\\{RUN_KEY} /v "{RUN_VALUE}" /f'
+RUN_MAX = 260   # characters: Windows ignores a longer Run value
+
+
+def run_value(cmd):
+    """The Run key's value for "At login": through cmd.exe, removing itself once Inkline is gone (the program's path
+    named once, as %p, to keep under RUN_MAX); Inkline itself where even that is longer (a very long folder)."""
+    rest = " ".join(_cmd_quote(a) for a in cmd[1:]) + (" " if len(cmd) > 1 else "") + "--check-updates"
+    value = (f'cmd /d /c for %p in ({_cmd_quote(cmd[0])}) do if exist %p (start "" %p {rest}) '
+             f'else {RUN_GONE}')
+    return value if len(value) <= RUN_MAX else " ".join(_cmd_quote(a) for a in cmd + ["--check-updates"])
+
+
 def task_xml(schedule, cmd, start="2026-01-01T12:00:00"):
-    """A Task Scheduler task for the user: every day or week at noon, run late if the computer was off."""
+    """A Task Scheduler task for the user: every day or week at noon, run late if the computer was off; through
+    cmd.exe, which deletes the task once Inkline is gone."""
     trigger = ("<ScheduleByDay><DaysInterval>1</DaysInterval></ScheduleByDay>" if schedule == "daily" else
                "<ScheduleByWeek><WeeksInterval>1</WeeksInterval><DaysOfWeek><Monday /></DaysOfWeek></ScheduleByWeek>")
-    args = " ".join(f'"{a}"' for a in cmd[1:] + ["--check-updates"])
+    args = windows_command(cmd, TASK_GONE)
     esc = lambda s: s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
     return f"""<?xml version="1.0" encoding="UTF-16"?>
 <Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
@@ -95,7 +134,7 @@ def task_xml(schedule, cmd, start="2026-01-01T12:00:00"):
     <ExecutionTimeLimit>PT1H</ExecutionTimeLimit>
     <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
   </Settings>
-  <Actions Context="Author"><Exec><Command>{esc(cmd[0])}</Command><Arguments>{esc(args)}</Arguments></Exec></Actions>
+  <Actions Context="Author"><Exec><Command>%SystemRoot%\\System32\\cmd.exe</Command><Arguments>{esc(args)}</Arguments></Exec></Actions>
 </Task>
 """
 
@@ -140,7 +179,7 @@ def apply(schedule, kind=None, env=None, runner=subprocess.run, platform=None, r
                 pass
         _run(["systemctl", "--user", "daemon-reload"], runner)
         return ""
-    units = systemd_units(want, command(kind, env))
+    units = systemd_units(want, command(kind, env), folder)
     if all(_read(os.path.join(folder, n)) == text for n, text in units.items()) and \
             not _run(["systemctl", "--user", "is-enabled", "--quiet", f"{UNIT}.timer"], runner):
         return ""   # already so (Inkline sets it again at each start, in case it has moved)
@@ -162,7 +201,7 @@ def _apply_windows(want, kind, env, runner, registry):
     reg = registry or _winreg_run_key
     err = ""
     if want == "login":
-        err = reg(" ".join(f'"{a}"' for a in cmd + ["--check-updates"]))
+        err = reg(run_value(cmd))
     else:
         reg(None)
     if want in ("daily", "weekly"):
@@ -185,10 +224,17 @@ def agent_path(env=None):
     return os.path.join(env.get("HOME") or os.path.expanduser("~"), "Library", "LaunchAgents", f"{AGENT}.plist")
 
 
-def launchd_plist(schedule, cmd):
-    """The agent: at login (RunAtLoad), or every day or week at noon (launchd runs a missed one on waking)."""
+# the agent's shell: start Inkline if it's still there, else delete the plist ($1) and unload the agent
+GONE_MAC = ('p=$1; shift; if [ -x "$1" ]; then exec "$@" --check-updates; fi; rm -f "$p"; '
+            f'exec launchctl bootout "gui/$(id -u)/{AGENT}"')
+
+
+def launchd_plist(schedule, cmd, path=None):
+    """The agent (its file at path, agent_path()): at login (RunAtLoad), or every day or week at noon (launchd runs a
+    missed one on waking)."""
     import plistlib
-    job = {"Label": AGENT, "ProgramArguments": list(cmd) + ["--check-updates"], "ProcessType": "Background"}
+    args = ["/bin/sh", "-c", GONE_MAC, "inkline-update", path or agent_path()] + list(cmd)
+    job = {"Label": AGENT, "ProgramArguments": args, "ProcessType": "Background"}
     if schedule == "login":
         job["RunAtLoad"] = True
     elif schedule == "daily":
@@ -212,7 +258,7 @@ def _apply_macos(want, kind, env, runner):
     try:
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "wb") as f:
-            f.write(launchd_plist(want, command(kind, env)))
+            f.write(launchd_plist(want, command(kind, env), path))
     except OSError as e:
         return str(e)
     return _run(["launchctl", "bootstrap", domain, path], runner)
