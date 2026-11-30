@@ -439,7 +439,8 @@ def test_the_dark_themes_outline_is_drawn_in_the_on_paper_accent(win):
         ratio = img.devicePixelRatio()
         r = ar.rect_of(0)
         y = int(r.center().y() * ratio)
-        near = lambda hexc: any(_close(img.pixelColor(int(r.right() * ratio) + dx, y), QColor(hexc)) for dx in range(-10, 11))   # (the shadow's margin shifts a grab a little)
+        x = int(r.right() * ratio)   # (the shadow's margin shifts a grab a little: look either side)
+        near = lambda hexc: any(_close(img.pixelColor(x + dx, y), QColor(hexc)) for dx in range(-10, 11))
         assert near(theme.LIGHT.accent) and not near(theme.DARK.accent)
     finally:
         theme.CHOSEN["name"] = before
@@ -473,3 +474,16 @@ def test_the_name_tag_starts_at_the_boxs_start_and_stays_on_the_page(win):
     assert tag.left() == pytest.approx(r.left() + ar.handle_size())
     wide = ar.tag_rect(ar.rect_of(1), pr.width(), 18)   # wider than the room after the box's corner
     assert pr.left() - 1e-6 <= wide.left() and wide.right() <= pr.right() + 1e-6
+
+
+def test_every_box_name_is_translated():
+    """A box's name tag in every language: each kind's name and the fallback for any other ("Box")."""
+    import json
+    import os
+    from inkapp.arrange import KIND_NAMES
+    folder = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "inkengine", "locale")
+    for f in os.listdir(folder):
+        cat = json.load(open(os.path.join(folder, f), encoding="utf-8"))
+        missing = [k for k in [*KIND_NAMES.values(), "Box", "Box size", "Wider", "Narrower", "Taller", "Shorter"]
+                   if not cat.get(k)]
+        assert missing == [], (f, missing)
