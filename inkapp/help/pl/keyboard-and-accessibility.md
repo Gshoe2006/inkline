@@ -26,7 +26,7 @@ Każdy przycisk, lista, suwak i pole wyboru ma nazwę w twoim języku, a podglą
 
 ## Strony łatwiejsze do czytania
 
-- **Łatwiejsze czytanie**, w **Tekst na stronie**, drukuje tekst strony czcionką Atkinson Hyperlegible (stworzoną dla osób słabowidzących i polecaną przy dysleksji), z większymi odstępami między literami i słowami.
+- **Łatwiejsze czytanie**, w **Tekst na stronie**, drukuje tekst strony czcionką Atkinson Hyperlegible Next (stworzoną dla osób słabowidzących i polecaną przy dysleksji), z większymi odstępami między literami i słowami.
 - **Kremowy papier**, w **Drukuj → Papier**, barwi stronę na ekranie i w plikach PDF; Drukuj nadal używa białego papieru.
 
 Zobacz też: [Ekrany dotykowe i tablety](touch-screens-and-tablets.md).

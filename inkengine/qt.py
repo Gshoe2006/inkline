@@ -71,13 +71,14 @@ def joined_family(lang, hand="auto"):
     return _registered[file]
 
 
-EASY_FILES = ("AtkinsonHyperlegible-Regular.ttf", "AtkinsonHyperlegible-Bold.ttf")
+EASY_FILES = ("AtkinsonHyperlegibleNext-Regular.ttf", "AtkinsonHyperlegibleNext-Bold.ttf")
+EASY_FAMILY = "Atkinson Hyperlegible Next"   # (Next: the first Atkinson Hyperlegible had no Ą Ć Ę Ł Ń Ś Ź Ż)
 EASY_LETTERS = 106   # % of the usual letter spacing, for "Easier to read"
 EASY_WORDS = 0.16    # extra space between words, in font sizes
 
 
 def easy_family():
-    """Atkinson Hyperlegible (made for readers with low vision, and recommended for dyslexia), registered with Qt;
+    """Atkinson Hyperlegible Next (made for readers with low vision, and recommended for dyslexia), registered with Qt;
     "" if it couldn't be loaded."""
     from PySide6.QtGui import QFontDatabase
     ensure_app()
