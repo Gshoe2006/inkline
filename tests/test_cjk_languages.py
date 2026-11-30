@@ -383,19 +383,28 @@ def _chars(lang, pattern):
     return set(re.findall(pattern, mk._texts(lang)))
 
 
+def _covers(path):
+    """The font file as Qt reads it (CI installs no fontTools): .has(ch) says whether it has a glyph for ch."""
+    from PySide6.QtGui import QFont, QRawFont
+    raw = QRawFont(path, 12, QFont.HintingPreference.PreferNoHinting)
+    assert raw.isValid(), path
+
+    class Font:
+        has = staticmethod(lambda ch: raw.supportsCharacter(ord(ch)))   # by code point: a str argument always says no
+        familyName = staticmethod(raw.familyName)
+    return Font
+
+
 def test_the_bundled_fonts_cover_every_character_inkline_writes():
-    from fontTools.ttLib import TTFont
     fonts = os.path.join(ROOT, "inkengine", "fonts")
-    sc = set(TTFont(os.path.join(fonts, "NotoSansSC-Regular.ttf")).getBestCmap())
-    jp = set(TTFont(os.path.join(fonts, "NotoSansJP-Regular.ttf")).getBestCmap())
-    kr = set(TTFont(os.path.join(fonts, "NotoSansKR-Regular.ttf")).getBestCmap())
-    missing_zh = {ch for ch in _chars("zh", "[一-鿿]") if ord(ch) not in sc | jp}
-    missing_ko = {ch for ch in _chars("ko", "[가-힣]") if ord(ch) not in kr}
+    sc, jp, kr = (_covers(os.path.join(fonts, f)) for f in
+                  ("NotoSansSC-Regular.ttf", "NotoSansJP-Regular.ttf", "NotoSansKR-Regular.ttf"))
+    missing_zh = {ch for ch in _chars("zh", "[一-鿿]") if not (sc.has(ch) or jp.has(ch))}
+    missing_ko = {ch for ch in _chars("ko", "[가-힣]") if not kr.has(ch)}
     assert missing_zh == set() and missing_ko == set()
-    kai = set(TTFont(os.path.join(fonts, "InklineKai-Regular.ttf")).getBestCmap())
-    assert all(ord(ch) in kai for ch in trace.HANZI)
-    names = TTFont(os.path.join(fonts, "InklineKai-Regular.ttf"))["name"]
-    assert names.getDebugName(1) == "Inkline Kai" and "LXGW" not in names.getDebugName(4)   # its Reserved Font Name
+    kai = _covers(os.path.join(fonts, "InklineKai-Regular.ttf"))
+    assert all(kai.has(ch) for ch in trace.HANZI)
+    assert kai.familyName() == "Inkline Kai" and "LXGW" not in kai.familyName()   # its Reserved Font Name
     for f in ("OFL-NotoSansSC.txt", "OFL-NotoSansKR.txt", "OFL-InklineKai.txt"):
         assert "SIL Open Font License" in open(os.path.join(fonts, f), encoding="utf-8").read()
 
