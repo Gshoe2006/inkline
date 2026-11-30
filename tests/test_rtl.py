@@ -105,6 +105,21 @@ def test_a_folds_arrow_is_just_before_its_title_right_to_left(hebrew_window):
     assert max(gaps) < 2 * head.fontMetrics().height(), gaps   # arrow and title together, no wide gap between them
 
 
+def test_an_age_range_reads_left_to_right_as_the_names_field_writes_it(rtl):
+    """The Age list, the copy pager and the answer pages write "4–6" as the Names field and its hint do ("(4-6)"),
+    left to right: the range in a left-to-right isolate, or a right-to-left line turns it round into 6–4."""
+    from inkapp.classset import LEVELS, level_name
+    from inkengine import ages
+    for key in LEVELS:
+        for english in (ages.AGES[key], ages.AGES_IN_TEXT[key]):
+            text = i18n.tr(english)
+            number = english.split(" ")[-1]
+            assert i18n.ltr(number) in text, (rtl, english, text)
+        assert i18n.ltr(ages.AGES[key].split(" ")[-1]) in level_name(key)
+    hint = i18n.tr("Names with a level, such as Ava (4-6), get their copy at that level.")
+    assert "(4-6)" in hint   # a hyphen between digits stays left to right: the form a name is typed in
+
+
 def test_the_stylesheet_is_mirrored_side_for_side():
     from inkapp.theme import mirror_css
     out = mirror_css("a { border-left: 4px; padding-right: 1px; text-align: left; letter-spacing: 1px; "
