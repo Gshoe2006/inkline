@@ -101,6 +101,16 @@ SAYINGS = {
            "いしの うえにも さんねん。", "はやおきは さんもんの とく。", "ほんは あたらしい せかいへの とびら。",
            "まいにちが あたらしい はじまり。", "なさけは ひとの ためならず。", "うまの みみに ねんぶつ。",
            "やさしさは だれにでも つたわる ことば。"],
+    # Arabic: old proverbs (أمثال) and Inkline's own; the letters' forms (أ إ آ, ة, ى) count as their letter
+    "ar": ["كن لطيفًا.", "احلم كثيرًا.", "لا تستسلم.", "العلم نور.", "الصبر مفتاح الفرج.", "من جدّ وجد.",
+           "الوقت من ذهب.", "الصديق وقت الضيق.", "في التأني السلامة.", "القناعة كنز لا يفنى.",
+           "اطلبوا العلم من المهد إلى اللحد.", "ابتسامتك تجعل يومنا أجمل.", "الكتاب خير صديق.", "كل يوم بداية جديدة.",
+           "قطرة فوق قطرة تصنع بحرًا."],
+    # Hebrew: sayings (פתגמים) and Inkline's own; final letters count as their letter
+    "he": ["להיות נחמד.", "לחלום בגדול.", "לא לוותר.", "אין דבר העומד בפני הרצון.", "סוף מעשה במחשבה תחילה.",
+           "טוב שכן קרוב מאח רחוק.", "לאט לאט מגיעים רחוק.", "חבר טוב הוא אוצר.", "ספר הוא חבר נאמן.",
+           "כל התחלה קשה.", "מי שמתעצל לא יאכל.", "חיוך קטן משמח את כולם.", "כל יום הוא התחלה חדשה.",
+           "טיפה ועוד טיפה יוצרות ים.", "גם זו לטובה."],
 }
 
 # Chinese and Korean: each hanzi (hangul syllable) of the saying is a letter; there are thousands, so the codes are
@@ -118,20 +128,29 @@ def _alphabet(text=None):
         # the text's own letters only (A-Z too where it has them), so the codes stay small numbers
         return "".join(dict.fromkeys(t for t, _s in tokens(text) if t))
     alpha = i18n.grid_alphabet()
-    if i18n.LANG in i18n.CYRILLIC:   # Ukrainian and Russian: their own letters only (Russian Ё is coded as Е)
+    # Ukrainian and Russian (Russian Ё is coded as Е), Arabic (28 letters) and Hebrew (22): their own letters only, so
+    # symbols can stand for them
+    if i18n.LANG in i18n.CYRILLIC or i18n.is_rtl():
         return alpha
     return alpha + "".join(ch for ch in "ABCDEFGHIJKLMNOPQRSTUVWXYZ" if ch not in alpha)
 
 
+# Arabic letters' other forms, coded as the letter they're a form of (أ إ آ as ا, ة as ه, ى and ئ as ي, ؤ as و)
+_ARABIC_FOLD = str.maketrans("أإآٱؤئىة", "ااااوييه")
+
+
 def letters_of(ch):
     """A character as code letters in the current language ("É" -> "E", "ß" -> "SS", Spanish "ñ" -> "Ñ"), or "" for
-    anything that isn't a letter."""
+    anything that isn't a letter. Arabic and Hebrew letters are their own (a form or final letter as its letter)."""
     if i18n.LANG == "ja" and i18n.kana(ch):   # Japanese: each kana a letter (katakana written as hiragana)
         return i18n.kana(ch)
     if i18n.LANG in i18n.CYRILLIC:   # a Cyrillic letter (Russian ё as Е); Latin letters are printed as they are
         return i18n.grid_letters(ch) if ch.isalpha() else ""
     if i18n.LANG in i18n.SQUARE_LETTERS and i18n.SQUARE_LETTERS[i18n.LANG].match(ch):   # a hanzi, a hangul syllable
         return ch
+    if i18n.is_rtl() and "\u0590" <= ch <= "\u06ff":
+        letter = i18n.grid_letters(ch).translate(_ARABIC_FOLD)
+        return letter if letter and letter in i18n.alphabet() else ""
     keep = i18n.KEEP_LETTERS.get(i18n.LANG, "")
     up = unicodedata.normalize("NFC", ch.upper()).replace("Œ", "OE").replace("Æ", "AE").replace("ß", "SS").replace("ẞ", "SS")
     out = "".join(c if c in keep else unicodedata.normalize("NFKD", c).encode("ascii", "ignore").decode("ascii") for c in up)
@@ -173,10 +192,10 @@ def choose(rnd, c, settings=None):
 
 def tokens(text):
     """The text as [(letter, shown)]: a letter to code (shown is ""), or something printed as it is (letter "")."""
-    out = []
+    out, alpha = [], _alphabet()
     for ch in text:
         ls = letters_of(ch)
-        if ls:
+        if ls and all(x in alpha for x in ls):   # (Latin letters in Arabic or Hebrew text are printed as they are)
             out.extend((x, "") for x in ls)
         else:
             out.append(("", ch))

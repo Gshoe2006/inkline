@@ -61,7 +61,7 @@ WRITES_NAME = {"reward"}
 # Everything else stays as it is: maths (sums, number lines, clocks, coordinates and money keep left to right, as
 # Hebrew writes them and as Arabic does with Western digits; docs/rtl-notes.md), pictures and puzzles with no direction.
 RTL_MIRRORED = {"reading", "logic", "crossword", "words", "drawread", "phonics", "blanks", "wordday", "spelltest",
-                "lscwc", "trace", "scramble", "cryptogram", "ladder", "calendar", "reward"}
+                "lscwc", "trace", "scramble", "cryptogram", "calendar", "reward"}   # (ladder.py mirrors itself)
 
 # Puzzles that have a solution to show on answer pages.
 HAS_ANSWER = {"maze", "dots", "sudoku", "words", "nonogram", "spot", "kakuro", "maths", "crossword", "clock", "scramble", "spelltest", "fractions", "symmetry", "reading", "bingo", "early", "logic", "cryptogram", "ladder", "speed", "coords", "bonds", "phonics", "blanks"}

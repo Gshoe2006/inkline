@@ -205,7 +205,9 @@ def draw(ctx, box, rnd, c, settings=None, lw=1.0, dpi=300, solve=False, **_opts)
     from .. import vertical
     if vertical.is_down(settings, "read_dir"):
         return draw_down(ctx, p, box, c, dpi, lw, solve)
-    letters = "АБВГ" if i18n.LANG in i18n.CYRILLIC else "ABCD"   # Cyrillic answers are А, Б, В, Г
+    # the choices' letters: A B C D; Cyrillic А Б В Г; as Arabic (in abjad order, أ ب ج د) and Hebrew (א ב ג ד) letter
+    # their lists
+    letters = {"ar": "أبجد", "he": "אבגד", "uk": "АБВГ", "ru": "АБВГ"}.get(i18n.LANG, "ABCD")
     ctx.save()
     fs = min(dpi * (0.27 if level_for(c) == 1 else 0.21 if level_for(c) == 2 else 0.17), box.h / 16)
     items, height = _layout(ctx, p, box, fs, letters)

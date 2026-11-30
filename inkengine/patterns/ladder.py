@@ -333,15 +333,23 @@ def note(settings=None, c=5):
 
 
 def draw(ctx, box, rnd, c, settings=None, lw=1.0, dpi=300, solve=False, **_opts):
-    ladders, _lang = make_ladders(rnd, c)
+    ladders, lang = make_ladders(rnd, c)
     if not ladders:
         return None
     marked = getattr(settings, "ladder_kind", "plain") == "marked"
     ctx.save()
+    # right to left (Arabic, Hebrew): the instructions start at the right; the ladders' words are English ones (neither
+    # has a list), which read left to right, so only a ladder in the page's own language would be mirrored too
+    rtl = i18n.is_rtl()
+    if rtl and lang == i18n.LANG:
+        ctx.mirror(box.x + box.w / 2)
     ctx.fill_style = ctx.stroke_style = "#000"
     fs = min(dpi * 0.2, box.h / 22)
     top = box.y
     if not solve:
+        ctx.save()
+        if rtl and lang != i18n.LANG:
+            ctx.mirror(box.x + box.w / 2)
         ctx.set_font(fs * 0.9, 400)
         ctx.text_align, ctx.text_baseline = "left", "alphabetic"
         from .logic import _wrap
@@ -349,6 +357,7 @@ def draw(ctx, box, rnd, c, settings=None, lw=1.0, dpi=300, solve=False, **_opts)
             top += fs * 1.25
             ctx.fill_text(line, box.x, top)
         top += fs * 0.6
+        ctx.restore()
     count = len(ladders)
     letters = len(ladders[0][0])
     rungs = len(ladders[0])
@@ -389,4 +398,4 @@ def draw(ctx, box, rnd, c, settings=None, lw=1.0, dpi=300, solve=False, **_opts)
                     ctx.fill_text(letter, x + cell / 2, y + cell * 0.52)
                     ctx.fill_style = "#000"
     ctx.restore()
-    return {"ladders": ladders, "lang": _lang}
+    return {"ladders": ladders, "lang": lang}
