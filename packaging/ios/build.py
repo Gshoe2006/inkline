@@ -186,6 +186,7 @@ def packages_script(app, pkgs, catalog, xcframework_rel):
         # Python's iOS helper: each .so becomes Frameworks/<module>.framework, a .fwork file left in its place
         f'source "$PROJECT_DIR"/{q(xcframework_rel)}/build/utils.sh',
         f"process_dylibs {q(xcframework_rel)} packages",
+        'mkdir -p "$DERIVED_FILE_DIR"',   # actool writes its partial Info.plist there; a script phase doesn't make it
         f'xcrun actool {q(catalog)} --compile "$CODESIGNING_FOLDER_PATH" --platform "$PLATFORM_NAME" '
         '--minimum-deployment-target "$IPHONEOS_DEPLOYMENT_TARGET" --app-icon AppIcon '
         '--target-device iphone --target-device ipad '
