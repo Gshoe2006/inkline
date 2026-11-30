@@ -389,7 +389,7 @@ def test_every_control_has_a_name_for_a_screen_reader(win):
 # --- headings, pictures and each section's "?" -------------------------------------------------------------------
 
 PICTURE_BUDGET = 60 * 1024        # bytes, each (packaging/screenshots.py's GUIDE_BUDGET)
-PICTURES_BUDGET = 12 * 200 * 1024  # bytes, every language's together: about 200 KB for each of the 12
+PICTURES_BUDGET = 16 * 200 * 1024  # bytes, every language's together: about 200 KB for each of the 16
 
 
 def test_headings_are_named_by_their_english_slug():

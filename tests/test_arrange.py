@@ -227,6 +227,33 @@ def test_mirrored_flips_boxes_left_to_right():
     assert m[0]["box"] == [0.6, 0.2, 0.3, 0.4]
 
 
+@pytest.mark.parametrize("lang", ["ar", "he"])
+def test_right_to_left_pages_are_drawn_mirrored_and_text_starts_at_the_right(lang):
+    """In Arabic and Hebrew an arranged page is drawn mirrored, as page.py draws its own layouts (title on the right,
+    the first design on the right), and a text box's start is its right; the layout itself is kept as it is."""
+    from inkengine import i18n
+    s = replace(_free(), layout=arrange.clean_layout([
+        {"kind": "design", "box": [0, 0.1, 0.4, 0.4], "n": 0, "gen": "maze"},
+        {"kind": "text", "box": [0, 0.6, 1, 0.1], "text": "ab", "size": 20, "align": "start"}]))
+    g = geometry(s)
+    area = arrange.layout_area(g, single_page(s))
+    left, right = arrange.item_rect(area, [0, 0.1, 0.4, 0.4]), arrange.item_rect(area, [0.6, 0.1, 0.4, 0.4])
+    text_left, text_right = arrange.item_rect(area, [0, 0.6, 0.2, 0.1]), arrange.item_rect(area, [0.8, 0.6, 0.2, 0.1])
+    img = output.render_image(s)
+    assert _ink(img, left) > 0.002 and _ink(img, right) == 0 and _ink(img, text_left) > 0 and _ink(img, text_right) == 0
+    i18n.set_language(lang)
+    try:
+        assert arrange.rtl() and arrange.shown(s.layout) == arrange.mirrored(s.layout)
+        img = output.render_image(s)
+        assert _ink(img, right) > 0.002 and _ink(img, left) == 0
+        assert _ink(img, text_right) > 0 and _ink(img, text_left) == 0
+        d = arrange.design_specs(g, single_page(s), s)[0]
+        assert d.panel_box.x > g.box.x + g.box.w / 2   # its answer goes where it's drawn
+    finally:
+        i18n.set_language("en")
+    assert not arrange.rtl() and arrange.shown(s.layout) == s.layout
+
+
 def test_answer_page_for_one_arranged_page():
     from inkengine.page import answer_page
     s = _free()

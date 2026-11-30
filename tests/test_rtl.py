@@ -110,6 +110,33 @@ def test_left_turns_to_the_next_page_right_to_left(hebrew_window, monkeypatch):
     assert steps == [1, -1, 1]
 
 
+def test_an_arranged_page_shows_its_boxes_mirrored_and_left_and_right_as_on_the_page(hebrew_window):
+    """A page arranged by hand is drawn mirrored right to left: the preview's boxes are where they're drawn, a drag
+    there is kept the layout's way round, and the text box's Alignment says Right for its start."""
+    from conftest import settle
+    from inkengine import arrange
+    w = hebrew_window
+    st = w.state
+    st.update(gen="maze", sheet="free")
+    st.set_layout(arrange.with_page_keys(arrange.clean_layout(
+        [{"kind": "design", "box": [0, 0, 0.4, 0.4], "n": 0, "gen": "maze"},
+         {"kind": "text", "box": [0, 0.5, 0.5, 0.1], "text": "שלום", "size": 16, "align": "start"}]), st.settings))
+    st.design_sel = 0
+    st.layout_sel = 1
+    w._arranged()
+    settle(w)
+    ar = w.preview.page.arranger
+    assert ar.items[0]["box"][0] == 0.6 and ar.items[1]["box"][0] == 0.5   # where they're drawn: at the right
+    moved = [dict(it) for it in ar.items]
+    moved[0] = {**moved[0], "box": [0.5, 0, 0.4, 0.4]}   # dragged to the left on screen
+    w._layout_changed(moved, "move")
+    settle(w)
+    assert st.settings.layout[0]["box"][0] == 0.1 and ar.items[0]["box"][0] == 0.5
+    w.sidebar._sync_arrange(st.settings)
+    labels = [w.sidebar.text_box_align.itemText(i) for i in range(3)]
+    assert labels == [i18n.tr("Right"), i18n.tr("Centre"), i18n.tr("Left")]
+
+
 def test_the_gallerys_arrow_keys_start_at_the_top_right_and_go_where_they_point(hebrew_window):
     w = hebrew_window
     w.sidebar.show_page("make")

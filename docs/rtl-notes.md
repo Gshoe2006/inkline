@@ -36,6 +36,12 @@ speaker's check (packaging/translations/review.json marks it all as needing revi
   sticker chart's first box are on the right; a token-by-token sentence (fill in the blanks) reads from the right.
 - The title and "Name ____" band is mirrored (title on the right, name line on the left), and so are answer pages
   (the first answer at the top right) and several designs on a sheet (the first on the right).
+- A page arranged by hand (Free layout, `arrange.py`) is drawn the same way: each box at the other side
+  (`arrange.page_box`), its contents drawn as that pattern is, the Name line from the right. The layout itself is
+  kept as it was made, so a template made in English puts its title on the right in Arabic and back on the left in
+  English; the preview's boxes are shown, dragged and nudged where they're drawn (`arrange.shown`, mirrored back as
+  they're kept). A text box's Start alignment is its right edge, and the sidebar's Alignment says Right, Centre,
+  Left in that order.
 - What stays left to right, decided per pattern: maths (drills, speed tests, number bonds, early maths, fractions
   and number lines, clocks, money, coordinates) is written left to right, as Hebrew writes it and as Arabic does
   with Western digits; a coordinate grid's text column is mirrored (`coords.py`), its grid isn't. The word ladder
