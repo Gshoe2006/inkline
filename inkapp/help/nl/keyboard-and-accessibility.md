@@ -26,7 +26,7 @@ Elke knop, lijst, schuifregelaar en elk selectievakje heeft een naam in jouw taa
 
 ## Makkelijker leesbare pagina's
 
-- **Makkelijker leesbaar**, bij **Paginatekst**, drukt de tekst van de pagina af in Atkinson Hyperlegible (gemaakt voor slechtzienden en aanbevolen bij dyslexie), met letters en woorden verder uit elkaar.
+- **Makkelijker leesbaar**, bij **Paginatekst**, drukt de tekst van de pagina af in Atkinson Hyperlegible Next (gemaakt voor slechtzienden en aanbevolen bij dyslexie), met letters en woorden verder uit elkaar.
 - **Crèmekleurig papier**, bij **Afdrukken → Papier**, kleurt de pagina op het scherm en in PDF's; afdrukken blijft op wit papier.
 
 Zie ook: [Aanraakschermen en tablets](touch-screens-and-tablets.md).

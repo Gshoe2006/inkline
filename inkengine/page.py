@@ -110,7 +110,7 @@ class Settings:
     maths_kind: str = "add"      # maths drill: patterns.maths.KINDS (add, sub, addsub, times, bonds, mixed)
     pack_theme: str = "animals"  # worksheet pack (pack.py): a theme from pack.THEME_NAMES, or "spelling"
     pack_words: str = ""         # worksheet pack: this week's spelling words, for pack_theme "spelling"
-    easy_read: bool = False      # Page text → Easier to read: Atkinson Hyperlegible, letters and words spaced wider
+    easy_read: bool = False      # Page text → Easier to read: Atkinson Hyperlegible Next, letters and words spaced wider
     digits: str = "western"      # Page text → Digits, in Arabic: DIGITS (western 0-9, or eastern Arabic ٠-٩)
     cream: bool = False          # Paper → Cream paper for screens and PDFs (Print always sends white)
     pack_days: str = ""          # worksheet pack: the five days' sheets ("maths,trace,..."), or "" for the usual ones

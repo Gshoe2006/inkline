@@ -135,7 +135,7 @@ subset with fontTools (layout features kept, hinting dropped: Inkline prints).
 - Arabic money is the Saudi riyal unless another is chosen; there's no Egyptian pound, dirham or dinar yet.
 - Arabic month names are the Egyptian/Gulf ones; there's no choice of the Levantine names.
 - Joined-up handwriting in Arabic is Playpen Sans (Naskh-like); there's no Ruq'ah.
-- "Easier to read" (Atkinson Hyperlegible) has no Arabic or Hebrew letters: their text stays in the page's fonts.
+- "Easier to read" (Atkinson Hyperlegible Next) has no Arabic or Hebrew letters: their text stays in the page's fonts.
 - The Japanese-specific messages ("There are more kana than symbols…") are translated but never shown in Arabic or
   Hebrew.
 - Everything needs a native speaker's review.

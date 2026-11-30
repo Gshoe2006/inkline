@@ -16,15 +16,30 @@ def app():
 
 
 def test_the_font_and_its_spacing():
-    assert qt.easy_family() == "Atkinson Hyperlegible"
+    assert qt.easy_family() == "Atkinson Hyperlegible Next"
     f = qt.make_font(40, 400, easy=True)
-    assert f.families()[0] == "Atkinson Hyperlegible" and f.letterSpacing() == qt.EASY_LETTERS
+    assert f.families()[0] == "Atkinson Hyperlegible Next" and f.letterSpacing() == qt.EASY_LETTERS
     assert f.letterSpacingType() == QFont.SpacingType.PercentageSpacing and f.wordSpacing() == pytest.approx(40 * qt.EASY_WORDS, abs=0.05)
     plain = qt.make_font(40, 400)
-    assert plain.families()[0] != "Atkinson Hyperlegible" and plain.wordSpacing() == 0
+    assert plain.families()[0] != "Atkinson Hyperlegible Next" and plain.wordSpacing() == 0
     hand = qt.make_font(40, 400, family="Playwrite GB J", easy=True)   # joined-up handwriting keeps its own font
     assert hand.families()[0] == "Playwrite GB J" and hand.wordSpacing() == 0
     assert qt.make_font(40, 700, easy=True).weight() == QFont.Weight.Bold
+
+
+def test_the_font_has_every_latin_languages_letters():
+    """Atkinson Hyperlegible Next has extended Latin: a Polish or Czech word is in one font, not two (its first
+    version stopped at Latin-1, so Ą Ł Ż came from another font); Cyrillic still keeps the usual font."""
+    from PySide6.QtGui import QRawFont
+    from inkengine import i18n
+    raw = QRawFont.fromFont(QFont(qt.easy_family()))
+    assert raw.familyName() == qt.easy_family()
+    for text in ("ĄĆĘŁŃŚŹŻąćęłńśźż", "ěščřžýůťďň ĚŠČŘŽÝŮŤĎŇ", "ÅÄÖåäö ÑñÜü ÇçŒœ ẞß ŐőŰű", "–—“”‘’…€"):
+        assert all(raw.supportsCharacter(ord(ch)) for ch in text if ch != " "), text
+    for lang in ("en", "es", "fr", "pt", "de", "it", "nl", "pl", "sv"):
+        assert qt.easy_covers(lang), lang
+    assert not qt.easy_covers("uk") and not qt.easy_covers("ru")
+    assert set(i18n.ALPHABETS["pl"]) <= {chr(c) for c in range(0x20, 0x250) if raw.supportsCharacter(c)}
 
 
 def test_wider_text_measures_wider():
@@ -56,7 +71,7 @@ def test_svg_says_the_font_and_spacing():
     svg = SvgCanvas(g.W, g.H, g.w, g.h)
     draw_page(svg, g, single_page(s), s)
     out = "".join(svg.out)
-    assert "Atkinson Hyperlegible" in out and 'letter-spacing="' in out and 'word-spacing="' in out
+    assert "Atkinson Hyperlegible Next" in out and 'letter-spacing="' in out and 'word-spacing="' in out
 
 
 @pytest.fixture

@@ -108,13 +108,14 @@ def joined_family(lang, hand="auto"):
     return _registered[file]
 
 
-EASY_FILES = ("AtkinsonHyperlegible-Regular.ttf", "AtkinsonHyperlegible-Bold.ttf")
+# Atkinson Hyperlegible Next (2025): Latin and extended Latin (Polish, Czech...), unlike its first version's Latin-1
+EASY_FILES = ("AtkinsonHyperlegibleNext-Regular.ttf", "AtkinsonHyperlegibleNext-Bold.ttf")
 EASY_LETTERS = 106   # % of the usual letter spacing, for "Easier to read"
 EASY_WORDS = 0.16    # extra space between words, in font sizes
 
 
 def easy_family():
-    """Atkinson Hyperlegible (made for readers with low vision, and recommended for dyslexia), registered with Qt;
+    """Atkinson Hyperlegible Next (made for readers with low vision, and recommended for dyslexia), registered with Qt;
     "" if it couldn't be loaded."""
     from PySide6.QtGui import QFontDatabase
     ensure_app()
@@ -130,16 +131,16 @@ def easy_family():
 
 def easy_covers(lang=None):
     """Whether the clearer font has the letters of a language (the current one if not given): Atkinson Hyperlegible
-    has no Cyrillic, so Ukrainian and Russian pages keep the usual font (with the wider spacing) rather than mixing
-    two fonts in one word."""
+    Next has every Latin language's letters (Polish's Ą Ł Ż among them) but no Cyrillic, so Ukrainian and Russian
+    pages keep the usual font (with the wider spacing) rather than mixing two fonts in one word."""
     from PySide6.QtGui import QRawFont
     from . import i18n
     lang = lang or i18n.LANG
     if ("easy-covers", lang) not in _registered:
         family = easy_family()
-        # a whole script missing (Cyrillic), not a few accented letters: Latin languages keep it (kana come from the
-        # Japanese font)
-        sample = i18n.ALPHABETS[lang] if lang in i18n.CYRILLIC else "ABC"
+        # the language's whole alphabet (Polish, Swedish, Spanish, Cyrillic); not Japanese, Chinese, Korean, Arabic or
+        # Hebrew, whose own letters come from their own fonts beside it
+        sample = "ABC" if lang in ("ja", "zh", "ko", "ar", "he") else i18n.ALPHABETS.get(lang, "ABC")
         raw = QRawFont.fromFont(QFont(family)) if family else None
         _registered[("easy-covers", lang)] = bool(raw and raw.isValid() and raw.familyName() == family and
                                                   all(raw.supportsCharacter(ord(ch)) for ch in sample))

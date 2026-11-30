@@ -195,7 +195,7 @@ def test_their_fonts_have_cyrillic():
         if missing:   # a fallback font may draw them: none of them may come out as an empty box
             fm = QFontMetricsF(make_font(40))
             assert all(fm.inFontUcs4(ord(ch)) or fm.horizontalAdvance(ch) > 0 for ch in missing)
-    # Atkinson Hyperlegible has no Cyrillic: Easier to read keeps the usual font there, not a mix of two
+    # Atkinson Hyperlegible Next has no Cyrillic: Easier to read keeps the usual font there, not a mix of two
     assert not easy_covers("uk") and not easy_covers("ru") and easy_covers("en") and easy_covers("pl")
     i18n.set_language("ru")
     try:

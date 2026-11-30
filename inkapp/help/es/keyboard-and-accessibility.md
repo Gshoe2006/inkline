@@ -26,7 +26,7 @@ Cada botón, lista, control deslizante y casilla tiene un nombre en tu idioma, y
 
 ## Páginas más fáciles de leer
 
-- **Más fácil de leer**, en **Texto de la página**, imprime el texto de la página en Atkinson Hyperlegible (pensada para personas con baja visión y recomendada para la dislexia), con más espacio entre letras y palabras.
+- **Más fácil de leer**, en **Texto de la página**, imprime el texto de la página en Atkinson Hyperlegible Next (pensada para personas con baja visión y recomendada para la dislexia), con más espacio entre letras y palabras.
 - **Papel crema**, en **Imprimir → Papel**, tiñe la página en pantalla y en los PDF; al imprimir se usa papel blanco.
 
 Ver también: [Pantallas táctiles y tabletas](touch-screens-and-tablets.md).
