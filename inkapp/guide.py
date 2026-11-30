@@ -29,13 +29,13 @@ from inkengine import i18n
 from inkengine.i18n import tr
 
 from . import theme
-from .widgets import Hint, button, line_edit
+from .widgets import Hint, arrows, button, line_edit
 
 HELP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "help")
 # the contents, in order (each is <name>.md)
-PAGES = ["index", "getting-started", "patterns", "photos", "booklets-and-worksheet-packs", "class-sets-and-copies",
-         "posters", "printing", "projects-and-presets", "touch-screens-and-tablets", "keyboard-and-accessibility",
-         "languages-and-translations", "troubleshooting"]
+PAGES = ["index", "getting-started", "patterns", "arranging-a-page", "photos", "booklets-and-worksheet-packs",
+         "class-sets-and-copies", "word-lists", "posters", "printing", "projects-and-presets", "shared-templates",
+         "touch-screens-and-tablets", "keyboard-and-accessibility", "languages-and-translations", "troubleshooting"]
 # F1 on each of the rail's pages opens the guide here
 CONTEXT = {"make": "patterns", "photo": "photos", "booklet": "booklets-and-worksheet-packs", "poster": "posters",
            "print": "printing"}
@@ -185,6 +185,10 @@ class GuideView(QTextBrowser):
     def __init__(self):
         super().__init__()
         self._pictures = {}   # name → QImage, at PICTURE_SCALE
+        if theme.is_rtl():   # Arabic, Hebrew: every paragraph from the right, a line of keys ("Ctrl+P") too
+            opt = self.document().defaultTextOption()
+            opt.setTextDirection(Qt.LayoutDirection.RightToLeft)
+            self.document().setDefaultTextOption(opt)
 
     def picture(self, name):
         if name not in self._pictures:
@@ -265,10 +269,10 @@ class GuideDialog(QDialog):
 
         top = QHBoxLayout()
         top.setSpacing(theme.PAIR_GAP)
-        # ‹ and ›, as the pager's buttons, named for a screen reader
-        self.back_btn = button("‹", tip=key_tip(tr("Back ({key})"), tr("Back"), QKeySequence.StandardKey.Back))
+        # ‹ and › (› and ‹ right to left), as the pager's buttons, named for a screen reader
+        self.back_btn = button(arrows()[0], tip=key_tip(tr("Back ({key})"), tr("Back"), QKeySequence.StandardKey.Back))
         self.back_btn.setAccessibleName(tr("Back"))
-        self.forward_btn = button("›", tip=key_tip(tr("Forward ({key})"), tr("Forward"), QKeySequence.StandardKey.Forward))
+        self.forward_btn = button(arrows()[1], tip=key_tip(tr("Forward ({key})"), tr("Forward"), QKeySequence.StandardKey.Forward))
         self.forward_btn.setAccessibleName(tr("Forward"))
         for b in (self.back_btn, self.forward_btn):
             b.setAutoDefault(False)

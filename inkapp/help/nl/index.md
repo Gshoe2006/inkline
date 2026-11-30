@@ -8,15 +8,18 @@ Kies links een pagina, of typ in het zoekvak erboven. F1 opent de pagina over wa
 
 - [Aan de slag](getting-started.md): het venster, je eerste pagina en hoe je die afdrukt.
 - [Soorten](patterns.md): elke soort onder **Maken**, en wat de opties doen.
+- [Een pagina zelf indelen](arranging-a-page.md): zet zelf ontwerpen, tekst en lijnen op een pagina.
 - [Foto's](photos.md): maak van een foto een kleurplaat, een stip-naar-stip of een rasterafdruk, of maak een fotoboek.
 
 ## Grotere klussen
 
 - [Boekjes en werkbladpakketten](booklets-and-worksheet-packs.md): veel pagina's in één PDF, een week werkbladen, antwoordpagina's, vouwboekjes.
 - [Klassensets en exemplaren](class-sets-and-copies.md): een exemplaar voor elk kind, met zijn of haar naam erop.
+- [Woordenlijsten](word-lists.md): sla je eigen woorden één keer op en gebruik ze op elke pagina die woorden gebruikt.
 - [Posters](posters.md): een ontwerp groot afdrukken, over meerdere vellen.
 - [Afdrukken](printing.md): papier, marges, dubbelzijdig afdrukken en de printertestpagina.
 - [Projecten en voorinstellingen](projects-and-presets.md): je werk bewaren, met een voorinstelling beginnen en werk terughalen na een crash.
+- [Gedeelde sjablonen (online)](shared-templates.md): sjablonen die andere leerkrachten hebben gedeeld, en hoe je je eigen deelt.
 
 ## Op jouw manier
 

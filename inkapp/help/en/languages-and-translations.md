@@ -1,6 +1,6 @@
 # Languages and translations
 
-Inkline speaks English, Spanish, French, Portuguese, German, Italian, Dutch, Polish, Swedish and Japanese. It uses your system's language at first.
+Inkline speaks English, Spanish, French, Portuguese, German, Italian, Dutch, Polish, Swedish, Japanese, Ukrainian, Russian, Simplified Chinese, Korean, Arabic and Hebrew. It uses your system's language at first. Arabic and Hebrew are written from right to left: the whole window is mirrored, and pages of text start at the right.
 
 ## Choosing a language
 
@@ -10,6 +10,7 @@ The language changes more than the window:
 
 - Everything printed is translated: titles, instructions and answer pages.
 - Word searches, crosswords, word ladders, cryptograms and logic puzzles use words in that language, and handwriting sheets its alphabet.
+- In Japanese and Chinese, **Writing direction** on reading comprehension and handwriting sheets writes them down in columns, right to left, as books there often are.
 - **Handwriting** chooses your language's school style of joined-up letters; its **Style** list has others.
 - This guide is translated too. A page that isn't translated yet shows in English.
 

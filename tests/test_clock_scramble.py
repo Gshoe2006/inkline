@@ -1,6 +1,5 @@
 """Telling the time, unscramble, and the newer kinds of sum: what each sheet asks, and its answers."""
 
-import math
 
 import pytest
 

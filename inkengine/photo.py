@@ -40,10 +40,8 @@ from .patterns import nonogram
 from .qt import ensure_app
 from .i18n import tr
 
-try:   # optional: the slow loops in Rust (rust/inkline_fast); the Python below gives the same results
-    import inkline_fast
-except ImportError:
-    inkline_fast = None
+# optional: the slow loops in Rust (rust/inkline_fast); the Python below gives the same results (None without it; fast.py)
+from .fast import inkline_fast
 
 STYLES = ["fs", "atkinson", "bayer", "halftone", "engrave", "stipple", "cbn", "nono", "threshold", "line", "dots"]
 # the Style list's entries; colour by number's and dot-to-dot's longer wording is their tooltip there, as it's longer

@@ -40,7 +40,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 JAVA = os.path.join(HERE, "java")   # Print's Java side
 ANDROID_API = "36"   # targetSdk: Google Play's floor for new apps and updates rises each August (docs/publishing.md)
 MIN_API = "28"       # Qt 6.12's minimum (Android 9); python-for-android builds with the NDK at this API too
-DATA_EXTS = "json,ttf,svg,md,txt,inklinetemplate,png"   # png: the user guide's pictures
+DATA_EXTS = "json,ttf,svg,md,txt,inklinetemplate,png,gz"   # png: the user guide's pictures; gz: stroke order
 REQUIREMENTS = "python3,shiboken6,PySide6,numpy,pyjnius,inkline_fast"
 FAST_PLACEHOLDER = "INKLINE_ANDROID = None"
 
@@ -71,6 +71,17 @@ def inkline_settings(version, numeric_version, icons=None, exts="py", api=ANDROI
         # an adaptive one stops the build (FileNotFoundError on icon.xml)
         out += [("icon.filename", icons["icon"])]
     return out
+
+
+INTERNET = "android.permission.INTERNET"
+
+
+def with_internet(permissions):
+    """The tool's android.permissions (from the Qt modules used) with INTERNET, which the update check and the shared
+    template gallery need (a normal permission: granted at install, never asked), declared rather than left to
+    python-for-android's defaults. Nothing else is added."""
+    have = [p.strip() for p in (permissions or "").split(",") if p.strip()]
+    return ", ".join(have + ([INTERNET] if INTERNET not in have else []))
 
 
 def trim(recipe):
@@ -148,6 +159,8 @@ def main(argv):
         for key, value in inkline_settings(ours.version, ours.numeric_version, icon_paths(ours.icons), exts,
                                            ours.target_api):
             self.set_value("app", key, value, raise_warning=False)
+        perms = self.get_value("app", "android.permissions", ignore_fail=True) or ""
+        self.set_value("app", "android.permissions", with_internet(perms), raise_warning=False)
         self.update_config()
         made.append(self)
 

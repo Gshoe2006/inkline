@@ -15,6 +15,11 @@ A template is small JSON:
 It's read as untrusted input: at most MAX_BYTES, JSON only, every setting checked against what Settings allows
 (type, range, choices, length). Anything out of place refuses the whole file with a reason; keys this version
 doesn't know are skipped, so a template from a newer Inkline that only adds settings still imports.
+
+The puzzle engine (inkengine/engine.py) goes with the design numbers: a template saved by Inkline 7.0 or later has
+"engine", and one saved before has none and imports as engine 1, so its puzzles come out as they did for the teacher
+who made it. A newer engine than this Inkline has is brought down to its newest (the template still imports, with
+its kakuros made this Inkline's way). A preset made from a template has no design number, so no engine either.
 """
 
 import json
@@ -23,11 +28,14 @@ import os
 import unicodedata
 from dataclasses import fields, field
 
+from inkengine import engine
+from inkengine.arrange import ALIGNS, ITEM_KINDS, MAX_ITEMS, MAX_SLOT, MIN_SIZE, TEXT_SIZES
 from inkengine.page import LENGTHS, PAGE_KEYS, PAGE_ONLY, RANGES, Settings, _choices
 
 EXT = "inklinetemplate"
 FILTER = "Inkline templates (*.inklinetemplate)"
-FORMAT = 1               # bumped only if an older Inkline would read a newer template wrongly
+FORMAT = 2               # bumped only if an older Inkline would read a newer template wrongly: 2, pages arranged
+                         # by hand (written only by templates that have one: project.file_format)
 MAX_BYTES = 512 * 1024   # a booklet of 40 pages with every word list full is about 200 KB
 MAX_NAME = 40            # as a preset's name
 MAX_DESCRIPTION = 200
@@ -38,7 +46,7 @@ PAPER_KEYS = ("paper", "orient", "margin", "dpi")
 PERSONAL_KEYS = ("name_text", "maze_word")   # name pages and name mazes: often a child's name
 LEFT_OUT = set(PAPER_KEYS) | set(PERSONAL_KEYS) | {"testpage"}
 # what a preset made from a template leaves out, as Save preset does (state.NOT_IN_PRESETS)
-NOT_IN_PRESETS = ("seed", "page_seeds")
+NOT_IN_PRESETS = ("seed", "page_seeds", "engine")
 _HIDDEN = {"‪", "‫", "‬", "‭", "‮", "⁦", "⁧", "⁨", "⁩"}   # bidi overrides
 
 
@@ -79,7 +87,18 @@ def settings_of(s):
     out["page_seeds"] = {str(k): int(v) for k, v in (s.page_seeds or {}).items()}
     out["page_list"] = [{k: v for k, v in p.items() if k in PAGE_KEYS + PAGE_ONLY and k not in PERSONAL_KEYS}
                         for p in s.page_list[:MAX_PAGES]]
+    for p, page in zip(out["page_list"], s.page_list):
+        if page.get("layout"):
+            p["layout"] = _layout_out(page["layout"])
+    out.pop("layout", None)
+    if s.layout:   # (left out when there's none: a template without one reads as it always did)
+        out["layout"] = _layout_out(s.layout)
     return out
+
+
+def _layout_out(items):
+    """A page arranged by hand, as a template keeps it: a design's name or word for a name page left out."""
+    return [{k: v for k, v in it.items() if k not in PERSONAL_KEYS} for it in items[:MAX_ITEMS]]
 
 
 def clean_text(text, most):
@@ -90,7 +109,8 @@ def clean_text(text, most):
 
 def to_json(s, name, description="", version="dev"):
     t = Template(clean_text(name, MAX_NAME), clean_text(description, MAX_DESCRIPTION), settings_of(s))
-    return {"app": "Inkline", "kind": "template", "format": FORMAT, "version": version,
+    from .project import file_format
+    return {"app": "Inkline", "kind": "template", "format": file_format(s), "version": version,
             "name": t.name, "description": t.description, "what": t.what, "settings": t.settings}
 
 
@@ -139,17 +159,54 @@ def _value(k, v, types, choices):
     return float(v) if kind is float else v
 
 
-def _page(p, types, choices):
+def _page(p, types, choices, where="page_list"):
     if not isinstance(p, dict):
-        raise _bad("page_list")
+        raise _bad(where)
     out = {}
     for k, v in p.items():
         if k in PAGE_KEYS and k not in PERSONAL_KEYS:
             out[k] = _value(k, v, types, choices)
         elif k in PAGE_ONLY:
             if not isinstance(v, bool):
-                raise _bad("page_list")
+                raise _bad(where)
             out[k] = v
+        elif k == "layout" and where == "page_list":
+            out[k] = _layout(v, types, choices)
+    return out
+
+
+def _real(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+
+
+def _layout(v, types, choices):
+    """A page arranged by hand, every item exactly as it may be (arrange.clean_item's rules); else TemplateError."""
+    if not isinstance(v, list) or len(v) > MAX_ITEMS:
+        raise _bad("layout")
+    out = []
+    for it in v:
+        if not isinstance(it, dict) or it.get("kind") not in ITEM_KINDS:
+            raise _bad("layout")
+        box = it.get("box")
+        if not isinstance(box, list) or len(box) != 4 or not all(_real(n) for n in box):
+            raise _bad("layout")
+        x, y, w, h = box
+        if not (MIN_SIZE - 1e-9 <= w <= 1 and MIN_SIZE - 1e-9 <= h <= 1 and 0 <= x <= 1 - w + 1e-6 and 0 <= y <= 1 - h + 1e-6):
+            raise _bad("layout")
+        item = {"kind": it["kind"], "box": [float(n) for n in box]}
+        if it["kind"] == "design":
+            item.update(_page({k: val for k, val in it.items() if k not in ("kind", "box", "n")}, types, choices, "layout"))
+            n = it.get("n", 0)
+            if isinstance(n, bool) or not isinstance(n, int) or not 0 <= n <= MAX_SLOT:
+                raise _bad("layout")
+            item["n"] = n
+        elif it["kind"] == "text":
+            text, size, align, bold = it.get("text", ""), it.get("size", 16), it.get("align", "start"), it.get("bold", False)
+            if not isinstance(text, str) or len(text) > MAX_TEXT or isinstance(size, bool) or not isinstance(size, int) \
+                    or not TEXT_SIZES[0] <= size <= TEXT_SIZES[1] or align not in ALIGNS or not isinstance(bold, bool):
+                raise _bad("layout")
+            item.update(text=text, size=size, align=align, bold=bold)
+        out.append(item)
     return out
 
 
@@ -163,7 +220,9 @@ def check_settings(d):
     for k, v in d.items():
         if not isinstance(k, str) or k in LEFT_OUT:
             continue
-        if k == "page_list":
+        if k == "layout":
+            out[k] = _layout(v, types, choices)
+        elif k == "page_list":
             if not isinstance(v, list) or len(v) > MAX_PAGES:
                 raise _bad(k)
             out[k] = [_page(p, types, choices) for p in v]
@@ -177,6 +236,10 @@ def check_settings(d):
                     raise _bad(k)
                 seeds[pk] = seed
             out[k] = seeds
+        elif k == "engine":   # a newer engine than this Inkline's: its newest (see above)
+            if isinstance(v, bool) or not isinstance(v, int) or v < 1:
+                raise _bad(k)
+            out[k] = min(v, engine.CURRENT)
         elif k in types:
             out[k] = _value(k, v, types, choices)
     return out
@@ -213,6 +276,7 @@ def _from_json(data, fallback_name):
     if "settings" not in data:
         raise TemplateError(DAMAGED)
     settings = check_settings(data["settings"])
+    settings.setdefault("engine", engine.LEGACY)   # saved before Inkline 7.0: its puzzles as they were then
     name = clean_text(name, MAX_NAME) or clean_text(fallback_name, MAX_NAME)
     return Template(name, clean_text(description, MAX_DESCRIPTION), settings)
 
@@ -248,5 +312,5 @@ def title(path):
 def apply(current, t):
     """The settings with a template's on top: the paper, the names typed and anything the template doesn't hold
     stay as they were; a booklet's own pages are the template's (none for a single design)."""
-    merged = {**current.to_dict(), "page_list": [], **t.settings, "testpage": False}
+    merged = {**current.to_dict(), "page_list": [], "layout": [], **t.settings, "testpage": False}
     return Settings.from_dict(merged)

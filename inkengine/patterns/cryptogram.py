@@ -3,8 +3,9 @@ given in the key.
 
 The saying is an old proverb or one of Inkline's own, in the current language (picked by the seed: short ones at
 complexity 1-3, longer ones at 4-7, the longest at 8-10), or your own text. The seed gives every letter of the
-alphabet its own code, 1-26 (27 with Spanish Ñ, 29 in Swedish, 35 in Polish, up to 97 for Japanese kana and A-Z)
-or one of 36 shapes (Japanese has more kana than that, so its codes are always numbers). Complexity sets
+alphabet its own code, 1-26 (27 with Spanish Ñ, 29 in Swedish, 35 in Polish, 33 in Ukrainian, 32 in Russian, up to 97
+for Japanese kana and A-Z) or one of 36 shapes (Japanese has more kana than that, so its codes are always numbers).
+Complexity sets
 how many letters the key gives away: seven at 1, down to one at 10, the saying's commonest letters first for the
 youngest.
 
@@ -21,7 +22,7 @@ import math
 import re
 import unicodedata
 
-from .. import i18n
+from .. import i18n, words_ko, words_zh
 from ..i18n import tr
 from ..rng import pick
 
@@ -82,6 +83,17 @@ SAYINGS = {
            "Böcker är dörrar till nya världar.", "Enighet ger styrka.", "Den som söker, han finner.",
            "Efter regn kommer solsken.", "Många bäckar små gör en stor å.", "Borta bra men hemma bäst.",
            "Det finns inget dåligt väder, bara dåliga kläder.", "Vänlighet är ett språk som alla förstår."],
+    "uk": ["Будь добрим.", "Мрій сміливо.", "Ніколи не здавайся.", "Повторення — мати навчання.",
+           "Тихше їдеш — далі будеш.", "Кожен день — новий початок.", "Краще пізно, ніж ніколи.",
+           "Усмішка — подарунок для кожного.", "Книжки — це двері до нових світів.", "У єдності сила.",
+           "Хто шукає, той знаходить.", "Без праці нема колачів.", "Діло майстра величає.", "Друзі пізнаються в біді.",
+           "Не кажи гоп, поки не перескочиш.", "Доброта — мова, яку розуміє кожен."],
+    "ru": ["Будь добрым.", "Мечтай смело.", "Никогда не сдавайся.", "Повторение — мать учения.",
+           "Тише едешь — дальше будешь.", "Каждый день — новое начало.", "Лучше поздно, чем никогда.",
+           "Улыбка — подарок для каждого.", "Книги — это двери в новые миры.", "В единстве сила.",
+           "Кто ищет, тот всегда найдёт.", "Без труда не выловишь и рыбку из пруда.", "Делу время, потехе час.",
+           "Друзья познаются в беде.", "Не откладывай на завтра то, что можно сделать сегодня.",
+           "Доброта — язык, который понимает каждый."],
     # Japanese: in hiragana with a space between phrases (as children's books write), old sayings (ことわざ) and
     # Inkline's own, without small kana where it can be helped (puzzle letters write them full size)
     "ja": ["やさしく しよう。", "ゆめは おおきく。", "あきらめないで。", "ねこに こばん。", "いそがば まわれ。",
@@ -89,20 +101,56 @@ SAYINGS = {
            "いしの うえにも さんねん。", "はやおきは さんもんの とく。", "ほんは あたらしい せかいへの とびら。",
            "まいにちが あたらしい はじまり。", "なさけは ひとの ためならず。", "うまの みみに ねんぶつ。",
            "やさしさは だれにでも つたわる ことば。"],
+    # Arabic: old proverbs (أمثال) and Inkline's own; the letters' forms (أ إ آ, ة, ى) count as their letter
+    "ar": ["كن لطيفًا.", "احلم كثيرًا.", "لا تستسلم.", "العلم نور.", "الصبر مفتاح الفرج.", "من جدّ وجد.",
+           "الوقت من ذهب.", "الصديق وقت الضيق.", "في التأني السلامة.", "القناعة كنز لا يفنى.",
+           "اطلبوا العلم من المهد إلى اللحد.", "ابتسامتك تجعل يومنا أجمل.", "الكتاب خير صديق.", "كل يوم بداية جديدة.",
+           "قطرة فوق قطرة تصنع بحرًا."],
+    # Hebrew: sayings (פתגמים) and Inkline's own; final letters count as their letter
+    "he": ["להיות נחמד.", "לחלום בגדול.", "לא לוותר.", "אין דבר העומד בפני הרצון.", "סוף מעשה במחשבה תחילה.",
+           "טוב שכן קרוב מאח רחוק.", "לאט לאט מגיעים רחוק.", "חבר טוב הוא אוצר.", "ספר הוא חבר נאמן.",
+           "כל התחלה קשה.", "מי שמתעצל לא יאכל.", "חיוך קטן משמח את כולם.", "כל יום הוא התחלה חדשה.",
+           "טיפה ועוד טיפה יוצרות ים.", "גם זו לטובה."],
 }
 
+# Chinese and Korean: each hanzi (hangul syllable) of the saying is a letter; there are thousands, so the codes are
+# numbered for the letters of the text being coded only
+SAYINGS["zh"] = words_zh.SAYINGS
+SAYINGS["ko"] = words_ko.SAYINGS
 
-def _alphabet():
-    """The language's alphabet, then any of A-Z it leaves out (Polish has no Q, V or X, but your own text might)."""
-    alpha = i18n.alphabet()
+
+def _alphabet(text=None):
+    """The language's alphabet, then any of A-Z it leaves out (Polish has no Q, V or X, but your own text might). In
+    Chinese and Korean, the characters of the text, in order, and A-Z (more than the symbols, without a text)."""
+    if i18n.LANG in i18n.SQUARE_LETTERS:
+        if text is None:
+            return "?" * (SYMBOLS + 1)
+        # the text's own letters only (A-Z too where it has them), so the codes stay small numbers
+        return "".join(dict.fromkeys(t for t, _s in tokens(text) if t))
+    alpha = i18n.grid_alphabet()
+    # Ukrainian and Russian (Russian Ё is coded as Е), Arabic (28 letters) and Hebrew (22): their own letters only, so
+    # symbols can stand for them
+    if i18n.LANG in i18n.CYRILLIC or i18n.is_rtl():
+        return alpha
     return alpha + "".join(ch for ch in "ABCDEFGHIJKLMNOPQRSTUVWXYZ" if ch not in alpha)
+
+
+# Arabic letters' other forms, coded as the letter they're a form of (أ إ آ as ا, ة as ه, ى and ئ as ي, ؤ as و)
+_ARABIC_FOLD = str.maketrans("أإآٱؤئىة", "ااااوييه")
 
 
 def letters_of(ch):
     """A character as code letters in the current language ("É" -> "E", "ß" -> "SS", Spanish "ñ" -> "Ñ"), or "" for
-    anything that isn't a letter."""
+    anything that isn't a letter. Arabic and Hebrew letters are their own (a form or final letter as its letter)."""
     if i18n.LANG == "ja" and i18n.kana(ch):   # Japanese: each kana a letter (katakana written as hiragana)
         return i18n.kana(ch)
+    if i18n.LANG in i18n.CYRILLIC:   # a Cyrillic letter (Russian ё as Е); Latin letters are printed as they are
+        return i18n.grid_letters(ch) if ch.isalpha() else ""
+    if i18n.LANG in i18n.SQUARE_LETTERS and i18n.SQUARE_LETTERS[i18n.LANG].match(ch):   # a hanzi, a hangul syllable
+        return ch
+    if i18n.is_rtl() and "\u0590" <= ch <= "\u06ff":
+        letter = i18n.grid_letters(ch).translate(_ARABIC_FOLD)
+        return letter if letter and letter in i18n.alphabet() else ""
     keep = i18n.KEEP_LETTERS.get(i18n.LANG, "")
     up = unicodedata.normalize("NFC", ch.upper()).replace("Œ", "OE").replace("Æ", "AE").replace("ß", "SS").replace("ẞ", "SS")
     out = "".join(c if c in keep else unicodedata.normalize("NFKD", c).encode("ascii", "ignore").decode("ascii") for c in up)
@@ -144,10 +192,12 @@ def choose(rnd, c, settings=None):
 
 def tokens(text):
     """The text as [(letter, shown)]: a letter to code (shown is ""), or something printed as it is (letter "")."""
-    out = []
+    # (Chinese and Korean have no alphabet to check against: their codes are made from the text's own letters)
+    out, alpha = [], None if i18n.LANG in i18n.SQUARE_LETTERS else _alphabet()
     for ch in text:
         ls = letters_of(ch)
-        if ls:
+        # (Latin letters in Arabic or Hebrew text are printed as they are)
+        if ls and (alpha is None or all(x in alpha for x in ls)):
             out.extend((x, "") for x in ls)
         else:
             out.append(("", ch))
@@ -159,7 +209,7 @@ def make(rnd, c, settings=None):
     text = choose(rnd, c, settings)
     if not text:
         return None
-    alpha = _alphabet()
+    alpha = _alphabet(text)
     codes = _shuffle(list(range(len(alpha))), rnd)
     code = {a: codes[i] for i, a in enumerate(alpha)}   # numbers print code + 1; symbols draw shape code
     toks = tokens(text)

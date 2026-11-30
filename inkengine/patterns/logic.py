@@ -14,13 +14,18 @@ The page has the grid (the children down the side, then the third thing under th
 logic puzzles have it) and the numbered clues. The answer page ticks the grid and lists who has what.
 
 Words are written in each language, as the word search's themes are: each item has the short word for the grid
-and the words a clue uses (with "the" or "den" or "au" as that language needs, and in Polish a second form for the
-"does not" clues, whose case differs); the sentences are translated.
+and the words a clue uses (with "the" or "den" or "au" as that language needs, and in Polish and Ukrainian a second
+form for the "does not" clues, whose case differs); the sentences are translated.
 """
 
-from .. import i18n, linebreak
+from .. import i18n, linebreak, rng, words_ko, words_zh
+from ..fast import fn as _fast
 from ..i18n import tr
 from ..rng import pick, remembered
+
+# optional, from the Rust module (rust/inkline_fast, logic.rs): the answer and the clue search of make_puzzle, step for
+# step as the Python (the same deduce, the same random numbers); None when it isn't installed, or is an older build
+_fast_search = _fast("logic_search")
 
 # the sentences for each kind of thing: saying it, saying not, and "the child who ..." to start a sentence
 SENTENCES = {"pet": "{who} has {x}.", "colour": "{who} wears {x}.", "fruit": "{who} eats {x}.", "sport": "{who} plays {x}.",
@@ -137,6 +142,36 @@ WORDS = {
         "sport": [("tennis", "tennis"), ("fotboll", "fotboll"), ("basket", "basket"), ("golf", "golf"),
                   ("innebandy", "innebandy"), ("badminton", "badminton")],
     },
+    # Ukrainian, as Polish: "має" takes the accusative but "не має" the genitive (має собаку, не має собаки), and so
+    # does "не їсть" (не їсть груші); colours are said "ходить у червоному" (wears red) and sports "грає в теніс",
+    # which don't change. Names are in the nominative only.
+    "uk": {
+        "child": "Оля Тарас Соломія Богдан Марічка Остап Ярина Назар Христина Андрій",
+        "pet": [("собака", "собаку", "собаки"), ("кіт", "кота", "кота"), ("кролик", "кролика", "кролика"),
+                ("рибка", "рибку", "рибки"), ("папуга", "папугу", "папуги"), ("хом'як", "хом'яка", "хом'яка"),
+                ("черепаха", "черепаху", "черепахи")],
+        "colour": [("червоний", "червоному"), ("синій", "синьому"), ("зелений", "зеленому"), ("жовтий", "жовтому"),
+                   ("фіолетовий", "фіолетовому"), ("помаранчевий", "помаранчевому")],
+        "fruit": [("яблуко", "яблуко", "яблука"), ("банан", "банан", "банана"), ("груша", "грушу", "груші"),
+                  ("апельсин", "апельсин", "апельсина"), ("виноград", "виноград", "винограду"),
+                  ("черешні", "черешні", "черешень"), ("слива", "сливу", "сливи")],
+        "sport": [("теніс", "теніс"), ("футбол", "футбол"), ("баскетбол", "баскетбол"), ("гольф", "гольф"),
+                  ("хокей", "хокей"), ("бадмінтон", "бадмінтон")],
+    },
+    # Russian: names stay in the nominative ("Маша держит дома собаку", as Russian logic puzzles say it, rather than
+    # "у Маши есть", which would need every name in the genitive); after "не" a definite thing keeps the accusative
+    # (не держит дома кошку, не ест грушу), as modern Russian has it. Colours "ходит в красном", sports "играет в".
+    "ru": {
+        "child": "Маша Ваня Аня Миша Катя Петя Даша Саша Оля Лёва",
+        "pet": [("собака", "собаку"), ("кошка", "кошку"), ("кролик", "кролика"), ("рыбка", "рыбку"),
+                ("попугай", "попугая"), ("хомяк", "хомяка"), ("черепаха", "черепаху")],
+        "colour": [("красный", "красном"), ("синий", "синем"), ("зелёный", "зелёном"), ("жёлтый", "жёлтом"),
+                   ("фиолетовый", "фиолетовом"), ("оранжевый", "оранжевом")],
+        "fruit": [("яблоко", "яблоко"), ("банан", "банан"), ("груша", "грушу"), ("апельсин", "апельсин"),
+                  ("виноград", "виноград"), ("черешня", "черешню"), ("слива", "сливу")],
+        "sport": [("теннис", "теннис"), ("футбол", "футбол"), ("баскетбол", "баскетбол"), ("гольф", "гольф"),
+                  ("хоккей", "хоккей"), ("бадминтон", "бадминтон")],
+    },
     # Japanese: the clue sentences are templates ending in particles ({x}を かっています), so nothing changes form;
     # colours are said as they describe clothes (あかい ふく), names are in hiragana
     "ja": {
@@ -150,7 +185,30 @@ WORDS = {
         "sport": [("テニス", "テニス"), ("サッカー", "サッカー"), ("やきゅう", "やきゅう"), ("すいえい", "すいえい"),
                   ("たっきゅう", "たっきゅう"), ("バドミントン", "バドミントン")],
     },
+    # Arabic: clue sentences built so nothing follows the child's gender (عند سارة الكلب, ملابس سارة حمراء);
+    # colours agree with ملابس (feminine)
+    "ar": {"child": "سارة علي ليلى عمر مريم يوسف نور آدم هدى كريم",
+           "pet": [("كلب", "الكلب"), ("قطة", "القطة"), ("أرنب", "الأرنب"), ("سمكة", "السمكة"), ("ببغاء", "الببغاء"),
+                   ("هامستر", "الهامستر"), ("سلحفاة", "السلحفاة")],
+           "colour": [("أحمر", "حمراء"), ("أزرق", "زرقاء"), ("أخضر", "خضراء"), ("أصفر", "صفراء"),
+                      ("بنفسجي", "بنفسجية"), ("برتقالي", "برتقالية")],
+           "fruit": [("تفاحة", "التفاحة"), ("موزة", "الموزة"), ("كمثرى", "الكمثرى"), ("برتقالة", "البرتقالة"),
+                     ("عنب", "العنب"), ("كرز", "الكرز"), ("خوخة", "الخوخة")],
+           "sport": [("كرة القدم", "كرة القدم"), ("التنس", "التنس"), ("السباحة", "السباحة"),
+                     ("كرة السلة", "كرة السلة"), ("الجمباز", "الجمباز"), ("الكاراتيه", "الكاراتيه")]},
+    # Hebrew: sentences whose verb doesn't follow the child (הכלב גר אצל נועה); every pet a masculine noun
+    "he": {"child": "נועה איתי מאיה יונתן תמר אורי שירה דניאל יעל עומר",
+           "pet": [("כלב", "הכלב"), ("חתול", "החתול"), ("ארנב", "הארנב"), ("דג", "הדג"), ("תוכי", "התוכי"),
+                   ("אוגר", "האוגר"), ("צב", "הצב")],
+           "colour": [("אדום", "אדום"), ("כחול", "כחול"), ("ירוק", "ירוק"), ("צהוב", "צהוב"), ("סגול", "סגול"),
+                      ("כתום", "כתום")],
+           "fruit": [("תפוח", "תפוח"), ("בננה", "בננה"), ("אגס", "אגס"), ("תפוז", "תפוז"), ("ענבים", "ענבים"),
+                     ("דובדבנים", "דובדבנים"), ("שזיף", "שזיף")],
+           "sport": [("כדורגל", "כדורגל"), ("טניס", "טניס"), ("כדורסל", "כדורסל"), ("כדורעף", "כדורעף"),
+                     ("שחייה", "שחייה"), ("ג׳ודו", "ג׳ודו")]},
 }
+WORDS["zh"] = words_zh.LOGIC   # (Chinese and Korean are written in inkengine/words_zh.py and words_ko.py)
+WORDS["ko"] = words_ko.LOGIC
 THINGS = ("pet", "colour", "fruit", "sport")
 INSTRUCTIONS = "Use the clues to work out who has what. Put a tick in a box for yes and a cross for no."
 
@@ -308,6 +366,12 @@ def make_puzzle(rnd, c):
     kinds = ("child",) + tuple(things)
     names = _shuffle(words["child"].split(), rnd)[:n]
     items = [[(nm, nm) for nm in names]] + [_shuffle(list(words[k]), rnd)[:n] for k in things]
+    st = rng.state(rnd)
+    if _fast_search is not None and st is not None and type(c) is int:   # the rest in Rust: the same answer and clues
+        st, a, b, clues = _fast_search(st, n, c)
+        rng.set_state(rnd, st)
+        return {"kinds": kinds, "items": items, "answer": [(i, a[i], b[i]) for i in range(n)],
+                "clues": [tuple(q) for q in clues]}
     a, b = _shuffle(list(range(n)), rnd), _shuffle(list(range(n)), rnd)
     answer = [(i, a[i], b[i]) for i in range(n)]
     owner = {0: list(range(n)), 1: [a.index(j) for j in range(n)], 2: [b.index(j) for j in range(n)]}   # whose item j is

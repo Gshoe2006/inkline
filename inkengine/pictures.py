@@ -9,6 +9,8 @@ SIMPLE pictures have few points, for the youngest plotting; the others have more
 language, for the memory cards' word and picture pairs.
 """
 
+from . import words_ko, words_zh
+
 PICTURES = {
     "house": {"strokes": [[(2, 1), (2, 6), (5, 9), (8, 6), (8, 1), (2, 1)], [(2, 6), (8, 6)],
                           [(4, 1), (4, 4), (6, 4), (6, 1)]]},
@@ -70,10 +72,50 @@ WORDS = {
     "sv": {"house": "hus", "star": "stjärna", "heart": "hjärta", "fish": "fisk", "boat": "båt", "rocket": "raket",
            "tree": "gran", "cat": "katt", "crown": "krona", "kite": "drake", "cup": "kopp", "car": "bil",
            "umbrella": "paraply", "apple": "äpple", "gem": "ädelsten", "butterfly": "fjäril"},
+    "uk": {"house": "будинок", "star": "зірка", "heart": "серце", "fish": "риба", "boat": "човен", "rocket": "ракета",
+           "tree": "ялинка", "cat": "кіт", "crown": "корона", "kite": "повітряний змій", "cup": "чашка", "car": "машина",
+           "umbrella": "парасолька", "apple": "яблуко", "gem": "діамант", "butterfly": "метелик"},
+    "ru": {"house": "дом", "star": "звезда", "heart": "сердце", "fish": "рыба", "boat": "лодка", "rocket": "ракета",
+           "tree": "ёлка", "cat": "кот", "crown": "корона", "kite": "воздушный змей", "cup": "чашка", "car": "машина",
+           "umbrella": "зонтик", "apple": "яблоко", "gem": "алмаз", "butterfly": "бабочка"},
     "ja": {"house": "いえ", "star": "ほし", "heart": "ハート", "fish": "さかな", "boat": "ふね", "rocket": "ロケット",
            "tree": "き", "cat": "ねこ", "crown": "おうかん", "kite": "たこ", "cup": "カップ", "car": "くるま",
            "umbrella": "かさ", "apple": "りんご", "gem": "ほうせき", "butterfly": "ちょうちょ"},
+    "ar": {"house": "بيت",
+           "star": "نجمة",
+           "heart": "قلب",
+           "fish": "سمكة",
+           "boat": "قارب",
+           "rocket": "صاروخ",
+           "tree": "شجرة",
+           "cat": "قطة",
+           "crown": "تاج",
+           "kite": "طائرة ورقية",
+           "cup": "كوب",
+           "car": "سيارة",
+           "umbrella": "مظلة",
+           "apple": "تفاحة",
+           "gem": "جوهرة",
+           "butterfly": "فراشة"},
+    "he": {"house": "בית",
+           "star": "כוכב",
+           "heart": "לב",
+           "fish": "דג",
+           "boat": "סירה",
+           "rocket": "טיל",
+           "tree": "עץ",
+           "cat": "חתול",
+           "crown": "כתר",
+           "kite": "עפיפון",
+           "cup": "כוס",
+           "car": "מכונית",
+           "umbrella": "מטרייה",
+           "apple": "תפוח",
+           "gem": "יהלום",
+           "butterfly": "פרפר"},
 }
+WORDS["zh"] = words_zh.PICTURES   # (inkengine/words_zh.py and words_ko.py)
+WORDS["ko"] = words_ko.PICTURES
 
 
 def word(name, lang="en"):

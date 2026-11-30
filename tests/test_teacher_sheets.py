@@ -19,7 +19,7 @@ from inkengine.patterns import GENERATORS, HAS_ANSWER, NAMES, blanks, bonds, pho
 from inkengine.rng import mulberry32
 
 NEW = ("bonds", "phonics", "wordday", "blanks")
-LANGS = ["en", "es", "fr", "pt", "de", "it", "nl", "pl", "sv", "ja"]
+LANGS = ["en", "es", "fr", "pt", "de", "it", "nl", "pl", "sv", "ja", "uk", "ru", "zh", "ko", "ar", "he"]
 ROOT = __import__("os").path.dirname(__import__("os").path.dirname(__import__("os").path.abspath(__file__)))
 
 
@@ -217,6 +217,8 @@ def test_each_language_has_three_stages_of_real_sounds(lang):
             assert len(words) >= 6 and len(set(words)) == len(words), (lang, sound)
             assert not seen & set(words), (lang, sound)   # no word in two columns
             seen |= set(words)
+            if lang in ("zh", "ko"):   # pinyin initials and jamo: test_cjk_languages checks them
+                continue
             if how == "start":
                 assert all(w.lower().startswith(sound.lower()) for w in words), (lang, sound)
             else:

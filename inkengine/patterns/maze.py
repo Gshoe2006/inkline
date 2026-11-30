@@ -12,6 +12,8 @@ import math
 from PySide6.QtCore import QPointF, Qt
 from PySide6.QtGui import QColor, QFontMetricsF, QImage, QPainter, QPainterPath
 
+from .. import rng
+from ..fast import fn as _fast
 from ..qt import ensure_app, make_font
 from ..rng import mulberry32, pick
 from ..shapes import OUTLINES, dense_outline
@@ -19,6 +21,7 @@ from ..shapes import OUTLINES, dense_outline
 SHAPES = ["rect", "heart", "star", "fish", "house", "word"]
 SHAPE_NAMES = {"rect": "Rectangle", "heart": "Heart", "star": "Star", "fish": "Fish", "house": "House", "word": "A word or name"}
 SOLUTION_GREY = "#8a8a8a"
+_fast_carve = _fast("maze_carve")   # the walk in Rust (rust/inkline_fast, maze.rs): the same maze, the same numbers
 
 
 def _word(word):
@@ -150,8 +153,14 @@ def join_pieces(mask, cols, rows):
     return mask
 
 
-def _carve(rnd, cols, rows, start, inside):
-    """Depth-first walk from start. Returns (east walls, south walls, seen, parent); parent leads back to start."""
+def _carve(rnd, cols, rows, start, inside, mask=None):
+    """Depth-first walk from start, over the cells inside (the mask's, or the whole grid). Returns (east walls, south
+    walls, seen, parent); parent leads back to start. In Rust when the module has it: the same walk."""
+    st = rng.state(rnd)
+    if _fast_carve is not None and st is not None:
+        st, E, S, seen, parent = _fast_carve(st, cols, rows, start, None if mask is None else bytes(mask))
+        rng.set_state(rnd, st)
+        return bytearray(E), bytearray(S), bytearray(seen), list(parent)
     N = cols * rows
     E, S, seen, parent = bytearray(b"\x01" * N), bytearray(b"\x01" * N), bytearray(N), [-1] * N
     stack = [start]
@@ -241,7 +250,7 @@ def _draw_shaped(ctx, rnd, cols, rows, cs, ox, oy, mask, solve):
     inside = lambda i: 0 <= i < N and mask[i]
     cells = [i for i in range(N) if mask[i]]
     entrance, exit_ = cells[0], cells[-1]
-    E, S, seen, parent = _carve(rnd, cols, rows, entrance, inside)
+    E, S, seen, parent = _carve(rnd, cols, rows, entrance, inside, mask)
     centre = lambda i: (ox + (i % cols + 0.5) * cs, oy + (i // cols + 0.5) * cs)
     if solve:
         ctx.save()

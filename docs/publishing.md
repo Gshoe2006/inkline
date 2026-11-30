@@ -12,6 +12,7 @@ files. Nothing here is submitted automatically.
 | Homebrew (a tap of your own) | Mac users of Homebrew | a GitHub repository | minutes |
 | AUR | Arch, Manjaro, CachyOS (`yay -S inkline`) | an AUR account and an SSH key | minutes |
 | Google Play | Android | a Play developer account ($25 once), the signing key, 12 testers for 14 days | an afternoon, two weeks of testing, then review |
+| App Store (TestFlight first) | iPhone and iPad | an Apple Developer Program membership ($99 a year), a distribution certificate and profile: [docs/ios.md](ios.md) | an afternoon in Apple's portals, then review; the iOS build itself is new and not yet proven on a device |
 
 ## Flathub
 

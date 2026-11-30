@@ -42,7 +42,7 @@
     python3 -m inkengine wordday --day-word enormous -o word.pdf    (word of the day)
     python3 -m inkengine blanks --blank-words "jump, happy; The [dog] barked." --answers -o gaps.pdf
     python3 -m inkengine testpage -o test.pdf    (printer test page)
-    python3 -m inkengine crossword --lang pl --answers -o krzyzowka.pdf    (in Polish: --lang es, fr, pt, de, it, nl, pl, sv, ja)
+    python3 -m inkengine crossword --lang pl --answers -o krzyzowka.pdf    (in Polish: --lang es, fr, pt, de, it, nl, pl, sv, ja, uk, ru)
 """
 
 import argparse
@@ -51,7 +51,7 @@ import sys
 
 from .page import PageSpec, Settings, answer_page, backs_page, has_answer, pattern_name, single_page
 from . import i18n, photo, poster
-from .patterns import (GENERATORS, NAMES, blanks, bonds, phonics, wordday, coords, cryptogram, drawread, ladder, maze, memory, name, planner, scramble, speed, spot,
+from .patterns import (GENERATORS, blanks, bonds, phonics, wordday, coords, cryptogram, drawread, maze, memory, name, planner, scramble, speed, spot,
                        words)
 
 
@@ -104,6 +104,10 @@ def main(argv=None):
     ws.add_argument("--boxes", default="auto", choices=sorted(wordday.BOXES), help="word of the day: which boxes")
     ws.add_argument("--blank-words", default="", help='fill in the blanks: your words, or sentences with the word in [brackets]')
     ws.add_argument("--no-word-bank", action="store_true", help="fill in the blanks: leave out the word bank")
+    ws.add_argument("--down", action="store_true",
+                    help="reading and handwriting in Japanese or Chinese: written down in columns, right to left (縦書き)")
+    ws.add_argument("--stroke-order", action="store_true",
+                    help="handwriting in Japanese or Chinese: kanji (hanzi) with their stroke order")
     cal = ap.add_argument_group("calendars (pattern: calendar)")
     cal.add_argument("--planner", default="month", choices=sorted(planner.KINDS), help="a month calendar or a weekly planner")
     cal.add_argument("--month", type=int, default=0, choices=range(0, 13), metavar="1-12", help="the month (default: next month)")
@@ -177,7 +181,8 @@ def main(argv=None):
                  phonics_stage=a.sounds, phonics_task="cut" if a.cut else "write",
                  wotd_word=wordday.clean_word(a.day_word), wotd_boxes=a.boxes,
                  blanks_source="custom" if a.blank_words.strip() else "sentences", blanks_text=a.blank_words[:blanks.MAX_TEXT],
-                 blanks_bank=not a.no_word_bank,
+                 blanks_bank=not a.no_word_bank, read_dir="down" if a.down else "across",
+                 trace_dir="down" if a.down else "across", trace_source="strokes" if a.stroke_order else "upper",
                  pcbn_colours=max(4, min(16, a.crayons)), cbn=bool(a.cbn), cbn_colours=max(3, min(12, a.cbn or 6)),
                  pcover=not a.no_cover, ppage_nums=not a.no_page_numbers)
     from . import output   # imported here so --help works without starting Qt
@@ -255,14 +260,13 @@ def main(argv=None):
         if not a.out.lower().endswith(".pdf"):
             ap.error("--answers needs a .pdf output (the answer is a second page)")
         puzzle = single_page(s)
-        key = answer_page([PageSpec(gen=puzzle.gen, seed=puzzle.seed, c=puzzle.c, title=puzzle.title,
+        key = answer_page([puzzle]) if puzzle.layout else answer_page([PageSpec(gen=puzzle.gen, seed=puzzle.seed, c=puzzle.c, title=puzzle.title,
                                     name=puzzle.name, label=f"{pattern_name(s.gen, s)} {s.seed}")])
         output.write_pdf(a.out, s, [puzzle, key])
     else:
         output.write(a.out, s, single_page(s, pic))
     print(f"wrote {a.out} (seed {s.seed})")
     if s.gen == "words":   # tell the person about words that didn't fit, as the 2.x app does
-        from .box import Box
         from .canvas import RecordingCanvas
         from .page import design_box, geometry
         from .rng import mulberry32

@@ -16,7 +16,7 @@
 
 言葉のめいろと名前ページは、コンピューターに入っているフォントを使うので、コンピューターによって文字の見た目が少しちがうことがあります。書き方と「読みやすく」のフォントはInklineに入っています。PDFには使ったフォントが入るので、PDFはどこでも同じに見えます。
 
-日本語の文字が空の四角（□）で表示される場合は、日本語のフォントが見つかっていません。InklineにはNoto Sans JPが入っていますが、パッケージによっては省かれていることがあります。Noto Sans CJK JPなどの日本語のフォントをインストールして（Linuxではfonts-noto-cjkパッケージ）、Inklineを再起動してください。
+日本語の文字が空の四角（□）で表示される場合は、日本語のフォントが見つかっていません。InklineにはNoto Sans JPが入っていますが、パッケージによっては省かれていることがあります。Noto Sans CJK JPなどの日本語のフォントをインストールして（Linuxではfonts-noto-cjkパッケージ）、Inklineを再起動してください。中国語と韓国語も同じで、InklineにはNoto Sans SCとNoto Sans KRが入っています。
 
 ## アップデート
 
@@ -34,8 +34,23 @@ Inklineを最初に起動したとき、アップデートを確認するかど�
 
 **プリセット → 最初から（既定値）**ですべてのオプションを元に戻します。**編集 → 設定…**に、新しいプロジェクトの始まりの設定があります。
 
+## 古いプロジェクトのパズル
+
+Inkline 6.6 以前で保存したプロジェクト、テンプレート、設定は、これまでとまったく同じパズルを表示します。Inkline 7.0 ではカックロの作り方が少し変わりました。古いプロジェクトで **新しいデザイン** を押すと、カックロは新しい方法で作られ、はじめから入っている数字が変わります。ほかのパズルはこれまでどおりです。
+
 ## それでも解決しないときは
 
 **ヘルプ → Inklineについて**でバージョンを確認できます。InklineのGitHubページで問題を報告し、使っているバージョンとシステムを書いてください。
+
+## Inklineのアンインストール
+
+Inklineを閉じている間もアップデートを確認するようにしているときは、先にそれを止めます：**ヘルプ → アップデートを自動で確認 → しない**。それから、インストールした方法に合わせてInklineを削除します。
+
+- Windows：設定 → アプリ → Inkline → アンインストール、または`winget uninstall Gshoe2006.Inkline`。ポータブル版：そのフォルダーを削除します。
+- Mac：アプリケーションからInklineをゴミ箱にドラッグするか、`brew uninstall --cask inkline`。
+- Linux：`sudo apt remove inkline`、`sudo dnf remove inkline`、`sudo pacman -R inkline`のどれか。`flatpak uninstall io.github.gshoe2006.Inkline`、`sudo snap remove inkline`。`.run`なら`sh ~/.local/share/inkline/uninstall.sh`。AppImage：そのファイルを削除します。
+- Android：Inklineのアイコンを長押しして、アンインストールを選びます。
+
+プロジェクトや保存したページは、保存した場所に残ります。Inklineの設定、プリセット、クラス名簿も残るので、もう一度インストールすると前の続きから使えます。これも消すときは、Windowsでは`%APPDATA%\Inkline`、MacとLinuxでは`~/.config/inkline`（Flatpakは`~/.var/app/io.github.gshoe2006.Inkline`）のフォルダーを削除します。SnapとAndroidでは、アプリといっしょに消えます。
 
 関連ページ：[印刷](printing.md)、[プロジェクトとプリセット](projects-and-presets.md)。

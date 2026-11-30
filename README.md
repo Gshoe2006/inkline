@@ -8,6 +8,7 @@ More screenshots: [a week's worksheet pack](docs/screenshots/worksheet-pack.png)
 
 - **Make one up:** mandala colouring pages, mazes (rectangular, or shaped like a heart, star, fish, house or any word or name), dot-to-dots, sudoku and nonograms (each with exactly one solution), spot the difference (two copies of a mandala, woven tiles or contours, 5 to 10 changes to find), kakuro (cross sums, with a few starter numbers and exactly one solution), word search (themes or your own words, each word hidden exactly once), name pages in bubble letters, woven tiles, topographic contours, flow lines; mandalas, woven tiles, contours and name pages can also be colour-by-number, with repeated spaces sharing a number, a crayon key, and shaded answer pages in booklets.
 - **Convert a photo:** Floyd–Steinberg, Atkinson and ordered dithering, halftone dots, engraving lines and stippling dots (both also save as SVG), solid black & white, a line drawing (colouring page), colour by number (regions of similar colour, each numbered, with a key naming the crayon to use; also saves as SVG), a nonogram puzzle that reveals the photo (always solvable by logic alone), or a dot-to-dot of the photo's main outline (20–150 numbered dots, with the joined-up answer), with rotate, zoom and pan to crop.
+- **Arrange a page yourself:** *Design → On the sheet → Free layout* turns the page into boxes to move and resize on the preview (with the mouse, a finger or the arrow keys, snapping to a grid and to the other boxes): up to twelve designs, text boxes, lines, the title and the Name line, each design with its own pattern and options. Start from one, two, three or four designs or a blank page; answer pages show each puzzle's answer in the same place, and a booklet's page can be arranged too (Help → User guide → Arranging a page).
 - **Photo books:** turn several photos into one colouring-book PDF, one page each with its own crop, plus an optional cover, title, name line and page numbers.
 - **Fold-and-staple books:** booklets and photo books can print two half-size pages per side, double-sided, so the sheets fold and staple into a real little book in page order.
 - **Worksheet packs:** *Booklet → Worksheet pack* makes a booklet of five worksheets, one for each school day, set for the age chosen under *Age*, with a cover, name line and answer pages. On a theme (animals, food, space, ocean, weather or sports) it's a maths drill, handwriting, a crossword, a word search and a maze; on this week's spelling words (or a week of sight words) it's a spelling week: look, say, cover, write, check on Monday, a word search, missing letters, a crossword whose clues are the words' letters mixed up, and Friday's spelling test. With *Print → Copies and names* it makes a pack for every child, and the answers can go in one teacher's book. Choose each day's sheet yourself (Monday to Friday, from maths, early maths, handwriting, puzzles, clocks, reading, bingo and more); the week you choose is kept with your presets.
@@ -23,13 +24,15 @@ More screenshots: [a week's worksheet pack](docs/screenshots/worksheet-pack.png)
 - **Calendars and planners:** a month calendar for any month (next month to start with), weeks starting on Monday, on Sunday or as usual for the language, or a weekly planner with lines for each day, with a mandala, woven tiles, flow lines or contours to colour above it.
 - **Booklets:** turn any pattern (or every pattern but name pages, mixed) into a multi-page PDF with a cover, a title and name line, page numbers, difficulty that ramps up page by page, a *New design for this page* button to swap any single page (answers follow), and answer pages for mazes, dot-to-dots, sudoku, word search, nonograms, spot the difference and kakuro. Or build a booklet page by page: *Edit pages one by one* lists its pages, each with a small picture and its own pattern, options and complexity (so each word search page can have its own words, and each name page its own name), to add, drag into order, duplicate (with a new design) or remove.
 - **Projects:** *File → Save project* (Ctrl+S) keeps everything you're making in one `.inkline` file, with the photos inside it, so it opens again later or on another computer even if the original pictures have moved. *File → Open project…* (Ctrl+Shift+O) and *Open recent project* bring it back; the window title shows the project's name and whether it has unsaved changes. Installed from a package, project files get their own icon in your file manager and open in Inkline with a double-click; `python3 inkline.py book.inkline` does the same from a terminal. If Inkline closes unexpectedly, the next start offers to bring back the work you hadn't saved: while there's unsaved work, a copy is kept in the settings folder at most once a minute.
-- **Templates to share:** *File → Export template…* saves the design as a small `.inklinetemplate` file to give to another teacher; see [Sharing templates](#sharing-templates).
+- **Class sets at each child's level:** *Print → Copies and names* makes a copy (or a booklet, or a week's worksheet pack) for each child with their name on it, and each child can have their own age level: type it after the name (`Ava (4-6), Ben (7-9), Cara`) or choose it per child in *Names and levels…*. That child's copy is made at that level, easier or harder, with answers to match; saved class lists and projects keep the levels.
+- **My word lists:** save a list of words (with a clue for each word, if you like) once, and put it into any page that takes words from the *Word lists* button beside them: word searches, spelling sheets, worksheet packs, bingo, handwriting, fill in the blanks, crosswords and memory cards. *Edit → My word lists…* renames, changes and deletes them, and exports a list as a small `.inklinewords` file to give to another teacher (opening one adds it). They stay on your computer.
+- **Templates to share:** *File → Export template…* saves the design as a small `.inklinetemplate` file to give to another teacher; see [Sharing templates](#sharing-templates). *File → Starter templates…* has ten ready-made ones, and, if you say yes, a gallery of templates other teachers have shared ([The shared gallery](#the-shared-gallery)).
 - **Presets:** twenty-seven built-in starting points (start fresh, a week's worksheet pack, colouring page, name page, maze worksheet, maze booklet, name maze, word search booklet, sudoku booklet, nonogram booklet, dot-to-dot booklet, spot the difference booklet, logic puzzle booklet, times-table speed test, memory cards with backs, Battleships, kakuro booklet, calendar for next month, colour-by-number mandala, halftone photo, engraved photo, stippled photo, colour-by-number photo, photo dot-to-dot, photo nonogram, photo colouring page, wall poster) plus your own saved settings.
 - **Picks up where you left off:** settings and the current design are restored on the next start (*Presets → Start fresh* resets them). Shortcuts: Ctrl+P print, Ctrl+S save project, Ctrl+Shift+S save project as, Ctrl+E save PDF, Ctrl+Shift+E save PNG, Ctrl+O open image, Ctrl+Shift+N new project, Ctrl+Shift+O open project, Ctrl+N new design, Ctrl+Shift+M more designs (six to choose from), Ctrl+Z undo, Ctrl+Shift+Z redo, Ctrl+H undo history, ←/→ booklet pages; **Help → Keyboard shortcuts** lists them all (the footer shows three). Recently opened photos are under *File → Open recent image*.
 - **Printer test page** (*View → Printer test page*): true-size squares and rulers, edge-margin marks, every dither style and dot size, and every line weight, to check your printer at a glance.
 - **Print-ready output:** Letter or A4 at 150/300 dpi, with Print, Save PNG and Save PDF at true paper size. Booklets and photo books can print or save only some pages (*Print → Paper → Print or save only*, e.g. `3-5, 8, cover`). The preview hatches the edge your printer can't reach and warns if the design runs into it.
 - **Posters:** print any design or photo big across 2×1 up to 4×4 sheets, with overlap strips, trim marks and sheet labels (A1, A2…) for assembly.
-- **English, Spanish, French, Portuguese, German, Italian, Dutch, Polish, Swedish and Japanese:** Inkline uses your system's language, or choose one under *View → Language*. The window and everything printed are translated; word searches, crosswords and handwriting sheets use words and an alphabet in that language (Polish and Swedish puzzles keep their own letters, such as Ł, Ż, Å and Ö; Japanese puzzles are in hiragana, one kana a square, and handwriting is practised in squares), and money sums use that country's money (yen in Japanese).
+- **English, Spanish, French, Portuguese, German, Italian, Dutch, Polish, Swedish, Japanese, Ukrainian, Russian, Simplified Chinese, Korean, Arabic and Hebrew:** Inkline uses your system's language, or choose one under *View → Language*. The window and everything printed are translated; word searches, crosswords and handwriting sheets use words and an alphabet in that language (Polish and Swedish puzzles keep their own letters, such as Ł, Ż, Å and Ö; Japanese puzzles are in hiragana, one kana a square, and handwriting is practised in squares; Ukrainian and Russian puzzles are in Cyrillic, with Ukrainian Ґ Є І Ї and Russian Ё written Е as Russian crosswords do; Chinese and Korean puzzles put a hanzi or a hangul syllable in each square), and money sums use that country's money (yen, hryvnias, roubles, yuan with jiao, won, shekels, riyals). Japanese kanji and Chinese hanzi can be practised with their stroke order, and Japanese and Chinese reading and handwriting sheets can be written down in columns (縦書き). Arabic and Hebrew are laid out right to left: the window is mirrored, and pages of text (reading, crosswords, word lists, handwriting, calendars) start at the right, with Arabic letters unjoined in puzzle grids and Eastern Arabic digits as an option.
 - **SVG export:** generated designs save as true vector lines at real paper size, for Inkscape, Cricut/Silhouette cutting machines and laser cutters.
 
 ## Install
@@ -39,7 +42,7 @@ Each [release](https://github.com/Gshoe2006/inkline/releases) has a package for 
 | You use | Download | Install |
 | --- | --- | --- |
 | Debian 12+, Ubuntu 22.04+, Linux Mint, Pop!_OS | `inkline_<version>-1_amd64.deb` | `sudo apt install ./inkline_<version>-1_amd64.deb` |
-| Fedora, openSUSE | `inkline-<version>-1.x86_64.rpm` | `sudo dnf install ./inkline-<version>-1.x86_64.rpm` (openSUSE: `sudo zypper install --allow-unsigned-rpm …`) |
+| Fedora, openSUSE Tumbleweed or Leap 16 | `inkline-<version>-1.x86_64.rpm` | `sudo dnf install ./inkline-<version>-1.x86_64.rpm` (openSUSE: `sudo zypper install --allow-unsigned-rpm …`) |
 | Arch, CachyOS, Manjaro | `inkline-<version>-1-any.pkg.tar.zst` | `sudo pacman -U inkline-<version>-1-any.pkg.tar.zst` |
 | Any distro, nothing installed | `inkline-<version>-x86_64.AppImage` | `chmod +x inkline-*.AppImage`, then run it |
 | Any distro, sandboxed | `inkline-<version>.flatpak` | `flatpak install --user inkline-<version>.flatpak` |
@@ -51,11 +54,11 @@ Each [release](https://github.com/Gshoe2006/inkline/releases) has a package for 
 | macOS 14 (Sonoma) or later, any Mac | `inkline-<version>-macos.dmg` | Open it and drag Inkline to Applications |
 | …only Apple silicon, or only Intel (smaller) | `inkline-<version>-macos-arm64.dmg`, `inkline-<version>-macos-intel.dmg` | The same |
 
-The ARM64 packages need a system from 2024 or later (glibc 2.39: Ubuntu 24.04, Debian 13, Raspberry Pi OS 13 "trixie" or newer), as PySide6's ARM64 build does.
+The 64-bit Intel/AMD Linux packages (all but the Flatpak and Snap, which bring their own) need a system from 2021 or later (glibc 2.34: Ubuntu 22.04, Debian 12, Fedora 35, RHEL 9 or newer), as PySide6 6.12 does; the `.deb` and `.rpm` also need the system's Python 3.10 or newer (openSUSE Leap 15's is older). The ARM64 packages need a system from 2024 or later (glibc 2.39: Ubuntu 24.04, Debian 13, Raspberry Pi OS 13 "trixie" or newer), as PySide6's ARM64 build does.
 
 The `.snap` file isn't from the Snap Store yet, so it's installed with `--dangerous` (not checked by the Store) and doesn't update by itself: Inkline says when there's a new one. The portable `.zip` keeps your settings in your user profile, like the installed app; to update it, Help → Check for updates downloads the new `.zip` for you to unzip in place of the old folder.
 
-The Windows installer isn't signed yet, so Windows SmartScreen may warn that it's from an unknown publisher: choose **More info → Run anyway**. It adds Inkline to the Start menu, opens `.inkline` projects and `.inklinetemplate` templates with a double-click, and uninstalls from Settings → Apps. Settings are kept in `%APPDATA%\Inkline`.
+The Windows installer isn't signed yet, so Windows SmartScreen may warn that it's from an unknown publisher: choose **More info → Run anyway**. It adds Inkline to the Start menu, opens `.inkline` projects, `.inklinetemplate` templates and `.inklinewords` word lists with a double-click, and uninstalls from Settings → Apps. Settings are kept in `%APPDATA%\Inkline`.
 
 The macOS app isn't signed with an Apple Developer ID or notarized yet, so the first time you open it macOS says it can't check it: Control-click Inkline in Applications and choose **Open** (or open it from System Settings → Privacy & Security → **Open Anyway**). `inkline-<version>-macos.dmg` holds one app for both Apple silicon and Intel Macs (and is the one Help → Check for updates installs); the `-arm64` and `-intel` disk images are smaller, each for one kind of Mac. Help → Check for updates installs a newer version in place of the app, and checking while Inkline is closed uses a launchd agent of your own (`~/Library/LaunchAgents/io.github.gshoe2006.Inkline.update.plist`); its notification has no button, so Inkline offers the update when you next open it.
 
@@ -67,7 +70,7 @@ Since 6.0 the options come a page at a time. The rail on the left chooses what y
 
 The first time 6.0 opens, a short tour points at the rail, the gallery, the toolbar, the sections and Settings in turn (Back, Next, Skip, or Escape); **Help → Tour of the window** shows it again.
 
-**Help → User guide** opens Inkline's guide in a window beside it: short pages on getting started, every pattern, photos, booklets and worksheet packs, class sets, posters, printing, projects and presets, touch screens, the keyboard and accessibility, languages and troubleshooting, with a search box and links between them. **F1** opens the page about the rail's page you're on (Create, Photo, Booklet, Poster or Print). It works offline, follows the theme, and is in every language Inkline speaks (a page not yet translated shows in English). The pages are Markdown files in `inkapp/help/<language>/`, and the [review pages](https://gshoe2006.github.io/inkline/) list them for native speakers to check.
+**Help → User guide** opens Inkline's guide in a window beside it: short pages on getting started, every pattern, photos, booklets and worksheet packs, class sets, word lists, posters, printing, projects and presets, touch screens, the keyboard and accessibility, languages and troubleshooting, with a search box and links between them. **F1** opens the page about the rail's page you're on (Create, Photo, Booklet, Poster or Print). It works offline, follows the theme, and is in every language Inkline speaks (a page not yet translated shows in English). The pages are Markdown files in `inkapp/help/<language>/`, and the [review pages](https://gshoe2006.github.io/inkline/) list them for native speakers to check.
 
 To look closer at the page, pinch the preview (a touch screen or a trackpad), use **Ctrl+wheel**, or **View → Zoom in** / **Zoom out** (Ctrl++ and Ctrl+-). While it's zoomed, drag it (one finger, or the mouse) to look round; a double tap, a double click or **View → Whole page** (Ctrl+0) shows the whole page again. The zoom only changes the view: what's printed stays the same, and with a photo open the wheel still zooms the photo.
 
@@ -105,6 +108,24 @@ A template is JSON, so it can be read, and checked, in any text editor:
 }
 ```
 
+### The shared gallery
+
+Under the starter templates, **File → Starter templates… → Gallery (online)** shows templates other teachers have
+shared, with a picture of each one's first page, its ages and languages, a search box and **Language** and **Age**
+filters. It's off until you say yes: the first time, Inkline asks *"Look at templates other teachers have shared?
+Inkline will download the list from GitHub. Nothing is sent about you."*, and **Edit → Settings… → Gallery (online)**
+changes your answer. Choosing one downloads it, checks it's exactly the file the gallery lists (its size and SHA-256),
+reads it as strictly as an imported template, and asks before using it (one undo step, or **Add to Presets**).
+
+**Privacy:** Inkline downloads the list (`index.json`), the preview pictures and the template you choose from
+`https://gshoe2006.github.io/inkline/gallery/`, with the user agent `Inkline-gallery`, and keeps them in your cache
+folder (at most 20 MB). Nothing about you or your work is sent: no account, no cookies, no identifiers (GitHub sees
+an IP address, as for any web page).
+
+The gallery is in this repository (`gallery/`); to share a template, open a
+[Share a template](https://github.com/Gshoe2006/inkline/issues/new?template=share-template.yml) issue. How
+templates are checked and added, and what Inkline does with what it downloads: [docs/gallery.md](docs/gallery.md).
+
 ## Accessibility
 
 - **Screen readers** (Orca, NVDA, VoiceOver, TalkBack): every button, list, slider and check box has a name, in your language, and a tooltip that explains a button is read as its description. Lists are named by their labels; the rail's, the toolbar's and the booklet page list's buttons by what they do ("Move up", "Remove"); the preview says which page it shows ("Page 2 of 10: Maze"). A test (`tests/test_accessibility.py`) checks every control in the window, Settings and All patterns.
@@ -127,7 +148,7 @@ A template is JSON, so it can be read, and checked, in any text editor:
 
 The first time Inkline starts, it asks whether to check for updates. If you say yes, it asks GitHub for the latest release at most once a day, and when there's a newer version it says so: **Update now**, **What's new**, **Later** or **Skip this version**. **What's new** shows that release's notes in Inkline before you decide. **Help → Check for updates…** checks at any time, and **Help → Check for updates automatically** chooses when Inkline checks by itself: **Never**, **When Inkline starts** (at most once a day), or also while Inkline is closed, **At login**, **Every day** or **Every week**.
 
-Checking while Inkline is closed is set up for you alone, with no administrator password: on Linux a systemd user timer (`~/.config/systemd/user/inkline-update.timer`), on Windows a Task Scheduler task of your own (or, for **At login**, an entry under your user's Run key). It runs `inkline --check-updates`, which shows a notification when there's a new version; its **Update now** button opens Inkline's update box, and if you miss the notification Inkline offers the update when you next open it. Choosing **Never** or **When Inkline starts** removes the timer or task, and so does uninstalling the Windows app or the `.run`; after removing the `.deb` or Arch package, the timer stays in your home folder but does nothing. A Flatpak checks only while it's open.
+Checking while Inkline is closed is set up for you alone, with no administrator password: on Linux a systemd user timer (`~/.config/systemd/user/inkline-update.timer`), on Windows a Task Scheduler task of your own (or, for **At login**, an entry under your user's Run key). It runs `inkline --check-updates`, which shows a notification when there's a new version; its **Update now** button opens Inkline's update box, and if you miss the notification Inkline offers the update when you next open it. On macOS it's a launch agent of your own (`~/Library/LaunchAgents/io.github.gshoe2006.Inkline.update.plist`). Choosing **Never** or **When Inkline starts** removes the timer, task or agent, and so does uninstalling the Windows app, the `.run` installed for you, or the Homebrew cask. However Inkline goes otherwise (a package removed, the app dragged to the Trash, the portable folder deleted, or another user's uninstall), the check looks for Inkline first each time it's due, and when Inkline isn't there it deletes its own timer, task, Run entry or launch agent rather than fail every time. A Flatpak checks only while it's open.
 
 **Update now** downloads the package for how you installed Inkline, checks it against the SHA-256 digest GitHub lists for the release (a file that doesn't match is deleted, not installed), and installs it:
 
@@ -144,6 +165,49 @@ Checking while Inkline is closed is set up for you alone, with no administrator 
 On an ARM64 computer, the `.deb` and AppImage update to the ARM64 package.
 
 The request sends nothing about you or your work: GitHub sees an ordinary web request, with the user agent `Inkline-update-check`.
+
+## Uninstalling
+
+Removing Inkline doesn't remove your work: projects, templates and saved pictures are wherever you saved them. If
+Inkline checks for updates while it's closed, the Windows uninstaller, the `.run`'s and the Homebrew cask remove that
+check for the user who uninstalls; anywhere else (the `.run --system` uninstall, dragging the app to the Trash, deleting the portable folder or the
+AppImage, removing a package, and other users' checks after an uninstall for everyone) the check removes itself the next
+time it's due, once it finds Inkline gone. To leave nothing behind at all, choose **Help → Check for updates
+automatically → Never** before removing Inkline.
+
+| Installed from | Remove it with |
+| --- | --- |
+| Windows installer | Settings → Apps → Installed apps → Inkline → **Uninstall** (or `winget uninstall Gshoe2006.Inkline`). Also removes the update check's task and Run entry |
+| Windows portable `.zip` | Delete the `Inkline` folder |
+| Mac app | Drag Inkline from Applications to the Trash |
+| Homebrew | `brew uninstall --cask inkline`; `brew uninstall --zap --cask inkline` also deletes your settings, the update check's launch agent and macOS's preferences and saved window state for Inkline |
+| `.deb` | `sudo apt remove inkline` |
+| `.rpm` | `sudo dnf remove inkline` (openSUSE: `sudo zypper remove inkline`) |
+| Arch package or AUR | `sudo pacman -R inkline` |
+| `.run` (for you) | `sh ~/.local/share/inkline/uninstall.sh` (or `sh inkline-<version>.run --uninstall`); also removes the update check's timer |
+| `.run --system` | `sudo sh /usr/local/share/inkline/uninstall.sh` (or `sudo sh inkline-<version>.run --uninstall --system`); each user's update check timer removes itself when it's next due |
+| AppImage | Delete the `.AppImage` file (and, if an AppImage manager added it to your menu, remove it there) |
+| Flatpak | `flatpak uninstall --user io.github.gshoe2006.Inkline`; add `--delete-data` to delete its settings too |
+| Snap | `sudo snap remove inkline` (Snap deletes its settings and keeps a snapshot of them for 31 days; `--purge` keeps none) |
+| Android | Hold Inkline's icon and choose Uninstall, or Settings → Apps → Inkline → Uninstall |
+
+**Your saved settings:** Inkline keeps its preferences, presets, saved class lists, recent files, the printer it
+uses and the recovery copies of unsaved work in one folder, and uninstalling keeps it (except for Snap and Android),
+so a new install starts where you left off. To remove them too, delete that folder:
+
+| System | Folder |
+| --- | --- |
+| Windows (installer and portable `.zip`) | `%APPDATA%\Inkline` |
+| macOS and Linux | `~/.config/inkline` (or `$XDG_CONFIG_HOME/inkline`) |
+| Flatpak | `~/.var/app/io.github.gshoe2006.Inkline` (its settings are in `config/inkline` there) |
+| Snap | `~/snap/inkline` (removed with the snap) |
+| Android | The app's own storage, removed with the app |
+
+The update check, if you didn't turn it off first, is in `~/.config/systemd/user/inkline-update.timer` and
+`inkline-update.service` on Linux (`systemctl --user disable --now inkline-update.timer`, then delete both),
+`~/Library/LaunchAgents/io.github.gshoe2006.Inkline.update.plist` on macOS (`launchctl bootout gui/$(id -u)` with
+that path, then delete it), and on Windows the Task Scheduler task "Inkline update check" or the value of that name
+under `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`.
 
 ## Flatpak
 
@@ -243,12 +307,23 @@ python packaging/windows/build.py         # dist/Inkline/, the -windows-setup.ex
 
 ## Translations
 
-Inkline is in English, Spanish (`es`), French (`fr`), Brazilian Portuguese (`pt`), German (`de`), Italian (`it`), Dutch (`nl`), Polish (`pl`), Swedish (`sv`) and Japanese (`ja`). Each translation is `inkengine/locale/<code>.json`: the
+Inkline is in English, Spanish (`es`), French (`fr`), Brazilian Portuguese (`pt`), German (`de`), Italian (`it`), Dutch (`nl`), Polish (`pl`), Swedish (`sv`), Japanese (`ja`), Ukrainian (`uk`), Russian (`ru`), Simplified Chinese (`zh`), Korean (`ko`), Arabic (`ar`) and Hebrew (`he`). Each translation is `inkengine/locale/<code>.json`: the
 English text as written in the code, and its translation. Word search themes, crossword words and clues, the logic
 puzzle's names and things, sayings, ladder words and the default handwriting words are written in each language in
 `inkengine/patterns/words.py`, `crossword.py`, `logic.py`, `cryptogram.py`, `ladder.py` and `trace.py`, and the
 reading passages in `inkengine/reading/<code>.json`. [docs/japanese-notes.md](docs/japanese-notes.md) says how
-Japanese is laid out (line breaks without spaces, kana grids, fonts) and what still falls back.
+Japanese is laid out (line breaks without spaces, kana grids, fonts) and what still falls back; [docs/cjk-notes.md](docs/cjk-notes.md) does the same for Chinese, Korean, stroke order and vertical writing, and
+[docs/rtl-notes.md](docs/rtl-notes.md) for Arabic and Hebrew (mirroring, bidi, fonts, digits, calendar and money).
+
+**Ukrainian and Russian fonts.** Cyrillic text uses the system's fonts (Noto Sans, Inter and DejaVu Sans on Linux,
+Segoe UI and Arial on Windows, Helvetica on macOS, Roboto on Android: all have Ukrainian Ґ Є І Ї). Two of
+Inkline's own fonts have no Cyrillic: Atkinson Hyperlegible Next, so *Easier to read* keeps the usual font (with the
+wider spacing) in these languages, and the Playwrite school styles, so their handwriting sheets are in print
+letters (there's no freely licensed font of the joined letters their schools teach) and the sidebar says so.
+
+**Arabic and Hebrew fonts.** Inkline ships Noto Naskh Arabic and Noto Sans Hebrew (Regular and Bold, subset to
+their scripts, 54 KB and 13 KB each) and Playpen Sans Arabic and Hebrew for joined-up handwriting, in
+`inkengine/fonts`, so Arabic and Hebrew pages look the same everywhere and need nothing installed.
 
 **Japanese fonts.** Pages in Japanese use Noto Sans CJK JP where it's installed, else the Noto Sans JP that ships
 in `inkengine/fonts` (kana and the 2,965 commonest kanji, about 1.1 MB per weight), then the system's own Japanese
@@ -301,9 +376,10 @@ Which strings a native speaker has checked is kept in `packaging/translations/re
 | `tests/` | Tests for `inkengine/`, with recordings of what Inkline 2.5 drew to match |
 | `inkline.svg`, `icons/` | App icon; regenerate with `python3 packaging/make_icon.py` |
 | `inkline.desktop` | Application menu entry |
-| `inkline-mime.xml` | The `.inkline` project and `.inklinetemplate` template file types, so file managers open them in Inkline |
+| `inkline-mime.xml` | The `.inkline` project, `.inklinetemplate` template and `.inklinewords` word list file types, so file managers open them in Inkline |
 | `rust/inkline_fast/` | Optional Rust versions of the slowest photo loops, shipped in most packages and used when installed ([docs/performance.md](docs/performance.md)) |
-| `packaging/` | Build script, Arch PKGBUILD, self-extracting installer stub, release notes script |
+| `gallery/` | The shared template gallery: templates, previews and `index.json`, published at `/gallery/` on the Pages site ([docs/gallery.md](docs/gallery.md)) |
+| `packaging/` | Build script, Arch PKGBUILD, self-extracting installer stub, release notes script, `gallery.py` (checks and builds the gallery) |
 | `CHANGELOG.md` | What changed in each release; each section becomes that release's notes |
 | `VERSION` | App version used by both installers |
 
@@ -345,8 +421,9 @@ signing by hand. The options, their costs, the secrets each one needs and how to
 [docs/code-signing.md](docs/code-signing.md).
 
 **Privacy:** this program will not transfer any information to other networked systems unless specifically
-requested by the user or the person installing or operating it. The only network request it makes on its own is the daily
-update check, and only after the person using it says yes to it ([Updates](#updates)).
+requested by the user or the person installing or operating it. The only network requests it makes are the daily
+update check and the shared template gallery, each only after the person using it says yes to it ([Updates](#updates),
+[The shared gallery](#the-shared-gallery)); neither sends anything about the person or their work.
 
 ## Licence
 
@@ -357,3 +434,9 @@ The joined-up handwriting fonts in `inkengine/fonts` are Playwrite GB J, US Trad
 The easier-to-read font in `inkengine/fonts` is Atkinson Hyperlegible Next (copyright 2020-2024 The Atkinson Hyperlegible Next Project Authors), under the SIL Open Font License 1.1; see [OFL-AtkinsonHyperlegibleNext.txt](inkengine/fonts/OFL-AtkinsonHyperlegibleNext.txt).
 
 The Japanese fonts in `inkengine/fonts` are Noto Sans JP (copyright 2014-2021 Adobe, with Reserved Font Name 'Source'; [OFL-NotoSansJP.txt](inkengine/fonts/OFL-NotoSansJP.txt)) and Klee One (copyright 2020 The Klee Project Authors; [OFL-KleeOne.txt](inkengine/fonts/OFL-KleeOne.txt)), subset to the characters Inkline prints, under the SIL Open Font License 1.1.
+
+The Chinese and Korean fonts in `inkengine/fonts` are Noto Sans SC and Noto Sans KR (copyright 2014-2021 Adobe, with Reserved Font Name 'Source'; [OFL-NotoSansSC.txt](inkengine/fonts/OFL-NotoSansSC.txt), [OFL-NotoSansKR.txt](inkengine/fonts/OFL-NotoSansKR.txt)) and Inkline Kai, a subset of LXGW WenKai renamed as its Reserved Font Names require (copyright 2021-2026 LXGW; [OFL-InklineKai.txt](inkengine/fonts/OFL-InklineKai.txt)), under the SIL Open Font License 1.1.
+
+The kanji stroke order (`inkengine/fonts/kanji-strokes.json.gz`) is adapted from KanjiVG, copyright Ulrich Apel and contributors (https://kanjivg.tagaini.net), under CC BY-SA 3.0 ([COPYING-KanjiVG.txt](inkengine/fonts/COPYING-KanjiVG.txt)). The hanzi stroke order (`inkengine/fonts/hanzi-strokes.json.gz`) comes from Make Me a Hanzi by way of hanzi-writer-data, derived from Arphic Technology's fonts, under the Arphic Public License ([COPYING-ArphicPL.txt](inkengine/fonts/COPYING-ArphicPL.txt)). Both are separate data files the program reads, under their own licences.
+
+The Arabic and Hebrew fonts in `inkengine/fonts` are Noto Naskh Arabic and Noto Sans Hebrew (copyright 2022 The Noto Project Authors; [OFL-NotoNaskhArabic.txt](inkengine/fonts/OFL-NotoNaskhArabic.txt), [OFL-NotoSansHebrew.txt](inkengine/fonts/OFL-NotoSansHebrew.txt)) and Playpen Sans Arabic and Hebrew (copyright 2023 The Playpen Sans Project Authors; [OFL-PlaypenSans.txt](inkengine/fonts/OFL-PlaypenSans.txt)), subset to their scripts, under the SIL Open Font License 1.1.

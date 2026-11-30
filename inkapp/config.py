@@ -1,8 +1,9 @@
 """Presets and remembered settings, kept as JSON in ~/.config/inkline (as 2.x kept them), or on Windows in
-%APPDATA%\\Inkline."""
+%APPDATA%\\Inkline, or on iPhone and iPad in the app's Library/Application Support/Inkline."""
 
 import json
 import os
+import sys
 
 
 def config_dir():
@@ -12,6 +13,8 @@ def config_dir():
         return os.environ["INKLINE_CONFIG_DIR"]
     if os.name == "nt":
         return os.path.join(os.environ.get("APPDATA") or os.path.expanduser("~"), "Inkline")
+    if sys.platform == "ios":   # the app's own container: its top folder isn't writable, Library is (and is backed up)
+        return os.path.join(os.path.expanduser("~"), "Library", "Application Support", "Inkline")
     return os.path.join(os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config"), "inkline")
 
 

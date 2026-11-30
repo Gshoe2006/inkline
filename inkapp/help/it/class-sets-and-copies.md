@@ -16,6 +16,10 @@ Scrivi i nomi dei bambini in **Nomi**, separati da virgole: Inkline crea una cop
 
 Sfoglia le copie con le frecce sotto le opzioni: l'anteprima mostra il disegno e il nome di ogni copia.
 
+## Un livello per ogni bambino
+
+Ogni bambino può avere il suo livello di età. Scrivilo dopo il nome, come Ava (4-6), Ben (7-9), oppure scegli **Nomi e livelli…** per indicare un **Livello** per ogni nome in una tabella. La copia di quel bambino, o il suo intero libretto, è fatta a quel livello: la stessa pagina, più facile o più difficile. I nomi senza livello usano la pagina così com'è impostata (**Livello della pagina**). Le soluzioni seguono ogni copia, gli elenchi salvati conservano i livelli e le frecce mostrano ogni copia al suo livello.
+
 ## Soluzioni
 
 - **Pagine delle soluzioni alla fine**: le soluzioni seguono le copie, ognuna con il nome o il numero della sua copia.

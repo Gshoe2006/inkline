@@ -26,10 +26,8 @@ from PySide6.QtGui import QColor, QImage, QPainter
 from .box import Box
 from .i18n import tr
 
-try:   # optional: the chamfer passes in Rust (rust/inkline_fast); the numpy code below gives the same distances
-    import inkline_fast
-except ImportError:
-    inkline_fast = None
+# optional: the chamfer passes in Rust (rust/inkline_fast); the numpy code below gives the same distances (None without it; fast.py)
+from .fast import inkline_fast
 
 CBN_DPI, CBN_PAT_DPI = 150, 100
 CRAYONS = [("White", 255, 255, 255), ("Light grey", 200, 200, 200), ("Grey", 128, 128, 128), ("Black", 30, 30, 30),

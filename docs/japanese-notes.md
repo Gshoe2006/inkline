@@ -86,6 +86,6 @@ apt installs by default and which would add 60 MB for everyone when the bundled 
 ## Still to do
 
 - A native speaker's review of everything, above all the reading passages and the children's word lists.
-- A Japanese word ladder list, and a kanji practice sheet (stroke order) as a new pattern.
-- Vertical text (縦書き) isn't supported; Japanese pages are written across, as Japanese worksheets often are.
+- A Japanese word ladder list.
+- Kanji stroke order (7.0: Handwriting → Stroke order) and vertical text for reading and handwriting (7.0: Writing direction) are described in [cjk-notes.md](cjk-notes.md); other pages are written across.
 - The logic grid's column labels are turned sideways, as for other languages; Japanese would usually stack them.

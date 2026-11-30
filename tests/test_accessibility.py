@@ -3,7 +3,7 @@ accessible name, its text, or for a list its label), Tab goes rail â†’ options â
 every kind of control, and the gallery, the booklet's page list and the photo list work from the keyboard."""
 
 import pytest
-from PySide6.QtCore import QEvent, Qt
+from PySide6.QtCore import Qt
 from PySide6.QtGui import QAccessible, QImage
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import (QAbstractButton, QAbstractItemView, QAbstractSlider, QAbstractSpinBox, QApplication,

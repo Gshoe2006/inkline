@@ -9,7 +9,7 @@ from dataclasses import replace
 import pytest
 from PySide6.QtWidgets import QApplication
 
-from inkengine import i18n
+from inkengine import i18n, linebreak
 from inkengine.box import Box
 from inkengine.canvas import RecordingCanvas
 from inkengine.page import PageSpec, Settings, answer_page, design_box, draw_page, geometry, single_page
@@ -17,7 +17,7 @@ from inkengine.patterns import GENERATORS, HAS_ANSWER, NAMES, cryptogram, ladder
 from inkengine.rng import mulberry32
 
 NEW = ("logic", "cryptogram", "ladder", "calendar")
-LANGS = ["en", "es", "fr", "pt", "de", "it", "nl", "pl", "sv", "ja"]
+LANGS = ["en", "es", "fr", "pt", "de", "it", "nl", "pl", "sv", "ja", "uk", "ru", "zh", "ko", "ar", "he"]
 
 
 @pytest.fixture(autouse=True)
@@ -86,6 +86,10 @@ def test_logic_clues_are_sentences_in_each_language(lang):
             text = logic.sentence(p, clue)
             if lang == "ja":   # no capitals; a Japanese full stop
                 assert text.endswith("。") and "は" in text and "{" not in text
+            elif lang in ("zh", "ko"):   # no capitals either
+                assert text.endswith("。" if lang == "zh" else ".") and "{" not in text
+            elif lang in ("ar", "he"):   # no capitals; a full stop, read right to left
+                assert text.endswith(".") and "{" not in text and linebreak.is_rtl(text)
             else:
                 assert text[0].isupper() and text.endswith(".") and "{" not in text
             item = p["items"][clue[3]][clue[4]]   # Polish "does not" clues use the item's other form
@@ -142,7 +146,10 @@ def test_cryptogram_sayings_in_each_language(lang):
     i18n.set_language(lang)
     assert len(cryptogram.SAYINGS[lang]) >= 12
     for saying in cryptogram.SAYINGS[lang]:
-        assert all(t in i18n.alphabet() for t, _s in cryptogram.tokens(saying) if t)
+        if lang in i18n.SQUARE_LETTERS:   # Chinese, Korean: each hanzi (syllable) is a letter
+            assert all(i18n.SQUARE_LETTERS[lang].match(t) for t, _s in cryptogram.tokens(saying) if t)
+        else:
+            assert all(t in i18n.alphabet() for t, _s in cryptogram.tokens(saying) if t)
 
 
 def test_your_own_text_goes_in_code():
@@ -187,8 +194,9 @@ def test_ladders_change_one_letter_at_a_time_through_real_words(lang):
     for c in range(1, 11):
         letters, steps, count = ladder.plan(c)
         ladders, used = ladder.make_ladders(mulberry32(c * 31), c)
-        # each language has its own ladders, but Japanese, which has no list yet and uses English words
-        assert len(ladders) == count and used == ("en" if lang == "ja" else lang)
+        # each language has its own ladders, but Japanese, Chinese, Korean, Arabic and Hebrew, which have no list yet:
+        # English words
+        assert len(ladders) == count and used == ("en" if lang in ("ja", "zh", "ko", "ar", "he") else lang)
         for path in ladders:
             words = set(ladder.word_list(used, len(path[0])))
             assert len(path) == steps + 1 and all(w in words for w in path)

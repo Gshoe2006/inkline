@@ -3,6 +3,10 @@
 # (packaging/translation_sheet.py's web page, with search, filters and a box for a better wording on each row), and
 # an index page linking them with how many strings in each still need review.
 #
+# The shared template gallery goes with them, at /gallery/ (docs/gallery.md): index.json, the templates and their
+# previews, which Inkline downloads when the person has said yes to it. packaging/gallery.py checks it first, and a
+# gallery that fails the check isn't deployed.
+#
 # Once, by the repository's owner: Settings → Pages → Build and deployment → Source: "GitHub Actions"
 # (docs/translating.md). Until then the deploy step fails; nothing else depends on it.
 name: Translation review site
@@ -17,7 +21,11 @@ on:
       - "icons/inkline-small.svg"       # the pages' icon
       - "inkengine/patterns/**"        # the word lists the review pages list too
       - "inkengine/pictures.py"        # the memory cards' picture words
+      - "inkengine/words_*.py"         # Chinese's and Korean's word lists
       - "inkapp/help/**"               # the user guide's pages
+      - "gallery/**"                   # the shared template gallery
+      - "packaging/gallery.py"
+      - "inkapp/template.py"           # what the gallery's check reads templates with
       - ".github/workflows/translations-site.yml"
   workflow_dispatch:
 
@@ -55,6 +63,9 @@ jobs:
 
       - name: Write the review pages
         run: python packaging/translation_sheet.py site _site
+
+      - name: Check the template gallery and add it at /gallery/
+        run: python packaging/gallery.py publish _site/gallery
 
       - uses: actions/configure-pages@v5
 

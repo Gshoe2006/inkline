@@ -6,6 +6,7 @@ SubOptions  indented options with a line on their left, shown while their parent
 Pair        two rows side by side (2.x's .pair)
 Hint        small muted help text (2.x's .hint)
 Pager       ‹ Page 3 of 14 › (2.x's .pager)
+MenuPushButton  a button that opens a menu, its text ending in "  ▾" (Add, Start again, Word lists)
 
 own_look() and paint_frame() give a floating card (the tour's, the preview's "rendering…") its own background and
 border when Inkline's stylesheet is off (View → Use my desktop's style), where it would otherwise be see-through.
@@ -24,7 +25,9 @@ from . import theme
 # Pair, or a photo style), shown as its tooltip there
 OPTION_TIPS = {("sheet", "halves"): "Two, one above the other", ("sheet", "sides"): "Two, side by side",
                ("sheet", "banner"): "One wide, two below",
+               ("sheet", "free"): "Place and size the designs yourself, and add text and lines",
                ("cal_start", "auto"): "As usual for the language",
+               ("cal_start", "mon"): "Monday", ("cal_start", "sun"): "Sunday",
                ("cal_art", "mandala"): "A mandala to colour", ("cal_art", "truchet"): "Woven tiles to colour",
                ("cal_art", "flow"): "Flow lines to colour", ("cal_art", "contour"): "Contours to colour",
                ("dpi", 150): "150 dpi (draft)",
@@ -84,6 +87,57 @@ def button(text, role=None, tip=None):
         b.setToolTip(tr(tip))
     b.setCursor(Qt.CursorShape.PointingHandCursor)
     return b
+
+
+class MenuPushButton(QPushButton):
+    """A button that opens a menu (Add, Start again, Word lists): its text ends in "  ▾", as the toolbar's Presets
+    and Menu do, and no style draws an arrow of its own beside it (the desktop's style drew one too: two arrows).
+    The accessible name is the text without the arrow."""
+
+    def __init__(self, text, role="mini", tip=None):
+        super().__init__(tr(text) + "  ▾")
+        self.setAccessibleName(tr(text))
+        if role:
+            _role(self, role)
+        if tip:
+            self.setToolTip(tr(tip))
+        self.setCursor(Qt.CursorShape.PointingHandCursor)
+        from PySide6.QtWidgets import QMenu
+        self.setMenu(QMenu(self))
+
+    def _option(self):
+        from PySide6.QtWidgets import QStyleOptionButton
+        opt = QStyleOptionButton()
+        self.initStyleOption(opt)
+        opt.features &= ~QStyleOptionButton.ButtonFeature.HasMenu
+        return opt
+
+    def paintEvent(self, _event):
+        from PySide6.QtWidgets import QStyle, QStylePainter
+        QStylePainter(self).drawControl(QStyle.ControlElement.CE_PushButton, self._option())
+
+    def sizeHint(self):
+        """As wide as its text: without the room Qt keeps for the arrow it no longer draws."""
+        from PySide6.QtWidgets import QStyle
+        size = super().sizeHint()
+        size.setWidth(size.width() - self.style().pixelMetric(QStyle.PixelMetric.PM_MenuButtonIndicator,
+                                                               self._option(), self))
+        return size
+
+
+def menu_indicator_shown(button):
+    """Whether a style would draw its own arrow on a menu button (for the tests: none of Inkline's should)."""
+    from PySide6.QtWidgets import QStyleOptionButton, QStyleOptionToolButton, QToolButton
+    if isinstance(button, MenuPushButton):
+        return bool(button._option().features & QStyleOptionButton.ButtonFeature.HasMenu)
+    if isinstance(button, QToolButton):
+        opt = QStyleOptionToolButton()
+        button.initStyleOption(opt)
+        if hasattr(button, "_strip"):
+            button._strip(opt)
+        return bool(opt.features & (QStyleOptionToolButton.ToolButtonFeature.HasMenu |
+                                    QStyleOptionToolButton.ToolButtonFeature.MenuButtonPopup))
+    return button.menu() is not None
 
 
 class Check(QWidget):
@@ -222,7 +276,8 @@ class SubOptions(QFrame):
         super().__init__()
         _role(self, "sub")
         self._lay = QVBoxLayout(self)
-        self._lay.setContentsMargins(theme.SUB_INDENT, 0, 0, 0)
+        # indented from the border on its leading side (the right, right to left: Qt mirrors a layout's items, not its margins)
+        self._lay.setContentsMargins(*((0, 0, theme.SUB_INDENT, 0) if theme.is_rtl() else (theme.SUB_INDENT, 0, 0, 0)))
         self._lay.setSpacing(theme.ROW_GAP)
 
     def add(self, *widgets):
@@ -251,22 +306,39 @@ class Hint(QLabel):
         self.setTextFormat(Qt.TextFormat.PlainText)
 
 
+def arrows():
+    """The back and forward buttons' arrows: ‹ and ›, or › and ‹ right to left (Arabic, Hebrew), where back is on the
+    right and points there (Qt mirrors the layout, not a button's text)."""
+    return ("›", "‹") if theme.is_rtl() else ("‹", "›")
+
+
 class Pager(QWidget):
+    """‹ Page 3 of 14 ›. With one_line (the copy pager: "Copy 2 of 25 · Ava · Ages 4–6"), its text stays on one line:
+    "Copy 2 of 25" becomes 2/25 first, then the parts after a " · " that don't fit are left off from the end (the level
+    first, then the name), and what's
+    left is cut short with … if even that doesn't fit; the whole text is then its tooltip."""
     prev = Signal()
     next = Signal()
+    SEP = " · "
 
-    def __init__(self):
+    def __init__(self, one_line=False):
         super().__init__()
+        self.one_line, self._full = one_line, ""
         lay = QHBoxLayout(self)
         lay.setContentsMargins(0, 0, 0, 0)
         lay.setSpacing(theme.PAIR_GAP)
-        self.back = button("‹")
+        back, forward = arrows()
+        self.back = button(back)
         self.back.setAccessibleName(tr("Previous page"))
-        self.forward = button("›")
+        self.forward = button(forward)
         self.forward.setAccessibleName(tr("Next page"))
         self.text = label("", "pager")
         self.text.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.text.setWordWrap(True)   # a long page name (or a longer language) wraps rather than widening the sidebar
+        if one_line:   # never wider than the room it's given: the text fits itself to it (_fit)
+            from PySide6.QtWidgets import QSizePolicy
+            self.text.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
+        else:
+            self.text.setWordWrap(True)   # a long page name (or a longer language) wraps rather than widening the sidebar
         lay.addWidget(self.back)
         lay.addWidget(self.text, 1)
         lay.addWidget(self.forward)
@@ -274,4 +346,31 @@ class Pager(QWidget):
         self.forward.clicked.connect(self.next)
 
     def set_text(self, text):
-        self.text.setText(text)
+        self._full = text
+        if self.one_line:
+            self._fit()
+        else:
+            self.text.setText(text)
+
+    def full_text(self):
+        return self._full
+
+    def resizeEvent(self, e):
+        super().resizeEvent(e)
+        if self.one_line:
+            self._fit()
+
+    def _fit(self):
+        from PySide6.QtCore import Qt as _Qt
+        import re
+        fm, room = self.text.fontMetrics(), max(0, self.text.width() - 2)
+        parts = self._full.split(self.SEP)
+        nums = re.findall(r"\d+", parts[0])
+        if len(parts) > 1 and len(nums) == 2 and fm.horizontalAdvance(self.SEP.join(parts)) > room:
+            parts[0] = f"{nums[0]}/{nums[1]}"   # "Copy 2 of 25" as 2/25 first: the name and level are what matter
+        while len(parts) > 1 and fm.horizontalAdvance(self.SEP.join(parts)) > room:
+            parts.pop()
+        shown = fm.elidedText(self.SEP.join(parts), _Qt.TextElideMode.ElideRight, room)
+        self.text.setText(shown)
+        self.text.setToolTip(self._full if shown != self._full else "")
+        self.text.setAccessibleName(self._full)

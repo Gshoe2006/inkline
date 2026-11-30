@@ -7,12 +7,12 @@ arch=('any')
 license=('GPL-3.0-or-later')
 depends=('python' 'pyside6' 'python-numpy')
 optdepends=('cups: printing to local and network printers'
-            'noto-fonts-cjk: Japanese kanji beyond the 2,965 in the bundled Noto Sans JP')
+            'noto-fonts-cjk: kanji, hanzi and hangul beyond those in the bundled Noto Sans JP, SC and KR')
 source=('inkline.py' 'inkline.svg' 'inkline.desktop' 'inkline-mime.xml' 'VERSION' 'LICENSE' 'CHANGELOG.md' 'inkline-app.tar.gz' 'inkline-icons.tar.gz')
 sha256sums=()
 
 package() {
-  for f in $(find inkengine inkapp -name '*.py' -o -name '*.gz' -o -name '*.json' -o -name '*.ttf' -o -name 'OFL*.txt' -o -name '*.md' -o -name '*.inklinetemplate' -o -name '*.png' | grep -v __pycache__); do
+  for f in $(find inkengine inkapp -name '*.py' -o -name '*.gz' -o -name '*.json' -o -name '*.ttf' -o -name 'OFL*.txt' -o -name 'COPYING-*.txt' -o -name '*.md' -o -name '*.inklinetemplate' -o -name '*.png' | grep -v __pycache__); do
     install -Dm644 "$f" "$pkgdir/usr/share/inkline/$f"
   done
   install -Dm755 inkline.py      "$pkgdir/usr/share/inkline/inkline.py"
@@ -23,11 +23,13 @@ package() {
   install -Dm644 LICENSE         "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 inkline.svg     "$pkgdir/usr/share/icons/hicolor/scalable/apps/inkline.svg"
   install -Dm644 inkline.desktop "$pkgdir/usr/share/applications/inkline.desktop"
-  install -Dm644 inkline-mime.xml "$pkgdir/usr/share/mime/packages/inkline.xml"   # .inkline projects and .inklinetemplate templates (pacman's hook updates the database)
+  install -Dm644 inkline-mime.xml "$pkgdir/usr/share/mime/packages/inkline.xml"   # .inkline projects, .inklinetemplate templates and .inklinewords word lists (pacman's hook updates the database)
   install -Dm644 hicolor/scalable/mimetypes/application-x-inkline-project.svg \
     "$pkgdir/usr/share/icons/hicolor/scalable/mimetypes/application-x-inkline-project.svg"
   install -Dm644 hicolor/scalable/mimetypes/application-x-inkline-template.svg \
     "$pkgdir/usr/share/icons/hicolor/scalable/mimetypes/application-x-inkline-template.svg"
+  install -Dm644 hicolor/scalable/mimetypes/application-x-inkline-words.svg \
+    "$pkgdir/usr/share/icons/hicolor/scalable/mimetypes/application-x-inkline-words.svg"
   for png in hicolor/*/apps/inkline.png; do
     install -Dm644 "$png" "$pkgdir/usr/share/icons/$png"
   done

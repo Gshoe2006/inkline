@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """Generates Inkline's app icon (inkline.svg), the PNG sizes desktops use (icons/hicolor/NxN/apps), and the icon
-file managers show for a project file (icons/hicolor/scalable/mimetypes/application-x-inkline-project.svg) and for a
-template (application-x-inkline-template.svg).
+file managers show for a project file (icons/hicolor/scalable/mimetypes/application-x-inkline-project.svg), for a
+template (application-x-inkline-template.svg) and for a word list (application-x-inkline-words.svg).
+
+With --ios OUTDIR it draws the iPhone and iPad app icon instead: OUTDIR/AppIcon.appiconset (every size Xcode's asset
+catalog has a slot for, and its Contents.json), for packaging/ios/build.py. iOS rounds the corners itself and
+refuses transparency, so that icon is the tile's gradient over the whole square (IOS_SVG), drawn opaque with Qt.
 
 The mark: a pen nib drawing one continuous ink line, on a rounded-square (squircle) tile in Inkline's accent cyan,
 shaded from the dark theme's accent at the top to the light theme's at the bottom. One depth cue only: the nib's
@@ -9,11 +13,14 @@ two halves in two inks and a soft shadow under it. Sizes 32 px and below use a s
 a bigger breather hole, a thicker, simpler line) so it stays legible.
 
 Run from anywhere: python3 packaging/make_icon.py   (PNG export needs rsvg-convert, from librsvg)
+                   python3 packaging/make_icon.py --ios OUTDIR   (needs PySide6)
 """
+import json
 import math
 import os
 import shutil
 import subprocess
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INK, INK_LIT, PAPER, FOLD, EDGE = "#16181d", "#2c313a", "#ffffff", "#dfe4ea", "#9aa3ad"
@@ -133,6 +140,109 @@ TEMPLATE = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" wid
 '''
 
 
+def ios_svg(small=False):
+    """The iOS icon: the tile's gradient filling the square (iOS masks it to its own rounded shape) with the mark,
+    cropped to the tile's 224 units so the mark keeps the size it has on the tile."""
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="16 16 224 224" width="224" height="224">
+  <defs>
+    {_defs("i")}
+  </defs>
+  <rect x="16" y="16" width="224" height="224" fill="url(#ifill)"/>
+  {mark(small, "i")}
+</svg>
+'''
+
+
+# A word list: the project's sheet with the app's tile small at the top and lines of words under it, in ink, so it
+# reads as a list of words to share.
+WORDS_BADGE = squircle(70, 44, 64)
+WORDS = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Inkline word list</title>
+  <defs>
+    {_defs("w")}
+  </defs>
+  <path d="{PAGE}" fill="#000" opacity=".18" transform="translate(2 4)"/>
+  <path d="{PAGE}" fill="{PAPER}" stroke="{EDGE}" stroke-width="4"/>
+  <path d="{CORNER}" fill="{FOLD}" stroke="{EDGE}" stroke-width="4" stroke-linejoin="round"/>
+  <path d="{WORDS_BADGE}" fill="url(#wfill)"/>
+  <g transform="translate(70 44) scale(.25)">
+  {mark(True, "w")}
+  </g>
+  <g fill="{INK}">
+    <rect x="72" y="134" width="104" height="14" rx="7"/>
+    <rect x="72" y="164" width="78" height="14" rx="7"/>
+    <rect x="72" y="194" width="116" height="14" rx="7"/>
+  </g>
+</svg>
+'''
+
+
+IOS_SVG = ios_svg()
+IOS_SMALL = ios_svg(small=True)
+# Xcode's AppIcon slots: (idiom, size in points, scale). 1024 px is the App Store's (ios-marketing).
+IOS_ICONS = [("iphone", 20, 2), ("iphone", 20, 3), ("iphone", 29, 2), ("iphone", 29, 3), ("iphone", 40, 2),
+             ("iphone", 40, 3), ("iphone", 60, 2), ("iphone", 60, 3),
+             ("ipad", 20, 1), ("ipad", 20, 2), ("ipad", 29, 1), ("ipad", 29, 2), ("ipad", 40, 1), ("ipad", 40, 2),
+             ("ipad", 76, 1), ("ipad", 76, 2), ("ipad", 83.5, 2),
+             ("ios-marketing", 1024, 1)]
+
+
+def ios_pixels(points, scale):
+    return round(points * scale)
+
+
+def ios_icon_name(idiom, points, scale):
+    return f"icon-{idiom}-{points:g}@{scale}x.png"
+
+
+def ios_contents():
+    """The appiconset's Contents.json."""
+    return {"images": [{"idiom": idiom, "size": f"{pt:g}x{pt:g}", "scale": f"{sc}x",
+                        "filename": ios_icon_name(idiom, pt, sc)} for idiom, pt, sc in IOS_ICONS],
+            "info": {"version": 1, "author": "xcode"}}
+
+
+def ios_render(svg, px):
+    """An opaque px × px QImage of svg (the App Store refuses an icon with an alpha channel)."""
+    from PySide6.QtCore import QByteArray, QRectF, Qt
+    from PySide6.QtGui import QGuiApplication, QImage, QPainter
+    from PySide6.QtSvg import QSvgRenderer
+    if QGuiApplication.instance() is None:
+        os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+        ios_render.app = QGuiApplication(sys.argv[:1])   # kept: Qt needs it while drawing
+    img = QImage(px, px, QImage.Format.Format_RGB32)
+    img.fill(Qt.GlobalColor.white)
+    r = QSvgRenderer(QByteArray(svg.encode("utf-8")))
+    if not r.isValid():
+        raise ValueError("make_icon: the iOS icon's SVG didn't load")
+    p = QPainter(img)
+    p.setRenderHint(QPainter.RenderHint.Antialiasing)
+    r.render(p, QRectF(0, 0, px, px))
+    p.end()
+    return img
+
+
+def ios_icons(out):
+    """OUTDIR/AppIcon.appiconset: each slot's PNG (SMALL_MAX px and below from the simplified drawing) and its
+    Contents.json, with the catalog's own Contents.json in OUTDIR. Returns the set's folder."""
+    folder = os.path.join(out, "AppIcon.appiconset")
+    os.makedirs(folder, exist_ok=True)
+    drawn = {}
+    for idiom, pt, sc in IOS_ICONS:
+        px = ios_pixels(pt, sc)
+        if px not in drawn:
+            drawn[px] = ios_render(IOS_SMALL if px <= SMALL_MAX else IOS_SVG, px)
+        path = os.path.join(folder, ios_icon_name(idiom, pt, sc))
+        if not drawn[px].save(path, "PNG"):
+            raise OSError(f"make_icon: couldn't write {path}")
+    with open(os.path.join(folder, "Contents.json"), "w", encoding="utf-8") as f:
+        json.dump(ios_contents(), f, indent=2)
+    with open(os.path.join(out, "Contents.json"), "w", encoding="utf-8") as f:   # the catalog's own
+        json.dump({"info": {"version": 1, "author": "xcode"}}, f, indent=2)
+    print("wrote", folder)
+    return folder
+
+
 def png_path(n):
     return os.path.join(ROOT, "icons", "hicolor", f"{n}x{n}", "apps", "inkline.png")
 
@@ -150,6 +260,7 @@ def main():
     mime = os.path.join(ROOT, "icons", "hicolor", "scalable", "mimetypes")
     _write(os.path.join(mime, "application-x-inkline-project.svg"), PROJECT)
     _write(os.path.join(mime, "application-x-inkline-template.svg"), TEMPLATE)
+    _write(os.path.join(mime, "application-x-inkline-words.svg"), WORDS)
     small_path = os.path.join(ROOT, "icons", "inkline-small.svg")   # simplified drawing, legible at 16-32 px
     _write(small_path, SMALL)
     if not shutil.which("rsvg-convert"):
@@ -163,4 +274,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:2] == ["--ios"] and len(sys.argv) == 3:
+        ios_icons(sys.argv[2])
+    else:
+        main()

@@ -16,6 +16,10 @@ Skriv barnens namn i **Namn**, åtskilda med kommatecken: Inkline gör en kopia 
 
 Bläddra bland kopiorna med pilarna under alternativen: förhandsvisningen visar varje kopias mönster och namn.
 
+## En nivå för varje barn
+
+Varje barn kan ha en egen åldersnivå. Skriv den efter namnet, till exempel Ava (4-6), Ben (7-9), eller välj **Namn och nivåer…** för att välja en **Nivå** för varje namn i en tabell. Barnets kopia, eller hela häftet, görs på den nivån: samma sida, lättare eller svårare. Namn utan nivå får sidan som den är inställd (**Sidans nivå**). Facit följer varje kopia, sparade listor behåller nivåerna och pilarna visar varje kopia på sin nivå.
+
 ## Facit
 
 - **Facitsidor i slutet**: facit kommer efter kopiorna, var och en märkt med sin kopias namn eller nummer.

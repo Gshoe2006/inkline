@@ -42,6 +42,8 @@ Un gabarit laisse de côté tes photos, les noms de la classe, les noms tapés s
 
 **Fichier → Gabarits de départ…** montre les gabarits fournis avec Inkline, chacun avec une image de sa première page et une ligne qui le décrit : **Semaine d'orthographe**, **Livret de jeux**, **Calendrier à colorier**, **Logique et codes secrets** et d'autres. Tape dans la zone de recherche pour en trouver un, et choisis-le pour partir de lui. Comme quand tu importes un gabarit, il remplace le dessin et les pages du livret ; tes photos, les noms de la classe et le papier restent comme ils sont, et **Édition → Annuler** revient en arrière. Leurs mots viennent de la langue d'Inkline, ils conviennent donc à toutes les classes.
 
+En dessous, **Galerie (en ligne)** montre des gabarits partagés par d'autres enseignants, si tu dis oui : voir [Gabarits partagés (en ligne)](shared-templates.md).
+
 ## Les réglages qui restent
 
 Inkline retient tes derniers réglages et ton dessin pour la prochaine fois, et **Édition → Paramètres…** garde ce avec quoi commencent les nouveaux projets : le papier, l'imprimante, ce qu'enregistre Ctrl+E, les mises à jour, la langue et l'apparence.

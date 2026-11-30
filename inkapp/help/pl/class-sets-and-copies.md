@@ -16,6 +16,10 @@ Wpisz imiona dzieci w polu **Imiona**, oddzielone przecinkami: Inkline robi jedn
 
 Przeglądaj kopie strzałkami pod opcjami: podgląd pokazuje wzór i imię każdej kopii.
 
+## Poziom dla każdego dziecka
+
+Każde dziecko może mieć własny poziom wiekowy. Wpisz go po imieniu, np. Ava (4-6), Ben (7-9), albo wybierz **Imiona i poziomy…**, aby w tabeli ustawić **Poziom** dla każdego imienia. Kopia tego dziecka, albo cała jego książeczka, powstaje na tym poziomie: ta sama strona, łatwiejsza lub trudniejsza. Imiona bez poziomu biorą stronę tak, jak jest ustawiona (**Poziom strony**). Rozwiązania idą za każdą kopią, zapisane listy zachowują poziomy, a strzałki pokazują każdą kopię na jej poziomie.
+
 ## Rozwiązania
 
 - **Strony z rozwiązaniami na końcu**: rozwiązania są po kopiach, każde podpisane imieniem lub numerem swojej kopii.

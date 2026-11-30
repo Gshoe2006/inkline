@@ -55,10 +55,11 @@ def test_the_command_starts_this_copy(tmp_path):
 
 @pytest.mark.parametrize("schedule", update_schedule.BACKGROUND)
 def test_systemd_units(schedule):
-    units = update_schedule.systemd_units(schedule, ["/opt/my apps/Inkline.AppImage"])
+    units = update_schedule.systemd_units(schedule, ["/opt/my apps/Inkline.AppImage"], "/home/a/.config/systemd/user")
     service, timer = units["inkline-update.service"], units["inkline-update.timer"]
-    assert 'ExecStart="/opt/my apps/Inkline.AppImage" --check-updates' in service
-    assert "ConditionPathExists=/opt/my apps/Inkline.AppImage" in service   # skipped once Inkline is gone
+    assert service.count("ExecStart=/bin/sh -c '") == 1
+    assert service.rstrip().endswith("' inkline-update /home/a/.config/systemd/user \"/opt/my apps/Inkline.AppImage\"")
+    assert "ConditionPathExists" not in service   # it runs, to remove itself once Inkline is gone
     assert "Type=oneshot" in service and "WantedBy=timers.target" in timer
     assert ("OnStartupSec=" in timer) == (schedule != "weekly")
     assert ("Persistent=true" in timer) == (schedule != "login")           # a missed day is caught up
@@ -121,7 +122,7 @@ def test_windows_task_and_login(tmp_path):
     run = Runner(check)
     store = lambda value: reg.append(value) or ""
     assert update_schedule.apply("login", "windows", {}, run, "win32", store) == ""
-    assert reg[-1] == f'"{sys.executable}" "--check-updates"'
+    assert reg[-1] == update_schedule.run_value([sys.executable])   # (Inkline itself, if its path is very long)
     assert run.calls[-1] == ["schtasks", "/Delete", "/TN", "Inkline update check", "/F"]
     assert update_schedule.apply("daily", "windows", {}, run, "win32", store) == ""
     assert reg[-1] is None and run.calls[-1][:4] == ["schtasks", "/Create", "/TN", "Inkline update check"]
@@ -135,8 +136,11 @@ def test_the_task_is_well_formed():
     xml = update_schedule.task_xml("weekly", [r"C:\Program Files\R&D\Inkline.exe"])
     root = ET.fromstring(xml.replace('encoding="UTF-16"', ""))
     ns = {"t": "http://schemas.microsoft.com/windows/2004/02/mit/task"}
-    assert root.find(".//t:Command", ns).text == r"C:\Program Files\R&D\Inkline.exe"
-    assert root.find(".//t:Arguments", ns).text == '"--check-updates"'
+    assert root.find(".//t:Command", ns).text == r"%SystemRoot%\System32\conhost.exe"   # a console with no window
+    assert root.find(".//t:Arguments", ns).text == (
+        r'--headless cmd.exe /d /c if exist "C:\Program Files\R&D\Inkline.exe" (start "" '
+        r'"C:\Program Files\R&D\Inkline.exe" --check-updates) else (schtasks /Delete /TN "Inkline update check" /F)')
+    # (gone: the task deletes itself)
     assert root.find(".//t:ScheduleByWeek", ns) is not None
     assert root.find(".//t:RunLevel", ns).text == "LeastPrivilege"            # no administrator
 
@@ -375,9 +379,12 @@ def test_the_swap_script_puts_the_new_app_in_place(tmp_path):
 @pytest.mark.parametrize("schedule", update_schedule.BACKGROUND)
 def test_the_launchd_agent(schedule):
     import plistlib
-    job = plistlib.loads(update_schedule.launchd_plist(schedule, ["/Applications/Inkline.app/Contents/MacOS/Inkline"]))
+    plist = "/Users/a/Library/LaunchAgents/io.github.gshoe2006.Inkline.update.plist"
+    job = plistlib.loads(update_schedule.launchd_plist(schedule, ["/Applications/Inkline.app/Contents/MacOS/Inkline"],
+                                                       plist))
     assert job["Label"] == update_schedule.AGENT
-    assert job["ProgramArguments"] == ["/Applications/Inkline.app/Contents/MacOS/Inkline", "--check-updates"]
+    assert job["ProgramArguments"] == ["/bin/sh", "-c", update_schedule.GONE_MAC, "inkline-update", plist,
+                                       "/Applications/Inkline.app/Contents/MacOS/Inkline"]
     assert job.get("RunAtLoad") == (True if schedule == "login" else None)
     cal = job.get("StartCalendarInterval")
     assert (cal is None) == (schedule == "login") and (cal or {}).get("Weekday") == (1 if schedule == "weekly" else None)
@@ -404,3 +411,83 @@ def test_the_release_builds_and_checks_macos():
     assert "packaging/macos/build.py --arch" in flow and "--install-kind macos" in flow
     assert "runner: macos-15 }" in flow and "runner: macos-15-intel }" in flow and "arch -x86_64" in flow
     assert '= 16 ||' in flow and "name: pkg-macos-${{ matrix.arch }}\n" in flow
+
+
+# --- each check removes itself once the Inkline it starts is gone ---------------------------------------------------
+def _sh(script, *args, path):
+    return subprocess.run(["/bin/sh", "-c", script, "inkline-update", *args], capture_output=True, text=True,
+                          env={"PATH": str(path)}, timeout=30)
+
+
+def _stub(folder, name, text):
+    tool = folder / name
+    tool.write_text("#!/bin/sh\n" + text)
+    tool.chmod(0o755)
+    return tool
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="a POSIX shell")
+def test_the_launchd_agent_removes_itself_once_inkline_is_gone(tmp_path):
+    """Dragging Inkline.app to the Trash: the agent's next run deletes its plist and unloads itself, instead of
+    launchd trying to start a missing program for ever."""
+    bin_ = tmp_path / "bin"
+    bin_.mkdir()
+    log = tmp_path / "log"
+    _stub(bin_, "launchctl", f'echo launchctl "$@" >> "{log}"\n')
+    _stub(bin_, "id", "echo 501\n")
+    _stub(bin_, "rm", '/bin/rm "$@"\n')
+    plist = tmp_path / "agent.plist"
+    plist.write_text("x")
+    app = _stub(tmp_path, "Inkline", f'echo ran "$@" >> "{log}"\n')
+    _sh(update_schedule.GONE_MAC, str(plist), str(app), path=bin_)
+    assert log.read_text() == "ran --check-updates\n" and plist.exists()   # still there: it runs
+    app.unlink()
+    log.unlink()
+    _sh(update_schedule.GONE_MAC, str(plist), str(app), path=bin_)
+    assert not plist.exists()
+    assert log.read_text() == "launchctl bootout gui/501/io.github.gshoe2006.Inkline.update\n"
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="a POSIX shell")
+def test_the_systemd_service_removes_its_units_once_inkline_is_gone(tmp_path):
+    """A package removed (or another user's `.run --system` uninstall): the service turns the timer off and deletes
+    both units. The script as systemd hands it to the shell ($$ is $)."""
+    script = update_schedule.GONE_LINUX.replace("$$", "$")
+    bin_ = tmp_path / "bin"
+    bin_.mkdir()
+    log = tmp_path / "log"
+    _stub(bin_, "systemctl", f'echo systemctl "$@" >> "{log}"\n')
+    _stub(bin_, "rm", '/bin/rm "$@"\n')
+    units = tmp_path / "user"
+    units.mkdir()
+    for name in ("inkline-update.timer", "inkline-update.service"):
+        (units / name).write_text("x")
+    app = _stub(tmp_path, "inkline", f'echo ran "$@" >> "{log}"\n')
+    _sh(script, str(units), str(app), "--flag", path=bin_)
+    assert log.read_text() == "ran --flag --check-updates\n"
+    app.unlink()
+    log.unlink()
+    _sh(script, str(units), str(app), path=bin_)
+    assert sorted(os.listdir(units)) == []
+    assert log.read_text() == ("systemctl --user disable inkline-update.timer\n"
+                               "systemctl --user daemon-reload\n")
+
+
+def test_systemd_quoting_doubles_specifiers_and_variables():
+    assert update_schedule._quote("/home/a/100%/$x") == "/home/a/100%%/$$x"
+    assert update_schedule._quote("/a b") == '"/a b"'
+
+
+def test_the_windows_checks_remove_themselves():
+    """The portable folder deleted (or another user's uninstall): the Run value and the task go once Inkline.exe
+    isn't there. The Run value names the program once, to stay under the 260 characters Windows reads."""
+    exe = r"C:\Users\someone-with-a-long-name\AppData\Local\Programs\Inkline\Inkline.exe"
+    value = update_schedule.run_value([exe])
+    assert value.startswith(f'conhost --headless cmd /d /c for %p in ("{exe}") do if exist %p '
+                            f'(start "" %p --check-updates) else ')   # no console window flashes at login
+    assert value.endswith(r'reg delete HKCU\Software\Microsoft\Windows\CurrentVersion\Run /v "Inkline update check" /f')
+    assert len(value) <= update_schedule.RUN_MAX and value.count(exe) == 1
+    huge = "C:\\" + "x" * 200 + "\\Inkline.exe"
+    assert update_schedule.run_value([huge]) == f'"{huge}" "--check-updates"'   # too long for cmd's: Inkline itself
+    src = update_schedule.windows_command([r"C:\Python\python.exe", r"C:\src\inkline.py"], "x")
+    assert '(start "" "C:\\Python\\python.exe" "C:\\src\\inkline.py" --check-updates) else (x)' in src

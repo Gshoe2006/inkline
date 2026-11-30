@@ -7,7 +7,6 @@ import pytest
 from PySide6.QtWidgets import QApplication
 
 from inkengine.canvas import RecordingCanvas
-from inkengine.box import Box
 from inkengine.page import PageSpec, Settings, draw_page, geometry, has_answer, single_page
 from inkengine.patterns import GENERATORS, HAS_ANSWER, maths, trace
 from inkengine.rng import mulberry32
@@ -209,7 +208,6 @@ def test_colour_by_maths_sums_give_each_spaces_number():
 
 
 def test_a_colour_by_maths_page_writes_sums_and_says_to_work_them_out():
-    from inkengine import cbn
     s = Settings(gen="mandala", seed=12, dpi=72, cbn=True, cbn_maths=True, cbn_colours=5)
     c = RecordingCanvas()
     r = draw_page(c, geometry(s), single_page(s), s)

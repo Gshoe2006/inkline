@@ -10,30 +10,36 @@ import math
 import threading
 import uuid
 import os
+import sys
 import time
 from dataclasses import replace
 
 from PySide6.QtCore import QEvent, QMimeData, QObject, QTimer, Qt, QUrl, Signal
 from PySide6.QtGui import QAction, QDesktopServices, QGuiApplication, QImage, QKeySequence, QShortcut, QUndoCommand, QUndoStack
-from PySide6.QtPrintSupport import QAbstractPrintDialog, QPrintDialog, QPrinter
+try:
+    from PySide6.QtPrintSupport import QAbstractPrintDialog, QPrintDialog, QPrinter
+except ImportError:   # iOS: Qt has no printing there; Print goes through iOS's own dialog (ios_print)
+    QAbstractPrintDialog = QPrintDialog = QPrinter = None
 from PySide6.QtWidgets import (QAbstractItemView, QAbstractSlider, QAbstractSpinBox, QApplication, QCheckBox, QComboBox, QDialog,
                                QFileDialog, QHBoxLayout, QInputDialog, QLabel, QLineEdit, QMainWindow, QMenu, QMenuBar, QMessageBox,
                                QStackedWidget, QUndoView, QVBoxLayout, QWidget)
 from PySide6.QtGui import QPdfWriter
 
-from inkengine import ages, book, pack, photo
+from inkengine import ages, arrange, book, pack, photo
 from inkengine import i18n
 from inkengine.i18n import tr
+from inkengine.engine import CURRENT as ENGINE
 from inkengine.page import PAGE_KEYS, Settings, clean_page, design_box, geometry, single_page
 from inkengine.patterns import NAMES
 
-from . import android_print, config, jobs, project, recovery, settings, template, theme, update_ui, whatsnew
+from . import (android_print, classset, config, ios_print, jobs, project, recovery, settings, template, theme,
+               update_ui, whatsnew, wordlists)
 from .layout import BottomBar, MenuButton
 from .preview import ZOOM_STEP, Preview
 from .render import PREVIEW_DPI, Renderer, render_view, view
 from .sample import sample_photo
 from .sidebar import MARGINS, MAX_BOOK_PAGES, MAX_PHOTOS, Sidebar
-from .state import BUILTIN_PRESETS, State, new_seed
+from .state import BUILTIN_PRESETS, State, arranging, new_seed
 
 IMAGE_FILTER = "Images (*.png *.jpg *.jpeg *.webp *.bmp *.gif *.tif *.tiff)"
 MAX_RECENT = 10      # File → Open recent lists this many photos
@@ -46,14 +52,15 @@ STEP_NAMES = {"gen": "Pattern", "complexity": "Complexity", "weight": "Line weig
               "pages": "Design pages", "ramp": "Get harder", "mix": "Mix every pattern", "cover": "Cover page",
               "page_nums": "Page numbers", "key": "Answer pages", "maze_shape": "Maze shape", "maze_word": "Word or name", "spot_base": "Picture",
               "ws_theme": "Words from", "ws_words": "Your words", "name_text": "Name or word", "name_bg": "Around the letters",
-              "maths_kind": "Sums", "money": "Money", "clock_task": "Clocks", "frac_kind": "Worksheet", "ruled_kind": "Paper", "reward_kind": "Reward", "reward_text": "Reward for", "bingo_kind": "Bingo", "early_kind": "Early maths", "bingo_theme": "Bingo words from", "bingo_words": "Your bingo words", "crypto_code": "Code", "crypto_source": "Put in code", "crypto_text": "Text in code", "ladder_kind": "Ladder help", "cal_kind": "Calendar", "cal_month": "Month", "cal_year": "Year", "cal_start": "Week starts on", "cal_art": "Picture", "scramble_kind": "Unscramble sheet", "speed_count": "How many facts", "speed_tables": "Tables", "speed_order": "Order", "speed_op": "Times or sharing", "speed_chart": "Progress chart", "draw_source": "Sentences", "draw_text": "Your sentences", "coord_kind": "Coordinate grid", "coord_answer": "Draw the picture joined up", "memory_kind": "Cards", "memory_words": "Your pairs", "memory_backs": "Card backs", "bonds_to": "Numbers", "bonds_missing": "Missing number", "bonds_style": "Drawn as", "bonds_count": "How many", "phonics_stage": "Sounds", "phonics_task": "Task", "wotd_word": "Word", "wotd_boxes": "Boxes", "blanks_source": "Sentences", "blanks_text": "Your words", "blanks_count": "How many", "blanks_bank": "Word bank", "pack_theme": "Worksheet pack", "pack_words": "Spelling words", "pack_days": "Worksheet pack days", "easy_read": "Easier to read", "cream": "Cream paper", "trace_source": "Trace", "trace_style": "Letters", "trace_hand": "Handwriting style", "trace_text": "Words to trace",
+              "maths_kind": "Sums", "money": "Money", "clock_task": "Clocks", "frac_kind": "Worksheet", "ruled_kind": "Paper", "reward_kind": "Reward", "reward_text": "Reward for", "bingo_kind": "Bingo", "early_kind": "Early maths", "bingo_theme": "Bingo words from", "bingo_words": "Your bingo words", "crypto_code": "Code", "crypto_source": "Put in code", "crypto_text": "Text in code", "ladder_kind": "Ladder help", "cal_kind": "Calendar", "cal_month": "Month", "cal_year": "Year", "cal_start": "Week starts on", "cal_art": "Picture", "scramble_kind": "Unscramble sheet", "speed_count": "How many facts", "speed_tables": "Tables", "speed_order": "Order", "speed_op": "Times or sharing", "speed_chart": "Progress chart", "draw_source": "Sentences", "draw_text": "Your sentences", "coord_kind": "Coordinate grid", "coord_answer": "Draw the picture joined up", "memory_kind": "Cards", "memory_words": "Your pairs", "memory_backs": "Card backs", "bonds_to": "Numbers", "bonds_missing": "Missing number", "bonds_style": "Drawn as", "bonds_count": "How many", "phonics_stage": "Sounds", "phonics_task": "Task", "wotd_word": "Word", "wotd_boxes": "Boxes", "blanks_source": "Sentences", "blanks_text": "Your words", "blanks_count": "How many", "blanks_bank": "Word bank", "pack_theme": "Worksheet pack", "pack_words": "Spelling words", "pack_days": "Worksheet pack days", "easy_read": "Easier to read", "digits": "Digits", "cream": "Cream paper", "trace_source": "Trace", "trace_dir": "Writing direction", "read_dir": "Writing direction", "trace_style": "Letters", "trace_hand": "Handwriting style", "trace_text": "Words to trace",
               "cbn_maths": "Colour by maths", "age": "Age", "sheet": "On the sheet", "panel_gens": "Designs on the sheet", "cross_theme": "Crossword words", "cross_words": "Crossword words and clues",
               "mode": "Mode", "style": "Style", "brightness": "Brightness", "contrast": "Contrast", "threshold": "Threshold",
               "dot": "Dot size", "fit": "Placement", "invert": "Invert", "pnono_size": "Squares across",
               "pnono_answer": "Show the answer", "pdots_n": "Dots", "pdots_answer": "Show the answer", "pcbn_colours": "Colours", "photobook": "Photo book", "pcover": "Cover page",
               "ppage_nums": "Page numbers", "title": "Title", "name_line": "Name line", "poster": "Poster", "grid": "Sheets",
               "overlap": "Overlap", "testpage": "Printer test page", "fold": "Fold-and-staple", "paper": "Paper size",
-              "orient": "Orientation", "margin": "Margin", "dpi": "Resolution", "page_list": "Pages"}
+              "orient": "Orientation", "margin": "Margin", "dpi": "Resolution", "page_list": "Pages",
+              "layout": "Arrange the page"}
 KEEP_SECONDS = 60     # unsaved work is copied for recovery at most this often
 STATUS_SECONDS = 8    # the status line's message goes after this long (longer messages stay longer)
 PAGES_MIME = "application/x-inkline-pages"   # booklet pages on the clipboard: {"app": "Inkline", "pages": [...]}
@@ -71,13 +78,15 @@ class _Snapshot:
         self.crops = [(p.rot, p.zoom, p.panx, p.pany) for p in state.photos]
         self.sel = state.sel
         self.book_sel = state.book_sel
+        self.design_sel = state.design_sel
 
     def edits(self):
         """The settings that count as edits. In a booklet built page by page the Design section's top-level
-        values only show the selected page (State.mirror), so choosing another page isn't a change."""
+        values only show the selected page (State.mirror), so choosing another page isn't a change; on a page arranged
+        by hand they show the design chosen on it."""
         d = self.settings.to_dict()
         s = self.settings
-        if s.page_list and s.booklet and s.mode == "make" and not s.poster:
+        if (s.page_list and s.booklet and s.mode == "make" and not s.poster) or arranging(s, self.book_sel):
             d = {k: v for k, v in d.items() if k not in PAGE_KEYS or k == "seed"}
         return d
 
@@ -160,10 +169,22 @@ class FileOpener(QObject):
         return super().eventFilter(obj, e)
 
 
+def start_folder(platform=None, home=None):
+    """Where the first Open or Save starts: ~/Pictures if there is one, else home. On iPhone and iPad, the app's
+    Documents folder, which the Files app shows as On My iPhone (iPad) → Inkline (a save dialog there can't leave
+    the app's own folders)."""
+    home = home or os.path.expanduser("~")
+    if (platform or sys.platform) == "ios":
+        return ios_print.documents_folder(home)
+    pictures = os.path.join(home, "Pictures")
+    return pictures if os.path.isdir(pictures) else home
+
+
 class Window(QMainWindow):
     status = Signal(str)
 
     def __init__(self, version="dev", remember=True):
+        theme.apply_direction(QApplication.instance())   # Arabic and Hebrew: the whole window mirrored, before it's built
         super().__init__()
         self.version, self.remember = version, remember
         self.setWindowTitle(f"Inkline {version}")
@@ -172,9 +193,8 @@ class Window(QMainWindow):
         self.setAcceptDrops(True)
         self.state = State()
         self.saved_presets = config.read("presets.json")
-        lists = config.read("class-lists.json").get("lists")
-        self.class_lists = {k: v for k, v in lists.items() if isinstance(k, str) and isinstance(v, str)} \
-            if isinstance(lists, dict) else {}
+        self.class_lists = classset.read_class_lists(config.read("class-lists.json"))   # their levels too
+        self.word_lists = wordlists.read_store(config.read(wordlists.FILE))   # My word lists: {name: [(word, clue)]}
         self._saved_class_set = project.class_set({})   # what the open project's file holds
         # the printer last chosen in the Print dialog ("" is the system's default): its dead edges are shown
         printers = config.read("printer.json") if remember else {}
@@ -194,7 +214,7 @@ class Window(QMainWindow):
         if not restored:   # a first start: Edit → Settings' paper defaults, if chosen
             self.state.settings = replace(self.state.settings, **(settings.defaults() if remember else {}))
         self.state.mirror()
-        self.last_dir = os.path.expanduser("~/Pictures") if os.path.isdir(os.path.expanduser("~/Pictures")) else os.path.expanduser("~")
+        self.last_dir = start_folder()
 
         central = QWidget()
         central.setObjectName("central")
@@ -319,6 +339,11 @@ class Window(QMainWindow):
         sb.preset_share.connect(lambda name: self.export_template(preset=name))
         sb.class_list_save.connect(self._save_class_list)
         sb.class_list_delete.connect(self._delete_class_list)
+        sb.class_levels_wanted.connect(self.edit_class_levels)
+        sb.word_list_insert.connect(self.insert_word_list)
+        sb.word_list_save.connect(self.save_word_list)
+        sb.word_lists_manage.connect(lambda: self.show_word_lists())
+        sb.word_lists = self.word_lists
         sb.fill_class_lists(self.class_lists)
         sb.class_set_changed.connect(self._class_set_changed)
         sb.copy_step.connect(self.step_copy)
@@ -338,6 +363,17 @@ class Window(QMainWindow):
         sb.print_.connect(self.print_)
         sb.save.connect(self.save)
         sb.synced.connect(self._sync_actions)
+        sb.arrange_start.connect(self._arrange_start)
+        sb.arrange_stop.connect(self._arrange_stop)
+        sb.arrange_add.connect(self._arrange_add)
+        sb.arrange_text.connect(self._arrange_text)
+        ar = pv.page.arranger
+        ar.selected.connect(self._layout_selected)
+        ar.changed.connect(self._layout_changed)
+        ar.finished.connect(self._drag_ended)
+        ar.removed.connect(self._remove_box)
+        ar.duplicated.connect(self._duplicate_box)
+        ar.menu_wanted.connect(self._box_menu)
         pv.page.pan.connect(self._pan)
         pv.page.zoom.connect(self._wheel_zoom)
         pv.page.pan_end.connect(self._drag_ended)
@@ -410,6 +446,7 @@ class Window(QMainWindow):
         act(e, "&Paste\tCtrl+V", self.paste)
         e.addSeparator()
         act(e, "&History…", self.show_history, "Ctrl+H")
+        act(e, "My &word lists…", lambda: self.show_word_lists())
         e.addSeparator()
         act(e, "&Settings…", self.show_settings, "Ctrl+,")
         v = mb.addMenu(tr("&View"))
@@ -494,6 +531,15 @@ class Window(QMainWindow):
             st.page = 0
         elif key == "cover" and st.book_page is not None:
             self._show_book_page()
+        if key == "sheet" and not s.booklet:   # Free layout: the boxes, from the sheet chosen before; another
+            was = self._last.settings.sheet       # sheet: the boxes go (Undo brings them back)
+            if s.sheet == "free" and was != "free":
+                self._arrange_start("", start=was)
+                return
+            if s.sheet != "free" and was == "free":
+                st.update(layout=[])
+                st.layout_sel = -1
+                self._sync_arranger()
         more = {}
         if key == "age":   # an age: complexity and options to suit (one step with the age itself)
             more = ages.for_age(st.settings)
@@ -503,7 +549,12 @@ class Window(QMainWindow):
             st.update(**more)
             self.sidebar.load()
             self._step_name = tr(STEP_NAMES.get(key, key))   # "Undo Age", not "Undo Changes"
-        if st.book_page is not None and (key in PAGE_KEYS or more) and key != "seed":
+        if st.arranging and st.design_item is not None and (key in PAGE_KEYS or more) and key != "seed":
+            # a page arranged by hand: the Design section edits the design chosen on it
+            st.write_item(st.design_sel, **{k: getattr(st.settings, k) for k in [key, *more] if k in PAGE_KEYS})
+            if st.listing:
+                self.sidebar.fill_pages()
+        elif st.book_page is not None and (key in PAGE_KEYS or more) and key != "seed":
             # the Design section edits the selected page
             st.write_page(**{k: getattr(st.settings, k) for k in [key, *more] if k in PAGE_KEYS})
             self.sidebar.fill_pages()
@@ -511,6 +562,8 @@ class Window(QMainWindow):
             self.sidebar.refresh_thumbs()
         elif st.listing and key == "key":
             self.sidebar.fill_pages()   # rows say "no answer" only while there are answer pages   # every page's picture shows the booklet's line weight, border and paper
+        if st.arranging and key in ("title", "name_line"):   # its title and Name line have a place of their own
+            self._arranged_text_items(key)
         if key in ("booklet", "poster", "photobook"):
             self.sidebar.only_pages.clear()   # a choice of pages was for that book: a different one starts with all
             st.mirror()   # back to a booklet built page by page: Design shows the page being edited again
@@ -526,6 +579,8 @@ class Window(QMainWindow):
         field, list or slider that uses them itself (2.x's rule), so a focused button doesn't stop them."""
         if e.type() == QEvent.Type.KeyPress and self.isActiveWindow():
             d = {Qt.Key.Key_Left: -1, Qt.Key.Key_PageUp: -1, Qt.Key.Key_Right: 1, Qt.Key.Key_PageDown: 1}.get(e.key())
+            if d and e.key() in (Qt.Key.Key_Left, Qt.Key.Key_Right) and self.isRightToLeft():
+                d = -d   # right to left, a book's pages turn the other way: ← is the next page, as the pager's arrows
             mods = e.modifiers() & ~Qt.KeyboardModifier.KeypadModifier
             focus = QApplication.focusWidget()
             if (d and mods == Qt.KeyboardModifier.NoModifier and QApplication.activePopupWidget() is None
@@ -534,6 +589,8 @@ class Window(QMainWindow):
                     and not (focus is not None and focus.objectName() == "galleryItem")   # its arrows: layout.ArrowKeys
                     and not (focus is self.preview.page and self.preview.page.zoomed()   # the arrows move the zoomed
                              and e.key() in (Qt.Key.Key_Left, Qt.Key.Key_Right))      # view; Page Up/Down still turn
+                    and not (focus is self.preview.page and self.preview.page.arranger.sel >= 0   # or nudge a box
+                             and e.key() in (Qt.Key.Key_Left, Qt.Key.Key_Right))
                     and self.step_page(d)):
                 return True   # taken only when there were pages to turn; menus keep their arrow keys
         if obj is self.sidebar and e.type() == QEvent.Type.Resize and not theme.TOUCH["on"]:
@@ -561,8 +618,8 @@ class Window(QMainWindow):
         if self._listing():   # a booklet built page by page: a new design for the page being edited
             self.state.write_page(seed=new_seed())
             self.sidebar.fill_pages()
-        else:
-            self.state.update(seed=new_seed(), page_seeds={})   # a fresh booklet drops any swapped pages
+        else:   # a fresh booklet drops any swapped pages; a new design is made by today's puzzle engine
+            self.state.update(seed=new_seed(), page_seeds={}, engine=ENGINE)
         self._step_name = tr("New design")   # however many settings that changed
         self._changed("seed")
 
@@ -593,21 +650,21 @@ class Window(QMainWindow):
             i = next((p.idx for p in shown if p.kind == "design"), 0)
 
             def candidate(seed):
-                s2 = replace(s, seed=seed, page_seeds={})
+                s2 = replace(s, seed=seed, page_seeds={}, engine=ENGINE)
                 return s2, [d for d in book.book_pages(s2) if d.kind == "design"][i]
 
             def chosen(seed):
-                st.update(seed=seed, page_seeds={})
+                st.update(seed=seed, page_seeds={}, engine=ENGINE)
                 self._step_name = tr("New design")
                 self._changed("seed")
             return candidate, chosen, tr("the whole booklet (each shows page {n})").format(n=i + 1 + (1 if s.cover else 0))
 
         def chosen(seed):
-            st.update(seed=seed, page_seeds={})   # as New design does
+            st.update(seed=seed, page_seeds={}, engine=ENGINE)   # as New design does
             self._step_name = tr("New design")
             self._changed("seed")
         # a single page, or a poster's design, shown on one page (a poster's sheets would be too small to judge)
-        one = replace(s, poster=False, fold=False, booklet=False)
+        one = replace(s, poster=False, fold=False, booklet=False, engine=ENGINE)
         return (lambda seed: (replace(one, seed=seed), single_page(replace(one, seed=seed)))), chosen, \
             tr("the poster's design (shown on one page)") if s.poster else tr("this page")
 
@@ -810,6 +867,257 @@ class Window(QMainWindow):
             seeds[key] = random.randrange(4294967296)
         self.state.update(page_seeds=seeds)
         self._changed("page_seeds")
+
+    # --- a page arranged by hand (inkengine.arrange; the preview's Arranger) -------------------------------------
+    def _arrange_start(self, again="", start=None):
+        """Arrange the page (or On the sheet → Free layout): its boxes, laid out as the page is now (start: the
+        sheet it was; a booklet page: one design); with again, Start again from that layout. Every design keeps the
+        settings it has now (arrange.with_page_keys)."""
+        st = self.state
+        s = st.settings
+        if s.mode != "make" or s.poster or (s.booklet and st.book_page is None):
+            return
+        start = again or (start if start in arrange.STARTS else None)
+        base = replace(s, sheet="one") if s.booklet else s
+        items = arrange.with_page_keys(arrange.starting_layout(base, start), s)
+        self._step_name = tr("Start again") if again and st.arranging else tr(
+            "Arrange the page" if s.booklet else "Free layout")
+        if not s.booklet:
+            st.update(sheet="free")
+        st.set_layout(items)
+        st.layout_sel = -1
+        st.design_sel = next((k for k, it in enumerate(items) if it["kind"] == "design"), 0)
+        self._arranged()
+
+    def _arrange_stop(self):
+        """Back to a fixed layout: the page as one design again (the one being changed), the boxes gone (Undo brings
+        them back)."""
+        st = self.state
+        if not st.arranging:
+            return
+        self._step_name = tr("Back to a fixed layout")
+        if st.listing:
+            pl = list(st.settings.page_list)
+            page = {k: v for k, v in pl[st.book_sel].items() if k != "layout"}
+            page.update({k: getattr(st.settings, k) for k in PAGE_KEYS if k != "seed"})
+            pl[st.book_sel] = page
+            st.update(page_list=pl)
+        else:
+            st.update(sheet="one", layout=[])
+        st.layout_sel = -1
+        self._arranged()
+
+    def _arranged(self):
+        """After the boxes changed (not a drag): the controls show the design being changed; draw again."""
+        self.state.mirror()
+        self.sidebar.load()
+        if self.state.listing:
+            self.sidebar.fill_pages()
+        self._sync_arranger()
+        self.schedule()
+        self.remember_soon()
+
+    def _arranged_text_items(self, key):
+        """A title typed, or the Name line turned on, on a page arranged by hand without a place for it: one at the top
+        (in the same undo step)."""
+        st = self.state
+        s, items = st.settings, st.layout
+        kind = "title" if key == "title" else "name"
+        if (kind == "title" and not s.title.strip()) or (kind == "name" and not s.name_line):
+            return
+        if any(it["kind"] == kind for it in items) or len(items) >= arrange.MAX_ITEMS:
+            return
+        st.set_layout([*items, arrange.new_item(kind, items, box=self._top_box(kind))])
+        self._sync_arranger()
+
+    def _top_box(self, kind):
+        return [0, 0, 0.55, 0.06] if kind == "title" else [0.6, 0, 0.4, 0.06]
+
+    def _arrange_add(self, kind):
+        if kind == "design":   # which pattern: the All patterns window
+            from .layout import show_all_patterns
+            from .sidebar import GEN_OPTIONS
+            d = show_all_patterns(self, NAMES, dict(GEN_OPTIONS), self.state.settings.gen,
+                                  lambda gen: self.add_box("design", gen))
+            self._add_patterns = d
+            d.open()
+        else:
+            self.add_box(kind)
+
+    def add_box(self, kind, gen=None):
+        """Add a box to the page being arranged (a design: of the pattern gen, with the options Create shows)."""
+        st = self.state
+        items = st.layout
+        if not st.arranging:
+            return
+        if len(items) >= arrange.MAX_ITEMS:
+            self._msg(tr("A page holds up to {n} boxes.").format(n=arrange.MAX_ITEMS))
+            return
+        new = arrange.new_item(kind, items, gen=gen, box=self._top_box(kind) if kind in ("title", "name") else None)
+        if kind == "design":
+            new = arrange.with_page_keys([new], st.settings)[0]
+            new["gen"] = gen
+        self._step_name = {"design": tr("Add design"), "text": tr("Add text box"), "line": tr("Add line"),
+                           "title": tr("Add title"), "name": tr("Add Name line")}[kind]
+        st.set_layout([*items, new])
+        st.layout_sel = len(items)
+        if kind == "design":
+            st.design_sel = len(items)
+        if kind == "name" and not st.settings.name_line:   # a Name line to see: Page text's switch on
+            st.update(name_line=True)
+        if kind == "title" and not st.settings.title.strip():
+            self._msg(tr("Type the title under Page text → Title."))
+        self._arranged()
+
+    def _layout_selected(self, k):
+        """A box chosen on the preview (not an edit): a design's options show in Create's controls."""
+        st = self.state
+        st.layout_sel = k
+        items = st.layout
+        if 0 <= k < len(items) and items[k].get("kind") == "design" and k != st.design_sel:
+            st.design_sel = k
+            st.mirror()
+            self.sidebar.load()
+            self._last = _Snapshot(st)   # the next step starts from this design
+        else:
+            self.sidebar.sync()
+        self.preview.page.setAccessibleDescription(self._page_description(self._view) if self._view else "")
+
+    def _layout_changed(self, items, how):
+        """A box moved or resized on the preview: one undo step for a whole drag; nudges close together join."""
+        st = self.state
+        st.set_layout(arrange.shown(items))   # (the boxes as drawn: mirrored back in Arabic and Hebrew)
+        self._step_name = {"move": tr("Move box"), "resize": tr("Resize box"), "nudge": tr("Move box"),
+                           "size": tr("Resize box")}[how]
+        self._timed = how in ("nudge", "size")   # key presses close together: one step
+        self.schedule()
+        self.remember_soon()
+
+    def _remove_box(self, k):
+        st = self.state
+        items = st.layout
+        if not 0 <= k < len(items):
+            return
+        if len(items) == 1:
+            self._msg(tr("A page needs at least one box. Back to a fixed layout, under Design, lays it out again."))
+            return
+        self._step_name = tr("Delete box")
+        st.set_layout(items[:k] + items[k + 1:])
+        st.layout_sel = -1
+        if st.design_sel > k:
+            st.design_sel -= 1
+        self._arranged()
+
+    def _duplicate_box(self, k):
+        st = self.state
+        items = st.layout
+        if not 0 <= k < len(items):
+            return
+        if len(items) >= arrange.MAX_ITEMS:
+            self._msg(tr("A page holds up to {n} boxes.").format(n=arrange.MAX_ITEMS))
+            return
+        x, y, w, h = items[k]["box"]
+        copy = {key: v for key, v in items[k].items() if key != "seed"}
+        # down and along, towards the line's end as it's drawn (to the left in Arabic and Hebrew: page_box)
+        copy["box"] = arrange.clean_box([x + 0.03, y + 0.03, w, h])
+        if copy["kind"] == "design":   # the same settings, its own design
+            copy["n"] = arrange.free_slot(items)
+        self._step_name = tr("Duplicate box")
+        st.set_layout([*items, copy])
+        st.layout_sel = len(items)
+        if copy["kind"] == "design":
+            st.design_sel = len(items)
+        self._arranged()
+
+    def _order_box(self, k, front):
+        st = self.state
+        items = list(st.layout)
+        item = items.pop(k)
+        items = [*items, item] if front else [item, *items]
+        new = len(items) - 1 if front else 0
+        if st.design_sel == k:
+            st.design_sel = new
+        elif front and st.design_sel > k:
+            st.design_sel -= 1
+        elif not front and st.design_sel < k:
+            st.design_sel += 1
+        self._step_name = tr("Bring to front") if front else tr("Send to back")
+        st.set_layout(items)
+        st.layout_sel = new
+        self._arranged()
+
+    def _box_menu(self, k, pos):
+        """A box's menu (a right click, a long press, the Menu key): duplicate, delete, its size a step at a time (as
+        Alt and the arrows), its place in the pile. The keys are written as this computer writes them (⌘D on a Mac),
+        the arrows as they point on the screen: right to left, the box ends on the left, so Wider is Alt+←."""
+        from .shortcuts import native
+        items = self.state.layout
+        if not 0 <= k < len(items):
+            return
+        m = QMenu(self)
+        m.addAction(tr("Duplicate") + "\t" + native("Ctrl+D"), lambda: self._duplicate_box(k))
+        m.addAction(tr("Delete") + "\t" + native(QKeySequence.StandardKey.Delete), lambda: self._remove_box(k))
+        size = m.addMenu(tr("Box size"))
+        rtl = self.isRightToLeft()
+        out, back = ("Left", "Right") if rtl else ("Right", "Left")
+        for name, key, dx, dy in (("Wider", out, 1, 0), ("Narrower", back, -1, 0), ("Taller", "Down", 0, 1),
+                                  ("Shorter", "Up", 0, -1)):
+            dx = -dx if rtl else dx   # the arrow's way on the screen: the end edge moves that way
+            size.addAction(tr(name) + "\t" + native("Alt+" + key), lambda dx=dx, dy=dy: self._size_box(k, dx, dy))
+        m.addSeparator()
+        front = m.addAction(tr("Bring to front"), lambda: self._order_box(k, True))
+        back = m.addAction(tr("Send to back"), lambda: self._order_box(k, False))
+        front.setEnabled(k < len(items) - 1)
+        back.setEnabled(k > 0)
+        self._box_menu_shown = m
+        m.popup(self.preview.page.mapToGlobal(pos.toPoint()))
+
+    def _size_box(self, k, dx, dy):
+        """The box's menu → Box size: a step wider, narrower, taller or shorter, as Alt and an arrow."""
+        ar = self.preview.page.arranger
+        if ar.sel != k:
+            ar.select(k)
+        ar.resize_by(dx, dy)
+
+    def _arrange_text(self, key, value):
+        """The selected text box's text, size, alignment or boldness (from Arrange's options)."""
+        st = self.state
+        k, items = st.layout_sel, st.layout
+        if not (0 <= k < len(items)) or items[k].get("kind") != "text":
+            return
+        st.write_item(k, **{key: value})
+        self._step_name = tr("Text box")
+        self._typed = self.sidebar.text_box_text if key == "text" else None
+        self._sync_arranger()
+        self.schedule()
+        self.remember_soon()
+
+    def _shown_arranged(self, v):
+        """The page the preview shows, when it's the page being arranged (else None)."""
+        st = self.state
+        if v is None or not st.arranging:
+            return None
+        if v.kind == "page" and not st.settings.booklet:
+            return single_page(st.settings)
+        if v.kind == "booklet" and v.pages and st.listing:
+            p = v.pages[v.index]
+            if p.kind == "design" and p.idx == st.book_sel and p.layout:
+                return p
+        return None
+
+    def _sync_arranger(self, v=None):
+        """The preview's boxes: those of the page shown when it's being arranged, else none."""
+        from PySide6.QtCore import QRectF
+        v = v or self._view
+        spec = self._shown_arranged(v)
+        page = self.preview.page
+        if spec is None:
+            page.arranger.set_items([], QRectF(0, 0, 1, 1), -1)
+            return
+        g = geometry(self.state.settings, PREVIEW_DPI)
+        a = arrange.layout_area(g, spec)
+        page.arranger.set_items(arrange.shown(self.state.layout), QRectF(a.x / g.W, a.y / g.H, a.w / g.W, a.h / g.H),
+                                self.state.layout_sel)
 
     def _focus_moved(self, *_a):
         self._focus_moves += 1
@@ -1087,6 +1395,12 @@ class Window(QMainWindow):
         if code == "ja" and not qt.japanese_family():   # said in the language in use: Japanese can't be shown yet
             self._msg(tr("No Japanese font was found, so Japanese would show as empty boxes. Install one, such as "
                          "Noto Sans CJK JP (on Linux, the fonts-noto-cjk package), then restart Inkline."))
+        elif code == "zh" and not qt.cjk_family("zh"):
+            self._msg(tr("No Chinese font was found, so Chinese would show as empty boxes. Install one, such as "
+                         "Noto Sans CJK SC (on Linux, the fonts-noto-cjk package), then restart Inkline."))
+        elif code == "ko" and not qt.cjk_family("ko"):
+            self._msg(tr("No Korean font was found, so Korean would show as empty boxes. Install one, such as "
+                         "Noto Sans CJK KR (on Linux, the fonts-noto-cjk package), then restart Inkline."))
         elif code == i18n.LANG:
             self._msg(tr("Inkline is in {language}.").format(language=i18n.LANGUAGES[code]))
         else:   # said in the language chosen, which the person can read
@@ -1290,6 +1604,8 @@ class Window(QMainWindow):
         opens, a template is imported."""
         if path.lower().endswith("." + template.EXT):
             return self.import_template(path)
+        if path.lower().endswith("." + wordlists.EXT):
+            return self.import_word_list(path)
         return self.open_project(path)
 
     # --- templates (.inklinetemplate files): a design to share, without photos or names --------------------
@@ -1384,11 +1700,46 @@ class Window(QMainWindow):
         return box.clickedButton() is go, add.isChecked()
 
     def show_starters(self):
-        """File → Starter templates…: the templates that come with Inkline, as pictures; choosing one starts from it."""
+        """File → Starter templates…: the templates that come with Inkline, as pictures; choosing one starts from it.
+        Under them, the gallery of templates other teachers have shared (asked once whether to look)."""
         from .template_dialog import StartersDialog
-        d = StartersDialog(self, self.state.settings, self.use_starter)
+        d = StartersDialog(self, self.state.settings, self.use_starter, host=self)
         self._starters = d
         d.exec()
+
+    # --- the shared gallery (File → Starter templates… → Gallery (online); inkapp/gallery.py) -------------------------
+    def gallery_available(self):
+        from . import gallery
+        return gallery.available(self.updates.kind)
+
+    def gallery_choice(self):
+        """Whether the person said yes to looking at shared templates: True, False, or None (not asked yet)."""
+        from . import gallery
+        if not self.remember:
+            return getattr(self, "_gallery_choice", None)
+        return gallery.choice(config.read("preferences.json"))
+
+    def set_gallery_choice(self, on):
+        self._gallery_choice = bool(on)
+        if self.remember:
+            err = config.write("preferences.json", {**config.read("preferences.json"), "gallery": bool(on)},
+                               "Preferences")
+            if err:
+                self._msg(err)
+
+    def use_shared(self, t):
+        """A template from the gallery, after asking as File → Import template asks (its name and description are
+        shown as plain text): on the work open now as one undo step, and with Add to Presets, kept as a preset too.
+        Whether it was used."""
+        ok, add = self._confirm_template(t)
+        if not ok:
+            return False
+        self._use_template(t, tr("Shared template"))
+        if add:
+            self._template_preset(t)
+        else:
+            self._msg(tr("Started from “{name}”. Undo takes it back.").format(name=t.name))
+        return True
 
     def use_starter(self, starter):
         """A starter template on the work open now, as importing one puts it (one undo step; the photos, class set
@@ -1621,7 +1972,11 @@ class Window(QMainWindow):
         files = [u.toLocalFile() for u in md.urls() if u.isLocalFile()]
         projects = [f for f in files if f.lower().endswith("." + project.EXT)]
         templates = [f for f in files if f.lower().endswith("." + template.EXT)]
-        if projects:   # a project dropped on the window opens (only the first, as Open project opens one)
+        word_files = [f for f in files if f.lower().endswith("." + wordlists.EXT)]
+        if word_files and not projects and not templates:   # word lists go into My word lists, each of them
+            for f in word_files:
+                self.import_word_list(f)
+        elif projects:   # a project dropped on the window opens (only the first, as Open project opens one)
             self.open_project(projects[0])
         elif templates:   # a template is imported (asked first, as File → Import template asks)
             self.import_template(templates[0])
@@ -1675,6 +2030,8 @@ class Window(QMainWindow):
         """What the change in progress belongs to: a slider held down, a drag of the photo, typing in one field."""
         if self._pan_start is not None:
             return ("drag", self._drags)
+        if self.preview.page.arranger.dragging():   # a box moved or resized: the whole drag is one step
+            return ("arrange", self._drags)
         for key, (control, _write) in self.sidebar._binds.items():
             if isinstance(control, QAbstractSlider) and control.isSliderDown():
                 return ("slider", key, self._drags)
@@ -1695,6 +2052,8 @@ class Window(QMainWindow):
                 p.rot, p.zoom, p.panx, p.pany = rot, zoom, panx, pany
             st.sel = max(0, min(snap.sel, len(st.photos) - 1))
             st.book_sel = snap.book_sel
+            st.design_sel = snap.design_sel
+            st.layout_sel = min(st.layout_sel, len(st.layout) - 1)
             st.mirror()
             if st.listing:
                 self._show_book_page()   # the preview shows the page the list highlights
@@ -1740,6 +2099,7 @@ class Window(QMainWindow):
         self.preview.page.set_pannable(self.state.settings.mode == "convert" and bool(self.state.photos)
                                        and r.view.kind not in ("fold", "testpage"))
         self.preview.set_info(r.info)
+        self._sync_arranger(r.view)
         self.preview.page.setAccessibleDescription(self._page_description(r.view))
         if theme.TOUCH["on"]:   # a page of another shape: the room beside it changes
             self._fit_tablet()
@@ -1748,9 +2108,22 @@ class Window(QMainWindow):
         self.sidebar.set_render_note(r.note)
         self.sidebar.sync(r.view)
         self._view = r.view
+        self._sync_arranger(r.view)
         self._show_printer_edges()
 
     def _page_description(self, v):
+        """What a screen reader says the preview shows, and on a page arranged by hand, the box chosen."""
+        text = self._what_is_shown(v)
+        ar = self.preview.page.arranger
+        if ar.items and 0 <= ar.sel < len(ar.items):
+            from .arrange import item_name
+            text += " · " + tr("Chosen: {name}, box {i} of {n}").format(name=item_name(ar.items[ar.sel]), i=ar.sel + 1,
+                                                                         n=len(ar.items))
+        elif ar.items:
+            text += " · " + tr("Arranged by hand: Tab goes from box to box")
+        return text
+
+    def _what_is_shown(self, v):
         """What a screen reader says the preview shows: "Page 2 of 10: Maze", or the design's (or photo's) name."""
         s, ph = self.state.settings, self.state.photo
         if v.kind == "testpage":
@@ -1859,7 +2232,7 @@ class Window(QMainWindow):
             return
         existed = name in self.class_lists
         nxt = {**self.class_lists, name: names}
-        err = config.write("class-lists.json", {"lists": nxt}, "Class lists")
+        err = config.write("class-lists.json", classset.class_lists_json(nxt), "Class lists")
         if err:
             self._msg(err)
             return
@@ -1867,11 +2240,139 @@ class Window(QMainWindow):
         self.sidebar.fill_class_lists(nxt, name)
         self._msg((tr("Updated the list “{name}”.") if existed else tr("Saved the list “{name}”.")).format(name=name))
 
+    def edit_class_levels(self):
+        """Paper → Names → Names and levels…: the names typed as a table, each with its own level; what's chosen goes
+        back into the Names field (as "Ava (4-6), Ben")."""
+        from .class_dialog import ClassLevelsDialog
+        d = ClassLevelsDialog(self, self.sidebar.copies_names.text())
+        self._class_levels = d   # (tests reach it while it's open)
+        try:
+            if d.exec() == QDialog.DialogCode.Accepted:
+                self.sidebar.copies_names.setText(d.text())
+        finally:
+            self._class_levels = None
+            d.deleteLater()
+
+    # --- My word lists (word-lists.json, and .inklinewords files to share) ------------------------------------
+    def set_word_lists(self, lists, what=None):
+        """Keep My word lists as they are now: in word-lists.json, and in every Word lists menu. True when kept;
+        with what, the status line says so."""
+        err = config.write(wordlists.FILE, wordlists.store_json(lists), "Word lists")
+        if err:
+            self._msg(err)
+            return False
+        self.word_lists = dict(lists)
+        self.sidebar.word_lists = self.word_lists
+        if what:
+            self._msg(what)
+        return True
+
+    def insert_word_list(self, key, name):
+        """A words field's Word lists menu → a saved list: its words in the field (each with its clue where the field
+        takes clues), in place of what was typed (Undo takes it back)."""
+        words = self.word_lists.get(name)
+        if not words:
+            return False
+        field = self.sidebar.word_field(key)
+        text, left_out = wordlists.text_for(words, key, field.maxLength())
+        field.setText(text)
+        self._msg((tr("Put in the list “{name}”.") if not left_out else
+                   tr("Put in the list “{name}”. {n} words didn't fit in the field.")).format(name=name, n=left_out))
+        return True
+
+    def save_word_list(self, key):
+        """A words field's Word lists menu → Save these words as a list…: the words typed, kept under a name."""
+        field = self.sidebar.word_field(key)
+        words = wordlists.words_from_text(field.text(), key)
+        if not words:
+            self._msg(tr("Type the words first, then save them as a list."))
+            field.setFocus()
+            return False
+        name, ok = QInputDialog.getText(self, tr("Save word list"), tr("Name for this list:"))
+        name = wordlists.clean_name(name)
+        if not ok or not name:
+            return False
+        existed = name in self.word_lists
+        if not existed and len(self.word_lists) >= wordlists.MAX_LISTS:
+            self._msg(tr("You have {n} word lists, the most Inkline keeps. Delete one under Edit → My word lists first.")
+                      .format(n=wordlists.MAX_LISTS))
+            return False
+        return self.set_word_lists({**self.word_lists, name: words},
+                                   (tr("Updated the list “{name}”.") if existed else
+                                    tr("Saved the list “{name}”.")).format(name=name))
+
+    def show_word_lists(self, select=""):
+        """Edit → My word lists… (and each Word lists menu): every saved list, to rename, change, delete, import or
+        export."""
+        from .wordlists_dialog import WordListsDialog
+        d = WordListsDialog(self, select)
+        self._word_lists_dialog = d
+        try:
+            d.exec()
+        finally:
+            d.flush()
+            self._word_lists_dialog = None
+            d.deleteLater()
+
+    def import_word_list(self, path=None, parent=None):
+        """A word list file (.inklinewords), from My word lists → Import…, dropped on the window or opened from the
+        file manager: kept in My word lists (as "Name (2)" when a list already has its name). The new list's name,
+        or None."""
+        if path is None:
+            path, _ = QFileDialog.getOpenFileName(parent or self, tr("Import word list"), self.last_dir,
+                                                  tr(wordlists.FILTER))
+            if not path:
+                return None
+        name = os.path.basename(path)
+        if not os.path.isfile(path):
+            self._msg(tr("Couldn't find {name}. It may have been moved or deleted.").format(name=name))
+            return None
+        try:
+            wl = wordlists.load(path)
+        except wordlists.WordListError as why:
+            self._msg(tr("Couldn't import {name}: it {why}.").format(name=name, why=why.text()))
+            return None
+        except OSError:
+            self._msg(tr("Couldn't open {name}. Check that you're allowed to read it.").format(name=name))
+            return None
+        self.last_dir = os.path.dirname(os.path.abspath(path))
+        if len(self.word_lists) >= wordlists.MAX_LISTS:
+            self._msg(tr("You have {n} word lists, the most Inkline keeps. Delete one under Edit → My word lists first.")
+                      .format(n=wordlists.MAX_LISTS))
+            return None
+        list_name = wordlists.free_name(wl.name or tr("Word list"), self.word_lists)
+        ok = self.set_word_lists({**self.word_lists, list_name: wl.words},
+                                 tr("Imported the word list “{name}” into My word lists.").format(name=list_name))
+        return list_name if ok else None
+
+    def export_word_list(self, name, parent=None):
+        """My word lists → Export…: a saved list as a small file to give another teacher."""
+        words = self.word_lists.get(name)
+        if not words:
+            return False
+        filename = "".join("-" if c in '/\\:*?"<>|' else c for c in name).strip(". ") or tr("Word list")
+        path, _ = QFileDialog.getSaveFileName(parent or self, tr("Export word list"),
+                                              os.path.join(self.last_dir, f"{filename}.{wordlists.EXT}"),
+                                              tr(wordlists.FILTER))
+        if not path:
+            return False
+        if not path.lower().endswith("." + wordlists.EXT):
+            path += "." + wordlists.EXT
+        self.last_dir = os.path.dirname(path)
+        try:
+            wordlists.save(path, wordlists.WordList(name, words), self.version)
+        except (OSError, ValueError):
+            self._msg(tr("Couldn't save {name}. Check that the folder exists and you can write to it.").format(
+                name=os.path.basename(path)))
+            return False
+        self._msg(tr("Exported the word list {name}.").format(name=os.path.basename(path)))
+        return True
+
     def _delete_class_list(self, name):
         if name not in self.class_lists:
             return
         nxt = {k: v for k, v in self.class_lists.items() if k != name}
-        err = config.write("class-lists.json", {"lists": nxt}, "Class lists")
+        err = config.write("class-lists.json", classset.class_lists_json(nxt), "Class lists")
         if err:
             self._msg(err)
             return
@@ -1974,7 +2475,8 @@ class Window(QMainWindow):
             # a switch that isn't shown doesn't count (one copy has no answer pages)
             answers = sb.shown(sb.copies_answers) and sb.copies_answers.isChecked()
             book = sb.shown(sb.copies_answer_book) and sb.copies_answer_book.isChecked()
-            return jobs.job(snap, only, copies, sb.copies_vary.isChecked(), answers, names, book)
+            levels = sb.copies_levels_list() if names else []
+            return jobs.job(snap, only, copies, sb.copies_vary.isChecked(), answers, names, book, levels)
         except ValueError as why:
             self._msg(tr("{why} Fix the pages under Print → Paper → Print or save only, or clear it to use every page.").format(
                 why=why))
@@ -1993,6 +2495,8 @@ class Window(QMainWindow):
             return
         if android_print.available():   # no Qt print dialog on Android: a PDF, for Android's own
             return self._print_android(j, snap)
+        if ios_print.available():       # nor on iPhone and iPad: a PDF, for iOS's own
+            return self._print_ios(j, snap)
         printer = QPrinter(QPrinter.PrinterMode.HighResolution)
         printer.setPageLayout(jobs.page_layout(snap.settings, j.orient))
         printer.setFullPage(True)
@@ -2040,6 +2544,27 @@ class Window(QMainWindow):
                 return
             self._msg(tr("Choose a printer in Android's print dialog."))
         self._start(j, dev, tr("Opening Android's print dialog…"),
+                    tr("Couldn't write {path}. Check the folder permissions.").format(path=path),
+                    stopped=tr("Printing cancelled: nothing was sent to the printer."), path=path, then=opened)
+
+    def _print_ios(self, j, snap):
+        """Write the job as a PDF (as Save PDF does), then open iOS's print dialog for it."""
+        path = ios_print.job_path(j.name)
+        dev = QPdfWriter(path)
+        dev.setPageLayout(jobs.page_layout(snap.settings, j.orient))
+        dev.setResolution(j.geometry.dpi)
+        dev.setTitle(j.name)
+        dev.setCreator("Inkline")
+
+        def opened():
+            try:
+                ios_print.print_pdf(path, j.name, duplex=j.duplex, backs=bool(j.backs))
+            except OSError as e:
+                self._msg(tr("The print dialog didn't open ({why}). Save a PDF and print it from another app.").format(
+                    why=e))
+                return
+            self._msg(tr("Choose a printer in the print dialog."))
+        self._start(j, dev, tr("Opening the print dialog…"),
                     tr("Couldn't write {path}. Check the folder permissions.").format(path=path),
                     stopped=tr("Printing cancelled: nothing was sent to the printer."), path=path, then=opened)
 
@@ -2122,10 +2647,14 @@ class Window(QMainWindow):
         self.worker.submit(lambda: ("job", jobs.run(j, device, progress, cancel.is_set), done, failed))
 
     def _escape(self):
-        """Esc: closes the tour if it's showing, else cancels a print or save."""
+        """Esc: closes the tour if it's showing, lets go of the box chosen on a page arranged by hand, else cancels a
+        print or save."""
         t = getattr(self, "_tour", None)
         if t is not None and t.isVisible():
             t.finish()
+            return
+        if self.preview.page.arranger.sel >= 0 and not self._busy_saving:
+            self.preview.page.arranger.select(-1)
             return
         self.cancel_job()
 
@@ -2147,7 +2676,7 @@ class Window(QMainWindow):
             stopped = not ok and self._cancel.is_set()
             message = self._job_stopped if stopped else done if ok else failed
             path = self._job_path
-            if stopped and not path and isinstance(device, QPrinter) and device.outputFileName():
+            if stopped and not path and QPrinter is not None and isinstance(device, QPrinter) and device.outputFileName():
                 path = device.outputFileName()   # the print dialog's "Print to file": nothing written, or not kept
                 message = tr("Printing cancelled: no file was written.")
             if stopped and path and os.path.exists(path):   # a half-written PDF isn't kept

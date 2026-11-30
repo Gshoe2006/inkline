@@ -13,7 +13,7 @@ Upright pages put the grids one above the other, the fleet beside them. Sideways
 as the page and "My ships" smaller beside it, the fleet under that.
 """
 
-from .. import linebreak, pictures
+from .. import i18n, linebreak, pictures
 from ..i18n import tr
 from ..rng import pick
 
@@ -52,7 +52,7 @@ def num(v):
 
 
 def _point(p):
-    return f"({num(p[0])}, {num(p[1])})"
+    return i18n.ltr(f"({num(p[0])}, {num(p[1])})")
 
 
 def _wrap_points(ctx, label, pts, width):
@@ -63,7 +63,7 @@ def _wrap_points(ctx, label, pts, width):
         trial = f"{line}  {bit}" if line else bit
         if line and ctx.measure_text(trial) > width:
             lines.append(line)
-            line = "      " + bit
+            line = i18n.rtl_start() + "      " + bit   # (indented from the right in Arabic and Hebrew)
         else:
             line = trial
     return lines + [line]
@@ -160,6 +160,8 @@ def _plot(ctx, box, rnd, c, lw, dpi, solve):
             ctx.stroke()
     ctx.fill_style = "#000"
     ctx.text_align, ctx.text_baseline = "left", "alphabetic"
+    if i18n.is_rtl():   # the grid reads left to right as in maths; the points' text column starts at its right
+        ctx.mirror(tx + tw / 2)
     y = ty
     ctx.set_font(size_fs, 400)
     for line in head:
@@ -204,7 +206,7 @@ def _battle_grid(ctx, x, y, size, n, lw, fs, title, label_fs=None):
     ctx.fill_text(title, x + size / 2, y - fs * 1.75)
     ctx.set_font(lfs, 600)
     ctx.text_baseline = "middle"
-    letters = "ABCDEFGHIJ"
+    letters = "АБВГДЕЖЗИК" if i18n.LANG in i18n.CYRILLIC else "ABCDEFGHIJ"   # морський бій, морской бой: А to К
     for i in range(n):
         ctx.text_align = "center"
         ctx.fill_text(letters[i], x + (i + 0.5) * cell, y - lfs * 0.6)
@@ -259,6 +261,8 @@ def _battle_upright(ctx, box, n, fleet, lw, dpi):
     ctx.save()
     ctx.fill_style = "#000"
     ctx.text_align, ctx.text_baseline = "left", "alphabetic"
+    if i18n.is_rtl():   # the instructions and the fleet from the column's right edge
+        ctx.mirror(cx + cw / 2)
     y = box.y + head
     ctx.set_font(tfs, 400)
     for line in lines:
@@ -358,6 +362,8 @@ def _battle(ctx, box, c, lw, dpi):
     ctx.save()
     ctx.fill_style = "#000"
     ctx.text_align, ctx.text_baseline = "left", "alphabetic"
+    if i18n.is_rtl():   # the instructions and the fleet from the column's right edge
+        ctx.mirror(x0 + max(side + small, col_w) / 2)
     ctx.line_width = max(1.0, lw * 0.6)
     y = top + small + under
     ctx.set_font(tfs, 400)

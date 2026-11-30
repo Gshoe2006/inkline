@@ -76,11 +76,138 @@ def _layout(ctx, p, box, fs, letters):
     return items, y - box.y
 
 
+# --- written down (縦書き): Japanese and Chinese ----------------------------------------------------------------------
+# The page is in tiers (段), each a row of columns read from the right: the title and passage first, the questions
+# starting a tier of their own. Each choice is a column with a circle to fill at its head; a written answer is a tall
+# box to write in. Font size and number of tiers (2 or 3) are the largest that fit.
+
+CHOICE_MARKS = {"ja": "アイウエ", "zh": "ABCD"}
+
+
+def _v_blocks(ctx, p, fs, tier_h):
+    """The page's columns at text size fs: [(kind, text, em, weight, width)], with "break" before the questions."""
+    from .. import vertical
+    out = []
+    ctx.set_font(fs * 1.3, 700)
+    for col in vertical.wrap(ctx, p["title"], tier_h, fs * 1.3):
+        out.append(("title", col, fs * 1.3, 700, fs * 2.1))
+    out.append(("gap", "", fs, 400, fs * 0.6))
+    ctx.set_font(fs, 400)
+    indent = 2 if i18n.LANG == "zh" else 1
+    for para in p["text"].split("\n\n"):
+        for col in vertical.wrap(ctx, para, tier_h, fs, indent):
+            out.append(("text", col, fs, 400, fs * 1.75))
+    out.append(("break", "", fs, 400, 0))
+    marks = CHOICE_MARKS.get(i18n.LANG, "ABCD")
+    for n, q in enumerate(p["questions"]):
+        ctx.set_font(fs, 600)
+        for col in vertical.wrap(ctx, f"{n + 1} {q['q']}", tier_h, fs):
+            out.append(("q", col, fs, 600, fs * 1.75))
+        if "choices" in q:
+            ctx.set_font(fs, 400)
+            for i, choice in enumerate(q["choices"]):
+                for k, col in enumerate(vertical.wrap(ctx, f"{marks[i]} {choice}", tier_h - fs * 1.4, fs)):
+                    out.append(("choice" if k == 0 else "choice+", col, fs, 400, fs * 1.6, i == q["answer"]))
+        else:
+            out.append(("answer", q["answer"], fs, 400, fs * 2.4))
+        out.append(("gap", "", fs, 400, fs * 0.8))
+    return out
+
+
+def _v_place(blocks, box, tiers, gap):
+    """[(block, right edge x, tier top y)] or None if the columns don't fit in that many tiers."""
+    tier_h = (box.h - gap * (tiers - 1)) / tiers
+    placed, tier, x = [], 0, box.x + box.w
+    for b in blocks:
+        if b[0] == "break":
+            if x < box.x + box.w:
+                tier, x = tier + 1, box.x + box.w
+            continue
+        if x - b[4] < box.x - 0.5:
+            tier, x = tier + 1, box.x + box.w
+            if b[0] == "gap":
+                continue
+        if tier >= tiers:
+            return None
+        placed.append((b, x, box.y + tier * (tier_h + gap)))
+        x -= b[4]
+    return placed, tier_h
+
+
+def draw_down(ctx, p, box, c, dpi, lw, solve):
+    """The reading page written down in columns; returns where each column went (for tests)."""
+    from .. import vertical
+    gap = dpi * 0.25
+    fs = min(dpi * (0.27 if level_for(c) == 1 else 0.21 if level_for(c) == 2 else 0.17), box.w / 14)
+    while True:
+        layout = None
+        for tiers in (2, 3):
+            tier_h = (box.h - gap * (tiers - 1)) / tiers
+            layout = _v_place(_v_blocks(ctx, p, fs, tier_h), box, tiers, gap)
+            if layout:
+                break
+        if layout or fs < dpi * 0.08:
+            break
+        fs *= 0.94
+    if not layout:   # never smaller than that: whatever fits
+        tiers = 3
+        layout = (_v_place(_v_blocks(ctx, p, fs, (box.h - 2 * gap) / 3), box, 99, gap) or ([], 0))
+    placed, tier_h = layout
+    ctx.save()
+    ctx.fill_style = ctx.stroke_style = "#000"
+    columns, tops = [], set()
+    for b, right, top in placed:
+        kind, text, em, weight, width = b[:5]
+        cx = right - width / 2
+        tops.add(top)
+        if kind in ("title", "text", "q", "choice", "choice+"):
+            ctx.set_font(em, weight)
+            y = top + (em * 1.4 if kind == "choice+" else 0)
+            if kind == "choice":
+                r = em * 0.36
+                ctx.line_width = max(1.0, lw * 0.7)
+                ctx.begin_path()
+                ctx.arc(cx, top + em * 0.5, r, 0, 6.2832)
+                if solve and b[5]:
+                    ctx.fill_style = "#666"
+                    ctx.fill()
+                    ctx.fill_style = "#000"
+                ctx.stroke()
+                y = top + em * 1.4
+            cells = vertical.draw_column(ctx, text, cx, y, em)
+            columns.append({"kind": kind, "x": cx, "top": top, "text": text, "cells": cells})
+        elif kind == "answer":
+            ctx.line_width = max(1.0, lw * 0.6)
+            ctx.stroke_rect(cx - width * 0.36, top, width * 0.72, tier_h)
+            if solve and text:
+                ctx.set_font(em * 0.85, 500)
+                ctx.fill_style = "#666"
+                for k, col in enumerate(vertical.wrap(ctx, text, tier_h - em, em * 0.85)[:2]):
+                    vertical.draw_column(ctx, col, cx + width * 0.17 - k * width * 0.34, top + em * 0.4, em * 0.85)
+                ctx.fill_style = "#000"
+            columns.append({"kind": kind, "x": cx, "top": top, "text": text, "cells": []})
+    ctx.line_width = max(1.0, lw * 0.4)   # a line between the tiers
+    ctx.stroke_style = "#999"
+    for top in sorted(tops)[1:]:
+        ctx.begin_path()
+        ctx.move_to(box.x, top - gap / 2)
+        ctx.line_to(box.x + box.w, top - gap / 2)
+        ctx.stroke()
+    ctx.restore()
+    return {"title": p["title"], "level": p["level"], "size": fs, "down": True, "columns": columns,
+            "tier_h": tier_h}
+
+
 def draw(ctx, box, rnd, c, settings=None, lw=1.0, dpi=300, solve=False, **_opts):
     p = choose(rnd, c)
     if p is None:
         return None
-    letters = "ABCD"
+    from .. import vertical
+    if vertical.is_down(settings, "read_dir"):
+        return draw_down(ctx, p, box, c, dpi, lw, solve)
+    # the choices' letters: A B C D; Cyrillic А Б В Г; as Arabic (in abjad order, أ ب ج د) and Hebrew (א ב ג ד) letter
+    # their lists
+    letters = {"ar": "أبجد", "he": "אבגד", "uk": "АБВГ", "ru": "АБВГ"}.get(i18n.LANG, "ABCD")
     ctx.save()
     fs = min(dpi * (0.27 if level_for(c) == 1 else 0.21 if level_for(c) == 2 else 0.17), box.h / 16)
     items, height = _layout(ctx, p, box, fs, letters)

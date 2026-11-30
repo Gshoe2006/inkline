@@ -24,7 +24,7 @@ translations in it (a guide page in a big box beside its English), and press "Se
 "Suggest a better translation" issue with them filled in (or copies them, when they're too long for a link).
 
 To use a reviewed sheet: python3 packaging/translations/apply.py SHEET.csv (see docs/translating.md). The word
-lists are in inkengine/patterns/words.py, crossword.py, logic.py, cryptogram.py, ladder.py, trace.py, drawread.py, phonics.py, wordday.py, blanks.py and inkengine/pictures.py, and the
+lists are in inkengine/patterns/words.py, crossword.py, logic.py, cryptogram.py, ladder.py, trace.py, drawread.py, phonics.py, wordday.py, blanks.py and inkengine/pictures.py (Chinese's and Korean's in inkengine/words_zh.py and words_ko.py), and the
 guide's pages in inkapp/help/<code>/*.md. apply.py puts a guide page's new text in for you (after checking its
 headings, links and bold names against the English); the word lists are edited by hand. Keep every {placeholder} and the & of a menu item.
 """
@@ -188,7 +188,8 @@ SITE_URL = "https://gshoe2006.github.io/inkline/"
 ISSUE_URL = "https://github.com/Gshoe2006/inkline/issues/new?template=translation.yml"
 GUIDE_URL = "https://github.com/Gshoe2006/inkline/blob/main/docs/translating.md"
 ENGLISH_NAMES = {"es": "Spanish", "fr": "French", "pt": "Brazilian Portuguese", "de": "German", "it": "Italian",
-                 "nl": "Dutch", "pl": "Polish", "sv": "Swedish", "ja": "Japanese"}
+                 "nl": "Dutch", "pl": "Polish", "sv": "Swedish", "ja": "Japanese", "uk": "Ukrainian", "ru": "Russian",
+                 "zh": "Simplified Chinese", "ko": "Korean", "ar": "Arabic", "he": "Hebrew"}
 
 
 def form_name(code, own):

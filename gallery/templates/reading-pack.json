@@ -1,0 +1,27 @@
+{
+ "author": "Inkline",
+ "languages": [
+  "en",
+  "es",
+  "fr",
+  "pt",
+  "de",
+  "it",
+  "nl",
+  "pl",
+  "sv",
+  "ja",
+  "uk",
+  "ru",
+  "zh",
+  "ko",
+  "ar",
+  "he"
+ ],
+ "age": "any",
+ "tags": [
+  "reading",
+  "stories"
+ ],
+ "starter": true
+}

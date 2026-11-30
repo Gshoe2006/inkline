@@ -15,7 +15,7 @@ from inkengine import i18n
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LANGS = [c for c in i18n.LANGUAGES if c != "en"]
-TRANSLATED = ["es", "fr", "pt", "de", "it", "nl", "pl", "sv", "ja"]   # the languages the guide was written in (others fall back)
+TRANSLATED = ["es", "fr", "pt", "de", "it", "nl", "pl", "sv", "ja", "uk", "ru", "zh", "ko", "ar", "he"]   # the languages the guide was written in (others fall back)
 
 
 def read(*parts):
@@ -389,7 +389,7 @@ def test_every_control_has_a_name_for_a_screen_reader(win):
 # --- headings, pictures and each section's "?" -------------------------------------------------------------------
 
 PICTURE_BUDGET = 60 * 1024        # bytes, each (packaging/screenshots.py's GUIDE_BUDGET)
-PICTURES_BUDGET = 2 * 1024 * 1024  # bytes, every language's together
+PICTURES_BUDGET = 16 * 200 * 1024  # bytes, every language's together: about 200 KB for each of the 16
 
 
 def test_headings_are_named_by_their_english_slug():

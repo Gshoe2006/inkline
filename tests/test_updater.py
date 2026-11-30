@@ -197,6 +197,39 @@ def test_download_can_be_cancelled(tmp_path):
     assert out is None and not (tmp_path / "c.run").exists()
 
 
+def test_downloads_leave_no_temporary_folders(tmp_path, monkeypatch):
+    """A failed or cancelled download removes the folder it made; an installed one goes after installing; at start the
+    folders earlier updates left are removed (one the person installs themselves is kept a week first)."""
+    monkeypatch.setattr(updater.tempfile, "tempdir", str(tmp_path))
+    ours = lambda: sorted(n for n in os.listdir(tmp_path) if n.startswith("inkline-update-"))
+    with pytest.raises(OSError, match="SHA-256"):
+        updater.download("https://example.invalid/bad.run", "0" * 64, opener=opener_for(PAYLOAD))
+    assert ours() == []
+    calls = []
+    assert updater.download("https://example.invalid/c.run", hashlib.sha256(PAYLOAD).hexdigest(),
+                            opener=opener_for(PAYLOAD), progress=lambda a, b: calls.append(a),
+                            cancelled=lambda: len(calls) >= 1) is None
+    assert ours() == []
+    path = updater.download("https://example.invalid/i.run", hashlib.sha256(PAYLOAD).hexdigest(),
+                            opener=opener_for(PAYLOAD))
+    assert len(ours()) == 1
+    updater.clean_download(path)
+    assert ours() == []
+    updater.clean_download(str(tmp_path / "elsewhere" / "x.run"))   # only ever an update's own folder
+    old, new = (tmp_path / "inkline-update-old"), (tmp_path / "inkline-update-new")
+    for folder in (old, new):
+        folder.mkdir()
+        (folder / "inkline.zip").write_bytes(b"x")
+    keep = tmp_path / "inkline-shots-1"
+    keep.mkdir()
+    now = os.path.getmtime(new)
+    os.utime(old, (now - 8 * updater.DAY, now - 8 * updater.DAY))
+    assert updater.clean_stale_downloads("windows-portable", now=now, tmp=str(tmp_path)) == [str(old)]
+    assert ours() == ["inkline-update-new"] and keep.exists()        # unzipped by hand: kept a week
+    assert updater.clean_stale_downloads("windows", now=now, tmp=str(tmp_path)) == [str(new)]
+    assert ours() == [] and keep.exists()                           # the installer has run: gone
+
+
 # --- installing ----------------------------------------------------------------------------------------------
 def fake_path(tmp_path, *tools):
     for t in tools:

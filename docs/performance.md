@@ -11,6 +11,8 @@ python3 inkline.py --benchmark out.json --runs 5    # also writes the numbers an
 python3 inkline.py --benchmark --patterns contour,maze --no-startup --dpi 150
 python3 inkline.py --benchmark --bulk               # also class sets, 40-page booklets and worksheet packs
 python3 inkline.py --benchmark --only-bulk          # only those (about 1-2 minutes at --runs 3)
+python3 inkline.py --benchmark --only-bulk --engine 1   # puzzles made as projects saved before 7.0 make them
+INKLINE_NO_FAST=1 python3 inkline.py --benchmark    # without the Rust module, even if it's installed
 ```
 
 No window is shown. It times:
@@ -137,7 +139,7 @@ Most of Inkline's import time is numpy (0.05 s, used by the engine everywhere) a
 ## The Rust module
 
 `rust/inkline_fast` is a small Rust module (PyO3, built with maturin) with the slowest loops of the photo styles,
-one of contour's and sudoku's solution counter:
+one of contour's, and (from 7.0) the puzzle makers of puzzle engine 2:
 
 | function | what it does | used by |
 |---|---|---|
@@ -149,10 +151,18 @@ one of contour's and sudoku's solution counter:
 | `chamfer` | the two passes of a region's distance map | photo: cbn, page: spot |
 | `contour_level` | marching squares for one contour level | page: contour |
 | `sudoku_count` | how many solutions a sudoku has, up to a limit (only the count matters) | sudoku (see Bulk work) |
+| `kakuro_make` | a whole kakuro, puzzle engine 2 | kakuro (see Puzzle engine 2) |
+| `sudoku_make` | a whole sudoku | sudoku |
+| `nonogram_make`, `nonogram_solve` | a whole nonogram; the line solver | nonogram, photo: nono |
+| `logic_search`, `logic_deduce` | a logic puzzle's answer and clues; the grid solver | logic |
+| `maze_carve` | a maze's depth-first walk | maze |
+| `mulberry32_draws` | the random numbers (for the tests) | |
 
-`inkengine/photo.py`, `cbn.py`, `patterns/contour.py` and `patterns/sudoku.py` use it when `import inkline_fast`
-works, and otherwise run the Python code. The output is identical, not just close (sudoku's counter only has to give
-the same count, and does): the Rust does the same operations in the same order with
+`inkengine/photo.py`, `cbn.py` and the patterns use it when `import inkline_fast` works (`inkengine/fast.py`; set
+`INKLINE_NO_FAST=1` to leave it out), and otherwise run the Python code. Each pattern asks for its functions by name,
+so a module built before a function existed (an older Android build, say) still loads and the Python does the rest.
+The output is identical, not just close (sudoku's counter only has to give the same count, and does; each puzzle
+maker draws the same random numbers and makes the same puzzle: see Puzzle engine 2): the Rust does the same operations in the same order with
 the same 32-bit rounding (and calls the same C library `sin` as Python's `math.sin`), so every dot, line, region and
 pixel is the same, and so is every PNG, PDF and SVG. `tests/test_inkline_fast.py` compares both paths on several
 seeds and sizes (odd sizes, one-pixel strips, holes in the picture, inverted tones): each function's numbers, every
@@ -349,10 +359,7 @@ so read small differences as noise.
   and on a tie the first one in the order Python's `set` happens to hold them, an order that follows the set's hash
   table as squares are taken out and put back. Rust can't follow that order, and any other order finds other fillings
   first and counts guesses differently (a search gives up after 20,000), so other starters get printed: every saved
-  kakuro would come out different. If 8.0 is willing to change kakuro puzzles once, a search with a fixed order (say,
-  the first square in reading order) in Rust, with a Python fallback that keeps the same order, would make the
-  hardest class set take a few hundredths of a second instead of 1.6 s, and would make kakuro depend on nothing
-  about Python's sets. Until then 30 of the hardest take 1.6 s, which seems acceptable.
+  kakuro would come out different. 7.0 did this, keeping the old way for old projects: see Puzzle engine 2 below.
 - **Maze, nonogram, crossword and word search** take under 1 s for 30 copies at complexity 10, and much of that is
   Qt drawing lines and letters, which Rust wouldn't touch.
 - **The maze preview at complexity 10** (0.3-0.5 s) is one `drawPath` of every wall: the outer wall is a polyline,
@@ -363,6 +370,109 @@ so read small differences as noise.
   grid's time and some of the word pages'; a cache of metrics per font would help, but it's shared drawing code
   that the text-wrapping work is changing, so it's left for after that.
 - **Contour and spot** spend 0.07 s each in Python now; the rest is Qt's painting and the PNG.
+
+## Puzzle engine 2
+
+7.0 changes how kakuros are made, once, so that every puzzle search runs in a fixed, documented order, makes the same
+puzzle in Rust and in Python, and stays the same across machines and Python versions from now on. Projects made
+before keep the old way (versioning, below). The code is `inkengine/engine.py`, the makers in `inkengine/patterns/`,
+and their Rust twins in `rust/inkline_fast/src/` (`kakuro.rs`, `sudoku.rs`, `nonogram.rs`, `logic.rs`, `maze.rs`,
+`rng.rs`).
+
+### What each puzzle's search depended on
+
+Every generator was read for what could make a seed give a different puzzle on another machine or Python: iterating
+a set or a dict, `hash()`, float formatting, maths that a platform could round differently, sorting with ties.
+
+| puzzle | its order | engine 2 |
+|---|---|---|
+| kakuro | the uniqueness search fills the open square with the fewest digits left, and on a tie the first in the order a Python `set` holds the squares: that follows the set's hash table and the history of squares taken out and put back, so it's an accident of CPython | the first in reading order; the same layout, filling and way of choosing starters, so the clues stay and the starters change (for 5-18% of seeds at complexity 1-5 they come out the same, from 7 up none do) |
+| sudoku | the fill takes the first cell in index order with fewest candidates; the counter only has to give a count | unchanged (the JavaScript recordings still pass); the whole maker in Rust |
+| nonogram | the line solver's result is the same in any order (each line gives all it forces, and what's known only grows) | unchanged; the maker and the solver in Rust (photo nonograms use the solver too) |
+| logic | clues sorted by a drawn number (a stable sort), the solver's rules in a fixed order | unchanged; the clue search and the solver in Rust |
+| maze | the walk looks at neighbours left, right, up, down | unchanged; the walk in Rust. A shaped or word maze's outline is drawn by Qt (and a word in the fonts installed), so its cells can differ between machines; that's the picture, not a search, and the guide says so |
+| crossword, word search | dicts in the order filled, choices sorted before a pick | unchanged, in Python: they're placements with a few tries, not searches, and quick |
+| the others (cryptogram, word ladder, bingo, sound sort, ...) | sets only asked "is it in?", sorted before use | unchanged |
+
+Nothing uses `hash()` or formats a float into a puzzle. The floats are draws (exact), products and sums compared with
+constants, the same in IEEE doubles everywhere; Python's `round()` (half to even) is `round_ties_even` in Rust.
+Word puzzles take accents off with Python's `unicodedata`, whose tables can change in a new Python for rare letters;
+the themes' words don't use any.
+
+### The random numbers
+
+The Rust has the same generator, mulberry32 (`rng.rs`), rather than being handed draws from Python: a maker can't know
+beforehand how many it will draw. The Python random function's state (`rng.state`) goes in, the Rust draws exactly the
+numbers the Python would (the same 32-bit sums; a draw is the 32-bit result over 2³², exact in a double; a pick is
+the same multiply and truncation), and the state it ends on comes back (`rng.set_state`), so the numbers drawn after
+the puzzle are the same too. `mulberry32_draws` exists for the test that compares the two. A random function that
+isn't mulberry32's (none in the app) always uses the Python.
+
+### Versioning
+
+- Settings, projects and templates have `engine`: 2 for 7.0. `Settings()` is engine 2, so a new design, the window's
+  first design and the starter templates are; **New design** and **More designs…** move a design to engine 2.
+- Anything saved without it (a 6.x project, template, or the remembered settings) reads as engine 1, and draws exactly
+  the puzzles it did. Engine 1 is 6.6's code, kept in Python.
+- A booklet, its answer pages, a sheet of several designs and a class set's copies all use the design's engine (it's
+  one setting for the whole design, not a page's). A booklet built page by page keeps its engine when one page gets a
+  new design, so its other pages don't change.
+- A template keeps its engine when exported and imported (an old one imports as 1, for fidelity: it's the teacher's
+  design as they saw it); an engine newer than this Inkline's is brought down to its newest. Presets never hold an
+  engine (they don't hold the design number either), so applying one leaves it as it is.
+- The project format stays 1: a 6.x Inkline opens a 7.0 project and draws it the same except its kakuros, made the
+  6.x way. Refusing the whole file seemed worse.
+- Rust functions are only ever added: the Python asks for each by name (`inkengine/fast.py`), so an older build of the
+  module still loads.
+
+### Results
+
+The same container as above, `--bulk --patterns ... --no-startup`, median of 3, seconds, while other work was running
+(load 5-6 on 4 CPUs, so items nothing changed moved by up to ±40%: read small differences as noise). "6.6" is the
+release (its Rust module had only the sudoku counter); "engine 1" is this version with `--engine 1`, as an old
+project draws.
+
+| item | 6.6, Python | 6.6, Rust | now, Python | now, Rust | now, Rust, engine 1 |
+|---|---:|---:|---:|---:|---:|
+| class set: 30 kakuro c10 (PDF) | 1.58 | 1.64 | 1.67 | **0.17** | 1.45 |
+| class set: 30 kakuro c10, unpainted | 1.89 | 1.28 | 1.38 | **0.060** | 1.41 |
+| class set: 30 kakuro c5, unpainted | 0.20 | 0.19 | 0.16 | 0.011 | 0.13 |
+| class set: 30 sudoku c10, unpainted | 0.52 | 0.065 | 0.71 | 0.032 | 0.014 |
+| class set: 30 nonogram c10, unpainted | 0.32 | 0.22 | 0.35 | 0.032 | 0.015 |
+| class set: 30 nonogram c10 (PDF) | 0.44 | 0.35 | 0.47 | 0.15 | 0.16 |
+| class set: 30 logic c10, unpainted | 0.58 | 0.44 | 0.49 | 0.36 | 0.46 |
+| class set: 30 maze c10, unpainted | 0.44 | 0.38 | 0.40 | 0.22 | 0.12 |
+| class set: 30 crossword c10, unpainted | 0.27 | 0.28 | 0.22 | 0.36 | 0.21 |
+| booklet: 40 mixed puzzles c10 + answers (PDF) | 2.14 | 1.85 | 1.17 | **0.74** | 1.26 |
+| booklet: 40 mixed puzzles c10 + answers, unpainted | 1.50 | 1.28 | 1.18 | **0.37** | 0.63 |
+| booklet: 40 sudoku c10 + answers, unpainted | 0.22 | 0.078 | 0.15 | 0.025 | 0.012 |
+| page: kakuro (PNG) | 0.35 | 0.33 | 0.27 | 0.26 | 0.28 |
+| page: sudoku / nonogram / logic / maze (PNG) | 0.26-0.45 | 0.34-0.52 | 0.26-0.42 | 0.21-0.49 | 0.19-0.33 |
+
+Timed alone, without the page around it (`make_kakuro`, 30 seeds at complexity 10, best of 3): engine 1 1.54 s,
+engine 2 in Python 1.21 s, engine 2 in Rust **0.055 s** (28× faster than engine 1); at complexity 5, 0.074, 0.064 and
+0.003 s. Rust and Python made the same 300 puzzles over every complexity, 2.8 s in Python and 0.14 s in Rust.
+
+What the numbers say:
+
+- **Kakuro** was the one slow puzzle left; 30 of the hardest are now a few hundredths of a second of Python time and
+  0.17 s as a PDF, the rest being Qt's painting. Without the module, engine 2 is a little quicker than engine 1.
+- **Every other maker** in Rust leaves its class set mostly Qt: the puzzles themselves take a few hundredths of a
+  second. Logic's time is measuring the clues' words to wrap them; crossword and word search weren't moved.
+- **Single pages** don't change: a page is 0.2-0.5 s of drawing and PNG, of which the puzzle was already a small part.
+- **The mixed booklet** with answers, 2.1 s in 6.6 (1.85 s with its module), is 0.74 s.
+
+### Tests
+
+`tests/test_puzzle_engine.py`: golden digests of engine 2 (kakuro at every complexity, nonograms, maze walks), checked
+in Python and in Rust, and in another Python process with another hash seed; Rust against Python on many seeds at
+every complexity for each maker (kakuro, sudoku, nonogram, logic in two languages), the nonogram solver on solvable,
+unsolvable and contradictory clues with squares known to start, the logic solver on clue lists as made, cut short,
+wrong and random, the maze walk in random shapes, and the random numbers themselves; the engine field in settings,
+projects, templates and presets, New design, and that a booklet's pages, answers and a class set use one engine; and
+a loose speed guard. `tests/test_puzzle_speed.py` still checks engine 1's kakuros and every sudoku and logic puzzle
+against 6.5's digests, with and without Rust. Tests that need the module skip without it; `INKLINE_NO_FAST=1` runs
+the rest on the Python alone.
 
 ## Recommendation for 8.0
 
@@ -375,8 +485,8 @@ so read small differences as noise.
 - **Look at Qt painting for engrave and truchet.** Stipple's 2.2 s of path filling is now 0.2 s (above); engrave's
   0.65 s and truchet's 0.44 s are still one `fillPath`/`drawPath` each.
 - **Bulk work** (class sets, booklets with answers): the slow part was Python searches proving puzzles unique, now
-  2-40× faster without changing a puzzle (Bulk work, above). The one left is kakuro's search (1.6 s for 30 of the
-  hardest); moving it to Rust means changing every kakuro once, a decision for a major version.
+  2-40× faster without changing a puzzle (Bulk work, above), and with puzzle engine 2 (7.0) every puzzle maker is in
+  Rust as well, kakuro's included (Puzzle engine 2, above).
 - **Shipping the module** is done for every package with its own Python, Android included (above).
 - **Start-up**: profiled and roughly halved (Start-up, above), then each pattern's options built when first wanted
   (about 0.14 s less again). What's left is Qt polishing about 650 widgets.

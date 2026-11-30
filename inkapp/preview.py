@@ -14,7 +14,7 @@ import math
 import time
 
 from PySide6.QtCore import QEvent, QPointF, QRectF, QSize, Qt, Signal
-from PySide6.QtGui import QBrush, QColor, QEventPoint, QFont, QInputDevice, QPainter, QPen
+from PySide6.QtGui import QBrush, QColor, QCursor, QEventPoint, QFont, QInputDevice, QPainter, QPen
 from PySide6.QtWidgets import (QApplication, QFrame, QGraphicsDropShadowEffect, QHBoxLayout, QLabel, QVBoxLayout,
                                QWidget)
 
@@ -22,6 +22,7 @@ from inkengine.i18n import tr
 from inkengine.poster import row_name, sheet_rect
 
 from . import theme
+from .arrange import Arranger
 from .widgets import label_as, own_look, paint_frame
 
 
@@ -53,6 +54,7 @@ class Page(QWidget):
         self._touch = None        # one finger down: [where it went down, whether it has moved]
         self._tapped = None       # the last tap: (when, where), for a double tap
         self.setAttribute(Qt.WidgetAttribute.WA_AcceptTouchEvents, True)
+        self.setMouseTracking(True)   # the pointer's shape over an arranged page's boxes and handles (_cursor)
         self.setMinimumSize(200, 200)
         shadow = QGraphicsDropShadowEffect(self)
         shadow.setBlurRadius(theme.SHADOW_BLUR)
@@ -61,6 +63,8 @@ class Page(QWidget):
         self.setGraphicsEffect(shadow)
         self.setAccessibleName(tr("Page preview"))   # and what it shows, as its description (the window's)
         self.setFocusPolicy(Qt.FocusPolicy.TabFocus)   # reached with Tab, after the toolbar: a screen reader reads it
+        self.arranger = Arranger(self)   # a page arranged by hand: its boxes, to select, move and resize (none: off)
+        self._arranging = False          # the pointer (or a finger) is moving or resizing a box
 
     def set_image(self, image, poster=None):
         self.image, self.poster = image, poster
@@ -147,6 +151,8 @@ class Page(QWidget):
             self._overlay(p, r)
         if self.dead:
             self._dead_strip(p, r)
+        if self.arranger.items:
+            self.arranger.paint(p)
         if self.hasFocus():   # reached with Tab: an outline round the preview, as the controls' focus border
             p.setPen(QPen(QColor(theme.tokens().accent), 2))
             p.setBrush(Qt.BrushStyle.NoBrush)
@@ -164,6 +170,8 @@ class Page(QWidget):
     def keyPressEvent(self, e):
         """With the preview focused: + and - zoom it, 0 shows the whole page, and the arrow keys move the zoomed view
         (← → turn a booklet's pages while it isn't zoomed: the window takes them)."""
+        if self.arranger.items and self.arranger.key(e):
+            return
         step = 40
         moves = {Qt.Key.Key_Left: (step, 0), Qt.Key.Key_Right: (-step, 0), Qt.Key.Key_Up: (0, step),
                  Qt.Key.Key_Down: (0, -step)}
@@ -177,6 +185,12 @@ class Page(QWidget):
             self.pan_view(*moves[e.key()])
         else:
             super().keyPressEvent(e)
+
+    def focusNextPrevChild(self, forward):
+        """Tab and Shift+Tab on a page arranged by hand go from box to box, then on to the next control."""
+        if self.arranger.items and self.hasFocus() and self.arranger.step(forward):
+            return True
+        return super().focusNextPrevChild(forward)
 
     def set_dead(self, shares):
         if shares != self.dead:
@@ -199,7 +213,7 @@ class Page(QWidget):
         """Sheet outlines, shared overlap strips and sheet names over the whole poster (preview only)."""
         P, t = self.poster, theme.tokens()
         k = r.width() / P.W
-        accent = QColor(t.accent)
+        accent = QColor(theme.paper_accent(t))   # on white paper: an accent that shows there in every theme
         strip = QColor(accent)
         strip.setAlpha(33)
         for c in range(1, P.cols):
@@ -218,13 +232,19 @@ class Page(QWidget):
             p.drawRect(rect)
             name = f"{row_name(row)}{c + 1}"
             tw = p.fontMetrics().horizontalAdvance(name) + 12
-            tag = QRectF(rect.x() + 3, rect.y() + 3, tw, p.fontMetrics().height() + 4)
+            # in the sheet's start corner: its top right, right to left
+            tx = rect.right() - 3 - tw if theme.is_rtl() else rect.x() + 3
+            tag = QRectF(max(rect.x() + 3, tx), rect.y() + 3, tw, p.fontMetrics().height() + 4)
             p.fillRect(tag, accent)
-            p.setPen(QColor(t.accent_ink))
+            p.setPen(QColor(theme.paper_accent_ink(t)))
             p.drawText(tag, Qt.AlignmentFlag.AlignCenter, name)
 
     # dragging: the zoomed view (to look round it), else the photo across its overhang
-    def _press(self, pos):
+    def _press(self, pos, mods=Qt.KeyboardModifier.NoModifier, touch=False):
+        if self.arranger.items and self.arranger.press(pos, mods, touch):   # on a box: it moves, not the page
+            self._arranging = True
+            self._cursor(pos)
+            return
         if self.zoomed():
             self._look = QPointF(pos)
             self.setCursor(Qt.CursorShape.ClosedHandCursor)
@@ -232,7 +252,10 @@ class Page(QWidget):
             self._drag = QPointF(pos)
             self.setCursor(Qt.CursorShape.ClosedHandCursor)
 
-    def _move(self, pos):
+    def _move(self, pos, mods=Qt.KeyboardModifier.NoModifier):
+        if self._arranging:
+            self.arranger.move(pos, mods)
+            return
         if self._look is not None:
             d = QPointF(pos) - self._look
             self._look = QPointF(pos)
@@ -243,20 +266,35 @@ class Page(QWidget):
             self.pan.emit(d.x() * k, d.y() * k)
 
     def _release(self):
+        if self._arranging:
+            self._arranging = False
+            self.arranger.release()
         if self._drag is not None:
             self.pan_end.emit()
         self._drag = self._look = None
-        self._cursor()
+        self._cursor(self.mapFromGlobal(QCursor.pos()).toPointF() if self.arranger.items else None)
 
-    def _cursor(self):
-        self.setCursor(Qt.CursorShape.OpenHandCursor if self.pannable or self.zoomed() else Qt.CursorShape.ArrowCursor)
+    def _cursor(self, pos=None):
+        """The pointer's shape: over an arranged page's boxes, the way a drag there moves or resizes (a box's whole
+        drag keeps it); else a hand where the view or the photo can be dragged."""
+        shape = self.arranger.cursor_at(pos) if self.arranger.items else None
+        if shape is None and self._arranging:
+            shape = Qt.CursorShape.SizeAllCursor
+        if shape is None:
+            shape = Qt.CursorShape.OpenHandCursor if self.pannable or self.zoomed() else Qt.CursorShape.ArrowCursor
+        self.setCursor(shape)
 
     def mousePressEvent(self, e):
         if e.button() == Qt.MouseButton.LeftButton:
-            self._press(e.position())
+            self._press(e.position(), e.modifiers())
+        elif e.button() == Qt.MouseButton.RightButton and self.arranger.items:
+            self.arranger.menu_at(e.position())
 
     def mouseMoveEvent(self, e):
-        self._move(e.position())
+        if self.arranger.items and not e.buttons() and not self._arranging:   # hovering: resize or move, by shape
+            self._cursor(e.position())
+            return
+        self._move(e.position(), e.modifiers())
 
     def mouseReleaseEvent(self, _e):
         self._release()
@@ -316,7 +354,7 @@ class Page(QWidget):
             a, b = down[0].position(), down[1].position()
             dist, mid = max(1.0, math.hypot(a.x() - b.x(), a.y() - b.y())), (a + b) / 2
             if self._pinch is None:
-                self._release()   # a drag going on stops where it is
+                self._release()   # a drag going on (a box's too) stops where it is
                 self._pinch, self._touch = (dist, self.view_zoom), None
             else:
                 self.zoom_to(self._pinch[1] * dist / self._pinch[0], mid)
@@ -328,10 +366,10 @@ class Page(QWidget):
             pos = down[0].position()
             if self._touch is None:
                 self._touch = [QPointF(pos), False]
-                self._press(pos)
+                self._press(pos, QApplication.keyboardModifiers(), touch=True)
             else:
                 self._touch[1] = self._touch[1] or (pos - self._touch[0]).manhattanLength() > TAP_SLOP
-                self._move(pos)
+                self._move(pos, QApplication.keyboardModifiers())
         else:   # every finger lifted
             tap = self._touch is not None and not self._touch[1]
             where = self._touch[0] if self._touch else None
@@ -407,9 +445,9 @@ class Preview(QWidget):
         self._fit_info()
 
     def _place_busy(self):
-        """The "rendering…" pill at the light table's top right."""
+        """The "rendering…" pill at the light table's top right (top left, right to left)."""
         self.busy.fit()
-        self.busy.move(self._stage.width() - self.busy.width() - 34, 34)
+        self.busy.move(34 if self.isRightToLeft() else self._stage.width() - self.busy.width() - 34, 34)
 
     def set_pad(self, px):
         """The light table's margin round the page (narrower on a touch screen: theme.TOUCH_STAGE_PAD)."""
@@ -436,8 +474,11 @@ class Preview(QWidget):
             lay = QHBoxLayout(box)
             lay.setContentsMargins(0, 0, 0, 0)
             lay.setSpacing(0)
+            # right to left, each run starts with a right-to-left mark, so a run starting with Latin ("dpi \u00b7 ...") still
+            # reads from the right and its space falls between it and the number before it
+            mark = "\u200f" if self.isRightToLeft() else ""
             for text, bold in runs:
-                lay.addWidget(label_as(text.replace(" ", "\u00a0"), "infoBold" if bold else "info"))
+                lay.addWidget(label_as(mark + text.replace(" ", "\u00a0"), "infoBold" if bold else "info"))
             self._bar.insertWidget(i, box)
         self._fit_info()
 

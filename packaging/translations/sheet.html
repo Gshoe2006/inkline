@@ -175,6 +175,7 @@ a.button { display: inline-block; background: var(--accent); color: #fff; border
 
   var $ = function (id) { return document.getElementById(id); };
   var codes = Object.keys(DATA.languages);
+  var RTL = ["ar", "he"];   // languages written from right to left: their boxes and translations read that way
   var langSel = $("lang");
   if (codes.length > 1) {
     langSel.appendChild(new Option("All languages", ""));
@@ -288,6 +289,7 @@ a.button { display: inline-block; background: var(--accent); color: #fff; border
     box.value = typeof s.text === "string" ? s.text : r[3];
     box.spellcheck = true;
     box.lang = r[0];
+    box.dir = RTL.indexOf(r[0]) >= 0 ? "rtl" : "auto";   // Arabic and Hebrew are typed right to left
     box.setAttribute("aria-label", "Translation of: " + (r[2] || r[1]).slice(0, 80));
     var undo = el("button", "plain small undo", "Undo my change");
     undo.type = "button";

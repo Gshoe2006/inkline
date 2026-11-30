@@ -1,6 +1,6 @@
 # Sprachen und Übersetzungen
 
-Inkline spricht Englisch, Spanisch, Französisch, Portugiesisch, Deutsch, Italienisch, Niederländisch, Polnisch, Schwedisch und Japanisch. Zuerst nimmt es die Sprache deines Systems.
+Inkline spricht Englisch, Spanisch, Französisch, Portugiesisch, Deutsch, Italienisch, Niederländisch, Polnisch, Schwedisch, Japanisch, Ukrainisch, Russisch, vereinfachtes Chinesisch, Koreanisch, Arabisch und Hebräisch. Zuerst nimmt es die Sprache deines Systems.
 
 ## Eine Sprache wählen
 

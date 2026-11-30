@@ -115,7 +115,8 @@ def test_the_flathub_manifest_is_the_flatpak_one_pinned_to_the_release():
     assert all(x["type"] in ("archive", "inline") for x in fh["modules"][-1]["sources"][1:])
     for key in ("id", "runtime", "runtime-version", "sdk", "command", "finish-args"):
         assert fh[key] == local[key], key
-    assert "--share=network" not in fh["finish-args"] and "--filesystem=host" not in fh["finish-args"]
+    # network for the opt-in update check and gallery (7.0); still no access to the whole home folder
+    assert "--share=network" in fh["finish-args"] and "--filesystem=host" not in fh["finish-args"]
     assert len(fh["modules"]) == len(local["modules"])
     for a, b in zip(fh["modules"], local["modules"]):
         assert a["build-commands"] == b["build-commands"]                # never drifts from what the release tests

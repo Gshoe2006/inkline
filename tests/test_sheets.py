@@ -6,7 +6,7 @@ import pytest
 from PySide6.QtWidgets import QApplication
 
 from inkengine.canvas import RecordingCanvas
-from inkengine.page import (PANELS, SHEETS, Settings, design_box, draw_page, geometry, panel_specs, sheet_boxes,
+from inkengine.page import (PANELS, Settings, design_box, draw_page, geometry, panel_specs, sheet_boxes,
                             sheet_gens, single_page)
 
 

@@ -34,8 +34,23 @@ Libretti, poster e serie per la classe grandi richiedono tempo per essere disegn
 
 **Preimpostazioni → Ricomincia da zero (predefinite)** riporta tutte le opzioni. **Modifica → Impostazioni…** mostra con cosa iniziano i nuovi progetti.
 
+## Giochi dei progetti più vecchi
+
+I progetti, i modelli e le impostazioni salvati con Inkline 6.6 o precedenti mostrano esattamente gli stessi giochi di sempre. Inkline 7.0 crea i kakuro in modo un po' diverso: dopo **Nuovo disegno**, i kakuro di un progetto più vecchio vengono creati nel nuovo modo, con altre cifre di partenza. Tutti gli altri giochi vengono creati come prima.
+
 ## Ancora bloccato?
 
 **Aiuto → Informazioni su Inkline** mostra la tua versione. Segnala il problema sulla pagina GitHub di Inkline, dicendo quale versione e quale sistema usi.
+
+## Disinstallare Inkline
+
+Se Inkline cerca aggiornamenti anche a Inkline chiuso, disattivalo prima: **Aiuto → Cerca aggiornamenti automaticamente → Mai**. Poi rimuovi Inkline nel modo in cui l'hai installato:
+
+- Windows: Impostazioni → App → Inkline → Disinstalla, oppure `winget uninstall Gshoe2006.Inkline`. Una copia portatile: elimina la sua cartella.
+- Mac: trascina Inkline da Applicazioni al Cestino, oppure `brew uninstall --cask inkline`.
+- Linux: `sudo apt remove inkline`, `sudo dnf remove inkline` o `sudo pacman -R inkline`; `flatpak uninstall io.github.gshoe2006.Inkline`; `sudo snap remove inkline`; per il `.run`, `sh ~/.local/share/inkline/uninstall.sh`. Una AppImage: elimina il file.
+- Android: tieni premuta l'icona di Inkline e scegli Disinstalla.
+
+I tuoi progetti e le pagine salvate restano dove li hai salvati. Anche le impostazioni, le preimpostazioni e gli elenchi della classe di Inkline restano, così una nuova installazione riparte da dove eri rimasto: per toglierli, elimina la cartella `%APPDATA%\Inkline` su Windows, oppure `~/.config/inkline` su Mac o Linux (Flatpak: `~/.var/app/io.github.gshoe2006.Inkline`). Snap e Android li tolgono insieme all'app.
 
 Vedi anche: [Stampa](printing.md), [Progetti e preimpostazioni](projects-and-presets.md).

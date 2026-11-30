@@ -34,10 +34,10 @@ def app_version():
 
 
 def startup_project(args):
-    """The file to open at start: the first .inkline project or .inklinetemplate template named (a double-click in
-    the file manager runs `inkline FILE`), or None."""
-    return next((a for a in args if a.lower().endswith((".inkline", ".inklinetemplate")) and not a.startswith("-")),
-                None)
+    """The file to open at start: the first .inkline project, .inklinetemplate template or .inklinewords word list
+    named (a double-click in the file manager runs `inkline FILE`), or None."""
+    return next((a for a in args if a.lower().endswith((".inkline", ".inklinetemplate", ".inklinewords"))
+                 and not a.startswith("-")), None)
 
 
 def window_icon(QIcon, svg):
@@ -90,12 +90,14 @@ def main():
     # the language: View → Language's choice, else the system's (Spanish if it's Spanish), before any window is built
     chosen = config.read("preferences.json").get("language")
     i18n.set_language(chosen if chosen in i18n.LANGUAGES else i18n.system_language(QLocale.system().name()))
+    theme.apply_direction(app)   # Arabic and Hebrew: right to left, for every window and dialog from here on
     if i18n.LANG != "en":   # Qt's own words too (Save and Cancel buttons, a text field's right-click menu)
         from PySide6.QtCore import QLibraryInfo, QTranslator
         qt_words = QTranslator(app)
         where = QLibraryInfo.path(QLibraryInfo.LibraryPath.TranslationsPath)
         # Qt ships Portuguese only as Brazilian Portuguese (qtbase_pt_BR)
-        names = [f"qtbase_{i18n.LANG}"] + (["qtbase_pt_BR"] if i18n.LANG == "pt" else [])
+        names = [f"qtbase_{i18n.LANG}"] + (["qtbase_pt_BR"] if i18n.LANG == "pt" else []) + \
+            (["qtbase_zh_CN"] if i18n.LANG == "zh" else [])   # and Chinese as qtbase_zh_CN
         if any(qt_words.load(name, where) for name in names):
             app.installTranslator(qt_words)
     if "--check-updates" in sys.argv[1:]:
@@ -109,6 +111,10 @@ def main():
     theme.TOUCH["on"] = theme.touch_wanted(prefs)   # larger controls, menus in the toolbar: on Android, or as chosen
     theme.apply(app)
     win = Window(app_version())
+    if sys.platform == "ios":   # the whole screen (Qt keeps it inside the notch's and home bar's safe area)
+        from PySide6.QtCore import Qt
+        win.setWindowState(win.windowState() | Qt.WindowState.WindowMaximized)
+        win.setAttribute(Qt.WidgetAttribute.WA_ContentsMarginsRespectsSafeArea, True)   # (Qt's default, made sure of)
     win.show()
     from inkapp.window import FileOpener
     app.installEventFilter(FileOpener(win, app))   # macOS: a file opened from the Finder comes as an event

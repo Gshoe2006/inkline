@@ -11,15 +11,18 @@ Coordinates are page pixels at the page's dpi, y down, angles in radians clockwi
 """
 
 import math
+import re
 from dataclasses import dataclass, replace
 
 from PySide6.QtCore import QLineF, QPointF, QRectF, Qt
 from PySide6.QtGui import QColor, QFontMetricsF, QPainter, QPainterPath, QPaintEngine, QPen, QTransform
 
-from .linebreak import has_cjk
-from .qt import FONT_FAMILIES, make_font
+from .linebreak import has_east_asian, has_rtl, is_rtl
+from .qt import font_families, make_font
 
 TAU = 2 * math.pi
+_EASTERN = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
+_DECIMAL = re.compile(r"(?<=\d)\.(?=\d)")
 
 
 @dataclass
@@ -36,12 +39,14 @@ class State:
     text_align: str = "start"      # start | left | center | right | end
     text_baseline: str = "alphabetic"   # alphabetic | middle | top
     line_dash: tuple = ()          # dash and gap lengths in page pixels; () is a solid line
+    mirrored: bool = False         # drawing through mirror(): text is put back the right way round
 
 
 class Canvas:
     """The shared part: state stack and the current path. Back ends draw finished paths."""
 
     easy_read = False   # Page text → Easier to read: the clearer font, spaced wider (draw_page sets it)
+    eastern_digits = False   # Arabic with Page text → Digits on eastern: 0-9 printed as ٠-٩ (draw_page sets it)
 
     def __init__(self, width, height):
         self.width, self.height = width, height
@@ -155,6 +160,14 @@ class Canvas:
         """Multiply the current transform, as a canvas's transform() (undone by restore())."""
         raise NotImplementedError
 
+    def mirror(self, axis):
+        """Draw everything after this mirrored left to right about the vertical line x = axis (undone by restore()):
+        a page of lines of text laid out for a language written from right to left. Text isn't mirrored: each piece
+        is drawn the right way round over the place it would have taken, so text that started at a column's left
+        edge now ends at its right edge."""
+        self.transform(-1, 0, 0, 1, 2 * axis, 0)
+        self.st.mirrored = not self.st.mirrored
+
     def circle(self, x, y, r):
         """Stroke a whole circle in a fresh path (index.html's circle() helper)."""
         self.begin_path()
@@ -184,8 +197,16 @@ class Canvas:
     def clip(self):
         raise NotImplementedError
 
+    def shown(self, text):
+        """Text as it's printed: with eastern_digits, 0-9 as Eastern Arabic digits and a decimal point between
+        digits as the Arabic decimal separator (12.50 → ١٢٫٥٠); else as it is."""
+        if not self.eastern_digits or not text:
+            return text
+        return _DECIMAL.sub("\u066b", text).translate(_EASTERN)
+
     def measure_text(self, text):
         """Width of text in the current font, in page pixels."""
+        text = self.shown(text)
         return QFontMetricsF(make_font(self.st.font_size, self.st.font_weight, self.st.font_family, self.easy_read)).horizontalAdvance(text)
 
     def _on_save(self):
@@ -210,6 +231,39 @@ class Canvas:
         elif self.st.text_baseline == "top":
             y += fm.ascent()
         return x, y, scale
+
+    def _origin(self, text, x, y, max_width):
+        """Where text's glyphs start and their horizontal scale: _text_origin(), or through mirror() the other end
+        of the same place with a negative scale (so the glyphs come out the right way round)."""
+        x, y, scale = self._text_origin(text, x, y, max_width)
+        if self.st.mirrored:
+            return x + self.measure_text(text) * scale, y, -scale
+        return x, y, scale
+
+
+def text_path(text, font):
+    """Text's outlines from (0, 0) on its baseline. Text with Arabic or Hebrew in it is laid out in its direction
+    (linebreak.is_rtl) with each run's own font, as drawText lays it out: addText takes its direction from the
+    application, and with fallback fonts it can pair one font's glyph numbers with another's outlines."""
+    path = QPainterPath()
+    if not has_rtl(text):
+        path.addText(QPointF(0, 0), font, text)
+        return path
+    from PySide6.QtGui import QTextLayout, QTextOption
+    layout = QTextLayout(text, font)
+    opt = QTextOption()
+    opt.setTextDirection(Qt.LayoutDirection.RightToLeft if is_rtl(text) else Qt.LayoutDirection.LeftToRight)
+    opt.setWrapMode(QTextOption.WrapMode.NoWrap)
+    layout.setTextOption(opt)
+    layout.beginLayout()
+    line = layout.createLine()
+    layout.endLayout()
+    base = line.ascent()
+    for run in layout.glyphRuns():
+        raw = run.rawFont()
+        for g, pos in zip(run.glyphIndexes(), run.positions()):
+            path.addPath(raw.pathForGlyph(g).translated(pos.x(), pos.y() - base))
+    return path
 
 
 # --- QPainter ----------------------------------------------------------------------------------------
@@ -387,7 +441,8 @@ class QtCanvas(Canvas):
         self.p.restore()
 
     def fill_text(self, text, x, y, max_width=None):
-        x, y, scale = self._text_origin(text, x, y, max_width)
+        text = self.shown(text)
+        x, y, scale = self._origin(text, x, y, max_width)
         self.p.save()
         self.p.translate(x, y)
         self.p.scale(scale, 1)
@@ -396,19 +451,19 @@ class QtCanvas(Canvas):
             # White text only ever covers an outline of the same text (name pages' bubble letters).
             # Fill the same glyph shapes the outline used: in a PDF, drawText writes real text whose
             # glyphs don't line up exactly with addText's, and the white would eat into the outline.
-            path = QPainterPath()
-            path.addText(QPointF(0, 0), font, text)
-            self.p.fillPath(path, QColor(self.st.fill_style))
+            self.p.fillPath(text_path(text, font), QColor(self.st.fill_style))
         else:
             self.p.setFont(font)
             self.p.setPen(QColor(self.st.fill_style))
+            # Arabic and Hebrew lines run right to left (a full stop at their left end); others left to right
+            self.p.setLayoutDirection(Qt.LayoutDirection.RightToLeft if is_rtl(text) else Qt.LayoutDirection.LeftToRight)
             self.p.drawText(QPointF(0, 0), text)
         self.p.restore()
 
     def stroke_text(self, text, x, y, max_width=None):
-        x, y, scale = self._text_origin(text, x, y, max_width)
-        path = QPainterPath()
-        path.addText(QPointF(0, 0), make_font(self.st.font_size, self.st.font_weight, self.st.font_family, self.easy_read), text)
+        text = self.shown(text)
+        x, y, scale = self._origin(text, x, y, max_width)
+        path = text_path(text, make_font(self.st.font_size, self.st.font_weight, self.st.font_family, self.easy_read))
         self.p.save()
         self.p.translate(x, y)
         self.p.scale(scale, 1)
@@ -520,25 +575,27 @@ class SvgCanvas(Canvas):
                         f'{"" if smooth else 'style="image-rendering:pixelated" '}href="data:image/png;base64,{src}"/>')
 
     def fill_text(self, text, x, y, max_width=None):
-        if self.st.font_family or has_cjk(text):
+        text = self.shown(text)
+        if self.st.font_family or has_east_asian(text) or has_rtl(text):
             self._outline(text, x, y, max_width, f'fill="{self.st.fill_style}"')
         else:
             self._text(text, x, y, max_width, f'fill="{self.st.fill_style}"')
 
     def stroke_text(self, text, x, y, max_width=None):
         # White outlines are kept: on name pages they hollow out the bubble letters.
-        if self.st.font_family or has_cjk(text):
+        text = self.shown(text)
+        if self.st.font_family or has_east_asian(text) or has_rtl(text):
             self._outline(text, x, y, max_width, self._stroke_attrs())
         else:
             self._text(text, x, y, max_width, self._stroke_attrs())
 
     def _outline(self, text, x, y, max_width, paint):
-        """Text in a font Inkline ships (joined-up handwriting, Japanese) as the letters' outlines: an SVG names its
-        fonts, and where that one isn't installed (most computers, cutting machines' software) it would come out in
-        print, or as empty boxes."""
-        x, y, scale = self._text_origin(text, x, y, max_width)
-        path = QPainterPath()
-        path.addText(QPointF(0, 0), make_font(self.st.font_size, self.st.font_weight, self.st.font_family, self.easy_read), text)
+        """Text in a font Inkline ships (joined-up handwriting, Japanese, Chinese, Korean, Arabic, Hebrew) as the
+        letters' outlines: an SVG names its fonts, and where that one isn't installed (most computers, cutting machines'
+        software) it would come out in print, or as empty boxes; Arabic would also depend on the viewer's shaping and
+        bidi."""
+        x, y, scale = self._origin(text, x, y, max_width)
+        path = text_path(text, make_font(self.st.font_size, self.st.font_weight, self.st.font_family, self.easy_read))
         parts, k, n = [], 0, path.elementCount()
         while k < n:
             e = path.elementAt(k)
@@ -560,16 +617,20 @@ class SvgCanvas(Canvas):
         s = self.st
         anchor = {"center": "middle", "right": "end", "end": "end"}.get(s.text_align, "start")
         baseline = {"middle": ' dominant-baseline="middle"', "top": ' dominant-baseline="text-before-edge"'}.get(s.text_baseline, "")
+        flip = ""
+        if s.mirrored:   # through mirror(): from the far end of its place, turned back the right way round
+            ox, oy, sx = self._origin(text, x, y, max_width)
+            flip, anchor, baseline, x, y = f' transform="translate({fx(ox)} {fx(oy)}) scale(-1 1)"', "start", "", 0, 0
         squeeze = ""
         if max_width and self.measure_text(text) > max_width:
             squeeze = f' textLength="{fx(max_width)}" lengthAdjust="spacingAndGlyphs"'
         easy = self.easy_read and not s.font_family
-        from .qt import EASY_FAMILY, EASY_LETTERS, EASY_WORDS
-        first = [s.font_family] if s.font_family else ([EASY_FAMILY] if easy else [])
-        family = ", ".join(f"'{f}'" if " " in f else f for f in first + FONT_FAMILIES)
+        from .qt import EASY_LETTERS, EASY_WORDS, easy_covers, easy_family
+        first = [s.font_family] if s.font_family else ([easy_family()] if easy and easy_covers() and easy_family() else [])
+        family = ", ".join(f"'{f}'" if " " in f else f for f in first + font_families())
         spacing = (f' letter-spacing="{fx(s.font_size * (EASY_LETTERS - 100) / 100)}" '
                    f'word-spacing="{fx(s.font_size * EASY_WORDS)}"' if easy else "")
-        self.out.append(f'<text x="{fx(x)}" y="{fx(y)}" font-family="{family}" font-size="{fx(s.font_size)}" '
+        self.out.append(f'<text{flip} x="{fx(x)}" y="{fx(y)}" font-family="{family}" font-size="{fx(s.font_size)}" '
                         f'font-weight="{s.font_weight}"{spacing} {paint} text-anchor="{anchor}"{baseline}{squeeze}>'
                         f"{_esc(text)}</text>")
 

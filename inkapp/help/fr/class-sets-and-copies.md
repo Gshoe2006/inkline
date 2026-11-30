@@ -16,6 +16,10 @@ Tape les prénoms des enfants dans **Prénoms**, séparés par des virgules : I
 
 Parcours les exemplaires avec les flèches sous les options : l'aperçu montre le dessin et le prénom de chacun.
 
+## Un niveau pour chaque enfant
+
+Chaque enfant peut avoir son propre niveau d'âge. Tape-le après le prénom, comme Ava (4-6), Ben (7-9), ou choisis **Prénoms et niveaux…** pour donner un **Niveau** à chaque prénom dans un tableau. L'exemplaire de cet enfant, ou tout son livret, est fait à ce niveau : la même page, plus facile ou plus difficile. Les prénoms sans niveau reprennent la page telle qu'elle est réglée (**Niveau de la page**). Les solutions suivent chaque exemplaire, les listes enregistrées gardent les niveaux, et les flèches montrent chaque exemplaire à son niveau.
+
 ## Solutions
 
 - **Pages de solutions à la fin** : les solutions suivent les exemplaires, chacune avec le prénom ou le numéro de son exemplaire.

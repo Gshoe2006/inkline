@@ -11,7 +11,16 @@ exactly one solution: no guessing is ever needed. Complexity sets the size, 5x5 
 """
 
 import math
+
+from .. import rng
+from ..fast import fn as _fast
 from ..i18n import tr
+from ..rng import remembered
+
+# optional, from the Rust module (rust/inkline_fast, nonogram.rs): the solver and the maker, step for step as the
+# Python below (the same grids, the same random numbers); None when it isn't installed, or is an older build
+_fast_solve = _fast("nonogram_solve")
+_fast_make = _fast("nonogram_make")
 
 SLOT = 0.7   # a clue number takes 0.7 of a square
 
@@ -88,7 +97,9 @@ def solve_line(clue, line):
 
 def solve(rows, cols, start=None):
     """Apply every row and column until nothing changes. The grid (-1 where logic can't decide), or None.
-    start: squares already known, -1 elsewhere."""
+    start: squares already known, -1 elsewhere. (In Rust when the module has it: the same grid.)"""
+    if _fast_solve is not None:
+        return _fast_solve(rows, cols, None if start is None else list(start))
     h, w = len(rows), len(cols)
     g = list(start) if start is not None else [-1] * (w * h)
     changed = True
@@ -118,7 +129,19 @@ def clues(pic, w, h=None):
     return ([runs(pic[r * w:r * w + w]) for r in range(h)], [runs(pic[c::w][:h]) for c in range(w)])
 
 
+@remembered()   # its answer page, and the preview drawn again, make the same puzzle
 def make_nonogram(rnd, c):
+    """{size, w, h, pic, rows, cols, givens, attempts}, or None. In Rust when the module has the maker (and rnd is a
+    mulberry32 function): the same picture, drawing the same random numbers."""
+    st = rng.state(rnd)
+    if _fast_make is not None and st is not None and type(c) is int:
+        st, n, pic, attempts = _fast_make(st, c)
+        rng.set_state(rnd, st)
+        if pic is None:
+            return None
+        pic = list(pic)
+        rows, cols = clues(pic, n)
+        return {"size": n, "w": n, "h": n, "pic": pic, "rows": rows, "cols": cols, "givens": None, "attempts": attempts}
     n = size_for(c)
     half = math.ceil(n / 2)
     for attempt in range(2000):

@@ -8,15 +8,18 @@ Scegli una pagina a sinistra, o scrivi nella casella di ricerca sopra. F1 apre l
 
 - [Primi passi](getting-started.md): la finestra, la tua prima pagina e come stamparla.
 - [Modelli](patterns.md): tutti i modelli di **Crea**, e cosa fanno le loro opzioni.
+- [Comporre una pagina](arranging-a-page.md): metti tu disegni, testo e linee su una pagina.
 - [Foto](photos.md): trasforma una foto in una pagina da colorare, un unisci i puntini o un'immagine a retino, o crea un album.
 
 ## Lavori più grandi
 
 - [Libretti e schede della settimana](booklets-and-worksheet-packs.md): tante pagine in un PDF, una settimana di schede, pagine delle soluzioni, libretti da piegare e spillare.
 - [Serie per la classe e copie](class-sets-and-copies.md): una copia per ogni bambino, con il suo nome.
+- [Elenchi di parole](word-lists.md): salva le tue parole una volta e usale in qualsiasi pagina che usa parole.
 - [Poster](posters.md): stampa un disegno in grande, su più fogli.
 - [Stampa](printing.md): carta, margini, fronte e retro e la pagina di test della stampante.
 - [Progetti e preimpostazioni](projects-and-presets.md): conserva il tuo lavoro, parti da una preimpostazione e recupera il lavoro dopo una chiusura improvvisa.
+- [Schemi condivisi (online)](shared-templates.md): schemi condivisi da altri insegnanti, e come condividere i tuoi.
 
 ## A modo tuo
 

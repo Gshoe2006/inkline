@@ -20,7 +20,7 @@ from inkengine.i18n import tr
 from . import config, update_schedule, updater, whatsnew
 
 NOTIFY_ONLY = ("flatpak", "snap", "android", "source")
-STORE_UPDATED = ("android-play",)   # the store updates it, and its rules don't let Inkline point elsewhere: no checks
+STORE_UPDATED = ("android-play", "ios-appstore")   # the store updates it, and its rules don't let Inkline point elsewhere: no checks
 
 
 class Updates(QObject):
@@ -64,6 +64,7 @@ class Updates(QObject):
         """At start: ask once whether to check for updates; then check if a day has passed since the last."""
         if not self.window.remember or self.kind in STORE_UPDATED:
             return
+        updater.clean_stale_downloads(self.kind)   # what earlier updates left in the temporary folder
         prefs = config.read("preferences.json")
         if prefs.get("update_check") is None:
             box = QMessageBox(QMessageBox.Icon.Question, tr("Check for updates?"),
@@ -88,7 +89,8 @@ class Updates(QObject):
         """Ask GitHub for the latest release, on a worker thread."""
         if self.kind in STORE_UPDATED:
             if asked:
-                self.window._msg(tr("Google Play keeps Inkline up to date."))
+                self.window._msg(tr("The App Store keeps Inkline up to date.") if self.kind == "ios-appstore"
+                                 else tr("Google Play keeps Inkline up to date."))
             return
         if asked:
             self.window._msg(tr("Checking for updates…"))
@@ -159,9 +161,6 @@ class Updates(QObject):
             self.window._msg(tr("Couldn't set up checking while Inkline is closed ({why}). Inkline still checks when "
                                 "it starts; to try again, choose it again under Help → Check for updates "
                                 "automatically.").format(why=err))
-
-    def set_automatic(self, on):   # kept for anything calling it: on is when Inkline starts
-        self.set_schedule("start" if on else "off")
 
     def _failed(self, why, asked):
         if asked:
@@ -266,6 +265,7 @@ class Updates(QObject):
         self.install(path)
 
     def install(self, path):
+        self._path = path   # its temporary folder goes once it's installed, or failed to
         cmd, after = updater.install_steps(self.kind, path)
         version = self.release["version"] if self.release else ""
         if after == "manual":   # no way to ask for the administrator password here: the person installs it
@@ -301,6 +301,7 @@ class Updates(QObject):
         threading.Thread(target=work, daemon=True).start()
 
     def _installed(self, ok, out):
+        updater.clean_download(getattr(self, "_path", None))
         version = self.release["version"] if self.release else ""
         if not ok:
             # a box, not the status bar: the installer's own words are what tells what went wrong

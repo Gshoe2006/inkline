@@ -17,7 +17,7 @@ from PySide6.QtGui import QColor, QImage, QPainter
 
 from inkengine import book, poster
 from inkengine.canvas import QtCanvas
-from inkengine.page import PAPER, Geometry, draw_page, geometry, single_page
+from inkengine.page import Geometry, draw_page, geometry, single_page
 from inkengine.box import Box
 from inkengine.qt import ensure_app
 
@@ -51,7 +51,7 @@ def shown_copy(state):
         return None
     i = max(0, min(getattr(state, "copy", 0), cs.count - 1))
     vary = (cs.vary or always_vary(s)) and (s.mode == "make" if booklet else copies_vary(s)[0])
-    return copy_settings(s, i, vary), (cs.names[i] if i < len(cs.names) else ""), i, cs.label(i)
+    return copy_settings(s, i, vary, cs.level(i)), (cs.names[i] if i < len(cs.names) else ""), i, cs.label(i)
 
 
 def view(state):

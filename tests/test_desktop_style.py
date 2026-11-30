@@ -97,3 +97,28 @@ def test_a_style_with_wider_controls_widens_the_sidebar_instead_of_cutting_them_
     w.act_desktop.trigger()                                                  # Inkline's look: its own width again
     settle_layouts()
     assert sb.width() == theme.SIDEBAR_WIDTH
+
+
+def test_every_menu_button_writes_its_arrow_once_in_either_look(desktop, win):
+    """A button that opens a menu (Add, Start again, Word lists, a phone's Menu) ends its text in "  ▾", as Presets
+    does, and no style draws its own arrow beside it: the desktop's style showed two."""
+    from PySide6.QtWidgets import QAbstractButton
+    from inkapp.layout import MenuButton
+    from inkapp.widgets import menu_indicator_shown
+    app = QApplication.instance()
+    w = win(remember=False)
+    w.sidebar.build_all()
+    phone_menu = MenuButton([])
+    for on in (False, True):
+        theme.use_desktop(app, on)
+        settle_layouts()
+        buttons = [b for b in w.findChildren(QAbstractButton) if getattr(b, "menu", lambda: None)() is not None
+                   and not b.objectName().startswith("qt_")]   # not the menu bar's own » for menus out of room
+        buttons.append(phone_menu)
+        assert len(buttons) >= 4, buttons   # Add, Start again, the word lists' and the phone's Menu
+        for b in buttons:
+            assert b.text().endswith("  ▾") and b.accessibleName() and "▾" not in b.accessibleName(), b.text()
+            assert not menu_indicator_shown(b), b.text()
+            assert b.sizeHint().width() >= b.fontMetrics().horizontalAdvance(b.text()), b.text()
+    names = {b.accessibleName() for b in buttons}
+    assert {"Add", "Start again", "Word lists"} <= names

@@ -19,7 +19,7 @@ from inkengine.patterns import GENERATORS, HAS_ANSWER, NAMES, coords, drawread, 
 from inkengine.rng import mulberry32
 
 NEW = ("lscwc", "speed", "drawread", "coords", "memory")
-LANGS = ["en", "es", "fr", "pt", "de", "it", "nl", "pl", "sv", "ja"]
+LANGS = ["en", "es", "fr", "pt", "de", "it", "nl", "pl", "sv", "ja", "uk", "ru", "zh", "ko", "ar", "he"]
 ROOT = __import__("os").path.dirname(__import__("os").path.dirname(__import__("os").path.abspath(__file__)))
 
 
@@ -262,7 +262,8 @@ def test_every_language_has_sentences_at_each_level():
     for lang in LANGS:
         levels = drawread.READ_SENTENCES[lang]
         assert len(levels) == 3 and all(len(lv) == 12 and len(set(lv)) == 12 for lv in levels), lang
-        lengths = [sum(len(t.split()) for t in lv) / len(lv) for lv in levels]
+        size = (lambda t: len(t)) if lang == "zh" else (lambda t: len(t.split()))   # Chinese: no spaces, characters
+        lengths = [sum(size(t) for t in lv) / len(lv) for lv in levels]
         assert lengths[0] < lengths[1] < lengths[2], lang
 
 

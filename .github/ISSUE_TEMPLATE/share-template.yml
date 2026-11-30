@@ -1,0 +1,75 @@
+name: Share a template
+description: Offer a template (.inklinetemplate) for Inkline's shared gallery, for other teachers to start from
+title: "Template: "
+labels: ["gallery"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for sharing! Make the template with **File → Export template…** in Inkline, then attach it below
+        (zip it first if GitHub won't take the file). It's reviewed before it's added to the
+        [gallery](https://gshoe2006.github.io/inkline/gallery/); how it's checked:
+        [docs/gallery.md](https://github.com/Gshoe2006/inkline/blob/main/docs/gallery.md).
+
+        **Nothing personal, please.** A template already leaves out photos, class names and names typed on name
+        pages, but check its title and word lists too: no child's or school's name, no email address, web address
+        or phone number. Don't put your email in this form.
+  - type: textarea
+    id: file
+    attributes:
+      label: The template
+      description: Drag the .inklinetemplate file (or a .zip of it) here.
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name and one-line description
+      description: As the gallery should show them, e.g. "Halloween maths — sums and a maze, with answers".
+    validations:
+      required: true
+  - type: dropdown
+    id: languages
+    attributes:
+      label: Languages it suits
+      description: A template that only uses Inkline's own word lists suits every language; one with typed words suits theirs.
+      multiple: true
+      options:
+        - Every language
+        - English
+        - Español (Spanish)
+        - Français (French)
+        - Português (Brazilian Portuguese)
+        - Deutsch (German)
+        - Italiano (Italian)
+        - Nederlands (Dutch)
+        - Polski (Polish)
+        - Svenska (Swedish)
+        - 日本語 (Japanese)
+    validations:
+      required: true
+  - type: dropdown
+    id: age
+    attributes:
+      label: Ages
+      options:
+        - Any age
+        - Ages 4–6
+        - Ages 7–9
+        - Ages 10+
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Author name to show (optional)
+      description: A display name you choose, e.g. "Ms Jo", or leave it empty to share without a name. Not an email address.
+  - type: checkboxes
+    id: agree
+    attributes:
+      label: Before you send it
+      options:
+        - label: The template has no names, photos or contact details in it.
+          required: true
+        - label: I made it, and agree to it being published under Inkline's licence (GPL-3.0) for anyone to use.
+          required: true

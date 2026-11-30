@@ -11,9 +11,9 @@ from PySide6.QtGui import QAction, QIntValidator, QKeySequence, QPixmap, QShortc
 from PySide6.QtWidgets import (QStackedWidget, QAbstractItemView, QFrame, QHBoxLayout, QLabel, QListWidget, QListWidgetItem,
                                QProgressBar, QScrollArea, QVBoxLayout, QWidget)
 
-from inkengine import ages, book, cbn, i18n, pack, photo
+from inkengine import ages, arrange, book, cbn, i18n, pack, photo
 from inkengine.i18n import tr
-from inkengine.page import PAGE_KEYS, PANELS, SHEETS, has_answer, pattern_name, sheet_gens
+from inkengine.page import DIGITS, PAGE_KEYS, PANELS, SHEETS, has_answer, pattern_name, sheet_gens
 from inkengine.patterns import (NAMES, WRITES_NAME, blanks, bonds, bingo, clock, coords, drawread, early, crossword, cryptogram, fractions, ladder, lscwc, memory, phonics, planner,
                                 reward, ruled, maths, maze, money, name, scramble, speed, spot, trace, wordday, words)
 
@@ -21,8 +21,8 @@ from . import jobs, theme, thumbs
 from .jobs import MAX_COPIES
 from .state import BUILTIN_PRESETS
 from .layout import RAIL, Fold, Gallery, HelpButton, Popup, Rail, one_open, recent_patterns
-from .widgets import (Hint, OptionRow, Pager, Pair, Section, SubOptions, button, check, combo, label, line_edit,
-                      slider_row)
+from .widgets import (Hint, MenuPushButton, OptionRow, Pager, Pair, Section, SubOptions, button, check, combo, label,
+                      line_edit, slider_row)
 
 GEN_OPTIONS = [("mandala", "Mandala (colouring page)"), ("maze", "Maze"), ("truchet", "Woven tiles"),
                ("contour", "Topographic contours"), ("flow", "Flow lines"), ("dots", "Dot-to-dot"), ("sudoku", "Sudoku"),
@@ -101,7 +101,15 @@ TOUCH_HINTS = {
         "Print → Paper.",
     "Change the selected page's pattern and options here (or double-click a page)":
         "Change the selected page's pattern and options here (or double-tap a page)",
+    "Click a box on the preview to choose it, then drag it, or drag its handles to resize it; it lines up with the "
+    "grid and the other boxes (hold Shift to place it freely). Arrow keys nudge it, Delete removes it, Ctrl+D "
+    "duplicates it; right-click for its menu.":
+        "Tap a box on the preview to choose it, then drag it, or drag its handles to resize it; it lines up with the "
+        "grid and the other boxes. Hold a box for its menu.",
 }
+
+
+TEXT_SIZES = (10, 12, 14, 16, 18, 24, 32, 48, 72)   # Arrange: a text box's sizes, in points
 
 
 def complexity_hint(s):
@@ -144,7 +152,11 @@ class Sidebar(QFrame):
     class_list_save = Signal(str)     # Paper → Names: save the names as a list (the one chosen, to update it)
     class_list_delete = Signal(str)
     class_set_changed = Signal()      # Copies, Names or their switches changed (a project keeps them)
+    class_levels_wanted = Signal()    # Paper → Names → Names and levels…: the table of names and their levels
     copy_step = Signal(int)           # the class set's copy pager: -1 / +1
+    word_list_insert = Signal(str, str)   # a words field's Word lists menu: (the setting, the saved list to put in)
+    word_list_save = Signal(str)          # ... Save these words as a list… (the setting)
+    word_lists_manage = Signal()          # ... My word lists…
     guide_wanted = Signal(str, str)   # a section's "?": the user guide at (page, heading)
     photo_selected = Signal(int)
     photo_moved = Signal(int, int)
@@ -165,10 +177,16 @@ class Sidebar(QFrame):
     page_shown = Signal(str)      # a page of options was shown (the window's bottom bar marks it, in one column)
     synced = Signal()             # sync() ran: the window matches its menu actions to the footer buttons
     panel_built = Signal(str)     # a pattern's own options were built (build_panel)
+    arrange_start = Signal(str)   # Arrange the page (""), or Start again from one of arrange.STARTS
+    arrange_stop = Signal()       # Back to a fixed layout
+    arrange_add = Signal(str)     # Add: design, text, line, title or name
+    arrange_text = Signal(str, object)   # the selected text box's text, size, align or bold changed
 
     def __init__(self, state, version):
         super().__init__()
         self.state = state
+        self.word_lists = {}          # My word lists, by name (the window keeps them): for the Word lists menus
+        self.word_list_buttons = {}   # the setting a words field writes -> its Word lists button
         self.setObjectName("sidebar")
         self.setFixedWidth(theme.SIDEBAR_WIDTH)
         self.least = theme.SIDEBAR_WIDTH   # the narrowest it gets (wider on a tablet: the window's _fit_tablet)
@@ -545,7 +563,8 @@ class Sidebar(QFrame):
         # no row of its own, so Create fits without scrolling
         pattern_row.layout().itemAt(0).layout().addWidget(self.all_patterns_btn, 0, Qt.AlignmentFlag.AlignBottom)
         # several designs on one sheet (single pages): the layout, then the patterns after this one
-        self.sheet = self._combo("sheet", list(SHEETS.items()))
+        # ... or the page arranged by hand (Free layout), starting from the sheet chosen before
+        self.sheet = self._combo("sheet", list(SHEETS.items()) + [("free", "Free layout")])
         self.sheet_row = OptionRow("On the sheet", self.sheet)
         # Age and On the sheet side by side, as Size and Orientation are, so Create fits without scrolling (Age on the
         # left: On the sheet is hidden for a booklet or poster)
@@ -563,6 +582,61 @@ class Sidebar(QFrame):
                                                    "Print → Copies and names, show each puzzle's answer."))
         self.age_hint = sec.add(Hint("Sets complexity, line weight and options to suit. Change any of them after."))
         sec.add(self.sheet_opts)
+        # a page arranged by hand (inkengine.arrange): On the sheet → Free layout on a single page; a booklet page
+        # (changed on the Booklet page) has no On the sheet, so Arrange the page starts it, as Edit pages one by one
+        # starts a booklet built page by page, and Back to a fixed layout goes back, as Back to quick booklet does
+        self.arrange_btn = button("Arrange the page", "mini", "Place and size the design yourself, and add text and "
+                                  "lines")
+        self.arrange_btn.clicked.connect(lambda: self.arrange_start.emit(""))
+        self.arrange_row = sec.add(_tools(self.arrange_btn))
+        self.arrange_opts = SubOptions()
+        self.arrange_add_btn = MenuPushButton("Add", "mini", "Add a design, a text box or a line to the page")
+        add_menu = self.arrange_add_btn.menu()
+        self.arrange_add_actions = {}
+        for kind, text in (("design", tr("Design…")), ("text", tr("Text box")), ("line", tr("Line")),
+                           ("title", tr("Title")), ("name", tr('The "Name ______" line'))):
+            a = add_menu.addAction(text)
+            a.triggered.connect(lambda _c=False, k=kind: self.arrange_add.emit(k))
+            self.arrange_add_actions[kind] = a
+        self.arrange_again_btn = MenuPushButton("Start again", "mini", "Lay the page out again from a starting layout "
+                                                "(Undo brings your boxes back)")
+        again = self.arrange_again_btn.menu()
+        for key, text in arrange.STARTS.items():
+            a = again.addAction(tr(text))
+            a.triggered.connect(lambda _c=False, k=key: self.arrange_start.emit(k))
+        self.arrange_opts.add(_tools(self.arrange_add_btn, self.arrange_again_btn))
+        # the selected text box: what it says and how
+        self.text_box_opts = QWidget()
+        tl = QVBoxLayout(self.text_box_opts)
+        tl.setContentsMargins(0, 0, 0, 0)
+        tl.setSpacing(theme.ROW_GAP)
+        self.text_box_text = line_edit(placeholder="e.g. Colour the shapes", max_length=arrange.MAX_TEXT)
+        self.text_box_text.textEdited.connect(lambda v: self.arrange_text.emit("text", v))
+        tl.addWidget(OptionRow("Text", self.text_box_text))
+        self.text_box_size = combo([])
+        for n in TEXT_SIZES:   # points: the same in every language (nothing to translate)
+            self.text_box_size.addItem(f"{n} pt", n)
+        self.text_box_size.currentIndexChanged.connect(
+            lambda _i: None if self._loading else self.arrange_text.emit("size", self.text_box_size.value()))
+        self.text_box_align = combo([("start", "Left"), ("center", "Centre"), ("end", "Right")])
+        self.text_box_align.currentIndexChanged.connect(
+            lambda _i: None if self._loading else self.arrange_text.emit("align", self.text_box_align.value()))
+        # one under the other: a Pair would narrow the Age | On the sheet lists while Arrange's options make the page scroll
+        tl.addWidget(OptionRow("Text size", self.text_box_size))
+        tl.addWidget(OptionRow("Alignment", self.text_box_align))
+        self.text_box_bold = check("Bold")
+        self.text_box_bold.toggled.connect(lambda on: None if self._loading else self.arrange_text.emit("bold", on))
+        tl.addWidget(self.text_box_bold)
+        self.arrange_opts.add(self.text_box_opts)
+        self.arrange_hint = self.arrange_opts.add(Hint(
+            "Click a box on the preview to choose it, then drag it, or drag its handles to resize it; it lines up with "
+            "the grid and the other boxes (hold Shift to place it freely). Arrow keys nudge it, Delete removes it, "
+            "Ctrl+D duplicates it; right-click for its menu."))
+        self.arrange_stop_btn = button("Back to a fixed layout", "mini", "The page as one design again (Undo brings "
+                                       "your boxes back)")
+        self.arrange_stop_btn.clicked.connect(self.arrange_stop)
+        self.arrange_stop_row = self.arrange_opts.add(_tools(self.arrange_stop_btn))
+        sec.add(self.arrange_opts)
         # each pattern's own options are built the first time they're wanted (build_panel), here: before Complexity
         self._panel_lay, self._built, self._render_note = sec._lay, {}, ""
         # Complexity and Line weight side by side, as Move ↔ and Move ↕ are; Complexity's hint straight under them
@@ -605,6 +679,7 @@ class Sidebar(QFrame):
         sec.add(OptionRow("Theme", self.pack_theme))
         self.pack_words = self._text("pack_words", "e.g. because, friend, said, which", 600)
         self.pack_words_row = sec.add(OptionRow("Spelling words", self.pack_words))
+        self._word_lists_button(self.pack_words_row, "pack_words")
         # the week's five sheets: the usual ones for the theme, or the teacher's choice (pack_days)
         self.pack_day_combos = []
         for d in range(5):
@@ -641,7 +716,7 @@ class Sidebar(QFrame):
         self.page_count = label("")
         self.page_add = button("Add page", "mini", "Add a page like the last one, with a new design")
         self.page_add.clicked.connect(self.book_page_added)
-        self.page_count_row = self.book_opts.add(_row(self.page_count, self.page_add, stretch_first=True))
+        self.page_count_row = self.book_opts.add(_row(self.page_count, self.page_add))
         self.page_list = _PageList()
         self.page_list.moved.connect(lambda i, j: self.book_page_moved.emit(i, j - i))
         self.page_list.verticalScrollBar().valueChanged.connect(self._request_visible_thumbs)
@@ -695,7 +770,7 @@ class Sidebar(QFrame):
         self.page_back = button("‹ Back to page list", "mini", "Back to the booklet's page list")
         self.page_back.clicked.connect(self.back_to_pages)
         self.page_editing = label("", "legend")
-        ev.addWidget(_row(self.page_editing, self.page_back, stretch_first=True))
+        ev.addWidget(_row(self.page_editing, self.page_back))
         self._editor_lay = ev
         self.page_editor.hide()
         self._page_cols["booklet"].addWidget(self.page_editor)
@@ -726,7 +801,7 @@ class Sidebar(QFrame):
         self.photo_count = label("")
         add = button("Add photos…", "mini")
         add.clicked.connect(lambda: self.open_images.emit(True))
-        self.pbook_opts.add(_row(self.photo_count, add, stretch_first=True))
+        self.pbook_opts.add(_row(self.photo_count, add))
         self.photo_list = QListWidget()
         self.photo_list.setObjectName("photoList")
         self.photo_list.setAccessibleName(tr("Photo book"))
@@ -802,6 +877,9 @@ class Sidebar(QFrame):
         sec.add(OptionRow("Title", self._text("title", "e.g. Rainy Day Mazes", 60)))
         self.name_line_check = sec.add(self._check("name_line", 'Add a "Name ______" line'))
         sec.add(self._check("easy_read", "Easier to read: a clearer font, with letters and words spaced wider"))
+        # Arabic only: the digits numbers are printed in (Western 123, or the Eastern Arabic ١٢٣ many schools teach)
+        self.digits_row = sec.add(OptionRow("Digits", self._combo("digits", list(DIGITS.items()))))
+        self.digits_row.setVisible(i18n.LANG == "ar")
         self.col.addWidget(sec)
 
         # Poster
@@ -846,6 +924,11 @@ class Sidebar(QFrame):
         self._names_were_own = False   # names typed on a sticker chart (its own line): another pattern turns the line on
         self.copies_names.textChanged.connect(lambda _t: (self._names_typed(), self.sync(), self.class_set_changed.emit()))
         self.copies_names_row = sec.add(OptionRow("Names", self.copies_names))
+        # each child's name and age level in a table (class_dialog), on the Names row's top line at its right, as All
+        # patterns… sits on the Pattern row's
+        self.class_levels_btn = button("Names and levels…", "mini", "Give each child their own age level")
+        self.class_levels_btn.clicked.connect(lambda: self.class_levels_wanted.emit())
+        self.copies_names_row.layout().itemAt(0).layout().addWidget(self.class_levels_btn, 0, Qt.AlignmentFlag.AlignBottom)
         # class lists kept in the settings folder (class-lists.json), to use again
         self.class_lists = {}
         self.class_list = combo([("", "Saved lists…")])
@@ -878,7 +961,7 @@ class Sidebar(QFrame):
         sec.add(self.copies_answer_book)
         self.copies_hint = sec.add(Hint())
         # look through the class set's copies in the preview: each one's designs, and its name
-        self.copy_pager = Pager()
+        self.copy_pager = Pager(one_line=True)   # "Copy 2 of 25 · Ava · Ages 4–6": the level left off when there's no room
         self.copy_pager.back.setAccessibleName(tr("Previous copy"))
         self.copy_pager.forward.setAccessibleName(tr("Next copy"))
         self.copy_pager.back.setToolTip(tr("Previous copy"))
@@ -910,6 +993,7 @@ class Sidebar(QFrame):
         self.words_opts.add(OptionRow("Words from", self.ws_theme))
         self.ws_words = self._text("ws_words", "e.g. mum, dad, grandma, pizza", 300)
         self.ws_words_row = self.words_opts.add(OptionRow("Your words", self.ws_words))
+        self._word_lists_button(self.ws_words_row, "ws_words")
         self.ws_note = self.words_opts.add(Hint())
 
     def _panel_maze(self):
@@ -969,6 +1053,7 @@ class Sidebar(QFrame):
         self.bingo_theme_row = self.bingo_opts.add(OptionRow("Words from", self.bingo_theme))
         self.bingo_words = self._text("bingo_words", "e.g. cat, dog, sun, hat, pen", 600)
         self.bingo_words_row = self.bingo_opts.add(OptionRow("Your words", self.bingo_words))
+        self._word_lists_button(self.bingo_words_row, "bingo_words")
         self.bingo_note = self.bingo_opts.add(Hint())
         self.bingo_opts.add(Hint("With copies or names under Print → Copies and names, every card is different; "
                                  "Answer pages adds the caller's sheet."))
@@ -1042,6 +1127,7 @@ class Sidebar(QFrame):
         self.memory_opts.add(OptionRow("Cards", self.memory_kind))
         self.memory_words = self._text("memory_words", "e.g. cat: chat; dog: chien", memory.MAX_TEXT)
         self.memory_words_row = self.memory_opts.add(OptionRow("Your pairs", self.memory_words))
+        self._word_lists_button(self.memory_words_row, "memory_words")
         self.memory_note = self.memory_opts.add(Hint())
         self.memory_backs_check = self.memory_opts.add(self._check("memory_backs", "Card backs (a second page, to "
                                                                                     "print on the back)"))
@@ -1081,6 +1167,7 @@ class Sidebar(QFrame):
         self.blanks_opts.add(OptionRow("Sentences", self.blanks_source))
         self.blanks_text = self._text("blanks_text", "e.g. jump, happy; The [dog] barked.", blanks.MAX_TEXT)
         self.blanks_text_row = self.blanks_opts.add(OptionRow("Your words", self.blanks_text))
+        self._word_lists_button(self.blanks_text_row, "blanks_text")
         self.blanks_count_row = self.blanks_opts.add(OptionRow("How many", self.blanks_count))
         self.blanks_bank_check = self.blanks_opts.add(self._check("blanks_bank", "A word bank to choose from"))
         self.blanks_note = self.blanks_opts.add(Hint())
@@ -1090,16 +1177,28 @@ class Sidebar(QFrame):
         self.clock_task = self._combo("clock_task", list(clock.TASKS.items()))
         self.clock_opts.add(OptionRow("Clocks", self.clock_task))
 
+    def _panel_read(self):
+        """Reading in Japanese or Chinese: written across, or down in columns (縦書き)."""
+        from inkengine import vertical
+        self.read_opts = SubOptions()
+        self.read_dir = self._combo("read_dir", list(vertical.DIRECTIONS.items()))
+        self.read_opts.add(OptionRow("Writing direction", self.read_dir))
+
     def _panel_trace(self):
+        from inkengine import vertical
         self.trace_opts = SubOptions()
-        self.trace_source = self._combo("trace_source", list(trace.SOURCES.items()))
+        sources = [(k, v) for k, v in trace.SOURCES.items() if k != "strokes" or i18n.LANG in trace.STROKE_LANGS]
+        self.trace_source = self._combo("trace_source", sources)
         self.trace_opts.add(OptionRow("Trace", self.trace_source))
+        self.trace_dir = self._combo("trace_dir", list(vertical.DIRECTIONS.items()))
+        self.trace_dir_row = self.trace_opts.add(OptionRow("Writing direction", self.trace_dir))
         self.trace_style = self._combo("trace_style", list(trace.LETTERS.items()))
         self.trace_opts.add(OptionRow("Letters", self.trace_style))
         self.trace_hand = self._combo("trace_hand", list(trace.HANDS.items()))
         self.trace_hand_row = self.trace_opts.add(OptionRow("Style", self.trace_hand))
         self.trace_text = self._text("trace_text", "e.g. cat, dog, sun, my name", 300)
         self.trace_text_row = self.trace_opts.add(OptionRow("Your words", self.trace_text))
+        self._word_lists_button(self.trace_text_row, "trace_text")
         self.trace_hint = self.trace_opts.add(Hint())
 
     def _panel_cross(self):
@@ -1108,6 +1207,7 @@ class Sidebar(QFrame):
         self.cross_opts.add(OptionRow("Words from", self.cross_theme))
         self.cross_words = self._text("cross_words", "e.g. cat: Says miaow; sun: Our nearest star", 2000)
         self.cross_words_row = self.cross_opts.add(OptionRow("Your words and clues", self.cross_words))
+        self._word_lists_button(self.cross_words_row, "cross_words")
         self.cross_words_hint = self.cross_opts.add(Hint("Each as word: clue, separated by ; (a word without a clue gets ?)."))
         self.cross_note = self.cross_opts.add(Hint())
 
@@ -1164,6 +1264,9 @@ class Sidebar(QFrame):
         """The chosen pattern's options shown (built first, the first time), the others hidden."""
         for key, (gens, _names) in PATTERN_PANELS.items():
             want = s.gen in gens or (key == "maze" and mix_book)
+            if key == "read":   # Writing direction: only where vertical writing is offered
+                from inkengine import vertical
+                want = want and i18n.LANG in vertical.LANGS
             box = self.build_panel(key) if want else self._built.get(key)
             if box is not None:
                 box.setVisible(want)
@@ -1246,11 +1349,16 @@ class Sidebar(QFrame):
         self.cross_note.setVisible(bool(self.cross_note.text()))
 
     def _sync_trace(self, s):
+        from inkengine import vertical
+        squares = i18n.LANG in vertical.LANGS and s.trace_source != "strokes" and \
+            not (i18n.LANG == "zh" and s.trace_source == "lower")
+        self.trace_dir_row.setVisible(squares)   # (in Japanese and Chinese, where it's written in squares)
         self.trace_text_row.setVisible(s.trace_source == "words")
         self.trace_hand_row.setVisible(s.trace_style == "joined")
-        self.trace_hint.setVisible(s.trace_source == "name")
-        self.trace_hint.setText(tr("Traces each child's name from Print → Copies and names, or else the name page's text.")
-                                if s.trace_source == "name" else "")
+        hints = ([tr("Traces each child's name from Print → Copies and names, or else the name page's text.")]
+                 if s.trace_source == "name" else []) + ([trace.note(s)] if trace.note(s) else [])
+        self.trace_hint.setVisible(bool(hints))
+        self.trace_hint.setText(" ".join(hints))
 
     def copies_typed(self):
         """The number in the Copies field, or None when it's empty."""
@@ -1258,6 +1366,33 @@ class Sidebar(QFrame):
             return int(self.copies.text())
         except ValueError:
             return None
+
+    # --- My word lists: a Word lists menu on each words field ---------------------------------------------------
+    def _word_lists_button(self, row, key):
+        """A Word lists menu on a words field's row, on its top line at the right (as All patterns… sits on the
+        Pattern row's): a saved list to put in, Save these words as a list…, and My word lists…."""
+        b = MenuPushButton("Word lists", "mini", "Put in one of your saved word lists, or save these words as one")
+        menu = b.menu()
+        menu.aboutToShow.connect(lambda m=menu, k=key: self._fill_word_lists_menu(m, k))
+        row.layout().itemAt(0).layout().addWidget(b, 0, Qt.AlignmentFlag.AlignBottom)
+        self.word_list_buttons[key] = b
+        return b
+
+    def _fill_word_lists_menu(self, menu, key):
+        menu.clear()
+        if not self.word_lists:
+            none = menu.addAction(tr("No saved word lists yet"))
+            none.setEnabled(False)
+        for name in sorted(self.word_lists, key=str.lower):
+            a = menu.addAction(name.replace("&", "&&"))
+            a.triggered.connect(lambda _c=False, n=name: self.word_list_insert.emit(key, n))
+        menu.addSeparator()
+        menu.addAction(tr("Save these words as a list…"), lambda: self.word_list_save.emit(key))
+        menu.addAction(tr("My word lists…"), self.word_lists_manage.emit)
+
+    def word_field(self, key):
+        """The text field a words setting is typed in (building its pattern's options if need be)."""
+        return getattr(self, key)   # each is called after its setting
 
     def fill_class_lists(self, lists, selected=""):
         """The saved class lists in the drop-down, by name; selected: the one to show chosen."""
@@ -1311,13 +1446,17 @@ class Sidebar(QFrame):
         names = self.copies_names_list()
         cs = ClassSet(count=len(names) if names else self.copies_count(), vary=self.copies_vary.isChecked(),
                       answers=self.copies_answers.isChecked(), names=names,
-                      answer_book=self.copies_answer_book.isChecked())
+                      answer_book=self.copies_answer_book.isChecked(), levels=self.copies_levels_list())
         return cs if cs.active else None   # one name is a class set too: it goes on the page
 
     def copies_names_list(self):
         """The names typed for a class set: they replace Copies, but only with somewhere to write them (the Name
         line, or a sticker chart's own)."""
         return jobs.parse_names(self.copies_names.text()) if jobs.takes_names(self.state.settings) else []
+
+    def copies_levels_list(self):
+        """Each name's own age level ("" for the page's), as copies_names_list() gives the names."""
+        return [lv for _n, lv in jobs.parse_class(self.copies_names.text())] if jobs.takes_names(self.state.settings) else []
 
     def copies_count(self):
         """The copies asked for: 1 when the field is empty or not a number, at most MAX_COPIES."""
@@ -1660,8 +1799,9 @@ class Sidebar(QFrame):
         if not own_line and self._names_were_own and not s.name_line and self._auto_name_line and not self._name_line_done:
             QTimer.singleShot(0, self, self._names_typed)   # names typed on a sticker chart: now they need the line
         sheet_ok = make and not s.booklet and not s.poster and not s.testpage   # single designs only
+        arranging = make and self.state.arranging and not s.testpage   # a page arranged by hand: its boxes instead
         self.sheet_row.setVisible(sheet_ok)
-        n_panels = PANELS.get(s.sheet, 1) if sheet_ok else 1
+        n_panels = PANELS.get(s.sheet, 1) if sheet_ok and not arranging else 1
         self.sheet_opts.setVisible(n_panels > 1)
         gens = sheet_gens(s) + ["words", "maze", "dots"]
         was, self._loading = self._loading, True
@@ -1698,7 +1838,15 @@ class Sidebar(QFrame):
         self.design_number = page.get("seed", s.seed) if page else s.seed
         self.new_design.setToolTip(tr("New design (Ctrl+N)") + "\n" + tr("Design number {n}. Right-click to copy it.")
                                    .format(n=self.design_number))
-        self.design_note.setVisible(page is not None)
+        self.design_note.setVisible(page is not None or arranging)
+        # Arrange the page: the booklet page being changed (on the Booklet page, Change this page); a single page has
+        # On the sheet → Free layout
+        self.arrange_row.setVisible(make and not arranging and not s.testpage and page is not None and not s.poster
+                                    and not self.page_editor.isHidden())
+        self.arrange_opts.setVisible(arranging)
+        self.arrange_stop_row.setVisible(arranging and listing)
+        if arranging:
+            self._sync_arrange(s)
         answers = page is not None and s.key and has_answer(s.gen, s)
         self.page_answer_check.setVisible(answers)
         if answers:
@@ -1708,6 +1856,15 @@ class Sidebar(QFrame):
         if page is not None:
             self.design_note.setText(tr("Editing page {i} of {n} of the booklet. Line weight and border apply to every "
                                         "page.").format(i=self.state.book_sel + 1, n=len(s.page_list)))
+        if arranging:
+            items = self.state.layout
+            designs = [k for k, it in enumerate(items) if it.get("kind") == "design"]
+            if designs and self.state.design_item is not None:
+                self.design_note.setText(tr("These options change design {i} of {n} on the page. Choose another on the "
+                                            "preview to change it.").format(i=designs.index(self.state.design_sel) + 1,
+                                                                            n=len(designs)))
+            else:
+                self.design_note.setText(tr("No designs on the page: Add puts one there, with these options."))
         self.book_opts.setVisible(s.booklet)
         for w in (self.pages_row, self.ramp_check, self.mix_check, self.pages_edit_btn):
             w.setVisible(not listing)
@@ -1753,6 +1910,8 @@ class Sidebar(QFrame):
         n = len(names) if names else self.copies_count() if shown else 1
         for row in (self.copies_row, self.copies_names_row, self.class_list_row, self.class_list_save_row):
             row.setVisible(shown)
+        levels = self.copies_levels_list() if names else []
+        levelled = any(levels)
         self.copies.setEnabled(not names)   # the names say how many
         self.copies.setPlaceholderText(str(min(len(names), MAX_COPIES)) if names else "1")
         # a booklet's pages each vary in their own way (and it has its own answer pages)
@@ -1807,12 +1966,16 @@ class Sidebar(QFrame):
             else:
                 parts.append((tr("Print and Save PDF make {n} copies, each with its own design (the first is the one "
                                  "shown).") if vary else tr("Print and Save PDF make {n} copies, all alike.")).format(n=n))
+            if levelled:
+                parts.append(tr("Names with a level, such as Ava (4-6), get their booklet at that level.") if books else
+                             tr("Names with a level, such as Ava (4-6), get their copy at that level."))
             if vary_note and (vary or not can_vary):
                 parts.append(tr(vary_note))
             if book_keys and self.copies_answer_book.isChecked() and not names:
                 parts.append(tr("The answers follow them all, in a teacher's book: each booklet is numbered to match."))
             if keyed and self.copies_answers.isChecked():
-                parts.append(tr("One answer page follows.") if not vary else
+                parts.append(tr("Answer pages follow, one for each level.") if not vary and len(set(levels)) > 1 else
+                             tr("One answer page follows.") if not vary else
                              tr("Answer pages follow, each labelled with its copy's name.") if names else
                              tr("Answer pages follow, and each copy is numbered to match them."))
             text = " ".join(parts)
@@ -1846,6 +2009,32 @@ class Sidebar(QFrame):
         self.save_tips(s)
         self.synced.emit()
 
+    def _sync_arrange(self, s):
+        """Arrange's options: the selected text box's, and what Add can still add (one title, one Name line)."""
+        items = self.state.layout
+        k = self.state.layout_sel
+        item = items[k] if 0 <= k < len(items) else None
+        text = item is not None and item.get("kind") == "text"
+        self.text_box_opts.setVisible(text)
+        if text:
+            was, self._loading = self._loading, True
+            if self.text_box_text.text() != item.get("text", ""):
+                self.text_box_text.setText(item.get("text", ""))
+            self.text_box_size.set_value(min(TEXT_SIZES, key=lambda n: abs(n - item.get("size", arrange.TEXT_SIZE))))
+            self.text_box_align.set_value(item.get("align", "start"))
+            self.text_box_bold.setChecked(bool(item.get("bold")))
+            self._loading = was
+        full = len(items) >= arrange.MAX_ITEMS
+        kinds = {it.get("kind") for it in items}
+        for kind, a in self.arrange_add_actions.items():
+            a.setEnabled(not full and not (kind in ("title", "name") and kind in kinds))
+        self.arrange_add_btn.setToolTip(tr("A page holds up to {n} boxes.").format(n=arrange.MAX_ITEMS) if full else
+                                        tr("Add a design, a text box or a line to the page"))
+        rtl = arrange.rtl()   # Left and Right as they are on the page: a text box's start is its right in Arabic
+        for i, value in enumerate(("start", "center", "end")):
+            self.text_box_align.setItemText(i, tr({"start": "Right" if rtl else "Left", "center": "Centre",
+                                                   "end": "Left" if rtl else "Right"}[value]))
+
     def save_tips(self, s):
         """The footer's save buttons' tooltips, with the shortcut each has (Ctrl+E saves Edit → Settings' format)."""
         fmt = getattr(self, "save_format", "pdf")
@@ -1876,7 +2065,7 @@ class Sidebar(QFrame):
     def set_touch(self, on):
         """Hints that say click, double-click or scroll say tap, double-tap and pinch on a touch screen."""
         setters = (self.drag_hint.setText, self.page_list_hint.setText, self.paper_hint.setText, self.pbook_hint.setText,
-                   self.page_change_btn.setToolTip)
+                   self.page_change_btn.setToolTip, self.arrange_hint.setText)
         for put, english in zip(setters, TOUCH_HINTS):   # in TOUCH_HINTS' order
             put(tr(TOUCH_HINTS[english] if on else english))
 
@@ -2074,7 +2263,8 @@ PATTERN_PANELS = {
     "wordday": (("wordday",), "wordday_opts wotd_boxes wotd_note wotd_word"),
     "blanks": (("blanks",), "blanks_bank_check blanks_count blanks_count_row blanks_note blanks_opts blanks_source blanks_text blanks_text_row"),
     "clock": (("clock",), "clock_opts clock_task"),
-    "trace": (("trace",), "trace_hand trace_hand_row trace_hint trace_opts trace_source trace_style trace_text trace_text_row"),
+    "read": (("reading",), "read_dir read_opts"),
+    "trace": (("trace",), "trace_dir trace_dir_row trace_hand trace_hand_row trace_hint trace_opts trace_source trace_style trace_text trace_text_row"),
     "cross": (("crossword",), "cross_note cross_opts cross_theme cross_words cross_words_hint cross_words_row"),
 }
 _PANEL_OF = {name: key for key, (_gens, names) in PATTERN_PANELS.items() for name in names.split()}
@@ -2103,7 +2293,7 @@ def _tools(*buttons):
     return w
 
 
-def _row(first, second, *more, stretch_first=False):
+def _row(first, second, *more):
     w = QWidget()
     lay = QHBoxLayout(w)
     lay.setContentsMargins(0, 0, 0, 0)

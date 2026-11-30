@@ -148,6 +148,20 @@ class MenuButton(QToolButton):
             self.panel.addMenu(m)
         self.setMenu(self.panel)
 
+    @staticmethod
+    def _strip(opt):
+        """No style's own arrow (the text ends in ▾): the stylesheet hides it, and so does this with any other."""
+        from PySide6.QtWidgets import QStyleOptionToolButton
+        f = QStyleOptionToolButton.ToolButtonFeature
+        opt.features &= ~(f.HasMenu | f.MenuButtonPopup)
+
+    def paintEvent(self, _event):
+        from PySide6.QtWidgets import QStyleOptionToolButton, QStylePainter
+        opt = QStyleOptionToolButton()
+        self.initStyleOption(opt)
+        self._strip(opt)
+        QStylePainter(self).drawComplexControl(QStyle.ComplexControl.CC_ToolButton, opt)
+
 
 class HelpButton(QToolButton):
     """A small "?" for a section: wanted(page, anchor) asks for the user guide at that page and heading (guide.anchors).
@@ -169,6 +183,48 @@ class HelpButton(QToolButton):
         self.clicked.connect(lambda: self.wanted.emit(self.page, self.anchor))
 
 
+class FoldHead(QToolButton):
+    """A fold's heading: its arrow just before the title, at the right of the heading in Arabic and Hebrew. Qt draws a
+    tool button's arrow (setArrowType) at its left whatever the direction, though it mirrors an icon; so the arrow is
+    painted as an icon, in the muted colour (the accent's text colour under the mouse or the keyboard's focus, as the
+    title is; the desktop's text colour in its style), and setArrowType still says which way it points and sizes the
+    button."""
+
+    def paintEvent(self, _event):
+        from PySide6.QtCore import QPointF
+        from PySide6.QtGui import QPainter, QPalette, QPolygonF
+        from PySide6.QtWidgets import QStyleOptionToolButton, QStylePainter
+        opt = QStyleOptionToolButton()
+        self.initStyleOption(opt)
+        arrow = self.arrowType()
+        if arrow != Qt.ArrowType.NoArrow:
+            colour = opt.palette.color(QPalette.ColorRole.ButtonText)
+            if theme._APPLIED["look"] == "inkline":   # muted, as quiet as the "?" beside it; the accent when the title is
+                from PySide6.QtGui import QColor
+                lit = opt.state & (QStyle.StateFlag.State_MouseOver | QStyle.StateFlag.State_HasFocus)
+                t = theme.tokens()
+                colour = QColor(t.accent_text if lit and self.isEnabled() else t.muted)
+            size, ratio = opt.iconSize, self.devicePixelRatioF()
+            pix = QPixmap(size * ratio)
+            pix.setDevicePixelRatio(ratio)
+            pix.fill(Qt.GlobalColor.transparent)
+            p = QPainter(pix)
+            p.setRenderHint(QPainter.RenderHint.Antialiasing)
+            p.setPen(Qt.PenStyle.NoPen)
+            p.setBrush(colour)
+            mid, r = QPointF(size.width() / 2, size.height() / 2), min(size.width(), size.height()) * 0.25
+            points = {Qt.ArrowType.DownArrow: [(-r, -r / 2), (r, -r / 2), (0, r / 2)],
+                      Qt.ArrowType.UpArrow: [(-r, r / 2), (r, r / 2), (0, -r / 2)],
+                      Qt.ArrowType.RightArrow: [(-r / 2, -r), (r / 2, 0), (-r / 2, r)],
+                      Qt.ArrowType.LeftArrow: [(r / 2, -r), (-r / 2, 0), (r / 2, r)]}[arrow]
+            p.drawPolygon(QPolygonF([mid + QPointF(x, y) for x, y in points]))
+            p.end()
+            opt.icon = QIcon(pix)
+            opt.arrowType = Qt.ArrowType.NoArrow
+            opt.features &= ~QStyleOptionToolButton.ToolButtonFeature.Arrow
+        QStylePainter(self).drawComplexControl(QStyle.ComplexControl.CC_ToolButton, opt)
+
+
 class Fold(QWidget):
     """A section that opens and closes (its heading is the button). Same .add() as widgets.Section. With guide=(page,
     anchor), a HelpButton (.help) at the heading's right opens the user guide there."""
@@ -180,11 +236,11 @@ class Fold(QWidget):
         outer.setContentsMargins(0, 0, 0, 0)
         outer.setSpacing(theme.HEADING_GAP)
         self.title = tr(title)
-        self.head = QToolButton()
+        self.head = FoldHead()
         self.head.setObjectName("foldHead")
         self.head.setCheckable(True)
         self.head.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
-        self.head.setArrowType(Qt.ArrowType.DownArrow if open_ else Qt.ArrowType.RightArrow)
+        self.head.setArrowType(Qt.ArrowType.DownArrow if open_ else closed_arrow())
         self.head.setText(self.title.upper())   # as Section's legend
         self.head.setAccessibleName(self.title)
         self.head.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -223,16 +279,23 @@ class Fold(QWidget):
 
     def _toggled(self, on):
         self.body.setVisible(on)
-        self.head.setArrowType(Qt.ArrowType.DownArrow if on else Qt.ArrowType.RightArrow)
+        self.head.setArrowType(Qt.ArrowType.DownArrow if on else closed_arrow())
         if on:
             self.opened.emit()
+
+
+def closed_arrow():
+    """A closed fold's arrow: pointing the way text reads (left in Arabic and Hebrew: Qt doesn't turn arrows round)."""
+    return Qt.ArrowType.LeftArrow if theme.is_rtl() else Qt.ArrowType.RightArrow
 
 
 class ArrowKeys(QObject):
     """The keyboard in a grid of picture buttons (the gallery's patterns): the arrow keys move to the nearest one that
     way, as they're laid out on the screen (so a search that hides some, or a row that's short, still works), and
     Enter or Return chooses the one focused, as a click does. Up from the top row goes to `above`, if given (All
-    patterns' search box); `scroll` is scrolled to keep the focused button in view."""
+    patterns' search box); `scroll` is scrolled to keep the focused button in view. Right to left (Arabic, Hebrew),
+    the grid is mirrored and the keys still go the way they point on the screen: ← to the next picture in reading
+    order, → back towards the first, which is the top right one."""
 
     DIRS = {Qt.Key.Key_Left: (-1, 0), Qt.Key.Key_Right: (1, 0), Qt.Key.Key_Up: (0, -1), Qt.Key.Key_Down: (0, 1)}
 
@@ -243,6 +306,13 @@ class ArrowKeys(QObject):
             b.installEventFilter(self)
         if above is not None:
             above.installEventFilter(self)
+
+    def add(self, buttons):
+        """More buttons, after the first (the shared templates, once their list has come)."""
+        for b in buttons:
+            if b not in self.buttons:
+                self.buttons.append(b)
+                b.installEventFilter(self)
 
     @property
     def scroll(self):
@@ -255,10 +325,11 @@ class ArrowKeys(QObject):
         return self._scroll
 
     def first(self):
-        """The first button shown, in reading order (the top left one)."""
+        """The first button shown, in reading order (the top left one; the top right one right to left)."""
         shown = [b for b in self.buttons if b.isVisibleTo(b.window()) and b.isEnabled()]
+        side = -1 if theme.is_rtl() else 1
         return min(shown, key=lambda b: (b.mapTo(b.window(), b.rect().topLeft()).y(),
-                                         b.mapTo(b.window(), b.rect().topLeft()).x()), default=None)
+                                         side * b.mapTo(b.window(), b.rect().center()).x()), default=None)
 
     def eventFilter(self, obj, e):
         if obj is self.above and e.type() == QEvent.Type.KeyPress and e.key() == Qt.Key.Key_Down:
@@ -478,6 +549,9 @@ class Popup(QToolButton):
         self.frame.layout().activate()
         self.frame.adjustSize()
         pos = under.mapToGlobal(under.rect().bottomLeft())
+        if theme.is_rtl():   # right to left: its right edge under the button's
+            pos = under.mapToGlobal(under.rect().bottomRight())
+            pos.setX(pos.x() - self.frame.width() + 1)
         screen = under.screen().availableGeometry() if under.screen() else None
         if screen is not None:
             pos.setX(max(screen.left(), min(pos.x(), screen.right() - self.frame.width())))

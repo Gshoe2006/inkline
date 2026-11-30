@@ -748,3 +748,43 @@ def test_class_names_reach_a_sticker_chart_without_the_name_line(win):
     wait_preview(win)
     assert not sb.name_line_check.isHidden() and win.state.settings.name_line
     assert sb.copies_names_list() == ["Ana", "Ben"]
+
+
+ALL_LANGUAGES = ["en", "es", "fr", "pt", "de", "it", "nl", "pl", "sv", "ja", "uk", "ru", "zh", "ko", "ar", "he"]
+
+
+@pytest.mark.parametrize("lang", ALL_LANGUAGES)
+def test_the_copy_pager_stays_on_one_line_with_a_level(tmp_path, monkeypatch, lang, ui_font):
+    """At 1280 px, "Copy 1 of 3 · Valentina · Ages 4–6" is one line in every language (German, French, Spanish,
+    Dutch, Portuguese and Arabic wrapped it to two): the level is left off when there's no room, and the whole text is
+    the tooltip and the accessible name."""
+    from helpers import settle_layouts
+    from inkapp import render
+    from inkengine import i18n
+    monkeypatch.setenv("INKLINE_CONFIG_DIR", str(tmp_path))
+    try:
+        i18n.set_language(lang)
+        from inkapp.window import Window
+        w = Window("7.0.0", remember=False)
+        w.resize(1280, 820)
+        w.show()
+        sb = w.sidebar
+        _set(w, gen="maze", name_line=True)
+        sb.copies_names.setText("Valentina (4-6), Ben, Cara (10+)")
+        sb.show_page("print")
+        sb.folds["copies"].set_open(True)
+        sb.sync(render.view(State(w.state.settings, copy=0, class_set=sb.class_set_view())))
+        settle_layouts()
+        label = sb.copy_pager.text
+        full = sb.copy_pager.full_text()
+        assert full.endswith(i18n.tr("Ages 4–6")) and "Valentina" in full
+        assert label.text() and label.fontMetrics().horizontalAdvance(label.text()) <= label.width(), (lang, label.text())
+        assert not label.wordWrap() and "\n" not in label.text()                     # one line
+        assert sb.copy_pager.height() <= sb.copy_pager.back.sizeHint().height() + 2, lang   # no taller than its buttons
+        assert label.text() == full or label.toolTip() == full
+        assert label.accessibleName() == full
+        assert sb.copy_pager.back.isVisible() and sb.copy_pager.forward.isVisible()
+        w.close()
+        w.deleteLater()
+    finally:
+        i18n.set_language("en")

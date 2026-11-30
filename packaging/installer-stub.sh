@@ -50,7 +50,7 @@ if [ "$ACTION" = uninstall ]; then
   rm -rf "$APP"
   rm -f "$BIN/inkline" "$DESK/inkline.desktop" "$ICONS/scalable/apps/inkline.svg" "$ICONS"/*/apps/inkline.png
   rm -f "$MIME/packages/inkline.xml" "$ICONS/scalable/mimetypes/application-x-inkline-project.svg" \
-    "$ICONS/scalable/mimetypes/application-x-inkline-template.svg"
+    "$ICONS/scalable/mimetypes/application-x-inkline-template.svg" "$ICONS/scalable/mimetypes/application-x-inkline-words.svg"
   if [ "$MODE" = user ]; then   # the update check Help → Check for updates automatically set up, if any
     UNITS="${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user"
     if [ -f "$UNITS/inkline-update.timer" ]; then
@@ -95,6 +95,7 @@ cp "$TMP/inkline.svg" "$ICONS/scalable/apps/inkline.svg"
 cp "$TMP/inkline-mime.xml" "$MIME/packages/inkline.xml"
 cp "$TMP/icons/hicolor/scalable/mimetypes/application-x-inkline-project.svg" "$ICONS/scalable/mimetypes/"
 cp "$TMP/icons/hicolor/scalable/mimetypes/application-x-inkline-template.svg" "$ICONS/scalable/mimetypes/"
+cp "$TMP/icons/hicolor/scalable/mimetypes/application-x-inkline-words.svg" "$ICONS/scalable/mimetypes/"
 for png in "$TMP"/icons/hicolor/*/apps/inkline.png; do
   size="$(basename "$(dirname "$(dirname "$png")")")"
   mkdir -p "$ICONS/$size/apps" && cp "$png" "$ICONS/$size/apps/inkline.png"

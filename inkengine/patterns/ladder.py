@@ -11,7 +11,8 @@ steps at 4-7, five letters and 5 steps at 8-10 (three ladders). Where a language
 shorter word length is tried, then English words (note() says so). "Mark the letter that changes" shades the box of
 each rung that differs from the rung above, as a clue.
 
-Letters lose their accents, as in the word puzzles (Spanish keeps Ñ; Polish Ą, Ł, Ż...; Swedish Å, Ä, Ö).
+Letters lose their accents, as in the word puzzles (Spanish keeps Ñ; Polish Ą, Ł, Ż...; Swedish Å, Ä, Ö);
+Ukrainian and Russian ladders are in Cyrillic (Russian Ё written Е).
 """
 
 from collections import deque
@@ -203,6 +204,31 @@ rosa rost lamm lapp låda låna näsa sova sola sten stol stor stod stad stav st
 bara vara fara fura bära lära tala mala mata hata vila vika lada lata bana låga såga hela tack säck
 lampa pumpa mössa kakor
 """,
+    "uk": """
+кіт кит рот рід рік рак мак лак бак сік сир мир пир тир дим дім дах мах дух пух рух лис ліс біс ніс нос сом ком лом
+дуб зуб суп жук лук бук сук бик бій рій гай рай чай сон тон сад зал бал вал лад там сам нам вам пан лан бас час вус
+віз вік лік бік тік лід мед дід лев кут кум сум шум піт рис пес рог ріг бор хор кол пол вол лоб мох ось оса яма жар
+пар дар цар вир мул пил тин син
+коза лоза коса каса маса нора кора гора пора мука рука щука лама рама каша липа ріпа лист міст хата вата сіно вино
+кіно сито мило шило рись воля поле море горе зуби куди коні крок сова мова нова ваза сніг сіль біль кінь тінь пень
+день лінь парк банк лиса луна лужа вода мода нота сода лапа лупа риба шуба губа дуга нога рога гори нори кори пори
+ноги роги коси кози сови мама тато баба міль сіни сани сама мала мила біла сила пила вила жила нива кран торт порт
+сорт корт
+шкіра рибка сосна ручка річка пічка гілка білка булка кішка мишка ложка ніжка качка пачка тачка сумка марка парта
+карта гірка дірка норка зірка мітка сітка нитка плита плата хатка латка лапка папка шапка мушка чашка вишня вишка
+шишка бочка дочка точка дошка майка гайка чайка лайка галка балка голка
+""",
+    "ru": """
+кот кит рот сок сом сон тон дом лом ком гол пол вол лес пёс нос мак рак лак бак бок рок ток жук сук лук бук суп зуб
+дуб куб мир пир тир сыр дым дух пух рис лев мех сад зал бал вал лад час чай рай мяч лёд мёд год нож рог лоб бор хор
+кол сор мул пыл тын сын жар пар дар бар шар шум сум кум сыч рык бык
+коза роза лоза коса нора кора гора пора рука мука щука мама папа лама рама каша липа репа лист мост хата вата вино
+кино лето сито мыло шило рысь поле море горе сова ваза снег соль боль конь день пень лень тень парк банк пила лиса
+луна лужа кожа сода вода мода нота лапа лупа рыба шуба губа дуга нога рога дыра игра икра кран торт порт сорт корт
+сила вилы нива горы норы коры поры ноги роги косы козы совы сани сама мала мила рожь ложь
+касса ручка речка печка точка дочка бочка кочка почка белка булка галка палка балка кошка мошка ложка ножка мышка
+сумка марка майка гайка зайка чайка лайка парта карта корка горка норка вилка пилка мушка пушка пышка шишка мишка
+""",
 }
 
 _graphs = {}
@@ -307,15 +333,23 @@ def note(settings=None, c=5):
 
 
 def draw(ctx, box, rnd, c, settings=None, lw=1.0, dpi=300, solve=False, **_opts):
-    ladders, _lang = make_ladders(rnd, c)
+    ladders, lang = make_ladders(rnd, c)
     if not ladders:
         return None
     marked = getattr(settings, "ladder_kind", "plain") == "marked"
     ctx.save()
+    # right to left (Arabic, Hebrew): the instructions start at the right; the ladders' words are English ones (neither
+    # has a list), which read left to right, so only a ladder in the page's own language would be mirrored too
+    rtl = i18n.is_rtl()
+    if rtl and lang == i18n.LANG:
+        ctx.mirror(box.x + box.w / 2)
     ctx.fill_style = ctx.stroke_style = "#000"
     fs = min(dpi * 0.2, box.h / 22)
     top = box.y
     if not solve:
+        ctx.save()
+        if rtl and lang != i18n.LANG:
+            ctx.mirror(box.x + box.w / 2)
         ctx.set_font(fs * 0.9, 400)
         ctx.text_align, ctx.text_baseline = "left", "alphabetic"
         from .logic import _wrap
@@ -323,6 +357,7 @@ def draw(ctx, box, rnd, c, settings=None, lw=1.0, dpi=300, solve=False, **_opts)
             top += fs * 1.25
             ctx.fill_text(line, box.x, top)
         top += fs * 0.6
+        ctx.restore()
     count = len(ladders)
     letters = len(ladders[0][0])
     rungs = len(ladders[0])
@@ -363,4 +398,4 @@ def draw(ctx, box, rnd, c, settings=None, lw=1.0, dpi=300, solve=False, **_opts)
                     ctx.fill_text(letter, x + cell / 2, y + cell * 0.52)
                     ctx.fill_style = "#000"
     ctx.restore()
-    return {"ladders": ladders, "lang": _lang}
+    return {"ladders": ladders, "lang": lang}
