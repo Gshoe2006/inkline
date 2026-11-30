@@ -220,7 +220,22 @@ def touch_forced(platform=None, env=None):
 
 def stylesheet(t, touch=None):
     touch = TOUCH["on"] if touch is None else touch
-    return _stylesheet(t) + (touch_rules(t) if touch else "")
+    sheet = _stylesheet(t) + (touch_rules(t) if touch else "")
+    from inkengine import i18n
+    return mirror_css(sheet) if i18n.is_rtl() else sheet
+
+
+def mirror_css(sheet):
+    """A stylesheet for a window laid out right to left: Qt mirrors layouts but not a stylesheet's sides, so left and
+    right swap in borders, padding, margins and text-align (the rail's accent bar goes to its outer, right edge), four
+    padding values swap their right and left, and letter-spacing goes (spaced letters would break Arabic's joins)."""
+    import re
+    sheet = re.sub(r"\b(border|padding|margin)-(left|right)\b",
+                   lambda m: f"{m.group(1)}-{'right' if m.group(2) == 'left' else 'left'}", sheet)
+    sheet = re.sub(r"text-align: (left|right)",
+                   lambda m: "text-align: " + ("right" if m.group(1) == "left" else "left"), sheet)
+    sheet = re.sub(r"padding: ([^\s;]+) ([^\s;]+) ([^\s;]+) ([^\s;]+);", r"padding: \1 \4 \3 \2;", sheet)
+    return re.sub(r"\s*letter-spacing: [^;]+;", "", sheet)
 
 
 def touch_rules(t):

@@ -224,7 +224,8 @@ class SubOptions(QFrame):
         super().__init__()
         _role(self, "sub")
         self._lay = QVBoxLayout(self)
-        self._lay.setContentsMargins(theme.SUB_INDENT, 0, 0, 0)
+        # indented from the border on its leading side (the right, right to left: Qt mirrors a layout's items, not its margins)
+        self._lay.setContentsMargins(*((0, 0, theme.SUB_INDENT, 0) if theme.is_rtl() else (theme.SUB_INDENT, 0, 0, 0)))
         self._lay.setSpacing(theme.ROW_GAP)
 
     def add(self, *widgets):
@@ -253,6 +254,12 @@ class Hint(QLabel):
         self.setTextFormat(Qt.TextFormat.PlainText)
 
 
+def arrows():
+    """The back and forward buttons' arrows: ‹ and ›, or › and ‹ right to left (Arabic, Hebrew), where back is on the
+    right and points there (Qt mirrors the layout, not a button's text)."""
+    return ("›", "‹") if theme.is_rtl() else ("‹", "›")
+
+
 class Pager(QWidget):
     prev = Signal()
     next = Signal()
@@ -262,9 +269,10 @@ class Pager(QWidget):
         lay = QHBoxLayout(self)
         lay.setContentsMargins(0, 0, 0, 0)
         lay.setSpacing(theme.PAIR_GAP)
-        self.back = button("‹")
+        back, forward = arrows()
+        self.back = button(back)
         self.back.setAccessibleName(tr("Previous page"))
-        self.forward = button("›")
+        self.forward = button(forward)
         self.forward.setAccessibleName(tr("Next page"))
         self.text = label("", "pager")
         self.text.setAlignment(Qt.AlignmentFlag.AlignCenter)

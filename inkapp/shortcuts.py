@@ -77,7 +77,7 @@ class ShortcutsDialog(QDialog):
         scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         body = QWidget()
         col = QVBoxLayout(body)
-        col.setContentsMargins(0, 0, theme.PAD_X // 2, 0)
+        col.setContentsMargins(*((theme.PAD_X // 2, 0, 0, 0) if theme.is_rtl() else (0, 0, theme.PAD_X // 2, 0)))   # (mirrored right to left)
         col.setSpacing(theme.SECTION_GAP)
         self.groups = all_rows(window)
         for title, rows in self.groups:

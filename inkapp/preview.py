@@ -463,8 +463,11 @@ class Preview(QWidget):
             lay = QHBoxLayout(box)
             lay.setContentsMargins(0, 0, 0, 0)
             lay.setSpacing(0)
+            # right to left, each run starts with a right-to-left mark, so a run starting with Latin ("dpi \u00b7 ...") still
+            # reads from the right and its space falls between it and the number before it
+            mark = "\u200f" if self.isRightToLeft() else ""
             for text, bold in runs:
-                lay.addWidget(label_as(text.replace(" ", "\u00a0"), "infoBold" if bold else "info"))
+                lay.addWidget(label_as(mark + text.replace(" ", "\u00a0"), "infoBold" if bold else "info"))
             self._bar.insertWidget(i, box)
         self._fit_info()
 

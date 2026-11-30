@@ -29,7 +29,7 @@ from inkengine import i18n
 from inkengine.i18n import tr
 
 from . import theme
-from .widgets import Hint, button, line_edit
+from .widgets import Hint, arrows, button, line_edit
 
 HELP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "help")
 # the contents, in order (each is <name>.md)
@@ -269,10 +269,10 @@ class GuideDialog(QDialog):
 
         top = QHBoxLayout()
         top.setSpacing(theme.PAIR_GAP)
-        # ‹ and ›, as the pager's buttons, named for a screen reader
-        self.back_btn = button("‹", tip=key_tip(tr("Back ({key})"), tr("Back"), QKeySequence.StandardKey.Back))
+        # ‹ and › (› and ‹ right to left), as the pager's buttons, named for a screen reader
+        self.back_btn = button(arrows()[0], tip=key_tip(tr("Back ({key})"), tr("Back"), QKeySequence.StandardKey.Back))
         self.back_btn.setAccessibleName(tr("Back"))
-        self.forward_btn = button("›", tip=key_tip(tr("Forward ({key})"), tr("Forward"), QKeySequence.StandardKey.Forward))
+        self.forward_btn = button(arrows()[1], tip=key_tip(tr("Forward ({key})"), tr("Forward"), QKeySequence.StandardKey.Forward))
         self.forward_btn.setAccessibleName(tr("Forward"))
         for b in (self.back_btn, self.forward_btn):
             b.setAutoDefault(False)
