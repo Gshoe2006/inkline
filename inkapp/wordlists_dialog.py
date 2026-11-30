@@ -3,7 +3,8 @@ out as Edit → Settings is (labelled rows, hints, Close at the bottom right), a
 made: the window (window.set_word_lists) writes them to word-lists.json and puts them in every Word lists menu."""
 
 from PySide6.QtCore import Qt, QTimer
-from PySide6.QtWidgets import QDialog, QHBoxLayout, QListWidget, QListWidgetItem, QPlainTextEdit, QVBoxLayout
+from PySide6.QtWidgets import (QDialog, QHBoxLayout, QListWidget, QListWidgetItem, QPlainTextEdit, QVBoxLayout,
+                               QWidget)
 
 from inkengine.i18n import tr
 
@@ -34,6 +35,8 @@ class WordListsDialog(QDialog):
         left.addWidget(self.lists, 1)
         self.empty = Hint("No saved word lists yet. Make one with New list, or import a file a colleague sent.")
         left.addWidget(self.empty)
+        self.empty_room = QWidget()   # with no lists, the room the list would take, under the note: it sits at the top
+        left.addWidget(self.empty_room, 1)
         tools = QHBoxLayout()
         tools.setSpacing(theme.PAIR_GAP)
         self.new_btn = button("New list", "mini")
@@ -110,6 +113,7 @@ class WordListsDialog(QDialog):
             self.lists.setCurrentRow(names.index(chosen))
         self._show(chosen)
         self.empty.setVisible(not lists)
+        self.empty_room.setVisible(not lists)
         self.lists.setVisible(bool(lists))
 
     def _show(self, name):

@@ -225,6 +225,25 @@ def test_the_manager_renames_edits_deletes_and_makes_new_lists(win):
     d.close()
 
 
+def test_with_no_lists_the_note_sits_at_the_top_of_its_column(win):
+    """The empty state is at the top, as the other empty states are, not floating halfway down the column."""
+    from helpers import settle_layouts
+    from inkapp.wordlists_dialog import WordListsDialog
+    for name in list(win.word_lists):
+        win.word_lists.pop(name)
+    d = WordListsDialog(win)
+    d.resize(720, 560)
+    d.show()
+    settle_layouts()
+    assert d.empty.isVisible() and not d.lists.isVisible()
+    top = d.empty.mapTo(d, d.empty.rect().topLeft()).y()
+    name_top = d.name.mapTo(d, d.name.rect().topLeft()).y()
+    assert top <= name_top, (top, name_top)          # level with the right column's first row, not below it
+    gap = d.new_btn.mapTo(d, d.new_btn.rect().topLeft()).y() - (top + d.empty.height())
+    assert gap > 100                                  # the room is under the note, above the buttons
+    d.close()
+
+
 def test_export_then_import_shares_a_list(win, tmp_path, monkeypatch):
     path = str(tmp_path / "shared.inklinewords")
     monkeypatch.setattr(QFileDialog, "getSaveFileName", lambda *a, **k: (str(tmp_path / "shared"), ""), raising=False)
