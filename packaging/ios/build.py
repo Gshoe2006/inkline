@@ -148,7 +148,10 @@ def pip_command(target, py, out, requirements=(NUMPY, RUBICON)):
     """pip installing the packages Inkline needs, built for target and Python py ("3.15", "cp315"), into out."""
     cmd = [sys.executable, "-m", "pip", "install", "--disable-pip-version-check", "--no-deps", "--only-binary=:all:",
            "--target", out, "--python-version", py[0], "--implementation", "cp", "--abi", py[1],
-           "--extra-index-url", BEEWARE_INDEX]
+           "--extra-index-url", BEEWARE_INDEX,
+           # BeeWare's index (pypi.anaconda.org) can be slow to answer: wait longer and try more often than pip's
+           # 15 s and 5 tries, which a CI run once ran out of before numpy downloaded
+           "--timeout", "60", "--retries", "10"]
     for tag in TARGETS[target][2]:
         cmd += ["--platform", tag]
     return cmd + list(requirements)
