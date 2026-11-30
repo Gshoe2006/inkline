@@ -122,7 +122,7 @@ def test_windows_task_and_login(tmp_path):
     run = Runner(check)
     store = lambda value: reg.append(value) or ""
     assert update_schedule.apply("login", "windows", {}, run, "win32", store) == ""
-    assert reg[-1] == update_schedule.run_value([sys.executable]) and f'("{sys.executable}")' in reg[-1]
+    assert reg[-1] == update_schedule.run_value([sys.executable])   # (Inkline itself, if its path is very long)
     assert run.calls[-1] == ["schtasks", "/Delete", "/TN", "Inkline update check", "/F"]
     assert update_schedule.apply("daily", "windows", {}, run, "win32", store) == ""
     assert reg[-1] is None and run.calls[-1][:4] == ["schtasks", "/Create", "/TN", "Inkline update check"]
