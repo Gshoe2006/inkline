@@ -337,7 +337,6 @@ def draw_title(ctx, b, text):
 
 
 def draw_name(ctx, g, b, filled=""):
-    from .i18n import tr
     from .page import name_line
     fs = b.h * 0.44
     if rtl():   # "Name" at the box's right, the line to its left (as page.py's band draws it)

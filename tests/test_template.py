@@ -5,7 +5,7 @@ import os
 import time
 
 import pytest
-from PySide6.QtCore import QEvent, QMimeData, QPointF, QUrl, Qt
+from PySide6.QtCore import QMimeData, QPointF, QUrl, Qt
 from PySide6.QtGui import QColor, QDropEvent, QFileOpenEvent, QImage
 from PySide6.QtWidgets import QApplication
 
@@ -273,7 +273,7 @@ def test_cancelling_the_question_changes_nothing(win, tmp_path, monkeypatch):
 
 
 def test_the_question_shows_the_files_words_as_plain_text(win, tmp_path, monkeypatch):
-    from PySide6.QtWidgets import QCheckBox, QLabel, QMessageBox
+    from PySide6.QtWidgets import QLabel, QMessageBox
     seen = {}
 
     def exec_(box):

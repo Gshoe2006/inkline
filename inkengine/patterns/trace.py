@@ -58,7 +58,6 @@ HANDS = {"auto": "Your language's school style", "gb": "England", "us-trad": "Un
          "ie": "Ireland", "ca": "Canada", "es": "Spain", "mx": "Mexico", "fr": "France", "br": "Brazil",
          "pt": "Portugal", "de": "Germany", "it": "Italy", "nl": "Netherlands", "pl": "Poland"}
 UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-LOWER = UPPER.lower()
 DIGITS = "0123456789"
 DEFAULT_WORDS = {"en": ["cat", "dog", "sun", "tree"], "es": ["gato", "perro", "sol", "árbol"],
                  "fr": ["chat", "chien", "soleil", "arbre"], "pt": ["gato", "bola", "sol", "árvore"],

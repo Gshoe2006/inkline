@@ -191,7 +191,6 @@ class _Puzzle:
         square's digits are then its two runs' masks ANDed (about 3 times faster). Which square comes first on
         a tie is the set's order, which is why engine 1 stays in Python; engine 2 (_Puzzle2) fixes that order
         (docs/performance.md, "Puzzle engine 2")."""
-        of = self.of
         found = 0
         steps = budget
         val = {}

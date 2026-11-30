@@ -106,7 +106,7 @@ PHOTO_BOOKS = load_fixture("photobook")
 @pytest.mark.parametrize("k", PHOTO_BOOKS, ids=lambda k: f"{k['n']}photos{'-cover' if k['cover'] else ''}{'-numbers' if k['nums'] else ''}")
 def test_photo_book_matches_javascript(k, monkeypatch):
     """The page list and the cover's and last page's text; the photos themselves aren't drawn here."""
-    from inkengine import page as page_mod, photo
+    from inkengine import photo
     monkeypatch.setattr(photo, "convert", lambda *a, **kw: None)
     s = Settings(mode="convert", style="threshold", dpi=150, pcover=k["cover"], ppage_nums=k["nums"], title=k["title"],
                  name_line=k["nameLine"])

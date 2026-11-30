@@ -162,9 +162,6 @@ class Updates(QObject):
                                 "it starts; to try again, choose it again under Help → Check for updates "
                                 "automatically.").format(why=err))
 
-    def set_automatic(self, on):   # kept for anything calling it: on is when Inkline starts
-        self.set_schedule("start" if on else "off")
-
     def _failed(self, why, asked):
         if asked:
             self.window._msg(tr("Couldn't check for updates ({why}). Check the internet connection and try again.")

@@ -6,7 +6,7 @@ from dataclasses import replace
 import pytest
 
 from inkengine.canvas import RecordingCanvas, SvgCanvas
-from inkengine.page import PageSpec, Settings, answer_page, design_box, draw_page, geometry, single_page
+from inkengine.page import Settings, answer_page, design_box, draw_page, geometry, single_page
 from inkengine.patterns import HAS_ANSWER, NAMES, spot
 
 

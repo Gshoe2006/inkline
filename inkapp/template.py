@@ -29,7 +29,7 @@ import unicodedata
 from dataclasses import fields, field
 
 from inkengine import engine
-from inkengine.arrange import ALIGNS, ITEM_KINDS, MAX_ITEMS, MAX_SLOT, MAX_TEXT, MIN_SIZE, TEXT_SIZES
+from inkengine.arrange import ALIGNS, ITEM_KINDS, MAX_ITEMS, MAX_SLOT, MIN_SIZE, TEXT_SIZES
 from inkengine.page import LENGTHS, PAGE_KEYS, PAGE_ONLY, RANGES, Settings, _choices
 
 EXT = "inklinetemplate"

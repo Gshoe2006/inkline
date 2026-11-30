@@ -27,7 +27,6 @@ FORMAT = 2          # bumped only if an older Inkline would read a newer file wr
 # Format 2 (7.0): a class set's names can carry each child's own level ("Ava (4-6), Ben"), or a page is arranged by
 # hand; an older Inkline would print the level as part of the name, or open the page as something else. Only such a
 # file is written as format 2; any other is still format 1, so an older Inkline keeps opening it.
-LEVELS_FORMAT = 2
 
 
 class ProjectError(Exception):

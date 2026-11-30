@@ -8,7 +8,7 @@ run() draws a job onto a QPdfWriter or QPrinter, page by page, on whatever threa
 import re
 from dataclasses import dataclass, replace
 
-from PySide6.QtCore import QMarginsF, QRectF
+from PySide6.QtCore import QMarginsF
 from PySide6.QtGui import QPageLayout, QPageSize, QPainter, QPicture
 try:
     from PySide6.QtPrintSupport import QPrinter

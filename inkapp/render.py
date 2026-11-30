@@ -17,7 +17,7 @@ from PySide6.QtGui import QColor, QImage, QPainter
 
 from inkengine import book, poster
 from inkengine.canvas import QtCanvas
-from inkengine.page import PAPER, Geometry, draw_page, geometry, single_page
+from inkengine.page import Geometry, draw_page, geometry, single_page
 from inkengine.box import Box
 from inkengine.qt import ensure_app
 

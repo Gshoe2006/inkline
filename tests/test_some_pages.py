@@ -1,6 +1,5 @@
 """Print and Save PDF of only some pages of a booklet or photo book."""
 
-import time
 
 import pytest
 from PySide6.QtWidgets import QApplication

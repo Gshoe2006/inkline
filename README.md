@@ -42,7 +42,7 @@ Each [release](https://github.com/Gshoe2006/inkline/releases) has a package for 
 | You use | Download | Install |
 | --- | --- | --- |
 | Debian 12+, Ubuntu 22.04+, Linux Mint, Pop!_OS | `inkline_<version>-1_amd64.deb` | `sudo apt install ./inkline_<version>-1_amd64.deb` |
-| Fedora, openSUSE | `inkline-<version>-1.x86_64.rpm` | `sudo dnf install ./inkline-<version>-1.x86_64.rpm` (openSUSE: `sudo zypper install --allow-unsigned-rpm …`) |
+| Fedora, openSUSE Tumbleweed or Leap 16 | `inkline-<version>-1.x86_64.rpm` | `sudo dnf install ./inkline-<version>-1.x86_64.rpm` (openSUSE: `sudo zypper install --allow-unsigned-rpm …`) |
 | Arch, CachyOS, Manjaro | `inkline-<version>-1-any.pkg.tar.zst` | `sudo pacman -U inkline-<version>-1-any.pkg.tar.zst` |
 | Any distro, nothing installed | `inkline-<version>-x86_64.AppImage` | `chmod +x inkline-*.AppImage`, then run it |
 | Any distro, sandboxed | `inkline-<version>.flatpak` | `flatpak install --user inkline-<version>.flatpak` |
@@ -54,7 +54,7 @@ Each [release](https://github.com/Gshoe2006/inkline/releases) has a package for 
 | macOS 14 (Sonoma) or later, any Mac | `inkline-<version>-macos.dmg` | Open it and drag Inkline to Applications |
 | …only Apple silicon, or only Intel (smaller) | `inkline-<version>-macos-arm64.dmg`, `inkline-<version>-macos-intel.dmg` | The same |
 
-The ARM64 packages need a system from 2024 or later (glibc 2.39: Ubuntu 24.04, Debian 13, Raspberry Pi OS 13 "trixie" or newer), as PySide6's ARM64 build does.
+The 64-bit Intel/AMD Linux packages (all but the Flatpak and Snap, which bring their own) need a system from 2021 or later (glibc 2.34: Ubuntu 22.04, Debian 12, Fedora 35, RHEL 9 or newer), as PySide6 6.12 does; the `.deb` and `.rpm` also need the system's Python 3.10 or newer (openSUSE Leap 15's is older). The ARM64 packages need a system from 2024 or later (glibc 2.39: Ubuntu 24.04, Debian 13, Raspberry Pi OS 13 "trixie" or newer), as PySide6's ARM64 build does.
 
 The `.snap` file isn't from the Snap Store yet, so it's installed with `--dangerous` (not checked by the Store) and doesn't update by itself: Inkline says when there's a new one. The portable `.zip` keeps your settings in your user profile, like the installed app; to update it, Help → Check for updates downloads the new `.zip` for you to unzip in place of the old folder.
 

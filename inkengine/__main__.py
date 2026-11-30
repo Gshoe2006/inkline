@@ -51,7 +51,7 @@ import sys
 
 from .page import PageSpec, Settings, answer_page, backs_page, has_answer, pattern_name, single_page
 from . import i18n, photo, poster
-from .patterns import (GENERATORS, NAMES, blanks, bonds, phonics, wordday, coords, cryptogram, drawread, ladder, maze, memory, name, planner, scramble, speed, spot,
+from .patterns import (GENERATORS, blanks, bonds, phonics, wordday, coords, cryptogram, drawread, maze, memory, name, planner, scramble, speed, spot,
                        words)
 
 
@@ -267,7 +267,6 @@ def main(argv=None):
         output.write(a.out, s, single_page(s, pic))
     print(f"wrote {a.out} (seed {s.seed})")
     if s.gen == "words":   # tell the person about words that didn't fit, as the 2.x app does
-        from .box import Box
         from .canvas import RecordingCanvas
         from .page import design_box, geometry
         from .rng import mulberry32

@@ -718,7 +718,7 @@ class Sidebar(QFrame):
         self.page_count = label("")
         self.page_add = button("Add page", "mini", "Add a page like the last one, with a new design")
         self.page_add.clicked.connect(self.book_page_added)
-        self.page_count_row = self.book_opts.add(_row(self.page_count, self.page_add, stretch_first=True))
+        self.page_count_row = self.book_opts.add(_row(self.page_count, self.page_add))
         self.page_list = _PageList()
         self.page_list.moved.connect(lambda i, j: self.book_page_moved.emit(i, j - i))
         self.page_list.verticalScrollBar().valueChanged.connect(self._request_visible_thumbs)
@@ -772,7 +772,7 @@ class Sidebar(QFrame):
         self.page_back = button("‹ Back to page list", "mini", "Back to the booklet's page list")
         self.page_back.clicked.connect(self.back_to_pages)
         self.page_editing = label("", "legend")
-        ev.addWidget(_row(self.page_editing, self.page_back, stretch_first=True))
+        ev.addWidget(_row(self.page_editing, self.page_back))
         self._editor_lay = ev
         self.page_editor.hide()
         self._page_cols["booklet"].addWidget(self.page_editor)
@@ -803,7 +803,7 @@ class Sidebar(QFrame):
         self.photo_count = label("")
         add = button("Add photos…", "mini")
         add.clicked.connect(lambda: self.open_images.emit(True))
-        self.pbook_opts.add(_row(self.photo_count, add, stretch_first=True))
+        self.pbook_opts.add(_row(self.photo_count, add))
         self.photo_list = QListWidget()
         self.photo_list.setObjectName("photoList")
         self.photo_list.setAccessibleName(tr("Photo book"))
@@ -2298,7 +2298,7 @@ def _tools(*buttons):
     return w
 
 
-def _row(first, second, *more, stretch_first=False):
+def _row(first, second, *more):
     w = QWidget()
     lay = QHBoxLayout(w)
     lay.setContentsMargins(0, 0, 0, 0)

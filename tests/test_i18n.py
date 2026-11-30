@@ -253,7 +253,7 @@ def test_the_window_in_each_language_asks_for_nothing_untranslated(language, tmp
 
 def test_spanish_pages_print_spanish_words_and_keep_n_tilde(spanish):
     from inkengine.canvas import RecordingCanvas
-    from inkengine.page import PageSpec, Settings, draw_page, geometry, single_page
+    from inkengine.page import Settings, draw_page, geometry, single_page
     from inkengine.patterns import crossword, trace, words
     from inkengine.rng import mulberry32
     s = Settings(gen="words", seed=4, dpi=72, name_line=True)
