@@ -189,7 +189,7 @@ ISSUE_URL = "https://github.com/Gshoe2006/inkline/issues/new?template=translatio
 GUIDE_URL = "https://github.com/Gshoe2006/inkline/blob/main/docs/translating.md"
 ENGLISH_NAMES = {"es": "Spanish", "fr": "French", "pt": "Brazilian Portuguese", "de": "German", "it": "Italian",
                  "nl": "Dutch", "pl": "Polish", "sv": "Swedish", "ja": "Japanese", "uk": "Ukrainian", "ru": "Russian",
-                 "zh": "Simplified Chinese", "ko": "Korean"}
+                 "zh": "Simplified Chinese", "ko": "Korean", "ar": "Arabic", "he": "Hebrew"}
 
 
 def form_name(code, own):
