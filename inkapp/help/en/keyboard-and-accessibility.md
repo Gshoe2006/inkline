@@ -26,7 +26,7 @@ Every button, list, slider and check box has a name in your language, and the pr
 
 ## Easier-to-read pages
 
-- **Easier to read**, under **Page text**, prints the page's text in Atkinson Hyperlegible (made for readers with low vision, and recommended for dyslexia), with letters and words spaced wider.
+- **Easier to read**, under **Page text**, prints the page's text in Atkinson Hyperlegible Next (made for readers with low vision, and recommended for dyslexia), with letters and words spaced wider.
 - **Cream paper**, under **Print → Paper**, tints the page on screen and in PDFs; Print still uses white paper.
 
 See also: [Touch screens and tablets](touch-screens-and-tablets.md).

@@ -26,7 +26,7 @@ Varje knapp, lista, reglage och kryssruta har ett namn på ditt språk, och för
 
 ## Sidor som är lättare att läsa
 
-- **Lättare att läsa**, under **Sidtext**, skriver ut sidans text med Atkinson Hyperlegible (gjort för läsare med nedsatt syn, och rekommenderat vid dyslexi), med bokstäver och ord längre isär.
+- **Lättare att läsa**, under **Sidtext**, skriver ut sidans text med Atkinson Hyperlegible Next (gjort för läsare med nedsatt syn, och rekommenderat vid dyslexi), med bokstäver och ord längre isär.
 - **Krämfärgat papper**, under **Skriv ut → Papper**, tonar sidan på skärmen och i PDF-filer; Skriv ut använder fortfarande vitt papper.
 
 Se också: [Pekskärmar och surfplattor](touch-screens-and-tablets.md).

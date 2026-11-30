@@ -26,7 +26,7 @@ Ogni pulsante, elenco, cursore e casella ha un nome nella tua lingua, e l'antepr
 
 ## Pagine più facili da leggere
 
-- **Più facile da leggere**, in **Testo della pagina**, stampa il testo della pagina in Atkinson Hyperlegible (pensato per chi vede poco e consigliato per la dislessia), con lettere e parole più distanziate.
+- **Più facile da leggere**, in **Testo della pagina**, stampa il testo della pagina in Atkinson Hyperlegible Next (pensato per chi vede poco e consigliato per la dislessia), con lettere e parole più distanziate.
 - **Carta color crema**, in **Stampa → Carta**, colora la pagina sullo schermo e nei PDF; la stampa usa comunque carta bianca.
 
 Vedi anche: [Schermi touch e tablet](touch-screens-and-tablets.md).

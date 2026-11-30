@@ -16,12 +16,12 @@ def app():
 
 
 def test_the_font_and_its_spacing():
-    assert qt.easy_family() == "Atkinson Hyperlegible"
+    assert qt.easy_family() == qt.EASY_FAMILY == "Atkinson Hyperlegible Next"
     f = qt.make_font(40, 400, easy=True)
-    assert f.families()[0] == "Atkinson Hyperlegible" and f.letterSpacing() == qt.EASY_LETTERS
+    assert f.families()[0] == qt.EASY_FAMILY and f.letterSpacing() == qt.EASY_LETTERS
     assert f.letterSpacingType() == QFont.SpacingType.PercentageSpacing and f.wordSpacing() == pytest.approx(40 * qt.EASY_WORDS, abs=0.05)
     plain = qt.make_font(40, 400)
-    assert plain.families()[0] != "Atkinson Hyperlegible" and plain.wordSpacing() == 0
+    assert plain.families()[0] != qt.EASY_FAMILY and plain.wordSpacing() == 0
     hand = qt.make_font(40, 400, family="Playwrite GB J", easy=True)   # joined-up handwriting keeps its own font
     assert hand.families()[0] == "Playwrite GB J" and hand.wordSpacing() == 0
     assert qt.make_font(40, 700, easy=True).weight() == QFont.Weight.Bold
@@ -32,10 +32,42 @@ def test_wider_text_measures_wider():
     from PySide6.QtGui import QFontMetricsF
     from inkengine.qt import easy_family
     text = "The afternoon sky turned dark grey"
-    same_font = make_font(30, family=easy_family())          # Atkinson Hyperlegible without the extra spacing
+    same_font = make_font(30, family=easy_family())          # Atkinson Hyperlegible Next without the extra spacing
     plain = QFontMetricsF(same_font).horizontalAdvance(text)
     easy = QFontMetricsF(make_font(30, easy=True)).horizontalAdvance(text)
     assert easy > plain * 1.05                               # spaced wider; measured so, so pages lay it out with room
+
+
+@pytest.mark.parametrize("file", qt.EASY_FILES)
+def test_the_font_has_every_letter_of_every_latin_alphabet(file):
+    """Each alphabet's letters, capital and small, are in the easy font itself, so no word mixes it with a fallback
+    font (the first Atkinson Hyperlegible had no Ą Ć Ę Ł Ń Ś Ź Ż: Polish "Żaba" drew its Ż in another font)."""
+    import os
+    from PySide6.QtGui import QRawFont
+    from inkengine import i18n
+    raw = QRawFont(os.path.join(qt.FONTS_DIR, file), 40)
+    assert raw.isValid()
+    latin = {code: letters for code, letters in i18n.ALPHABETS.items() if all(ch.isascii() or "\u00c0" <= ch <= "\u024f"
+                                                                              for ch in letters)}
+    latin["en"] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    assert {"es", "pl", "sv"} <= set(latin)
+    for code, letters in latin.items():
+        missing = [ch for ch in letters + letters.lower() if not raw.supportsCharacter(ord(ch))]
+        assert not missing, (code, missing)
+    kept = "".join(i18n.KEEP_LETTERS.values()) + "".join(k for v in i18n.SPELL_OUT.values() for k in v)
+    assert all(raw.supportsCharacter(ord(ch)) for ch in kept + kept.lower())
+
+
+def test_polish_words_are_drawn_in_the_easy_font_alone():
+    from PySide6.QtGui import QTextLayout
+    font = qt.make_font(40, easy=True)
+    for word in ("Żaba", "źdźbło", "Łódź", "gęś", "Ćma", "Ńa", "Świat", "Ąę"):
+        layout = QTextLayout(word, font)
+        layout.beginLayout()
+        layout.createLine()
+        layout.endLayout()
+        families = {run.rawFont().familyName() for run in layout.glyphRuns()}
+        assert families == {qt.EASY_FAMILY}, (word, families)
 
 
 def test_draw_page_paints_cream_and_sets_the_canvas():
@@ -56,7 +88,7 @@ def test_svg_says_the_font_and_spacing():
     svg = SvgCanvas(g.W, g.H, g.w, g.h)
     draw_page(svg, g, single_page(s), s)
     out = "".join(svg.out)
-    assert "Atkinson Hyperlegible" in out and 'letter-spacing="' in out and 'word-spacing="' in out
+    assert "'Atkinson Hyperlegible Next'" in out and 'letter-spacing="' in out and 'word-spacing="' in out
 
 
 @pytest.fixture

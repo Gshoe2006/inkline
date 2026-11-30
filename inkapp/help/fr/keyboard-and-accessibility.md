@@ -26,7 +26,7 @@ Chaque bouton, liste, curseur et case à cocher a un nom dans ta langue, et l'ap
 
 ## Des pages plus faciles à lire
 
-- **Plus facile à lire**, dans **Texte de la page**, imprime le texte de la page en Atkinson Hyperlegible (conçue pour les personnes malvoyantes, et recommandée pour la dyslexie), avec des lettres et des mots plus espacés.
+- **Plus facile à lire**, dans **Texte de la page**, imprime le texte de la page en Atkinson Hyperlegible Next (conçue pour les personnes malvoyantes, et recommandée pour la dyslexie), avec des lettres et des mots plus espacés.
 - **Papier crème**, dans **Imprimer → Papier**, teinte la page à l'écran et dans les PDF ; l'impression reste sur papier blanc.
 
 Voir aussi : [Écrans tactiles et tablettes](touch-screens-and-tablets.md).
