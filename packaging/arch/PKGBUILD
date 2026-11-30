@@ -10,6 +10,7 @@ optdepends=('cups: printing to local and network printers'
             'noto-fonts-cjk: kanji, hanzi and hangul beyond those in the bundled Noto Sans JP, SC and KR')
 source=('inkline.py' 'inkline.svg' 'inkline.desktop' 'inkline-mime.xml' 'VERSION' 'LICENSE' 'CHANGELOG.md' 'inkline-app.tar.gz' 'inkline-icons.tar.gz')
 sha256sums=()
+install=inkline.install
 
 package() {
   for f in $(find inkengine inkapp -name '*.py' -o -name '*.gz' -o -name '*.json' -o -name '*.ttf' -o -name 'OFL*.txt' -o -name 'COPYING-*.txt' -o -name '*.md' -o -name '*.inklinetemplate' -o -name '*.png' | grep -v __pycache__); do

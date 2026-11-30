@@ -128,6 +128,19 @@ find /usr/share/inkline /usr/lib/inkline -name __pycache__ -type d -prune -exec 
 PRERM
 chmod 755 "$R/DEBIAN/prerm"
 
+# after installing, upgrading or removing: the menu and taskbar show the icon installed now. GTK's icon cache is
+# rebuilt, and the icon theme folder's time changed, which KDE's own icon cache checks (a file replaced deeper
+# down doesn't change it)
+cat > "$R/DEBIAN/postinst" <<'ICONS'
+#!/bin/sh
+set -e
+touch /usr/share/icons/hicolor 2>/dev/null || true
+command -v gtk-update-icon-cache >/dev/null 2>&1 && gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor 2>/dev/null || true
+command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database -q /usr/share/applications 2>/dev/null || true
+ICONS
+cp "$R/DEBIAN/postinst" "$R/DEBIAN/postrm"
+chmod 755 "$R/DEBIAN/postinst" "$R/DEBIAN/postrm"
+
 SIZE=$(du -sk "$R" | cut -f1)
 cat > "$R/DEBIAN/control" <<CTRL
 Package: inkline

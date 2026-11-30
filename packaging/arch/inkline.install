@@ -1,0 +1,9 @@
+# Arch: after installing, upgrading or removing Inkline, make the menu and taskbar show its current icon.
+# pacman's own hooks update GTK's icon cache; KDE keeps its own and checks the icon theme folder's time,
+# which changing a file deeper down doesn't touch.
+_refresh_icons() {
+  touch /usr/share/icons/hicolor 2>/dev/null || true
+}
+post_install() { _refresh_icons; }
+post_upgrade() { _refresh_icons; }
+post_remove() { _refresh_icons; }

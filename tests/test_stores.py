@@ -17,7 +17,7 @@ DIGESTS = {f"inkline-{V}-windows-setup.exe": "ab" * 32, f"inkline-{V}-macos.dmg"
 
 def test_every_store_gets_its_files(tmp_path):
     files = mm.write_all(str(tmp_path), V, "f" * 40, DIGESTS, "ef" * 32)
-    assert files == ["aur/.SRCINFO", "aur/PKGBUILD", "flathub/io.github.gshoe2006.Inkline.yml", "homebrew/inkline.rb",
+    assert files == ["aur/.SRCINFO", "aur/PKGBUILD", "aur/inkline.install", "flathub/io.github.gshoe2006.Inkline.yml", "homebrew/inkline.rb",
                      "winget/Gshoe2006.Inkline.installer.yaml", "winget/Gshoe2006.Inkline.locale.en-US.yaml",
                      "winget/Gshoe2006.Inkline.yaml"]
     read = lambda rel: (tmp_path / rel).read_text(encoding="utf-8")
@@ -176,3 +176,24 @@ def test_each_store_has_its_steps():
     assert "new-pr" in read("flathub") and "manifests/g/Gshoe2006/Inkline/" in read("winget")
     assert "git clone ssh://aur@aur.archlinux.org/inkline.git" in read("aur") and ".SRCINFO" in read("aur")
     assert "TAP_TOKEN" in read("homebrew")
+
+
+def test_linux_packages_refresh_the_menus_icon():
+    """After installing, upgrading or removing, the menu and taskbar show the icon installed now (KDE kept the old
+    one): each package touches the icon theme folder, whose time KDE's icon cache checks, and rebuilds GTK's."""
+    deb = open(os.path.join(ROOT, "packaging", "debian", "build-deb.sh"), encoding="utf-8").read()
+    assert 'cp "$R/DEBIAN/postinst" "$R/DEBIAN/postrm"' in deb and "touch /usr/share/icons/hicolor" in deb
+    spec = open(os.path.join(ROOT, "packaging", "rpm", "inkline.spec"), encoding="utf-8").read()
+    for section in ("%post\n", "%postun\n"):
+        assert section in spec and "touch /usr/share/icons/hicolor" in spec.split(section, 1)[1].split("%files")[0]
+    arch = open(os.path.join(ROOT, "packaging", "arch", "PKGBUILD"), encoding="utf-8").read()
+    install = open(os.path.join(ROOT, "packaging", "arch", "inkline.install"), encoding="utf-8").read()
+    assert "install=inkline.install" in arch and all(f"{f}()" in install for f in ("post_install", "post_upgrade",
+                                                                                  "post_remove"))
+    assert 'cp "$HERE/arch/inkline.install"' in open(os.path.join(ROOT, "packaging", "build.sh"), encoding="utf-8").read()
+    aur = mm.aur("7.0.1", "0" * 64)
+    assert "install=inkline.install" in aur["PKGBUILD"] and aur["inkline.install"] == install
+    assert "install = inkline.install" in aur[".SRCINFO"]
+    assert "'*.gz'" in aur["PKGBUILD"] and "'COPYING-*.txt'" in aur["PKGBUILD"]   # the stroke data and its licences
+    stub = open(os.path.join(ROOT, "packaging", "installer-stub.sh"), encoding="utf-8").read()
+    assert 'touch "$ICONS"' in stub and "icon-cache.kcache" in stub
