@@ -431,6 +431,8 @@ Inkline is free software: you can redistribute it and/or modify it under the ter
 
 The joined-up handwriting fonts in `inkengine/fonts` are Playwrite GB J, US Trad, US Modern, AU NSW, NZ, IE, CA, ES, MX, FR Trad, BR, PT, DE VA, IT Moderna, NL and PL (copyright 2023 The Playwrite Project Authors), under the SIL Open Font License 1.1; see [inkengine/fonts/OFL.txt](inkengine/fonts/OFL.txt).
 
+The easier-to-read font in `inkengine/fonts` is Atkinson Hyperlegible Next (copyright 2020-2024 The Atkinson Hyperlegible Next Project Authors), under the SIL Open Font License 1.1; see [OFL-AtkinsonHyperlegibleNext.txt](inkengine/fonts/OFL-AtkinsonHyperlegibleNext.txt).
+
 The Japanese fonts in `inkengine/fonts` are Noto Sans JP (copyright 2014-2021 Adobe, with Reserved Font Name 'Source'; [OFL-NotoSansJP.txt](inkengine/fonts/OFL-NotoSansJP.txt)) and Klee One (copyright 2020 The Klee Project Authors; [OFL-KleeOne.txt](inkengine/fonts/OFL-KleeOne.txt)), subset to the characters Inkline prints, under the SIL Open Font License 1.1.
 
 The Chinese and Korean fonts in `inkengine/fonts` are Noto Sans SC and Noto Sans KR (copyright 2014-2021 Adobe, with Reserved Font Name 'Source'; [OFL-NotoSansSC.txt](inkengine/fonts/OFL-NotoSansSC.txt), [OFL-NotoSansKR.txt](inkengine/fonts/OFL-NotoSansKR.txt)) and Inkline Kai, a subset of LXGW WenKai renamed as its Reserved Font Names require (copyright 2021-2026 LXGW; [OFL-InklineKai.txt](inkengine/fonts/OFL-InklineKai.txt)), under the SIL Open Font License 1.1.

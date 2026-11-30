@@ -110,6 +110,7 @@ def joined_family(lang, hand="auto"):
 
 # Atkinson Hyperlegible Next (2025): Latin and extended Latin (Polish, Czech...), unlike its first version's Latin-1
 EASY_FILES = ("AtkinsonHyperlegibleNext-Regular.ttf", "AtkinsonHyperlegibleNext-Bold.ttf")
+EASY_FAMILY = "Atkinson Hyperlegible Next"   # its family name (the SVG output and tests name it)
 EASY_LETTERS = 106   # % of the usual letter spacing, for "Easier to read"
 EASY_WORDS = 0.16    # extra space between words, in font sizes
 
