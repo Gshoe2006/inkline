@@ -186,8 +186,9 @@ class HelpButton(QToolButton):
 class FoldHead(QToolButton):
     """A fold's heading: its arrow just before the title, at the right of the heading in Arabic and Hebrew. Qt draws a
     tool button's arrow (setArrowType) at its left whatever the direction, though it mirrors an icon; so the arrow is
-    painted as an icon, in the heading's text colour (the accent's text colour under the mouse or the keyboard's focus,
-    as the title is), and setArrowType still says which way it points and sizes the button."""
+    painted as an icon, in the muted colour (the accent's text colour under the mouse or the keyboard's focus, as the
+    title is; the desktop's text colour in its style), and setArrowType still says which way it points and sizes the
+    button."""
 
     def paintEvent(self, _event):
         from PySide6.QtCore import QPointF
@@ -198,10 +199,11 @@ class FoldHead(QToolButton):
         arrow = self.arrowType()
         if arrow != Qt.ArrowType.NoArrow:
             colour = opt.palette.color(QPalette.ColorRole.ButtonText)
-            lit = opt.state & (QStyle.StateFlag.State_MouseOver | QStyle.StateFlag.State_HasFocus)
-            if lit and self.isEnabled() and theme._APPLIED["look"] == "inkline":
+            if theme._APPLIED["look"] == "inkline":   # muted, as quiet as the "?" beside it; the accent when the title is
                 from PySide6.QtGui import QColor
-                colour = QColor(theme.tokens().accent_text)
+                lit = opt.state & (QStyle.StateFlag.State_MouseOver | QStyle.StateFlag.State_HasFocus)
+                t = theme.tokens()
+                colour = QColor(t.accent_text if lit and self.isEnabled() else t.muted)
             size, ratio = opt.iconSize, self.devicePixelRatioF()
             pix = QPixmap(size * ratio)
             pix.setDevicePixelRatio(ratio)
