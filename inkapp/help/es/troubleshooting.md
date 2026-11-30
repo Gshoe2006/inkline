@@ -38,4 +38,15 @@ Los cuadernillos, pósteres y juegos para la clase grandes tardan en dibujarse: 
 
 **Ayuda → Acerca de Inkline** muestra tu versión. Informa del problema en la página de Inkline en GitHub, y di qué versión y qué sistema usas.
 
+## Desinstalar Inkline
+
+Si Inkline busca actualizaciones con Inkline cerrado, desactívalo primero: **Ayuda → Buscar actualizaciones automáticamente → Nunca**. Luego quita Inkline según cómo lo instalaste:
+
+- Windows: Configuración → Aplicaciones → Inkline → Desinstalar, o `winget uninstall Gshoe2006.Inkline`. Una copia portátil: borra su carpeta.
+- Mac: arrastra Inkline de Aplicaciones a la Papelera, o `brew uninstall --cask inkline`.
+- Linux: `sudo apt remove inkline`, `sudo dnf remove inkline` o `sudo pacman -R inkline`; `flatpak uninstall io.github.gshoe2006.Inkline`; `sudo snap remove inkline`; para el `.run`, `sh ~/.local/share/inkline/uninstall.sh`. Una AppImage: borra el archivo.
+- Android: mantén pulsado el icono de Inkline y elige Desinstalar.
+
+Tus proyectos y páginas guardadas siguen donde los guardaste. La configuración de Inkline, los ajustes guardados y las listas de clase también se quedan, así que una instalación nueva empieza donde lo dejaste: para quitarlos, borra la carpeta `%APPDATA%\Inkline` en Windows, o `~/.config/inkline` en Mac o Linux (Flatpak: `~/.var/app/io.github.gshoe2006.Inkline`). Snap y Android los quitan con la aplicación.
+
 Ver también: [Imprimir](printing.md), [Proyectos y ajustes guardados](projects-and-presets.md).

@@ -38,4 +38,15 @@ Big booklets, posters and class sets take a while to draw: a message shows the p
 
 **Help → About Inkline** shows your version. Report a problem on Inkline's GitHub page, and say which version and system you use.
 
+## Uninstalling Inkline
+
+If Inkline checks for updates while it's closed, turn that off first: **Help → Check for updates automatically → Never**. Then remove Inkline the way you installed it:
+
+- Windows: Settings → Apps → Inkline → Uninstall, or `winget uninstall Gshoe2006.Inkline`. A portable copy: delete its folder.
+- Mac: drag Inkline from Applications to the Trash, or `brew uninstall --cask inkline`.
+- Linux: `sudo apt remove inkline`, `sudo dnf remove inkline` or `sudo pacman -R inkline`; `flatpak uninstall io.github.gshoe2006.Inkline`; `sudo snap remove inkline`; for the `.run`, `sh ~/.local/share/inkline/uninstall.sh`. An AppImage: delete the file.
+- Android: hold Inkline's icon and choose Uninstall.
+
+Your projects and saved pages stay where you saved them. Inkline's settings, presets and class lists stay too, so a new install starts where you left off: to remove them, delete the folder `%APPDATA%\Inkline` on Windows, or `~/.config/inkline` on a Mac or Linux (Flatpak: `~/.var/app/io.github.gshoe2006.Inkline`). A Snap and Android remove them with the app.
+
 See also: [Printing](printing.md), [Projects and presets](projects-and-presets.md).

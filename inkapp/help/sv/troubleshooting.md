@@ -38,4 +38,15 @@ Stora häften, affischer och klassuppsättningar tar en stund att rita: ett medd
 
 **Hjälp → Om Inkline** visar din version. Rapportera ett problem på Inklines GitHub-sida, och berätta vilken version och vilket system du använder.
 
+## Avinstallera Inkline
+
+Om Inkline söker efter uppdateringar även medan det är stängt, stäng av det först: **Hjälp → Sök efter uppdateringar automatiskt → Aldrig**. Ta sedan bort Inkline på samma sätt som du installerade det:
+
+- Windows: Inställningar → Appar → Inkline → Avinstallera, eller `winget uninstall Gshoe2006.Inkline`. En portabel kopia: radera mappen.
+- Mac: dra Inkline från Program till papperskorgen, eller `brew uninstall --cask inkline`.
+- Linux: `sudo apt remove inkline`, `sudo dnf remove inkline` eller `sudo pacman -R inkline`; `flatpak uninstall io.github.gshoe2006.Inkline`; `sudo snap remove inkline`; för `.run`: `sh ~/.local/share/inkline/uninstall.sh`. En AppImage: radera filen.
+- Android: håll ned Inklines ikon och välj Avinstallera.
+
+Dina projekt och sparade sidor ligger kvar där du sparade dem. Inklines inställningar, förinställningar och klasslistor ligger också kvar, så en ny installation börjar där du slutade. Ta bort dem genom att radera mappen `%APPDATA%\Inkline` i Windows, eller `~/.config/inkline` på Mac och Linux (Flatpak: `~/.var/app/io.github.gshoe2006.Inkline`). En Snap och Android tar bort dem tillsammans med appen.
+
 Se också: [Utskrift](printing.md), [Projekt och förinställningar](projects-and-presets.md).

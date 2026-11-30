@@ -38,4 +38,15 @@ Grote boekjes, posters en klassensets hebben tijd nodig om te tekenen: een beric
 
 **Help → Over Inkline** toont je versie. Meld het probleem op de GitHub-pagina van Inkline, en zeg welke versie en welk systeem je gebruikt.
 
+## Inkline verwijderen
+
+Zoekt Inkline ook naar updates als het dicht is, zet dat dan eerst uit: **Help → Automatisch naar updates zoeken → Nooit**. Verwijder Inkline daarna zoals je het hebt geïnstalleerd:
+
+- Windows: Instellingen → Apps → Inkline → Verwijderen, of `winget uninstall Gshoe2006.Inkline`. Een draagbare kopie: verwijder de map.
+- Mac: sleep Inkline van Apps naar de prullenmand, of `brew uninstall --cask inkline`.
+- Linux: `sudo apt remove inkline`, `sudo dnf remove inkline` of `sudo pacman -R inkline`; `flatpak uninstall io.github.gshoe2006.Inkline`; `sudo snap remove inkline`; voor de `.run` `sh ~/.local/share/inkline/uninstall.sh`. Een AppImage: verwijder het bestand.
+- Android: houd het pictogram van Inkline ingedrukt en kies Verwijderen.
+
+Je projecten en opgeslagen pagina's blijven waar je ze hebt opgeslagen. De instellingen, voorinstellingen en klassenlijsten van Inkline blijven ook, dus een nieuwe installatie gaat verder waar je was: om ze te verwijderen, verwijder je de map `%APPDATA%\Inkline` op Windows, of `~/.config/inkline` op een Mac of Linux (Flatpak: `~/.var/app/io.github.gshoe2006.Inkline`). Een Snap en Android verwijderen ze met de app.
+
 Zie ook: [Afdrukken](printing.md), [Projecten en voorinstellingen](projects-and-presets.md).

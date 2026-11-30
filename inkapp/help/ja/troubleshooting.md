@@ -38,4 +38,15 @@ Inklineを最初に起動したとき、アップデートを確認するかど�
 
 **ヘルプ → Inklineについて**でバージョンを確認できます。InklineのGitHubページで問題を報告し、使っているバージョンとシステムを書いてください。
 
+## Inklineのアンインストール
+
+Inklineを閉じている間もアップデートを確認するようにしているときは、先にそれを止めます：**ヘルプ → アップデートを自動で確認 → しない**。それから、インストールした方法に合わせてInklineを削除します。
+
+- Windows：設定 → アプリ → Inkline → アンインストール、または`winget uninstall Gshoe2006.Inkline`。ポータブル版：そのフォルダーを削除します。
+- Mac：アプリケーションからInklineをゴミ箱にドラッグするか、`brew uninstall --cask inkline`。
+- Linux：`sudo apt remove inkline`、`sudo dnf remove inkline`、`sudo pacman -R inkline`のどれか。`flatpak uninstall io.github.gshoe2006.Inkline`、`sudo snap remove inkline`。`.run`なら`sh ~/.local/share/inkline/uninstall.sh`。AppImage：そのファイルを削除します。
+- Android：Inklineのアイコンを長押しして、アンインストールを選びます。
+
+プロジェクトや保存したページは、保存した場所に残ります。Inklineの設定、プリセット、クラス名簿も残るので、もう一度インストールすると前の続きから使えます。これも消すときは、Windowsでは`%APPDATA%\Inkline`、MacとLinuxでは`~/.config/inkline`（Flatpakは`~/.var/app/io.github.gshoe2006.Inkline`）のフォルダーを削除します。SnapとAndroidでは、アプリといっしょに消えます。
+
 関連ページ：[印刷](printing.md)、[プロジェクトとプリセット](projects-and-presets.md)。

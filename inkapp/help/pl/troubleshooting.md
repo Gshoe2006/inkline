@@ -38,4 +38,15 @@ Duże książeczki, plakaty i komplety dla klasy rysują się chwilę: komunikat
 
 **Pomoc → O programie Inkline** pokazuje twoją wersję. Zgłoś problem na stronie Inkline na GitHubie i napisz, jakiej wersji i systemu używasz.
 
+## Odinstalowanie Inkline
+
+Jeśli Inkline sprawdza aktualizacje także wtedy, gdy jest zamknięty, najpierw to wyłącz: **Pomoc → Sprawdzaj aktualizacje automatycznie → Nigdy**. Potem usuń Inkline tak, jak go zainstalowano:
+
+- Windows: Ustawienia → Aplikacje → Inkline → Odinstaluj albo `winget uninstall Gshoe2006.Inkline`. Kopia przenośna: usuń jej folder.
+- Mac: przeciągnij Inkline z folderu Aplikacje do Kosza albo `brew uninstall --cask inkline`.
+- Linux: `sudo apt remove inkline`, `sudo dnf remove inkline` albo `sudo pacman -R inkline`; `flatpak uninstall io.github.gshoe2006.Inkline`; `sudo snap remove inkline`; dla `.run`: `sh ~/.local/share/inkline/uninstall.sh`. AppImage: usuń plik.
+- Android: przytrzymaj ikonę Inkline i wybierz Odinstaluj.
+
+Twoje projekty i zapisane strony zostają tam, gdzie je zapisano. Ustawienia, zestawy i listy klas Inkline też zostają, więc nowa instalacja zaczyna tam, gdzie skończono: aby je usunąć, usuń folder `%APPDATA%\Inkline` w Windows albo `~/.config/inkline` na Macu i w Linuksie (Flatpak: `~/.var/app/io.github.gshoe2006.Inkline`). Snap i Android usuwają je razem z aplikacją.
+
 Zobacz też: [Drukowanie](printing.md), [Projekty i zestawy](projects-and-presets.md).

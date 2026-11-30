@@ -38,4 +38,15 @@ Les grands livrets, affiches et séries pour la classe prennent du temps à dess
 
 **Aide → À propos d'Inkline** montre ta version. Signale le problème sur la page GitHub d'Inkline, en précisant ta version et ton système.
 
+## Désinstaller Inkline
+
+Si Inkline recherche les mises à jour quand il est fermé, désactive-le d'abord : **Aide → Rechercher les mises à jour automatiquement → Jamais**. Ensuite, retire Inkline selon la façon dont tu l'as installé :
+
+- Windows : Paramètres → Applications → Inkline → Désinstaller, ou `winget uninstall Gshoe2006.Inkline`. Une copie portable : supprime son dossier.
+- Mac : fais glisser Inkline des Applications vers la Corbeille, ou `brew uninstall --cask inkline`.
+- Linux : `sudo apt remove inkline`, `sudo dnf remove inkline` ou `sudo pacman -R inkline` ; `flatpak uninstall io.github.gshoe2006.Inkline` ; `sudo snap remove inkline` ; pour le `.run`, `sh ~/.local/share/inkline/uninstall.sh`. Une AppImage : supprime le fichier.
+- Android : appuie longuement sur l'icône d'Inkline et choisis Désinstaller.
+
+Tes projets et pages enregistrées restent là où tu les as enregistrés. Les réglages, préréglages et listes de classe d'Inkline restent aussi, et une nouvelle installation reprend là où tu t'étais arrêté : pour les retirer, supprime le dossier `%APPDATA%\Inkline` sous Windows, ou `~/.config/inkline` sur Mac ou Linux (Flatpak : `~/.var/app/io.github.gshoe2006.Inkline`). Un Snap et Android les retirent avec l'application.
+
 Voir aussi : [Impression](printing.md), [Projets et préréglages](projects-and-presets.md).

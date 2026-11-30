@@ -38,4 +38,15 @@ Livretos, pôsteres e conjuntos para a turma grandes demoram para ser desenhados
 
 **Ajuda → Sobre o Inkline** mostra a sua versão. Relate o problema na página do Inkline no GitHub, dizendo a versão e o sistema que você usa.
 
+## Desinstalar o Inkline
+
+Se o Inkline procura atualizações com o Inkline fechado, desative isso primeiro: **Ajuda → Procurar atualizações automaticamente → Nunca**. Depois remova o Inkline do jeito que você o instalou:
+
+- Windows: Configurações → Aplicativos → Inkline → Desinstalar, ou `winget uninstall Gshoe2006.Inkline`. Uma cópia portátil: apague a pasta dela.
+- Mac: arraste o Inkline de Aplicativos para o Lixo, ou `brew uninstall --cask inkline`.
+- Linux: `sudo apt remove inkline`, `sudo dnf remove inkline` ou `sudo pacman -R inkline`; `flatpak uninstall io.github.gshoe2006.Inkline`; `sudo snap remove inkline`; para o `.run`, `sh ~/.local/share/inkline/uninstall.sh`. Uma AppImage: apague o arquivo.
+- Android: toque e segure o ícone do Inkline e escolha Desinstalar.
+
+Seus projetos e páginas salvas continuam onde você os salvou. As configurações, predefinições e listas de turma do Inkline também ficam, então uma instalação nova começa de onde você parou: para removê-las, apague a pasta `%APPDATA%\Inkline` no Windows, ou `~/.config/inkline` no Mac ou no Linux (Flatpak: `~/.var/app/io.github.gshoe2006.Inkline`). O Snap e o Android as removem junto com o app.
+
 Veja também: [Impressão](printing.md), [Projetos e predefinições](projects-and-presets.md).
