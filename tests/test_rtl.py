@@ -86,6 +86,25 @@ def test_the_window_is_mirrored(hebrew_window):
     assert "railButton:checked" in sheet and "border-right: 4px" in sheet and "letter-spacing" not in sheet
 
 
+def _dark_columns(img, rows):
+    """The x of every column with a dark pixel in those rows (the arrow's and the title's ink)."""
+    return [x for x in range(img.width()) if any(img.pixelColor(x, y).lightness() < 128 for y in rows)]
+
+
+def test_a_folds_arrow_is_just_before_its_title_right_to_left(hebrew_window):
+    """A fold's heading reads from the right: its arrow at the right, next to the title, not at the far left by the
+    "?" (Qt draws a tool button's arrow at its left whatever the direction)."""
+    head = hebrew_window.sidebar.folds["copies"].head
+    hebrew_window.sidebar.show_page("print")
+    settle_layouts()
+    from PySide6.QtCore import QRect
+    img = hebrew_window.grab(QRect(head.mapTo(hebrew_window, QPoint(0, 0)), head.size())).toImage()
+    ink = _dark_columns(img, range(img.height()))
+    assert ink and ink[-1] > img.width() * 0.9                 # the arrow at the right edge
+    gaps = [b - a for a, b in zip(ink, ink[1:])]
+    assert max(gaps) < 2 * head.fontMetrics().height(), gaps   # arrow and title together, no wide gap between them
+
+
 def test_the_stylesheet_is_mirrored_side_for_side():
     from inkapp.theme import mirror_css
     out = mirror_css("a { border-left: 4px; padding-right: 1px; text-align: left; letter-spacing: 1px; "

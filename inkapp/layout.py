@@ -169,6 +169,46 @@ class HelpButton(QToolButton):
         self.clicked.connect(lambda: self.wanted.emit(self.page, self.anchor))
 
 
+class FoldHead(QToolButton):
+    """A fold's heading: its arrow just before the title, at the right of the heading in Arabic and Hebrew. Qt draws a
+    tool button's arrow (setArrowType) at its left whatever the direction, though it mirrors an icon; so the arrow is
+    painted as an icon, in the heading's text colour (the accent's text colour under the mouse or the keyboard's focus,
+    as the title is), and setArrowType still says which way it points and sizes the button."""
+
+    def paintEvent(self, _event):
+        from PySide6.QtCore import QPointF
+        from PySide6.QtGui import QPainter, QPalette, QPolygonF
+        from PySide6.QtWidgets import QStyleOptionToolButton, QStylePainter
+        opt = QStyleOptionToolButton()
+        self.initStyleOption(opt)
+        arrow = self.arrowType()
+        if arrow != Qt.ArrowType.NoArrow:
+            colour = opt.palette.color(QPalette.ColorRole.ButtonText)
+            lit = opt.state & (QStyle.StateFlag.State_MouseOver | QStyle.StateFlag.State_HasFocus)
+            if lit and self.isEnabled() and theme._APPLIED["look"] == "inkline":
+                from PySide6.QtGui import QColor
+                colour = QColor(theme.tokens().accent_text)
+            size, ratio = opt.iconSize, self.devicePixelRatioF()
+            pix = QPixmap(size * ratio)
+            pix.setDevicePixelRatio(ratio)
+            pix.fill(Qt.GlobalColor.transparent)
+            p = QPainter(pix)
+            p.setRenderHint(QPainter.RenderHint.Antialiasing)
+            p.setPen(Qt.PenStyle.NoPen)
+            p.setBrush(colour)
+            mid, r = QPointF(size.width() / 2, size.height() / 2), min(size.width(), size.height()) * 0.25
+            points = {Qt.ArrowType.DownArrow: [(-r, -r / 2), (r, -r / 2), (0, r / 2)],
+                      Qt.ArrowType.UpArrow: [(-r, r / 2), (r, r / 2), (0, -r / 2)],
+                      Qt.ArrowType.RightArrow: [(-r / 2, -r), (r / 2, 0), (-r / 2, r)],
+                      Qt.ArrowType.LeftArrow: [(r / 2, -r), (-r / 2, 0), (r / 2, r)]}[arrow]
+            p.drawPolygon(QPolygonF([mid + QPointF(x, y) for x, y in points]))
+            p.end()
+            opt.icon = QIcon(pix)
+            opt.arrowType = Qt.ArrowType.NoArrow
+            opt.features &= ~QStyleOptionToolButton.ToolButtonFeature.Arrow
+        QStylePainter(self).drawComplexControl(QStyle.ComplexControl.CC_ToolButton, opt)
+
+
 class Fold(QWidget):
     """A section that opens and closes (its heading is the button). Same .add() as widgets.Section. With guide=(page,
     anchor), a HelpButton (.help) at the heading's right opens the user guide there."""
@@ -180,7 +220,7 @@ class Fold(QWidget):
         outer.setContentsMargins(0, 0, 0, 0)
         outer.setSpacing(theme.HEADING_GAP)
         self.title = tr(title)
-        self.head = QToolButton()
+        self.head = FoldHead()
         self.head.setObjectName("foldHead")
         self.head.setCheckable(True)
         self.head.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
