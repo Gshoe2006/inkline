@@ -12,7 +12,7 @@ They're kept in preferences.json (defaults, save_format, the update, gallery and
 menus keep them.
 """
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QSize, Qt
 from PySide6.QtWidgets import QDialog, QHBoxLayout, QVBoxLayout
 
 from inkengine import i18n
@@ -181,8 +181,18 @@ class SettingsDialog(QDialog):
             for c in (self.paper, self.orient, self.margin, self.dpi, self.format, self.schedule, self.language,
                       self.gallery, *self.extra.values()):
                 c.setEnabled(False)
-        self.setMinimumWidth(640)
+        self.setMinimumWidth(680)   # the hints on fewer lines: it fits a 768-pixel screen in a wide font too
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+
+    def sizeHint(self):
+        """Its size at the width it opens at (at least the minimum): the hints wrap onto fewer lines there than at
+        the narrower width Qt would otherwise measure (in a wide font like DejaVu Sans)."""
+        hint = super().sizeHint()
+        w = max(hint.width(), self.minimumWidth())
+        lay = self.layout()
+        if lay is not None and lay.hasHeightForWidth():
+            hint = QSize(w, lay.totalHeightForWidth(w))
+        return hint
 
     def showEvent(self, ev):
         # opened at its full size: below its size hint the lists were squashed (the Theme list to 19 px)

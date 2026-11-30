@@ -3,6 +3,7 @@ App Store, print through iOS's dialog, touch layout, folders), the icon, Info.pl
 import importlib.util
 import json
 import os
+import re
 import plistlib
 import struct
 import sys
@@ -341,9 +342,9 @@ def test_screenshot_sizes_app_store_connect_takes(tmp_path):
 # --- CI and docs ---------------------------------------------------------------------------------------------------
 def test_ci_builds_for_the_simulator_and_devices_and_tests_on_iphone_and_ipad():
     flow = _read(".github", "workflows", "ios.yml")
-    import yaml
-    jobs = yaml.safe_load(flow)["jobs"]
-    assert set(jobs) == {"simulator", "device"} and all(j["runs-on"] == "macos-15" for j in jobs.values())
+    # the two jobs and their runner, read from the file as written (CI has no YAML library)
+    jobs = re.findall(r"^  ([a-z-]+):\n    runs-on: (\S+)", flow.split("\njobs:\n", 1)[1], re.M)
+    assert dict(jobs) == {"simulator": "macos-15", "device": "macos-15"}
     assert "sh packaging/ios/fetch-wheels.sh simulator wheels" in flow and "fetch-wheels.sh device wheels" in flow
     assert "packaging/ios/build.py --target simulator" in flow and "packaging/ios/build.py --target device" in flow
     assert 'simulator_test.py iphone "$APP" ios-iphone --selftest' in flow and 'simulator_test.py ipad "$APP"' in flow
