@@ -90,7 +90,9 @@ def settings_of(s):
     for p, page in zip(out["page_list"], s.page_list):
         if page.get("layout"):
             p["layout"] = _layout_out(page["layout"])
-    out["layout"] = _layout_out(s.layout)
+    out.pop("layout", None)
+    if s.layout:   # (left out when there's none: a template without one reads as it always did)
+        out["layout"] = _layout_out(s.layout)
     return out
 
 
