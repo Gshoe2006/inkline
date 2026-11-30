@@ -190,8 +190,10 @@ def test_info_plist_declares_inklines_files_version_and_folders():
     exts = [t["UTTypeTagSpecification"]["public.filename-extension"] for t in info["UTExportedTypeDeclarations"]]
     assert exts == [["inkline"], ["inklinetemplate"], ["inklinewords"]]   # the same file types as the Mac app
     assert [t["UTTypeIdentifier"] for t in info["UTExportedTypeDeclarations"]] == [
-        "io.github.gshoe2006.Inkline.project", "io.github.gshoe2006.Inkline.template"]   # the Mac app's types
-    assert [d["CFBundleTypeName"] for d in info["CFBundleDocumentTypes"]] == ["Inkline project", "Inkline template"]
+        "io.github.gshoe2006.Inkline.project", "io.github.gshoe2006.Inkline.template",
+        "io.github.gshoe2006.Inkline.words"]   # the Mac app's types
+    assert [d["CFBundleTypeName"] for d in info["CFBundleDocumentTypes"]] == ["Inkline project", "Inkline template",
+                                                                              "Inkline word list"]
     assert info["UIFileSharingEnabled"] is True and info["LSSupportsOpeningDocumentsInPlace"] is True
     assert info["ITSAppUsesNonExemptEncryption"] is False
     assert info["CFBundleIcons"]["CFBundlePrimaryIcon"]["CFBundleIconName"] == "AppIcon"
