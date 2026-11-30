@@ -213,7 +213,7 @@ PICTURES = {"house": "房子", "star": "星星", "heart": "爱心", "fish": "鱼
             "apple": "苹果", "gem": "宝石", "butterfly": "蝴蝶"}
 
 # sound sort: what children learn first in Chinese is pinyin, so the words are sorted by the initial (声母) of their
-# first syllable: b p m f d t n l, then g k h j q x, then zh ch sh z c s. Each word with its pinyin, so a child who
+# first syllable: b p m f d t, then n l g k h j, then q x zh ch sh z. Each word with its pinyin, so a child who
 # doesn't read the characters yet can sort it by sound
 SOUNDS = [
     ("start", {"b": ["爸爸 bàba", "白菜 báicài", "包子 bāozi", "杯子 bēizi", "鼻子 bízi", "冰棍 bīnggùn",
@@ -227,35 +227,31 @@ SOUNDS = [
                "d": ["大象 dàxiàng", "弟弟 dìdi", "灯笼 dēnglong", "豆子 dòuzi", "蛋糕 dàngāo", "肚子 dùzi",
                      "电视 diànshì", "地图 dìtú"],
                "t": ["兔子 tùzi", "太阳 tàiyáng", "糖果 tángguǒ", "桃子 táozi", "土豆 tǔdòu", "头发 tóufa",
-                     "梯子 tīzi", "铁路 tiělù"],
-               "n": ["奶奶 nǎinai", "牛奶 niúnǎi", "南瓜 nánguā", "鸟窝 niǎowō", "柠檬 níngméng", "女孩 nǚhái",
+                     "梯子 tīzi", "铁路 tiělù"]}),
+    ("start", {"n": ["奶奶 nǎinai", "牛奶 niúnǎi", "南瓜 nánguā", "鸟窝 niǎowō", "柠檬 níngméng", "女孩 nǚhái",
                      "闹钟 nàozhōng", "泥土 nítǔ"],
                "l": ["老虎 lǎohǔ", "篮球 lánqiú", "萝卜 luóbo", "辣椒 làjiāo", "铃铛 língdang", "楼梯 lóutī",
-                     "绿叶 lǜyè", "轮子 lúnzi"]}),
-    ("start", {"g": ["哥哥 gēge", "狗熊 gǒuxióng", "鸽子 gēzi", "公鸡 gōngjī", "果汁 guǒzhī", "锅盖 guōgài",
+                     "绿叶 lǜyè", "轮子 lúnzi"],
+               "g": ["哥哥 gēge", "狗熊 gǒuxióng", "鸽子 gēzi", "公鸡 gōngjī", "果汁 guǒzhī", "锅盖 guōgài",
                      "鼓手 gǔshǒu", "瓜子 guāzǐ"],
                "k": ["筷子 kuàizi", "裤子 kùzi", "孔雀 kǒngquè", "口袋 kǒudai", "蝌蚪 kēdǒu", "可乐 kělè",
                      "宽大 kuāndà", "课本 kèběn"],
                "h": ["猴子 hóuzi", "花朵 huāduǒ", "蝴蝶 húdié", "河马 hémǎ", "火车 huǒchē", "荷花 héhuā",
                      "黄瓜 huángguā", "海豚 hǎitún"],
                "j": ["鸡蛋 jīdàn", "姐姐 jiějie", "饺子 jiǎozi", "金鱼 jīnyú", "橘子 júzi", "剪刀 jiǎndāo",
-                     "镜子 jìngzi", "积木 jīmù"],
-               "q": ["气球 qìqiú", "青蛙 qīngwā", "企鹅 qǐ'é", "铅笔 qiānbǐ", "裙子 qúnzi", "桥梁 qiáoliáng",
+                     "镜子 jìngzi", "积木 jīmù"]}),
+    ("start", {"q": ["气球 qìqiú", "青蛙 qīngwā", "企鹅 qǐ'é", "铅笔 qiānbǐ", "裙子 qúnzi", "桥梁 qiáoliáng",
                      "钱包 qiánbāo", "蜻蜓 qīngtíng"],
                "x": ["西瓜 xīguā", "熊猫 xióngmāo", "小鸟 xiǎoniǎo", "星星 xīngxing", "鞋子 xiézi", "香蕉 xiāngjiāo",
-                     "雪人 xuěrén", "信封 xìnfēng"]}),
-    ("start", {"zh": ["猪 zhū", "桌子 zhuōzi", "竹子 zhúzi", "蜘蛛 zhīzhū", "纸船 zhǐchuán", "珍珠 zhēnzhū",
+                     "雪人 xuěrén", "信封 xìnfēng"],
+               "zh": ["猪 zhū", "桌子 zhuōzi", "竹子 zhúzi", "蜘蛛 zhīzhū", "纸船 zhǐchuán", "珍珠 zhēnzhū",
                       "钟表 zhōngbiǎo", "章鱼 zhāngyú"],
                "ch": ["虫子 chóngzi", "窗户 chuānghu", "船长 chuánzhǎng", "叉子 chāzi", "茶杯 chábēi", "床单 chuángdān",
                       "春天 chūntiān", "尺子 chǐzi"],
                "sh": ["狮子 shīzi", "书包 shūbāo", "手套 shǒutào", "沙子 shāzi", "勺子 sháozi", "山羊 shānyáng",
                       "树叶 shùyè", "石头 shítou"],
                "z": ["嘴巴 zuǐba", "粽子 zòngzi", "足球 zúqiú", "字典 zìdiǎn", "座位 zuòwèi", "早饭 zǎofàn",
-                     "紫色 zǐsè", "枣树 zǎoshù"],
-               "c": ["草莓 cǎoméi", "彩虹 cǎihóng", "刺猬 cìwei", "菜园 càiyuán", "厕所 cèsuǒ", "葱花 cōnghuā",
-                     "醋瓶 cùpíng", "村庄 cūnzhuāng"],
-               "s": ["松鼠 sōngshǔ", "伞 sǎn", "扫帚 sàozhou", "三角 sānjiǎo", "森林 sēnlín", "塑料 sùliào",
-                     "蒜头 suàntóu", "嗓子 sǎngzi"]}),
+                     "紫色 zǐsè", "枣树 zǎoshù"]}),
 ]
 
 # words of the day: things to draw (ages 4-6), describing and doing words (7-9), richer words (10 and up)

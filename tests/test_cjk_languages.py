@@ -76,7 +76,7 @@ def test_every_word_list_is_written_in_the_language(lang):
 
 def test_sound_sorts_sort_by_what_children_learn_first():
     """Chinese: the pinyin initial of a word's first syllable; Korean: its first consonant, then its 받침."""
-    assert phonics.stage_sounds(0, "zh") == list("bpmfdtnl")
+    assert phonics.stage_sounds(0, "zh") == list("bpmfdt") and phonics.stage_sounds(0, "ko") == list("ㄱㄴㄷㄹㅁㅂ")
     for _how, table in phonics.SOUNDS["zh"]:
         for sound, items in table.items():
             for item in items:

@@ -217,6 +217,8 @@ def test_each_language_has_three_stages_of_real_sounds(lang):
             assert len(words) >= 6 and len(set(words)) == len(words), (lang, sound)
             assert not seen & set(words), (lang, sound)   # no word in two columns
             seen |= set(words)
+            if lang in ("zh", "ko"):   # pinyin initials and jamo: test_cjk_languages checks them
+                continue
             if how == "start":
                 assert all(w.lower().startswith(sound.lower()) for w in words), (lang, sound)
             else:

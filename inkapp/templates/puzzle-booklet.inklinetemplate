@@ -75,6 +75,8 @@
   "trace_hand": "auto",
   "trace_source": "upper",
   "trace_text": "",
+  "trace_dir": "across",
+  "read_dir": "across",
   "cross_theme": "animals",
   "cross_words": "",
   "sheet": "one",

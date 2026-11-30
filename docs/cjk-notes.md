@@ -83,8 +83,8 @@ Google Fonts static instances; the @expo-google-fonts npm packages have them) an
 - Logic puzzle: Korean particles depend on the word's last sound (을/를, 은/는), so each clue form carries its own
   particle (사과를, 귤을) and the children's names all end in a vowel; Chinese templates need no inflection.
 - Sound sort: Chinese children learn pinyin first, so the stages sort words (each with its pinyin) by the initial
-  of their first syllable: b p m f d t n l, then g k h j q x, then zh ch sh z c s. Radicals were the alternative; they
-  come later, with characters. Korean sorts by first consonant (ㄱ-ㅅ, then ㅇ-ㅎ), then by the final consonant
+  of their first syllable: b p m f d t, then n l g k h j, then q x zh ch sh z. Radicals were the alternative; they
+  come later, with characters. Korean sorts by first consonant (ㄱ-ㅂ, then ㅅ ㅇ ㅈ ㅊ ㅍ ㅎ), then by the final consonant
   (받침) heard, each word having exactly one.
 
 ## Handwriting and stroke order
