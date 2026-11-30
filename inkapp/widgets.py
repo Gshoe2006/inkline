@@ -6,6 +6,7 @@ SubOptions  indented options with a line on their left, shown while their parent
 Pair        two rows side by side (2.x's .pair)
 Hint        small muted help text (2.x's .hint)
 Pager       ‹ Page 3 of 14 › (2.x's .pager)
+MenuPushButton  a button that opens a menu, its text ending in "  ▾" (Add, Start again, Word lists)
 
 own_look() and paint_frame() give a floating card (the tour's, the preview's "rendering…") its own background and
 border when Inkline's stylesheet is off (View → Use my desktop's style), where it would otherwise be see-through.
@@ -86,6 +87,57 @@ def button(text, role=None, tip=None):
         b.setToolTip(tr(tip))
     b.setCursor(Qt.CursorShape.PointingHandCursor)
     return b
+
+
+class MenuPushButton(QPushButton):
+    """A button that opens a menu (Add, Start again, Word lists): its text ends in "  ▾", as the toolbar's Presets
+    and Menu do, and no style draws an arrow of its own beside it (the desktop's style drew one too: two arrows).
+    The accessible name is the text without the arrow."""
+
+    def __init__(self, text, role="mini", tip=None):
+        super().__init__(tr(text) + "  ▾")
+        self.setAccessibleName(tr(text))
+        if role:
+            _role(self, role)
+        if tip:
+            self.setToolTip(tr(tip))
+        self.setCursor(Qt.CursorShape.PointingHandCursor)
+        from PySide6.QtWidgets import QMenu
+        self.setMenu(QMenu(self))
+
+    def _option(self):
+        from PySide6.QtWidgets import QStyleOptionButton
+        opt = QStyleOptionButton()
+        self.initStyleOption(opt)
+        opt.features &= ~QStyleOptionButton.ButtonFeature.HasMenu
+        return opt
+
+    def paintEvent(self, _event):
+        from PySide6.QtWidgets import QStyle, QStylePainter
+        QStylePainter(self).drawControl(QStyle.ControlElement.CE_PushButton, self._option())
+
+    def sizeHint(self):
+        """As wide as its text: without the room Qt keeps for the arrow it no longer draws."""
+        from PySide6.QtWidgets import QStyle
+        size = super().sizeHint()
+        size.setWidth(size.width() - self.style().pixelMetric(QStyle.PixelMetric.PM_MenuButtonIndicator,
+                                                               self._option(), self))
+        return size
+
+
+def menu_indicator_shown(button):
+    """Whether a style would draw its own arrow on a menu button (for the tests: none of Inkline's should)."""
+    from PySide6.QtWidgets import QStyleOptionButton, QStyleOptionToolButton, QToolButton
+    if isinstance(button, MenuPushButton):
+        return bool(button._option().features & QStyleOptionButton.ButtonFeature.HasMenu)
+    if isinstance(button, QToolButton):
+        opt = QStyleOptionToolButton()
+        button.initStyleOption(opt)
+        if hasattr(button, "_strip"):
+            button._strip(opt)
+        return bool(opt.features & (QStyleOptionToolButton.ToolButtonFeature.HasMenu |
+                                    QStyleOptionToolButton.ToolButtonFeature.MenuButtonPopup))
+    return button.menu() is not None
 
 
 class Check(QWidget):

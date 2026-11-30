@@ -148,6 +148,20 @@ class MenuButton(QToolButton):
             self.panel.addMenu(m)
         self.setMenu(self.panel)
 
+    @staticmethod
+    def _strip(opt):
+        """No style's own arrow (the text ends in ▾): the stylesheet hides it, and so does this with any other."""
+        from PySide6.QtWidgets import QStyleOptionToolButton
+        f = QStyleOptionToolButton.ToolButtonFeature
+        opt.features &= ~(f.HasMenu | f.MenuButtonPopup)
+
+    def paintEvent(self, _event):
+        from PySide6.QtWidgets import QStyleOptionToolButton, QStylePainter
+        opt = QStyleOptionToolButton()
+        self.initStyleOption(opt)
+        self._strip(opt)
+        QStylePainter(self).drawComplexControl(QStyle.ComplexControl.CC_ToolButton, opt)
+
 
 class HelpButton(QToolButton):
     """A small "?" for a section: wanted(page, anchor) asks for the user guide at that page and heading (guide.anchors).

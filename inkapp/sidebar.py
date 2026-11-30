@@ -9,7 +9,7 @@ Photo ("Convert a photo"), then Page text, Poster and Paper.
 from PySide6.QtCore import QEvent, QPoint, QSize, Qt, QTimer, Signal
 from PySide6.QtGui import QAction, QIntValidator, QKeySequence, QPixmap, QShortcut
 from PySide6.QtWidgets import (QStackedWidget, QAbstractItemView, QFrame, QHBoxLayout, QLabel, QListWidget, QListWidgetItem,
-                               QMenu, QProgressBar, QScrollArea, QVBoxLayout, QWidget)
+                               QProgressBar, QScrollArea, QVBoxLayout, QWidget)
 
 from inkengine import ages, arrange, book, cbn, i18n, pack, photo
 from inkengine.i18n import tr
@@ -21,8 +21,8 @@ from . import jobs, theme, thumbs
 from .jobs import MAX_COPIES
 from .state import BUILTIN_PRESETS
 from .layout import RAIL, Fold, Gallery, HelpButton, Popup, Rail, one_open, recent_patterns
-from .widgets import (Hint, OptionRow, Pager, Pair, Section, SubOptions, button, check, combo, label, line_edit,
-                      slider_row)
+from .widgets import (Hint, MenuPushButton, OptionRow, Pager, Pair, Section, SubOptions, button, check, combo, label,
+                      line_edit, slider_row)
 
 GEN_OPTIONS = [("mandala", "Mandala (colouring page)"), ("maze", "Maze"), ("truchet", "Woven tiles"),
                ("contour", "Topographic contours"), ("flow", "Flow lines"), ("dots", "Dot-to-dot"), ("sudoku", "Sudoku"),
@@ -590,22 +590,20 @@ class Sidebar(QFrame):
         self.arrange_btn.clicked.connect(lambda: self.arrange_start.emit(""))
         self.arrange_row = sec.add(_tools(self.arrange_btn))
         self.arrange_opts = SubOptions()
-        self.arrange_add_btn = button("Add", "mini", "Add a design, a text box or a line to the page")
-        add_menu = QMenu(self.arrange_add_btn)
+        self.arrange_add_btn = MenuPushButton("Add", "mini", "Add a design, a text box or a line to the page")
+        add_menu = self.arrange_add_btn.menu()
         self.arrange_add_actions = {}
         for kind, text in (("design", tr("Design…")), ("text", tr("Text box")), ("line", tr("Line")),
                            ("title", tr("Title")), ("name", tr('The "Name ______" line'))):
             a = add_menu.addAction(text)
             a.triggered.connect(lambda _c=False, k=kind: self.arrange_add.emit(k))
             self.arrange_add_actions[kind] = a
-        self.arrange_add_btn.setMenu(add_menu)
-        self.arrange_again_btn = button("Start again", "mini", "Lay the page out again from a starting layout (Undo "
-                                        "brings your boxes back)")
-        again = QMenu(self.arrange_again_btn)
+        self.arrange_again_btn = MenuPushButton("Start again", "mini", "Lay the page out again from a starting layout "
+                                                "(Undo brings your boxes back)")
+        again = self.arrange_again_btn.menu()
         for key, text in arrange.STARTS.items():
             a = again.addAction(tr(text))
             a.triggered.connect(lambda _c=False, k=key: self.arrange_start.emit(k))
-        self.arrange_again_btn.setMenu(again)
         self.arrange_opts.add(_tools(self.arrange_add_btn, self.arrange_again_btn))
         # the selected text box: what it says and how
         self.text_box_opts = QWidget()
@@ -1373,12 +1371,9 @@ class Sidebar(QFrame):
     def _word_lists_button(self, row, key):
         """A Word lists menu on a words field's row, on its top line at the right (as All patterns… sits on the
         Pattern row's): a saved list to put in, Save these words as a list…, and My word lists…."""
-        b = button("Word lists", "mini", "Put in one of your saved word lists, or save these words as one")
-        b.setText(tr("Word lists") + "  ▾")   # as the toolbar's menus (Presets, Menu)
-        b.setAccessibleName(tr("Word lists"))
-        menu = QMenu(b)
+        b = MenuPushButton("Word lists", "mini", "Put in one of your saved word lists, or save these words as one")
+        menu = b.menu()
         menu.aboutToShow.connect(lambda m=menu, k=key: self._fill_word_lists_menu(m, k))
-        b.setMenu(menu)
         row.layout().itemAt(0).layout().addWidget(b, 0, Qt.AlignmentFlag.AlignBottom)
         self.word_list_buttons[key] = b
         return b
