@@ -325,6 +325,7 @@ def draw_name(ctx, g, b, filled=""):
     from .i18n import tr
     from .page import name_line
     fs = b.h * 0.44
+    ctx.fill_style, ctx.text_baseline, ctx.text_align = "#000", "alphabetic", "left"
     name_line(ctx, g, b.x, b.y + fs, b.x + b.w, fs, filled)
 
 

@@ -443,9 +443,8 @@ def design_box(g, spec, s, frame=None):
 
 
 def name_line(ctx, g, lx, y, right, fs, filled=""):
-    """ "Name ____" from lx to right on baseline y (fs: the title's size), with filled written on the line."""
-    ctx.save()
-    ctx.fill_style, ctx.text_baseline, ctx.text_align = "#000", "alphabetic", "left"
+    """ "Name ____" from lx to right on baseline y (fs: the title's size), with filled written on the line. Drawn in
+    black, left-aligned on the baseline, as the caller has set up (draw_bands)."""
     ctx.set_font(fs * 0.75, 400)
     label = tr("Name")
     ctx.fill_text(label, lx, y)
@@ -463,7 +462,6 @@ def name_line(ctx, g, lx, y, right, fs, filled=""):
         if wide > room:
             ctx.set_font(max(fs * 0.45, size * room / wide), 600)
         ctx.fill_text(filled, nx, y - fs * 0.05, room)
-    ctx.restore()
 
 
 def draw_bands(ctx, g, spec):
