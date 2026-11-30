@@ -159,7 +159,9 @@ def packages(target, py):
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(out)
     subprocess.run(pip_command(target, py, out), check=True)
-    for junk in glob.glob(os.path.join(out, "bin")) + glob.glob(os.path.join(out, "*.dist-info")):
+    # each package's .dist-info stays: rubicon-objc reads its own version from it when imported (without it the
+    # print dialog failed with PackageNotFoundError('rubicon-objc') on the simulator); only the scripts go
+    for junk in glob.glob(os.path.join(out, "bin")):
         shutil.rmtree(junk, ignore_errors=True)
     return out
 
