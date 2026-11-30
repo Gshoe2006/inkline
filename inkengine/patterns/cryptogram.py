@@ -3,7 +3,8 @@ given in the key.
 
 The saying is an old proverb or one of Inkline's own, in the current language (picked by the seed: short ones at
 complexity 1-3, longer ones at 4-7, the longest at 8-10), or your own text. The seed gives every letter of the
-alphabet its own code, 1-26 (27 with Spanish Ñ, 29 in Swedish, 35 in Polish, up to 97 for Japanese kana and A-Z)
+alphabet its own code, 1-26 (27 with Spanish Ñ, 29 in Swedish, 35 in Polish, 33 in Ukrainian, 32 in Russian, up to 97
+for Japanese kana and A-Z)
 or one of 36 shapes (Japanese has more kana than that, so its codes are always numbers). Complexity sets
 how many letters the key gives away: seven at 1, down to one at 10, the saying's commonest letters first for the
 youngest.

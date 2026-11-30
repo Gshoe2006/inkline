@@ -80,7 +80,7 @@ def draw(ctx, box, rnd, c, settings=None, lw=1.0, dpi=300, solve=False, **_opts)
     p = choose(rnd, c)
     if p is None:
         return None
-    letters = "ABCD"
+    letters = "АБВГ" if i18n.LANG in i18n.CYRILLIC else "ABCD"   # Cyrillic answers are А, Б, В, Г
     ctx.save()
     fs = min(dpi * (0.27 if level_for(c) == 1 else 0.21 if level_for(c) == 2 else 0.17), box.h / 16)
     items, height = _layout(ctx, p, box, fs, letters)

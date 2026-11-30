@@ -100,7 +100,9 @@ def easy_covers(lang=None):
     lang = lang or i18n.LANG
     if ("easy-covers", lang) not in _registered:
         family = easy_family()
-        sample = i18n.ALPHABETS.get(lang, "ABC") if lang != "ja" else "ABC"   # (kana come from the Japanese font)
+        # a whole script missing (Cyrillic), not a few accented letters: Latin languages keep it (kana come from the
+        # Japanese font)
+        sample = i18n.ALPHABETS[lang] if lang in i18n.CYRILLIC else "ABC"
         raw = QRawFont.fromFont(QFont(family)) if family else None
         _registered[("easy-covers", lang)] = bool(raw and raw.isValid() and raw.familyName() == family and
                                                   all(raw.supportsCharacter(ord(ch)) for ch in sample))

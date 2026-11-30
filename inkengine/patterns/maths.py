@@ -147,7 +147,11 @@ def draw(ctx, box, rnd, c, settings=None, lw=1.0, dpi=300, solve=False, **_opts)
                 ctx.begin_path()
                 ctx.arc(x + r, y - fs * 0.32, r, 0, 2 * math.pi)
                 ctx.stroke()
-                ctx.set_font(fs * (0.42 if len(label) <= 3 else 0.34), 600)
+                small = fs * (0.42 if len(label) <= 3 else 0.34)
+                ctx.set_font(small, 600)
+                wide = ctx.measure_text(label)
+                if wide > r * 1.7:   # a longer label (Ukrainian and Russian "50 коп.") made to fit inside the coin
+                    ctx.set_font(small * r * 1.7 / wide, 600)
                 ctx.text_align = "center"
                 ctx.fill_text(label, x + r, y - fs * 0.32 + fs * 0.15)
                 ctx.text_align = "left"

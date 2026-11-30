@@ -13,7 +13,7 @@ Upright pages put the grids one above the other, the fleet beside them. Sideways
 as the page and "My ships" smaller beside it, the fleet under that.
 """
 
-from .. import linebreak, pictures
+from .. import i18n, linebreak, pictures
 from ..i18n import tr
 from ..rng import pick
 
@@ -204,7 +204,7 @@ def _battle_grid(ctx, x, y, size, n, lw, fs, title, label_fs=None):
     ctx.fill_text(title, x + size / 2, y - fs * 1.75)
     ctx.set_font(lfs, 600)
     ctx.text_baseline = "middle"
-    letters = "ABCDEFGHIJ"
+    letters = "АБВГДЕЖЗИК" if i18n.LANG in i18n.CYRILLIC else "ABCDEFGHIJ"   # морський бій, морской бой: А to К
     for i in range(n):
         ctx.text_align = "center"
         ctx.fill_text(letters[i], x + (i + 0.5) * cell, y - lfs * 0.6)
