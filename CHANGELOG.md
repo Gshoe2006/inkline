@@ -6,6 +6,83 @@ To release a new version, add a section headed `## <version>` (the same text as 
 pull request that bumps `VERSION`. When it merges, `.github/workflows/release.yml` builds the packages
 and publishes a GitHub Release with that section as its notes.
 
+## 7.0.0 - 2026-11-30
+
+Inkline 7 lets you arrange a page yourself, gives each child in a class set their own level, keeps your own word lists, adds a gallery of templates other teachers share, comes in sixteen languages (now with Arabic, Hebrew, Chinese, Korean, Ukrainian and Russian), and has a fresh look.
+
+### What's new
+
+- **Arrange a page yourself.** Choose **Free layout** under **On the sheet**, then move and resize the designs on the preview, and add text boxes, lines, the title and a Name line with **Add ▾**. Boxes snap to a grid and to each other; the keyboard moves (arrows) and resizes (Alt+arrows) them too, and fingers work on a touch screen. Booklet pages can be arranged as well, and each arranged page gets its own answer page.
+- **A level for each child.** In a class set, write a level after a name, `Ava (4-6), Ben (7-9)`, or use **Names and levels…**: each child's copy, booklet or worksheet pack is made at their own level, with answers to match. Saved class lists keep the levels.
+- **My word lists.** Save a list of words (with clues, if you like) once and put it into any page that takes words from the **Word lists ▾** button beside them. Manage them in **Edit → My word lists…**, and share one as a small `.inklinewords` file.
+- **Shared templates.** **File → Starter templates…** now also has templates other teachers have shared, if you say yes to looking: Inkline downloads the list from GitHub and sends nothing about you. Share your own through the "Share a template" form on GitHub.
+- **Six more languages:** Arabic and Hebrew (the whole window right to left, pages mirrored, Eastern Arabic digits if you like), Simplified Chinese and Korean (with their own fonts and puzzles a character to a square), Ukrainian and Russian. Japanese and Chinese gain stroke-order practice and writing down the page (縦書き). All are waiting for a native speaker's check: suggestions are welcome on the translation review site.
+- **A fresh look** to go with the new icon, with clearer contrast in every theme.
+- **Faster puzzles.** Hard puzzles, class sets and long booklets are made much faster: thirty hard kakuros in a twentieth of a second.
+- **iPad and iPhone.** Inkline now builds for iOS; it will come to the App Store once it's signed and reviewed.
+- **Uninstalling** is explained in the guide and README for every system, and a leftover update check now removes itself once Inkline is gone.
+- **Easier to read** uses Atkinson Hyperlegible Next, which has Polish, Czech and other letters with marks.
+
+### Changed
+
+- **Kakuro puzzles in new designs are different.** Puzzles are now made the same way on every computer. Kakuros from projects, templates and settings saved before 7.0 stay exactly as they were; every other kind of puzzle is unchanged.
+- The Flatpak now asks for network access, for the update check and the shared gallery (both ask first).
+- A project with an arranged page or with levels in its class set can only be opened by Inkline 7 or later; any other project still opens in older versions.
+
+### Fixed
+
+- Disabled menu entries are now greyed out.
+- Qt's own buttons are translated in Portuguese, Arabic, Hebrew, Chinese, Korean, Ukrainian and Russian.
+
+### Upgrading
+
+Nothing changes in what Inkline needs. Your presets, settings, projects, recent files and printer carry over. If you have 5.6 or later, Inkline offers this update itself (**Help → Check for updates…**); otherwise, install it as below.
+
+**Windows**
+Run `inkline-7.0.0-windows-setup.exe`, or unzip `inkline-7.0.0-windows-portable.zip` and run `Inkline\Inkline.exe`.
+
+**macOS**
+Open `inkline-7.0.0-macos.dmg` and drag Inkline to Applications. It isn't signed by Apple yet, so the first time, Control-click Inkline and choose **Open**.
+
+**Debian / Ubuntu / Linux Mint / Pop!_OS / Raspberry Pi OS**
+```sh
+sudo apt install ./inkline_7.0.0-1_amd64.deb     # or _arm64.deb on ARM64
+```
+
+**Fedora / openSUSE**
+```sh
+sudo dnf install ./inkline-7.0.0-1.x86_64.rpm    # or .aarch64.rpm; openSUSE: sudo zypper install --allow-unsigned-rpm …
+```
+
+**Arch / CachyOS / Manjaro**
+```sh
+sudo pacman -U inkline-7.0.0-1-any.pkg.tar.zst
+```
+
+**Snap**
+```sh
+sudo snap install --dangerous ./inkline_7.0.0_amd64.snap   # or _arm64.snap
+```
+
+**Any distro, nothing installed**
+```sh
+chmod +x inkline-7.0.0-x86_64.AppImage && ./inkline-7.0.0-x86_64.AppImage   # or -aarch64.AppImage
+```
+
+**Any other distro**
+```sh
+sh inkline-7.0.0.run            # or --system for every user
+```
+
+**Flatpak**
+```sh
+flatpak install --user inkline-7.0.0.flatpak
+```
+
+### Found a problem?
+
+Please open an issue saying what you did, what you expected, and what happened. Include your system (distro, Windows or macOS version), and the printer if it's about printing.
+
 ## 6.6.0 - 2026-11-29
 
 Inkline 6.6 adds starter templates to begin from, Japanese, four new worksheets, pictures in the user guide, an easier way to suggest better translations, and a new icon.
