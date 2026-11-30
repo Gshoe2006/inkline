@@ -197,7 +197,9 @@ def test_a_box_is_resized_from_its_left_edge_and_named_at_its_right_right_to_lef
     w._box_menu(0, ar.rect_of(0).center())
     m = w._box_menu_shown
     size = next(a.menu() for a in m.actions() if a.menu() is not None)
-    assert [a.text().split("\t")[1] for a in size.actions()] == ["Alt+←", "Alt+→", "Alt+↓", "Alt+↑"]
+    keys = [a.text().split("\t")[1] for a in size.actions()]   # each in a left-to-right isolate: never ←+Alt
+    assert [k.strip("\u2066\u2069") for k in keys] == ["Alt+←", "Alt+→", "Alt+↓", "Alt+↑"]
+    assert all(k.startswith("\u2066") and k.endswith("\u2069") for k in keys)
     m.close()
     r = ar.rect_of(0)
     tag = ar.tag_rect(r, 60, 18)

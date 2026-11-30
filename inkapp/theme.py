@@ -462,6 +462,7 @@ QLabel#busy {{ background: {t.panel}; color: {t.muted}; font-family: {mono}; fon
 QMenuBar {{ background: {t.panel}; }}
 QMenu {{ background: {t.panel}; border: 1px solid {t.line}; }}
 QMenu::item:selected {{ background: {t.accent}; color: {t.accent_ink}; }}
+QMenu::item:disabled {{ color: {t.off}; }}
 """
 
 

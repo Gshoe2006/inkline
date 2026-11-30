@@ -9,6 +9,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QKeySequence
 from PySide6.QtWidgets import QDialog, QGridLayout, QHBoxLayout, QLayout, QScrollArea, QVBoxLayout, QWidget
 
+from inkengine import i18n
 from inkengine.i18n import tr
 
 from . import theme
@@ -40,7 +41,8 @@ def native(seq):
     text = QKeySequence(seq).toString(QKeySequence.SequenceFormat.NativeText)
     for name, arrow in (("Left", "←"), ("Right", "→"), ("Up", "↑"), ("Down", "↓")):
         text = text.replace(name, arrow)
-    return "+".join(tr(k) if k in KEY_NAMES.values() else k for k in text.split("+"))
+    # left to right in Arabic and Hebrew too (else Alt+← reads ←+Alt)
+    return i18n.ltr("+".join(tr(k) if k in KEY_NAMES.values() else k for k in text.split("+")))
 
 
 def _plain(text):

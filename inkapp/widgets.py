@@ -314,7 +314,8 @@ def arrows():
 
 class Pager(QWidget):
     """‹ Page 3 of 14 ›. With one_line (the copy pager: "Copy 2 of 25 · Ava · Ages 4–6"), its text stays on one line:
-    the parts after a " · " that don't fit are left off from the end (the level first, then the name), and what's
+    "Copy 2 of 25" becomes 2/25 first, then the parts after a " · " that don't fit are left off from the end (the level
+    first, then the name), and what's
     left is cut short with … if even that doesn't fit; the whole text is then its tooltip."""
     prev = Signal()
     next = Signal()
@@ -361,8 +362,12 @@ class Pager(QWidget):
 
     def _fit(self):
         from PySide6.QtCore import Qt as _Qt
+        import re
         fm, room = self.text.fontMetrics(), max(0, self.text.width() - 2)
         parts = self._full.split(self.SEP)
+        nums = re.findall(r"\d+", parts[0])
+        if len(parts) > 1 and len(nums) == 2 and fm.horizontalAdvance(self.SEP.join(parts)) > room:
+            parts[0] = f"{nums[0]}/{nums[1]}"   # "Copy 2 of 25" as 2/25 first: the name and level are what matter
         while len(parts) > 1 and fm.horizontalAdvance(self.SEP.join(parts)) > room:
             parts.pop()
         shown = fm.elidedText(self.SEP.join(parts), _Qt.TextElideMode.ElideRight, room)
