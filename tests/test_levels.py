@@ -243,6 +243,36 @@ def test_the_table_dialog_starts_with_one_empty_row_and_enter_adds_the_next():
     d.close()
 
 
+ALL_LANGUAGES = ["en", "es", "fr", "pt", "de", "it", "nl", "pl", "sv", "ja", "uk", "ru", "zh", "ko", "ar", "he"]
+
+
+@pytest.mark.parametrize("lang", ALL_LANGUAGES)
+def test_the_level_list_shows_every_entry_whole_at_the_opening_size(lang, ui_font):
+    """Names and levels, as it opens with a few names: each row's Level list shows its longest entry whole ("Page's
+    level" is long in Italian, Dutch and Russian), in every language and in Inkline's font and CI's DejaVu Sans."""
+    from PySide6.QtWidgets import QStyle, QStyleOptionComboBox
+    from helpers import settle_layouts
+    from inkapp.class_dialog import ClassLevelsDialog
+    from inkengine import i18n
+    try:
+        i18n.set_language(lang)
+        d = ClassLevelsDialog(None, "Ava (4-6), Ben, Cara (10+)")
+        d.show()
+        settle_layouts()
+        for _field, c, remove in d.rows:
+            opt = QStyleOptionComboBox()
+            c.initStyleOption(opt)
+            room = c.style().subControlRect(QStyle.ComplexControl.CC_ComboBox, opt,
+                                            QStyle.SubControl.SC_ComboBoxEditField, c).width()
+            fm = c.fontMetrics()
+            cut = [c.itemText(i) for i in range(c.count()) if fm.horizontalAdvance(c.itemText(i)) > room - 2]
+            assert not cut, (lang, ui_font, cut, room)
+            assert remove.geometry().right() <= remove.parentWidget().width(), (lang, ui_font)   # not off the edge
+        d.close()
+    finally:
+        i18n.set_language("en")
+
+
 def test_print_makes_each_childs_copy_at_their_level(win):
     sb = win.sidebar
     _set(win, gen="sudoku", name_line=True, complexity=5)
