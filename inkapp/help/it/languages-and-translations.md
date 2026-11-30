@@ -1,6 +1,6 @@
 # Lingue e traduzioni
 
-Inkline parla inglese, spagnolo, francese, portoghese, tedesco, italiano, olandese, polacco, svedese, giapponese, ucraino, russo, cinese semplificato e coreano. All'inizio usa la lingua del tuo sistema.
+Inkline parla inglese, spagnolo, francese, portoghese, tedesco, italiano, olandese, polacco, svedese, giapponese, ucraino, russo, cinese semplificato, coreano, arabo ed ebraico. All'inizio usa la lingua del tuo sistema.
 
 ## Scegliere una lingua
 

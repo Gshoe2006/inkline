@@ -34,8 +34,23 @@ Inkline을 처음 시작하면 업데이트를 확인할지 물어요. **도움�
 
 **프리셋 → 새로 시작(기본값)**은 모든 옵션을 되돌려요. **편집 → 설정…**은 새 프로젝트가 시작할 설정을 보여 줘요.
 
+## 예전 프로젝트의 퍼즐
+
+Inkline 6.6 이전에 저장한 프로젝트, 템플릿, 설정은 늘 보이던 퍼즐을 그대로 보여 줘요. Inkline 7.0은 카쿠로를 조금 다르게 만들어서, 예전 프로젝트에서 **새 디자인**을 누르면 카쿠로가 새 방식으로, 다른 시작 숫자로 만들어져요. 다른 퍼즐은 모두 예전처럼 만들어져요.
+
 ## 그래도 안 되나요?
 
 **도움말 → Inkline 정보**에서 버전을 볼 수 있어요. Inkline의 GitHub 페이지에 문제를 알리고, 쓰는 버전과 시스템을 적어 주세요.
+
+## Inkline 지우기
+
+Inkline이 꺼져 있을 때도 업데이트를 확인한다면 먼저 끄세요: **도움말 → 자동으로 업데이트 확인 → 안 함**. 그런 다음 설치한 방법대로 Inkline을 지우세요.
+
+- Windows: 설정 → 앱 → Inkline → 제거, 또는 `winget uninstall Gshoe2006.Inkline`. 휴대용 사본은 그 폴더를 지우세요.
+- Mac: Inkline을 응용 프로그램에서 휴지통으로 끌어 놓거나 `brew uninstall --cask inkline`.
+- Linux: `sudo apt remove inkline`, `sudo dnf remove inkline` 또는 `sudo pacman -R inkline`; `flatpak uninstall io.github.gshoe2006.Inkline`; `sudo snap remove inkline`; `.run`은 `sh ~/.local/share/inkline/uninstall.sh`. AppImage는 파일을 지우세요.
+- Android: Inkline 아이콘을 길게 누르고 제거를 고르세요.
+
+프로젝트와 저장한 페이지는 저장한 곳에 그대로 남아요. Inkline의 설정, 프리셋, 학급 명단도 남아서 다시 설치하면 하던 데서 시작해요. 지우려면 Windows에서는 `%APPDATA%\Inkline` 폴더를, Mac이나 Linux에서는 `~/.config/inkline`을 지우세요(Flatpak: `~/.var/app/io.github.gshoe2006.Inkline`). Snap과 Android는 앱과 함께 지워요.
 
 함께 보기: [인쇄](printing.md), [프로젝트와 프리셋](projects-and-presets.md).

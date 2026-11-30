@@ -38,6 +38,7 @@ Quando você escolhe um desenho na pré-visualização, as opções em **Desenho
 - Num livreto feito com **Editar as páginas uma a uma**, abra uma página com **Mudar esta página** e use **Organizar a página**. **Voltar a um layout fixo** a deixa de novo com um só desenho.
 - As páginas de respostas mostram a resposta de cada passatempo na mesma caixa que ele tem na página, com seus textos e linhas.
 - O tamanho e a orientação do papel podem mudar a qualquer momento: as caixas mantêm as proporções.
+- Em árabe e hebraico a página é organizada a partir da direita: as caixas são desenhadas espelhadas, então o título fica à direita mesmo num molde feito em inglês.
 - Projetos e modelos guardam a página organizada. Um projeto com uma página organizada precisa do Inkline 7.0 ou mais novo para abrir.
 
 ## Com tela sensível ao toque ou teclado

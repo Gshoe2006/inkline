@@ -38,6 +38,7 @@ Cuando eliges un diseño en la vista previa, las opciones de **Diseño** (el dis
 - En un cuadernillo hecho con **Editar las páginas una a una**, abre una página con **Cambiar esta página** y usa **Organizar la página**. **Volver a un diseño fijo** la deja otra vez con un solo diseño.
 - Las páginas de soluciones muestran la solución de cada pasatiempo en el mismo cuadro que tiene en la página, con tus textos y líneas.
 - El tamaño y la orientación del papel pueden cambiar cuando quieras: los cuadros conservan sus proporciones.
+- En árabe y hebreo la página se ordena desde la derecha: los cuadros se dibujan en espejo, así que el título queda a la derecha incluso en una plantilla hecha en inglés.
 - Los proyectos y las plantillas guardan la página organizada. Un proyecto con una página organizada necesita Inkline 7.0 o posterior para abrirse.
 
 ## Con pantalla táctil o con el teclado

@@ -34,8 +34,23 @@ Inkline 第一次启动时会问要不要检查更新。**帮助 → 检查更�
 
 **预设 → 重新开始（默认）**把每个选项恢复原样。**编辑 → 设置…**显示新项目开始时用的内容。
 
+## 旧项目里的谜题
+
+用 Inkline 6.6 或更早版本保存的项目、模板和设置，显示的谜题和以前完全一样。Inkline 7.0 生成数和游戏（kakuro）的方式稍有不同，所以按**新设计**以后，旧项目里的数和游戏会用新方式生成，起始数字也会不同。其他谜题都和以前一样生成。
+
 ## 还是解决不了？
 
 **帮助 → 关于 Inkline**显示你的版本。在 Inkline 的 GitHub 页面上报告问题，并说明你用的版本和系统。
+
+## 卸载 Inkline
+
+如果 Inkline 在关闭时也会检查更新，请先关掉：**帮助 → 自动检查更新 → 从不**。然后按你安装时的方式删除 Inkline：
+
+- Windows：设置 → 应用 → Inkline → 卸载，或者 `winget uninstall Gshoe2006.Inkline`。便携版：删除它的文件夹。
+- Mac：把 Inkline 从“应用程序”拖到废纸篓，或者 `brew uninstall --cask inkline`。
+- Linux：`sudo apt remove inkline`、`sudo dnf remove inkline` 或 `sudo pacman -R inkline`；`flatpak uninstall io.github.gshoe2006.Inkline`；`sudo snap remove inkline`；`.run` 版用 `sh ~/.local/share/inkline/uninstall.sh`。AppImage：删除这个文件。
+- Android：按住 Inkline 的图标，选择“卸载”。
+
+你的项目和保存的页面会留在你保存的地方。Inkline 的设置、预设和班级名单也会保留，这样重新安装后可以接着用：要删除它们，在 Windows 上删除文件夹 `%APPDATA%\Inkline`，在 Mac 或 Linux 上删除 `~/.config/inkline`（Flatpak：`~/.var/app/io.github.gshoe2006.Inkline`）。Snap 和 Android 会和应用一起删除它们。
 
 另见：[打印](printing.md)、[项目和预设](projects-and-presets.md)。

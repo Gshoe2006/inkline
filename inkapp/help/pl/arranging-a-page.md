@@ -38,6 +38,7 @@ Gdy wybierzesz wzór na podglądzie, opcje w części **Wzór** (wzór, trudnoś
 - W książeczce zrobionej przez **Edytuj strony pojedynczo** otwórz stronę przyciskiem **Zmień tę stronę** i użyj **Ułóż stronę**. **Wróć do stałego układu** znów robi z niej jeden wzór.
 - Strony z rozwiązaniami pokazują rozwiązanie każdej łamigłówki w tym samym polu co na stronie, razem z twoimi tekstami i liniami.
 - Rozmiar i orientację papieru możesz zmienić w każdej chwili: pola zachowują proporcje.
+- Po arabsku i hebrajsku strona układa się od prawej: pola są rysowane w lustrzanym odbiciu, więc tytuł jest po prawej nawet w szablonie zrobionym po angielsku.
 - Projekty i szablony zachowują ułożoną stronę. Projekt z ułożoną stroną otworzy się w Inkline 7.0 lub nowszym.
 
 ## Na ekranie dotykowym lub z klawiaturą

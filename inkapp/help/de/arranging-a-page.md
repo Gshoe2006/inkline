@@ -38,6 +38,7 @@ Wenn du in der Vorschau ein Design wählst, ändern die Optionen unter **Design*
 - In einem Heft, das mit **Seiten einzeln bearbeiten** gebaut ist, öffne eine Seite mit **Diese Seite ändern** und nimm **Seite selbst anordnen**. **Zurück zu festem Layout** macht wieder ein einzelnes Design daraus.
 - Lösungsseiten zeigen die Lösung jedes Rätsels im selben Feld wie auf der Seite, mit deinen Texten und Linien.
 - Papierformat und Ausrichtung kannst du jederzeit ändern: Die Felder behalten ihre Proportionen.
+- Auf Arabisch und Hebräisch wird die Seite von rechts angelegt: Die Felder werden gespiegelt gezeichnet, der Titel steht also rechts, auch in einer Schablone, die auf Englisch gemacht wurde.
 - Projekte und Vorlagen behalten die angeordnete Seite. Ein Projekt mit einer angeordneten Seite braucht zum Öffnen Inkline 7.0 oder neuer.
 
 ## Mit Touchscreen oder Tastatur

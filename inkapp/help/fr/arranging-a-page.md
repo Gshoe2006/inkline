@@ -38,6 +38,7 @@ Quand tu choisis un dessin dans l’aperçu, les options sous **Dessin** (le mod
 - Dans un livret fait avec **Modifier les pages une à une**, ouvre une page avec **Modifier cette page** et utilise **Composer la page**. **Revenir à une mise en page fixe** en refait un seul dessin.
 - Les pages de solutions montrent la solution de chaque jeu dans le même cadre que sur la page, avec tes textes et tes traits.
 - Le format et l’orientation du papier peuvent changer à tout moment : les cadres gardent leurs proportions.
+- En arabe et en hébreu, la page se lit depuis la droite : les cadres sont dessinés en miroir, donc le titre est à droite même dans un gabarit fait en anglais.
 - Les projets et les modèles gardent la page composée. Un projet avec une page composée demande Inkline 7.0 ou plus récent pour s’ouvrir.
 
 ## Avec un écran tactile ou le clavier

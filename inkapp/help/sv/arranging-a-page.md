@@ -38,6 +38,7 @@ När du väljer ett mönster i förhandsvisningen ändrar alternativen under **M
 - I ett häfte gjort med **Redigera sidor en i taget** öppnar du en sida med **Ändra den här sidan** och använder **Ordna sidan själv**. **Tillbaka till fast layout** gör den till ett enda mönster igen.
 - Facitsidor visar varje pussels lösning i samma ruta som på sidan, med dina texter och linjer.
 - Pappersstorlek och riktning kan ändras när som helst: rutorna behåller sina proportioner.
+- På arabiska och hebreiska läggs sidan ut från höger: rutorna ritas spegelvända, så titeln hamnar till höger även i en mall som gjorts på engelska.
 - Projekt och mallar behåller den ordnade sidan. Ett projekt med en ordnad sida behöver Inkline 7.0 eller senare för att öppnas.
 
 ## Med pekskärm eller tangentbord

@@ -38,6 +38,7 @@ When you choose a design on the preview, the options under **Design** (pattern, 
 - In a booklet built with **Edit pages one by one**, open a page with **Change this page** and use **Arrange the page**. **Back to a fixed layout** makes it one design again.
 - Answer pages show each puzzle's answer in the same box it has on the page, with your text and lines.
 - Paper size and orientation can change at any time: the boxes keep their proportions.
+- In Arabic and Hebrew the page is laid out from the right: the boxes are drawn mirrored, so the title is on the right even in a template made in English.
 - Projects and templates keep the arranged page. A project with an arranged page needs Inkline 7.0 or newer to open.
 
 ## Using a touch screen or the keyboard

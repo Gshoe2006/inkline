@@ -38,6 +38,7 @@ Als je in het voorbeeld een ontwerp kiest, veranderen de opties onder **Ontwerp*
 - In een boekje gemaakt met **Pagina's een voor een bewerken** open je een pagina met **Deze pagina wijzigen** en gebruik je **Pagina zelf indelen**. **Terug naar vaste indeling** maakt er weer één ontwerp van.
 - Antwoordpagina's tonen het antwoord van elke puzzel in hetzelfde vak als op de pagina, met je teksten en lijnen.
 - Papierformaat en richting kun je altijd veranderen: de vakken houden hun verhoudingen.
+- In het Arabisch en Hebreeuws loopt de pagina van rechts: de vakken worden gespiegeld getekend, dus de titel staat rechts, ook in een sjabloon dat in het Engels is gemaakt.
 - Projecten en sjablonen bewaren de zelf ingedeelde pagina. Een project met zo'n pagina heeft Inkline 7.0 of nieuwer nodig om te openen.
 
 ## Met een aanraakscherm of het toetsenbord

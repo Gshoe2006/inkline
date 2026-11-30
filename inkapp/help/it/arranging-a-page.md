@@ -38,6 +38,7 @@ Quando scegli un disegno nell’anteprima, le opzioni sotto **Disegno** (il mode
 - In un libretto fatto con **Modifica le pagine una per una**, apri una pagina con **Cambia questa pagina** e usa **Componi la pagina**. **Torna a un layout fisso** la riporta a un solo disegno.
 - Le pagine delle soluzioni mostrano la soluzione di ogni gioco nello stesso riquadro che ha sulla pagina, con i tuoi testi e le tue linee.
 - Formato e orientamento della carta possono cambiare in qualsiasi momento: i riquadri mantengono le proporzioni.
+- In arabo ed ebraico la pagina si dispone da destra: i riquadri sono disegnati a specchio, quindi il titolo è a destra anche in uno schema fatto in inglese.
 - Progetti e modelli conservano la pagina composta. Un progetto con una pagina composta richiede Inkline 7.0 o più recente per aprirsi.
 
 ## Con uno schermo touch o la tastiera

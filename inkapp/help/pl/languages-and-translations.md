@@ -1,6 +1,6 @@
 # Języki i tłumaczenia
 
-Inkline mówi po angielsku, hiszpańsku, francusku, portugalsku, niemiecku, włosku, niderlandzku, polsku, szwedzku, japońsku, ukraińsku, rosyjsku, chińsku (uproszczonym) i koreańsku. Na początku używa języka twojego systemu.
+Inkline mówi po angielsku, hiszpańsku, francusku, portugalsku, niemiecku, włosku, niderlandzku, polsku, szwedzku, japońsku, ukraińsku, rosyjsku, chińsku (uproszczonym), koreańsku, arabsku i hebrajsku. Na początku używa języka twojego systemu.
 
 ## Wybór języka
 
