@@ -33,10 +33,15 @@ def test_every_theme_is_readable(name):
     """Text on its background at least 4.5:1 (WCAG AA); High contrast at least 10:1."""
     t = theme.THEMES[name]
     need = 10 if name == "contrast" else 4.5
-    for fg, bgs in ((t.ink, (t.panel, t.field, t.bg)), (t.muted, (t.panel, t.field, t.bg)), (t.accent_ink, (t.accent,))):
+    surfaces = (t.panel, t.field, t.bg, t.rail, t.tint)
+    for fg, bgs in ((t.ink, surfaces), (t.muted, surfaces), (t.accent_ink, (t.accent,)),
+                    (t.accent_text, (t.panel, t.tint, t.rail))):   # the rail's chosen page, a fold's heading
         for bg in bgs:
             assert ratio(fg, bg) >= need, (name, fg, bg, ratio(fg, bg))
     assert ratio(t.accent, t.panel) >= 3                    # the focus ring and sliders stand out (non-text, 3:1)
+    assert ratio(t.accent, t.tint) >= 3 and ratio(t.accent, t.rail) >= 3   # the chosen page's bar, a chosen tile's ring
+    if name == "contrast":                                  # High contrast stays at the most: black on white
+        assert (t.ink, t.panel, t.bg, t.rail) == ("#000000", "#ffffff", "#ffffff", "#ffffff")
     assert set(dataclasses.asdict(t)) == set(dataclasses.asdict(theme.LIGHT))
 
 
