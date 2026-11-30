@@ -21,6 +21,7 @@ finish-args:
   - --socket=fallback-x11
   - --device=dri
   - --socket=cups                 # Print…
+  - --share=network               # the opt-in update check and shared template gallery (both ask first; nothing about you is sent)
   - --env=QT_QPA_PLATFORMTHEME=xdgdesktopportal   # file dialogs through the desktop's portal
 modules:
   - name: python-deps

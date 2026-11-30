@@ -96,10 +96,10 @@ It prints, or saves PDF, PNG or SVG.
 - `--socket=cups`: Inkline is a printing app, and Qt prints through CUPS (File → Print…).
 - `--env=QT_QPA_PLATFORMTHEME=xdgdesktopportal`: file dialogs go through the desktop's portal, so no
   filesystem access is requested.
-- No network permission. The app's update check is opt-in and, in a Flatpak, only points to the release
-  page; without network access it simply finds nothing, and Flathub keeps the app up to date. The shared
-  template gallery (opt-in too) knows it's in a Flatpak and says it isn't available there, rather than ask for
-  the network.
+- `--share=network`: for two opt-in features that each ask first, the update check (in a Flatpak it only says
+  there's a new version and points to the release page; Flathub keeps the app up to date) and the shared
+  template gallery (downloads a list, previews and the template chosen from gshoe2006.github.io). Nothing about
+  the person or their work is sent; requests use a generic User-Agent.
 - `flatpak-builder-lint` passes for the manifest and the AppStream file.
 ```
 

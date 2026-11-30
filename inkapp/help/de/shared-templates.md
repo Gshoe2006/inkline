@@ -10,7 +10,7 @@ Unter den Startschablonen zeigt **Galerie (online)** Schablonen, die andere Lehr
 
 ## Was gesendet wird
 
-Nichts über dich oder deine Arbeit wird gesendet. Inkline lädt nur die Liste, die Bilder und die gewählte Schablone von GitHub, wo Inkline veröffentlicht wird (GitHub sieht deine IP-Adresse, wie bei jeder Webseite), und behält sie im Cache-Ordner deines Computers, höchstens 20 MB. Die Flatpak-Version kann das Internet nicht nutzen, darum hat sie keine Galerie.
+Nichts über dich oder deine Arbeit wird gesendet. Inkline lädt nur die Liste, die Bilder und die gewählte Schablone von GitHub, wo Inkline veröffentlicht wird (GitHub sieht deine IP-Adresse, wie bei jeder Webseite), und behält sie im Cache-Ordner deines Computers, höchstens 20 MB.
 
 ## Eigene teilen
 

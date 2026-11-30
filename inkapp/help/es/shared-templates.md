@@ -10,7 +10,7 @@ Debajo de las plantillas para empezar, **Galería (en línea)** muestra plantill
 
 ## Qué se envía
 
-No se envía nada sobre ti ni sobre tu trabajo. Inkline solo descarga la lista, los dibujos y la plantilla que eliges desde GitHub, donde se publica Inkline (GitHub ve tu dirección IP, como con cualquier página web), y los guarda en la carpeta de caché de tu ordenador, como mucho 20 MB. La versión Flatpak no puede usar internet, así que no tiene galería.
+No se envía nada sobre ti ni sobre tu trabajo. Inkline solo descarga la lista, los dibujos y la plantilla que eliges desde GitHub, donde se publica Inkline (GitHub ve tu dirección IP, como con cualquier página web), y los guarda en la carpeta de caché de tu ordenador, como mucho 20 MB.
 
 ## Compartir las tuyas
 

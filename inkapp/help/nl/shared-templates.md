@@ -10,7 +10,7 @@ Onder de startsjablonen toont **Galerie (online)** sjablonen die andere leerkrac
 
 ## Wat er wordt verstuurd
 
-Er wordt niets over jou of je werk verstuurd. Inkline downloadt alleen de lijst, de plaatjes en het sjabloon dat je kiest van GitHub, waar Inkline wordt gepubliceerd (GitHub ziet je IP-adres, zoals bij elke webpagina), en bewaart ze in de cachemap van je computer, hoogstens 20 MB. De Flatpak-versie kan geen internet gebruiken, dus die heeft geen galerie.
+Er wordt niets over jou of je werk verstuurd. Inkline downloadt alleen de lijst, de plaatjes en het sjabloon dat je kiest van GitHub, waar Inkline wordt gepubliceerd (GitHub ziet je IP-adres, zoals bij elke webpagina), en bewaart ze in de cachemap van je computer, hoogstens 20 MB.
 
 ## Je eigen sjablonen delen
 

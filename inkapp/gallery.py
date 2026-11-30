@@ -53,8 +53,9 @@ ID = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,58}[a-z0-9])?\Z")
 HEX64 = re.compile(r"[0-9a-f]{64}\Z")
 AGE_KEYS = tuple(AGES)           # "any", "4-6", "7-9", "10+"
 WHATS = ("booklet", "design")
-# where a network copy can't reach the internet: the Flatpak has no network permission (Flathub's manifest)
-NO_NETWORK = ("flatpak",)
+# where a copy can't reach the internet (none since 7.0: the Flatpak asks for network access for this and the update
+# check)
+NO_NETWORK = ()
 
 
 class GalleryError(Exception):

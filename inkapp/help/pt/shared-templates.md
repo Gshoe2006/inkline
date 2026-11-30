@@ -10,7 +10,7 @@ Abaixo dos moldes para começar, **Galeria (online)** mostra moldes que outros p
 
 ## O que é enviado
 
-Nada sobre você ou seu trabalho é enviado. O Inkline só baixa a lista, as imagens e o molde que você escolhe do GitHub, onde o Inkline é publicado (o GitHub vê seu endereço IP, como em qualquer página da web), e os guarda na pasta de cache do seu computador, no máximo 20 MB. A versão Flatpak não pode usar a internet, então não tem galeria.
+Nada sobre você ou seu trabalho é enviado. O Inkline só baixa a lista, as imagens e o molde que você escolhe do GitHub, onde o Inkline é publicado (o GitHub vê seu endereço IP, como em qualquer página da web), e os guarda na pasta de cache do seu computador, no máximo 20 MB.
 
 ## Compartilhar os seus
 

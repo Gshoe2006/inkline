@@ -10,7 +10,7 @@ Under the starter templates, **Gallery (online)** shows templates other teachers
 
 ## What's sent
 
-Nothing about you or your work is sent. Inkline only downloads the list, the pictures and the template you choose from GitHub, where Inkline is published (GitHub sees your IP address, as for any web page), and keeps them in your computer's cache folder, at most 20 MB. The Flatpak version can't use the internet, so it has no gallery.
+Nothing about you or your work is sent. Inkline only downloads the list, the pictures and the template you choose from GitHub, where Inkline is published (GitHub sees your IP address, as for any web page), and keeps them in your computer's cache folder, at most 20 MB.
 
 ## Sharing yours
 

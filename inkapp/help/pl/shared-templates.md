@@ -10,7 +10,7 @@ Pod szablonami startowymi **Galeria (online)** pokazuje szablony udostępnione p
 
 ## Co jest wysyłane
 
-Nic o tobie ani twojej pracy nie jest wysyłane. Inkline pobiera tylko listę, obrazki i wybrany szablon z GitHuba, gdzie publikowany jest Inkline (GitHub widzi twój adres IP, jak przy każdej stronie internetowej), i trzyma je w folderze pamięci podręcznej komputera, najwyżej 20 MB. Wersja Flatpak nie może korzystać z internetu, więc nie ma galerii.
+Nic o tobie ani twojej pracy nie jest wysyłane. Inkline pobiera tylko listę, obrazki i wybrany szablon z GitHuba, gdzie publikowany jest Inkline (GitHub widzi twój adres IP, jak przy każdej stronie internetowej), i trzyma je w folderze pamięci podręcznej komputera, najwyżej 20 MB.
 
 ## Udostępnianie własnych
 

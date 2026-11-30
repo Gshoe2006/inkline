@@ -10,7 +10,7 @@ Under startmallarna visar **Galleri (online)** mallar som andra lärare har dela
 
 ## Vad som skickas
 
-Inget om dig eller ditt arbete skickas. Inkline hämtar bara listan, bilderna och mallen du väljer från GitHub, där Inkline publiceras (GitHub ser din IP-adress, som för vilken webbsida som helst), och sparar dem i datorns cachemapp, högst 20 MB. Flatpak-versionen kan inte använda internet, så den har inget galleri.
+Inget om dig eller ditt arbete skickas. Inkline hämtar bara listan, bilderna och mallen du väljer från GitHub, där Inkline publiceras (GitHub ser din IP-adress, som för vilken webbsida som helst), och sparar dem i datorns cachemapp, högst 20 MB.
 
 ## Dela dina egna
 

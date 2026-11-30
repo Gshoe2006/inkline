@@ -10,7 +10,7 @@ Sous les gabarits de départ, **Galerie (en ligne)** montre des gabarits partag�
 
 ## Ce qui est envoyé
 
-Rien sur toi ni sur ton travail n'est envoyé. Inkline télécharge seulement la liste, les images et le gabarit que tu choisis depuis GitHub, où Inkline est publié (GitHub voit ton adresse IP, comme pour toute page web), et les garde dans le dossier de cache de ton ordinateur, 20 Mo au plus. La version Flatpak ne peut pas utiliser internet, elle n'a donc pas de galerie.
+Rien sur toi ni sur ton travail n'est envoyé. Inkline télécharge seulement la liste, les images et le gabarit que tu choisis depuis GitHub, où Inkline est publié (GitHub voit ton adresse IP, comme pour toute page web), et les garde dans le dossier de cache de ton ordinateur, 20 Mo au plus.
 
 ## Partager les tiens
 

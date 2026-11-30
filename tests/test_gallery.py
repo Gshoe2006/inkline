@@ -531,11 +531,11 @@ def test_garbage_from_the_server_is_a_message_not_a_crash(win, site):
     assert "couldn't be read" in d.gallery.status.text()
 
 
-def test_the_flatpak_has_no_gallery(win, site, monkeypatch):
+def test_the_flatpak_has_the_gallery_and_asks_first(win, site, monkeypatch):
     monkeypatch.setattr(win.updates, "kind", "flatpak")
     d = _dialog(win)
-    assert d.gallery.state == "unavailable" and d.gallery.unavailable.isVisibleTo(d)
-    assert site.requests == []
+    assert d.gallery.state != "unavailable" and not d.gallery.unavailable.isVisibleTo(d)
+    assert site.requests == []   # nothing downloaded before the person says yes
 
 
 def test_settings_turns_the_gallery_on_and_off_and_the_answer_is_kept(tmp_path, monkeypatch):
@@ -602,9 +602,9 @@ def test_the_android_app_declares_internet_and_nothing_more():
     assert deploy.with_internet("android.permission.VIBRATE") == "android.permission.VIBRATE, android.permission.INTERNET"
 
 
-def test_the_flatpak_has_no_network_and_the_snap_has():
+def test_the_flatpak_and_the_snap_have_the_network():
     manifest = open(os.path.join(ROOT, "packaging", "flatpak", "io.github.gshoe2006.Inkline.yml"), encoding="utf-8").read()
-    assert "--share=network" not in manifest and not gallery.available("flatpak")   # no network: no gallery
+    assert "--share=network" in manifest and gallery.available("flatpak")
     snap = open(os.path.join(ROOT, "snap", "snapcraft.yaml"), encoding="utf-8").read()
     assert "network" in snap and gallery.available("snap")
 

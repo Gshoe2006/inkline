@@ -10,7 +10,7 @@ Sotto gli schemi pronti, **Galleria (online)** mostra schemi condivisi da altri 
 
 ## Cosa viene inviato
 
-Non viene inviato nulla su di te o sul tuo lavoro. Inkline scarica solo l'elenco, le immagini e lo schema che scegli da GitHub, dove Inkline è pubblicato (GitHub vede il tuo indirizzo IP, come per qualsiasi pagina web), e li tiene nella cartella della cache del computer, al massimo 20 MB. La versione Flatpak non può usare internet, quindi non ha la galleria.
+Non viene inviato nulla su di te o sul tuo lavoro. Inkline scarica solo l'elenco, le immagini e lo schema che scegli da GitHub, dove Inkline è pubblicato (GitHub vede il tuo indirizzo IP, come per qualsiasi pagina web), e li tiene nella cartella della cache del computer, al massimo 20 MB.
 
 ## Condividere i tuoi
 

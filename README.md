@@ -120,7 +120,7 @@ reads it as strictly as an imported template, and asks before using it (one undo
 **Privacy:** Inkline downloads the list (`index.json`), the preview pictures and the template you choose from
 `https://gshoe2006.github.io/inkline/gallery/`, with the user agent `Inkline-gallery`, and keeps them in your cache
 folder (at most 20 MB). Nothing about you or your work is sent: no account, no cookies, no identifiers (GitHub sees
-an IP address, as for any web page). The Flatpak has no network access, so it has no gallery.
+an IP address, as for any web page).
 
 The gallery is in this repository (`gallery/`); to share a template, open a
 [Share a template](https://github.com/Gshoe2006/inkline/issues/new?template=share-template.yml) issue. How
