@@ -188,7 +188,7 @@ def test_info_plist_declares_inklines_files_version_and_folders():
     assert info["CFBundleIdentifier"] == "io.github.gshoe2006.inkline" and info["CFBundleExecutable"] == "$(EXECUTABLE_NAME)"
     assert (info["CFBundleShortVersionString"], info["CFBundleVersion"]) == ("6.6.0", "42")
     exts = [t["UTTypeTagSpecification"]["public.filename-extension"] for t in info["UTExportedTypeDeclarations"]]
-    assert exts == [["inkline"], ["inklinetemplate"]]
+    assert exts == [["inkline"], ["inklinetemplate"], ["inklinewords"]]   # the same file types as the Mac app
     assert [t["UTTypeIdentifier"] for t in info["UTExportedTypeDeclarations"]] == [
         "io.github.gshoe2006.Inkline.project", "io.github.gshoe2006.Inkline.template"]   # the Mac app's types
     assert [d["CFBundleTypeName"] for d in info["CFBundleDocumentTypes"]] == ["Inkline project", "Inkline template"]
