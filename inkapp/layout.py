@@ -244,6 +244,13 @@ class ArrowKeys(QObject):
         if above is not None:
             above.installEventFilter(self)
 
+    def add(self, buttons):
+        """More buttons, after the first (the shared templates, once their list has come)."""
+        for b in buttons:
+            if b not in self.buttons:
+                self.buttons.append(b)
+                b.installEventFilter(self)
+
     @property
     def scroll(self):
         """The scroll area given, else the one the buttons sit in (the gallery, in the sidebar's), if any."""

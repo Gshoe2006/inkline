@@ -42,6 +42,8 @@ Een sjabloonbestand laat je foto's, de namen van de klas, op naampagina's getypt
 
 **Bestand → Startsjablonen…** toont de sjabloonbestanden die bij Inkline horen, elk met een plaatje van de eerste pagina en een regel uitleg: **Spellingweek**, **Puzzelboekje**, **Kalender om te kleuren**, **Logica en geheimschrift** en meer. Typ in het zoekvak om er een te vinden en kies hem om ermee te beginnen. Net als bij het importeren van een sjabloonbestand vervangt hij het ontwerp en de pagina's van het boekje; je foto's, de namen van de klas en het papier blijven zoals ze zijn, en **Bewerken → Ongedaan maken** draait het terug. De woorden komen uit de taal van Inkline, dus ze passen bij elke klas.
 
+Daaronder toont **Galerie (online)** sjablonen die andere leerkrachten hebben gedeeld, als je ja zegt: zie [Gedeelde sjablonen (online)](shared-templates.md).
+
 ## Instellingen die blijven
 
 Inkline onthoudt je laatste instellingen en ontwerp voor de volgende keer, en **Bewerken → Instellingen…** bewaart waarmee nieuwe projecten beginnen: papier, printer, wat Ctrl+E opslaat, updates, taal en weergave.

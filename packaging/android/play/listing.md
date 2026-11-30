@@ -45,7 +45,7 @@ EASY TO PRINT
 • "Easier to read" text in Atkinson Hyperlegible, made for readers with low vision
 • In English, Spanish, French, Portuguese, German, Italian, Dutch, Polish, Swedish and Japanese
 
-Inkline is free and open source (GPL-3.0). It has no ads, no accounts and no in-app purchases, and it collects no data: everything you make stays on your device. It works offline; the only time it uses the internet is if you let it check GitHub for a new version.
+Inkline is free and open source (GPL-3.0). It has no ads, no accounts and no in-app purchases, and it collects no data: everything you make stays on your device. It works offline; it only uses the internet if you let it check GitHub for a new version or show templates other teachers have shared.
 
 ## App category
 Education (or Art & Design)

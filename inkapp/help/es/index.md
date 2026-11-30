@@ -18,6 +18,7 @@ Elige una página a la izquierda, o escribe en el cuadro de búsqueda de arriba.
 - [Pósteres](posters.md): imprime un diseño en grande, en varias hojas.
 - [Imprimir](printing.md): papel, márgenes, impresión a doble cara y la página de prueba de la impresora.
 - [Proyectos y ajustes guardados](projects-and-presets.md): guarda tu trabajo, empieza con un ajuste guardado y recupera el trabajo tras un cierre inesperado.
+- [Plantillas compartidas (en línea)](shared-templates.md): plantillas que han compartido otros docentes, y cómo compartir las tuyas.
 
 ## A tu manera
 

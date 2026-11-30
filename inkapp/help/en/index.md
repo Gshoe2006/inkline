@@ -18,6 +18,7 @@ Choose a page on the left, or type in the search box above it. F1 opens the page
 - [Posters](posters.md): print a design big, across several sheets.
 - [Printing](printing.md): paper, margins, double-sided printing and the printer test page.
 - [Projects and presets](projects-and-presets.md): keep your work, start from a preset, and get back work after a crash.
+- [Shared templates (online)](shared-templates.md): templates other teachers have shared, and how to share yours.
 
 ## Your way of working
 

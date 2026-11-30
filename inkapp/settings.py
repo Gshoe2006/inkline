@@ -5,9 +5,10 @@
   is the paper of the design open now).
 - Saving: what Ctrl+E saves, PDF (as before), PNG or SVG.
 - Updates: when Inkline checks (as Help → Check for updates automatically), and a button to check now.
+- Shared templates: whether File → Starter templates… shows the online gallery (asked there the first time).
 - Language: as View → Language, from the next start.
 
-They're kept in preferences.json (defaults, save_format, the update and language choices) and printer.json, as the
+They're kept in preferences.json (defaults, save_format, the update, gallery and language choices) and printer.json, as the
 menus keep them.
 """
 
@@ -137,6 +138,15 @@ class SettingsDialog(QDialog):
         updates.add(self.check_now)
         right.addWidget(updates)
 
+        shared = Section("Gallery (online)")
+        self.gallery = check("Show templates other teachers have shared", window.gallery_choice() is True)
+        self.gallery.setEnabled(window.gallery_available())
+        if not window.gallery_available():
+            self.gallery.setToolTip(tr("This Flatpak version of Inkline can't use the internet."))
+        self.gallery.toggled.connect(window.set_gallery_choice)
+        shared.add(self.gallery)
+        shared.add(Hint("From GitHub, in File → Starter templates. Nothing is sent about you."))
+
         language = Section("Language")
         chosen = prefs.get("language") if prefs.get("language") in i18n.LANGUAGES else i18n.LANG
         self.language = combo(list(i18n.LANGUAGES.items()), chosen)
@@ -145,6 +155,7 @@ class SettingsDialog(QDialog):
         language.add(OptionRow("Language", self.language))
         language.add(Hint("Inkline uses it from the next start."))
         left.addWidget(language)
+        left.addWidget(shared)
         left.addStretch(1)
         right.addWidget(looks)
         right.addStretch(1)
@@ -168,7 +179,7 @@ class SettingsDialog(QDialog):
         self.language.currentIndexChanged.connect(lambda _i: window._choose_language(self.language.value()))
         if not window.remember:   # nothing can be kept: say so rather than seem to keep it
             for c in (self.paper, self.orient, self.margin, self.dpi, self.format, self.schedule, self.language,
-                      *self.extra.values()):
+                      self.gallery, *self.extra.values()):
                 c.setEnabled(False)
         self.setMinimumWidth(640)
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)

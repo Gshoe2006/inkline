@@ -42,6 +42,8 @@ Uno schema lascia fuori le tue foto, i nomi della classe, i nomi scritti nelle p
 
 **File → Schemi pronti…** mostra gli schemi che arrivano con Inkline, ognuno con un'immagine della prima pagina e una riga che lo descrive: **Settimana di ortografia**, **Libretto di giochi**, **Calendario da colorare**, **Logica e codici segreti** e altri. Scrivi nella casella di ricerca per trovarne uno e sceglilo per partire da lì. Come quando importi uno schema, sostituisce il disegno e le pagine del libretto; le tue foto, i nomi della classe e la carta restano come sono, e **Modifica → Annulla** torna indietro. Le parole vengono dalla lingua di Inkline, quindi vanno bene per ogni classe.
 
+Sotto, **Galleria (online)** mostra schemi condivisi da altri insegnanti, se dici di sì: vedi [Schemi condivisi (online)](shared-templates.md).
+
 ## Impostazioni che restano
 
 Inkline ricorda le tue ultime impostazioni e il tuo disegno per la prossima volta, e **Modifica → Impostazioni…** conserva con cosa iniziano i nuovi progetti: la carta, la stampante, cosa salva Ctrl+E, gli aggiornamenti, la lingua e l'aspetto.

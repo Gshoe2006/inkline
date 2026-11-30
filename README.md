@@ -25,7 +25,7 @@ More screenshots: [a week's worksheet pack](docs/screenshots/worksheet-pack.png)
 - **Projects:** *File → Save project* (Ctrl+S) keeps everything you're making in one `.inkline` file, with the photos inside it, so it opens again later or on another computer even if the original pictures have moved. *File → Open project…* (Ctrl+Shift+O) and *Open recent project* bring it back; the window title shows the project's name and whether it has unsaved changes. Installed from a package, project files get their own icon in your file manager and open in Inkline with a double-click; `python3 inkline.py book.inkline` does the same from a terminal. If Inkline closes unexpectedly, the next start offers to bring back the work you hadn't saved: while there's unsaved work, a copy is kept in the settings folder at most once a minute.
 - **Class sets at each child's level:** *Print → Copies and names* makes a copy (or a booklet, or a week's worksheet pack) for each child with their name on it, and each child can have their own age level: type it after the name (`Ava (4-6), Ben (7-9), Cara`) or choose it per child in *Names and levels…*. That child's copy is made at that level, easier or harder, with answers to match; saved class lists and projects keep the levels.
 - **My word lists:** save a list of words (with a clue for each word, if you like) once, and put it into any page that takes words from the *Word lists* button beside them: word searches, spelling sheets, worksheet packs, bingo, handwriting, fill in the blanks, crosswords and memory cards. *Edit → My word lists…* renames, changes and deletes them, and exports a list as a small `.inklinewords` file to give to another teacher (opening one adds it). They stay on your computer.
-- **Templates to share:** *File → Export template…* saves the design as a small `.inklinetemplate` file to give to another teacher; see [Sharing templates](#sharing-templates).
+- **Templates to share:** *File → Export template…* saves the design as a small `.inklinetemplate` file to give to another teacher; see [Sharing templates](#sharing-templates). *File → Starter templates…* has ten ready-made ones, and, if you say yes, a gallery of templates other teachers have shared ([The shared gallery](#the-shared-gallery)).
 - **Presets:** twenty-seven built-in starting points (start fresh, a week's worksheet pack, colouring page, name page, maze worksheet, maze booklet, name maze, word search booklet, sudoku booklet, nonogram booklet, dot-to-dot booklet, spot the difference booklet, logic puzzle booklet, times-table speed test, memory cards with backs, Battleships, kakuro booklet, calendar for next month, colour-by-number mandala, halftone photo, engraved photo, stippled photo, colour-by-number photo, photo dot-to-dot, photo nonogram, photo colouring page, wall poster) plus your own saved settings.
 - **Picks up where you left off:** settings and the current design are restored on the next start (*Presets → Start fresh* resets them). Shortcuts: Ctrl+P print, Ctrl+S save project, Ctrl+Shift+S save project as, Ctrl+E save PDF, Ctrl+Shift+E save PNG, Ctrl+O open image, Ctrl+Shift+N new project, Ctrl+Shift+O open project, Ctrl+N new design, Ctrl+Shift+M more designs (six to choose from), Ctrl+Z undo, Ctrl+Shift+Z redo, Ctrl+H undo history, ←/→ booklet pages; **Help → Keyboard shortcuts** lists them all (the footer shows three). Recently opened photos are under *File → Open recent image*.
 - **Printer test page** (*View → Printer test page*): true-size squares and rulers, edge-margin marks, every dither style and dot size, and every line weight, to check your printer at a glance.
@@ -106,6 +106,24 @@ A template is JSON, so it can be read, and checked, in any text editor:
               "page_list": [{"gen": "maze", "seed": 11, "complexity": 3}, {"gen": "words", "seed": 12}]}
 }
 ```
+
+### The shared gallery
+
+Under the starter templates, **File → Starter templates… → Gallery (online)** shows templates other teachers have
+shared, with a picture of each one's first page, its ages and languages, a search box and **Language** and **Age**
+filters. It's off until you say yes: the first time, Inkline asks *"Look at templates other teachers have shared?
+Inkline will download the list from GitHub. Nothing is sent about you."*, and **Edit → Settings… → Gallery (online)**
+changes your answer. Choosing one downloads it, checks it's exactly the file the gallery lists (its size and SHA-256),
+reads it as strictly as an imported template, and asks before using it (one undo step, or **Add to Presets**).
+
+**Privacy:** Inkline downloads the list (`index.json`), the preview pictures and the template you choose from
+`https://gshoe2006.github.io/inkline/gallery/`, with the user agent `Inkline-gallery`, and keeps them in your cache
+folder (at most 20 MB). Nothing about you or your work is sent: no account, no cookies, no identifiers (GitHub sees
+an IP address, as for any web page). The Flatpak has no network access, so it has no gallery.
+
+The gallery is in this repository (`gallery/`); to share a template, open a
+[Share a template](https://github.com/Gshoe2006/inkline/issues/new?template=share-template.yml) issue. How
+templates are checked and added, and what Inkline does with what it downloads: [docs/gallery.md](docs/gallery.md).
 
 ## Accessibility
 
@@ -346,7 +364,8 @@ Which strings a native speaker has checked is kept in `packaging/translations/re
 | `inkline.desktop` | Application menu entry |
 | `inkline-mime.xml` | The `.inkline` project, `.inklinetemplate` template and `.inklinewords` word list file types, so file managers open them in Inkline |
 | `rust/inkline_fast/` | Optional Rust versions of the slowest photo loops, shipped in most packages and used when installed ([docs/performance.md](docs/performance.md)) |
-| `packaging/` | Build script, Arch PKGBUILD, self-extracting installer stub, release notes script |
+| `gallery/` | The shared template gallery: templates, previews and `index.json`, published at `/gallery/` on the Pages site ([docs/gallery.md](docs/gallery.md)) |
+| `packaging/` | Build script, Arch PKGBUILD, self-extracting installer stub, release notes script, `gallery.py` (checks and builds the gallery) |
 | `CHANGELOG.md` | What changed in each release; each section becomes that release's notes |
 | `VERSION` | App version used by both installers |
 
@@ -388,8 +407,9 @@ signing by hand. The options, their costs, the secrets each one needs and how to
 [docs/code-signing.md](docs/code-signing.md).
 
 **Privacy:** this program will not transfer any information to other networked systems unless specifically
-requested by the user or the person installing or operating it. The only network request it makes on its own is the daily
-update check, and only after the person using it says yes to it ([Updates](#updates)).
+requested by the user or the person installing or operating it. The only network requests it makes are the daily
+update check and the shared template gallery, each only after the person using it says yes to it ([Updates](#updates),
+[The shared gallery](#the-shared-gallery)); neither sends anything about the person or their work.
 
 ## Licence
 

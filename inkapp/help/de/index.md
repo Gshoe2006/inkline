@@ -18,6 +18,7 @@ Wähle links eine Seite, oder tippe in das Suchfeld darüber. F1 öffnet die Sei
 - [Poster](posters.md): ein Design groß drucken, über mehrere Blätter.
 - [Drucken](printing.md): Papier, Ränder, beidseitiger Druck und die Drucker-Testseite.
 - [Projekte und Vorlagen](projects-and-presets.md): deine Arbeit aufheben, mit einer Vorlage beginnen und Arbeit nach einem Absturz zurückholen.
+- [Geteilte Schablonen (online)](shared-templates.md): Schablonen, die andere Lehrkräfte geteilt haben, und wie du eigene teilst.
 
 ## So, wie du arbeitest
 

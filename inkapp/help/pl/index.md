@@ -18,6 +18,7 @@ Wybierz stronę po lewej albo wpisz coś w polu wyszukiwania nad listą. F1 otwi
 - [Plakaty](posters.md): wydrukuj wzór w dużym formacie, na kilku arkuszach.
 - [Drukowanie](printing.md): papier, marginesy, druk dwustronny i strona testowa drukarki.
 - [Projekty i zestawy](projects-and-presets.md): zachowaj swoją pracę, zacznij od zestawu, udostępnij szablon i odzyskaj pracę po awarii.
+- [Udostępnione szablony (online)](shared-templates.md): szablony udostępnione przez innych nauczycieli i jak udostępnić własne.
 
 ## Twój sposób pracy
 

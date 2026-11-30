@@ -18,6 +18,7 @@ Scegli una pagina a sinistra, o scrivi nella casella di ricerca sopra. F1 apre l
 - [Poster](posters.md): stampa un disegno in grande, su più fogli.
 - [Stampa](printing.md): carta, margini, fronte e retro e la pagina di test della stampante.
 - [Progetti e preimpostazioni](projects-and-presets.md): conserva il tuo lavoro, parti da una preimpostazione e recupera il lavoro dopo una chiusura improvvisa.
+- [Schemi condivisi (online)](shared-templates.md): schemi condivisi da altri insegnanti, e come condividere i tuoi.
 
 ## A modo tuo
 

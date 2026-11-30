@@ -18,6 +18,7 @@ Kies links een pagina, of typ in het zoekvak erboven. F1 opent de pagina over wa
 - [Posters](posters.md): een ontwerp groot afdrukken, over meerdere vellen.
 - [Afdrukken](printing.md): papier, marges, dubbelzijdig afdrukken en de printertestpagina.
 - [Projecten en voorinstellingen](projects-and-presets.md): je werk bewaren, met een voorinstelling beginnen en werk terughalen na een crash.
+- [Gedeelde sjablonen (online)](shared-templates.md): sjablonen die andere leerkrachten hebben gedeeld, en hoe je je eigen deelt.
 
 ## Op jouw manier
 

@@ -3,7 +3,8 @@ template leaves out, before the file is chosen. Laid out as Edit → Settings is
 buttons at the bottom right.
 
 File → Starter templates…: the templates that come with Inkline, as cards with a picture of their first page and a
-search box, laid out as All patterns is."""
+search box, laid out as All patterns is (a heading over each group); under them, "Gallery (online)": the templates
+other teachers have shared (inkapp/gallery.py), shown the same way once the person has said yes to looking."""
 
 from PySide6.QtCore import QEvent, Qt
 from PySide6.QtGui import QPixmap
@@ -13,7 +14,7 @@ from PySide6.QtWidgets import (QDialog, QGridLayout, QHBoxLayout, QLabel, QLineE
 from inkengine.i18n import tr
 
 from . import template, theme
-from .widgets import Hint, OptionRow, button, label_as, line_edit
+from .widgets import Hint, OptionRow, Pair, button, combo, label_as, line_edit
 
 
 class ExportDialog(QDialog):
@@ -63,7 +64,7 @@ class StarterCard(QToolButton):
     the gallery's pictures are (galleryItem), and as the page list's pictures, on white paper with a line round it
     (pageThumb)."""
 
-    def __init__(self, starter):
+    def __init__(self, starter, details=""):
         super().__init__()
         self.setObjectName("galleryItem")
         self.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -89,9 +90,15 @@ class StarterCard(QToolButton):
         self.description.setWordWrap(True)
         words.addWidget(self.name)
         words.addWidget(self.description)
+        self.details = label_as(details, "hint")   # a shared template's age, languages and author
+        self.details.setWordWrap(True)
+        self.details.setVisible(bool(details))
+        words.addWidget(self.details)
         words.addStretch(1)
         lay.addLayout(words, 1)
-        for w in (self.picture, self.name, self.description):   # a click anywhere on the card is the card's
+        for w in (self.name, self.description, self.details):   # a shared template's words come from the network:
+            w.setTextFormat(Qt.TextFormat.PlainText)            # shown as they are, never as rich text
+        for w in (self.picture, self.name, self.description, self.details):   # a click anywhere is the card's
             w.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
         self.starter = starter
 
@@ -102,6 +109,15 @@ class StarterCard(QToolButton):
 
     def set_picture(self, img):
         self.picture.setPixmap(QPixmap.fromImage(img))
+
+    def set_preview(self, img):
+        """A downloaded preview, fitted into the picture's slot (sharp on a high-density screen)."""
+        dpr = self.devicePixelRatioF()
+        w, h = self.picture.width() - 2, self.picture.height() - 2
+        pm = QPixmap.fromImage(img.scaled(round(w * dpr), round(h * dpr), Qt.AspectRatioMode.KeepAspectRatio,
+                                          Qt.TransformationMode.SmoothTransformation))
+        pm.setDevicePixelRatio(dpr)
+        self.picture.setPixmap(pm)
 
     def _fit(self):
         lay = self.layout()
@@ -124,7 +140,7 @@ class StartersDialog(QDialog):
     chosen(starter) and closes it. The first pages are drawn off the UI thread (thumbs.Thumbnails), on the paper in
     use now, and come in as they're ready."""
 
-    def __init__(self, parent, current, chosen):
+    def __init__(self, parent, current, chosen, host=None):
         from inkengine import i18n
         from . import starters, thumbs
         from .layout import ArrowKeys
@@ -136,8 +152,9 @@ class StartersDialog(QDialog):
         lay.addWidget(Hint("It replaces the design and the booklet's pages. Your photos, class names and paper stay "
                            "as they are, and Undo takes it back."))
         self.search = QLineEdit()
-        self.search.setPlaceholderText(tr("Search starter templates, e.g. spelling, puzzles, calendar"))
-        self.search.setAccessibleName(tr("Search starter templates"))
+        self.search.setPlaceholderText(tr("Search templates, e.g. spelling, puzzles, Halloween") if host else
+                                       tr("Search starter templates, e.g. spelling, puzzles, calendar"))
+        self.search.setAccessibleName(tr("Search templates") if host else tr("Search starter templates"))
         self.search.setClearButtonEnabled(True)
         lay.addWidget(self.search)
         self.scroll = QScrollArea()
@@ -148,6 +165,9 @@ class StartersDialog(QDialog):
         outer = QVBoxLayout(body)
         outer.setContentsMargins(0, 0, 0, 0)
         outer.setSpacing(theme.SECTION_GAP)
+        self.heading = legend("Starter templates")   # with the gallery under them, each group has a heading
+        self.heading.setVisible(host is not None)
+        outer.addWidget(self.heading)
         grid_w = QWidget()
         self.grid = QGridLayout(grid_w)
         self.grid.setContentsMargins(0, 0, 0, 0)
@@ -156,6 +176,9 @@ class StartersDialog(QDialog):
         self.empty = Hint("No starter template matches. Try another word.")
         self.empty.hide()
         outer.addWidget(self.empty)   # at the top, under the search box, where the cards were
+        self.gallery = GallerySection(self, host) if host is not None else None
+        if self.gallery is not None:
+            outer.addWidget(self.gallery)
         outer.addStretch(1)
         self.scroll.setWidget(body)
         lay.addWidget(self.scroll, 1)
@@ -184,6 +207,9 @@ class StartersDialog(QDialog):
         self.search.returnPressed.connect(lambda: self.keys.first() and self.keys.first().click())
         self.search.textChanged.connect(self.filter)
         self.finished.connect(lambda _r: self.thumbs.cancel())
+        if self.gallery is not None:
+            self.finished.connect(lambda _r: self.gallery.client.cancel())
+            self.gallery.start()
         self.resize(640, 640)
         self.search.setFocus()
         self.thumbs.request_pages(pages)
@@ -223,9 +249,240 @@ class StartersDialog(QDialog):
             shown += ok
         self._place()
         self.empty.setVisible(shown == 0)
+        if self.gallery is not None:
+            self.gallery.filter()
         return shown
 
     def _ready(self, k):
         card, img = self._keys.get(k), self.thumbs.get(k)
         if card is not None and img is not None:
             card.set_picture(img)
+
+
+def legend(text):
+    """A group's heading, as All patterns heads its kinds of pattern (upper case: a stylesheet can't make it so)."""
+    head = label_as(tr(text).upper(), "legend")
+    head.setAccessibleName(tr(text))
+    return head
+
+
+# --- File → Starter templates… → Gallery (online): templates other teachers have shared ----------------------------
+def gallery_details(entry):
+    """A shared template's age, languages and author, in one line."""
+    from inkengine import i18n
+    from inkengine.ages import AGES
+    langs = (tr("Every language") if set(entry.languages) == set(i18n.LANGUAGES)
+             else ", ".join(i18n.LANGUAGES[c] for c in entry.languages))
+    parts = [tr(AGES[entry.age]), langs] + ([tr("By {author}").format(author=entry.author)] if entry.author else [])
+    return " · ".join(parts)
+
+
+class GallerySection(QWidget):
+    """The gallery under the starter templates: the one-time question, then the shared templates as cards (filtered
+    by the dialog's search box, a language and an age), or why they can't be shown. host is the window: it keeps the
+    person's answer (gallery_choice, set_gallery_choice), says whether this copy can go online (gallery_available)
+    and puts a template on the work (use_shared(template) → whether it was used)."""
+
+    def __init__(self, dialog, host):
+        from inkengine import i18n
+        from inkengine.ages import AGES
+        from . import gallery
+        super().__init__()
+        self.dialog, self.host, self.state = dialog, host, ""
+        self.client = gallery.GalleryClient(self)
+        self.client.listed.connect(self._listed)
+        self.client.list_failed.connect(self._failed)
+        self.client.preview.connect(self._preview)
+        self.client.template.connect(self._downloaded)
+        self.client.template_failed.connect(self._download_failed)
+        self.entries, self.cards, self._columns, self._busy = [], [], 0, None
+        lay = QVBoxLayout(self)
+        lay.setContentsMargins(0, theme.SECTION_GAP, 0, 0)
+        lay.setSpacing(theme.SECTION_GAP)
+        lay.addWidget(legend("Gallery (online)"))
+
+        # the question, asked once (the answer is kept; Edit → Settings changes it)
+        self.ask = QWidget()
+        a = QVBoxLayout(self.ask)
+        a.setContentsMargins(0, 0, 0, 0)
+        a.setSpacing(theme.ROW_GAP)
+        a.addWidget(Hint("Look at templates other teachers have shared? Inkline will download the list from GitHub. "
+                         "Nothing is sent about you."))
+        row = QHBoxLayout()
+        row.setSpacing(theme.PAIR_GAP)
+        row.addStretch(1)
+        self.no = button("Not now")
+        self.no.setAutoDefault(False)
+        self.yes = button("Show shared templates", "primary")
+        self.yes.setAutoDefault(False)
+        row.addWidget(self.no)
+        row.addWidget(self.yes)
+        a.addLayout(row)
+        lay.addWidget(self.ask)
+        self.no.clicked.connect(lambda: self._answer(False))
+        self.yes.clicked.connect(lambda: self._answer(True))
+
+        self.off = QWidget()   # said no: how to say yes after all
+        o = QVBoxLayout(self.off)
+        o.setContentsMargins(0, 0, 0, 0)
+        o.setSpacing(theme.ROW_GAP)
+        o.addWidget(Hint("Shared templates are off. Turn them on here or in Edit → Settings. Inkline downloads the "
+                         "list from GitHub; nothing is sent about you."))
+        self.turn_on = button("Show shared templates")
+        self.turn_on.setAutoDefault(False)
+        self.turn_on.clicked.connect(lambda: self._answer(True))
+        o.addWidget(self.turn_on, 0, Qt.AlignmentFlag.AlignRight)
+        lay.addWidget(self.off)
+
+        self.unavailable = Hint("Shared templates need the internet, which this Flatpak version of Inkline can't use. "
+                                "You can still use File → Import template… with a template you've downloaded.")
+        lay.addWidget(self.unavailable)
+
+        # the list: a language and an age to filter by, then the cards
+        self.language = combo([("", "Any language")] + list(i18n.LANGUAGES.items()),
+                              i18n.LANG if i18n.LANG in i18n.LANGUAGES else "")
+        for n, name in enumerate(i18n.LANGUAGES.values(), 1):   # each in its own language, as Settings lists them
+            self.language.setItemText(n, name)
+        self.age = combo([("", "Any age")] + [(k, v) for k, v in AGES.items() if k != "any"], "")
+        self.filters = Pair(OptionRow("Language", self.language), OptionRow("Age", self.age))
+        lay.addWidget(self.filters)
+        self.language.currentIndexChanged.connect(lambda _i: self.filter())
+        self.age.currentIndexChanged.connect(lambda _i: self.filter())
+
+        self.status = Hint()   # downloading, offline, or what went wrong
+        lay.addWidget(self.status)
+        self.retry = button("Try again")
+        self.retry.setAutoDefault(False)
+        self.retry.clicked.connect(self.load)
+        lay.addWidget(self.retry, 0, Qt.AlignmentFlag.AlignRight)
+        self.grid_w = QWidget()
+        self.grid = QGridLayout(self.grid_w)
+        self.grid.setContentsMargins(0, 0, 0, 0)
+        self.grid.setSpacing(theme.PAIR_GAP)
+        lay.addWidget(self.grid_w)
+        self.empty = Hint("No shared template matches. Try another word, language or age.")
+        lay.addWidget(self.empty)
+        self._show("")
+
+    def _show(self, state, status=""):
+        """Show one state: "ask", "off", "unavailable", "loading", "failed" or "list" ("" hides it all)."""
+        self.state = state
+        self.ask.setVisible(state == "ask")
+        self.off.setVisible(state == "off")
+        self.unavailable.setVisible(state == "unavailable")
+        self.filters.setVisible(state == "list")
+        self.status.setText(status)
+        self.status.setVisible(bool(status))
+        self.retry.setVisible(state == "failed")
+        self.empty.setVisible(False)
+        for c in self.cards:
+            c.setVisible(False)
+        if state == "list":
+            self.filter()
+
+    def start(self):
+        if not self.host.gallery_available():
+            self._show("unavailable")
+        elif self.host.gallery_choice() is True:
+            self.load()
+        else:
+            self._show("ask" if self.host.gallery_choice() is None else "off")
+
+    def _answer(self, yes):
+        self.host.set_gallery_choice(yes)
+        if yes:
+            self.load()
+        else:
+            self._show("off")
+
+    def load(self):
+        self._show("loading", tr("Downloading the list of shared templates…"))
+        self.client.list()
+
+    def _failed(self, why):
+        self._show("failed", why)
+
+    def _listed(self, entries, cached):
+        from inkengine.page import Settings
+        from . import starters, thumbs
+        # the starter templates are in the gallery too (for its web page), but here they're above, in this language
+        entries = [e for e in entries if e.id not in starters.ORDER]
+        for c in self.cards:
+            self.grid.removeWidget(c)
+            c.deleteLater()
+        self.entries, self.cards = entries, []
+        size = thumbs.thumb_size(Settings(paper="letter", orient="portrait"), STARTER_THUMB)   # the previews' paper
+        for e in entries:
+            card = StarterCard(e, gallery_details(e))
+            card.setParent(self.grid_w)   # in place now: a card a filter hides at first still shows when it matches
+            card.hide()
+            card.entry = e
+            card.setAccessibleDescription(f"{e.description} {card.details.text()}".strip())
+            card.set_page_size(*size)
+            card.clicked.connect(lambda _c=False, e=e: self.choose(e))
+            self.cards.append(card)
+        self.dialog.keys.add(self.cards)
+        self._show("list", tr("You're offline: these are the shared templates from last time.") if cached else "")
+        self.client.previews(entries)
+
+    def filter(self):
+        """Show the cards that match the dialog's search box, the language and the age chosen; two to a row."""
+        from . import gallery
+        if self.state != "list":
+            return 0
+        query = self.dialog.search.text()
+        shown = []
+        for c in self.cards:
+            ok = gallery.matches(c.entry, query, self.language.value() or "", self.age.value() or "")
+            c.setVisible(ok)
+            self.grid.removeWidget(c)
+            if ok:
+                shown.append(c)
+        n = self.dialog.columns()
+        for i, c in enumerate(shown):
+            self.grid.addWidget(c, i // n, i % n)
+        for col in range(2):
+            self.grid.setColumnStretch(col, 1 if col < n else 0)
+        self._columns = n
+        self.empty.setVisible(not shown)
+        return len(shown)
+
+    def resizeEvent(self, ev):
+        super().resizeEvent(ev)
+        if self.state == "list" and self.dialog.columns() != self._columns:
+            self.filter()
+
+    def _card(self, entry_id):
+        return next((c for c in self.cards if c.entry.id == entry_id), None)
+
+    def _preview(self, entry_id, img):
+        card = self._card(entry_id)
+        if card is not None:
+            card.set_preview(img)
+
+    def choose(self, entry):
+        """Download the template chosen (checked against the list's size and SHA-256, then read strictly)."""
+        if self._busy:
+            return
+        self._busy = entry.id
+        for c in self.cards:
+            c.setEnabled(False)
+        self.status.setText(tr("Downloading “{name}”…").format(name=entry.name))
+        self.status.show()
+        self.client.download(entry)
+
+    def _done(self):
+        self._busy = None
+        for c in self.cards:
+            c.setEnabled(True)
+
+    def _downloaded(self, entry_id, t):
+        self._done()
+        self.status.hide()
+        if self.host.use_shared(t):
+            self.dialog.accept()
+
+    def _download_failed(self, entry_id, why):
+        self._done()
+        self.status.setText(why)
+        self.status.show()

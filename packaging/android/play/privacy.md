@@ -14,10 +14,15 @@ Photos you open, the pages you make, and your projects and settings stay on your
 you choose them, and saved only where you choose. When you print, the pages go to Android's print service and the
 printer you pick there, as with any app that prints.
 
-## No network use
+## Network use
 
-Installed from Google Play, Inkline doesn't use the internet at all: Google Play keeps it up to date, so it doesn't
-check for new versions itself.
+Installed from Google Play, Inkline doesn't check for new versions itself: Google Play keeps it up to date.
+
+It uses the internet for one thing, and only if you say yes when it first asks: the shared template gallery
+(File → Starter templates → Gallery (online)), which downloads a list of templates other teachers have shared, their
+preview pictures, and a template you choose, from `gshoe2006.github.io`, where Inkline is published. Those requests
+carry nothing about you or your work (no account, no identifiers); like any web request, GitHub sees your device's IP
+address, under the GitHub privacy statement linked below. You can turn it off at any time under Edit → Settings.
 
 (A copy installed from an APK downloaded from GitHub can check for a new version, but only if you say yes when it
 first asks: it then asks GitHub (`api.github.com`, where Inkline is published) for the latest release, at most once a

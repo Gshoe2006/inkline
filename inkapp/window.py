@@ -1407,11 +1407,46 @@ class Window(QMainWindow):
         return box.clickedButton() is go, add.isChecked()
 
     def show_starters(self):
-        """File → Starter templates…: the templates that come with Inkline, as pictures; choosing one starts from it."""
+        """File → Starter templates…: the templates that come with Inkline, as pictures; choosing one starts from it.
+        Under them, the gallery of templates other teachers have shared (asked once whether to look)."""
         from .template_dialog import StartersDialog
-        d = StartersDialog(self, self.state.settings, self.use_starter)
+        d = StartersDialog(self, self.state.settings, self.use_starter, host=self)
         self._starters = d
         d.exec()
+
+    # --- the shared gallery (File → Starter templates… → Gallery (online); inkapp/gallery.py) -------------------------
+    def gallery_available(self):
+        from . import gallery
+        return gallery.available(self.updates.kind)
+
+    def gallery_choice(self):
+        """Whether the person said yes to looking at shared templates: True, False, or None (not asked yet)."""
+        from . import gallery
+        if not self.remember:
+            return getattr(self, "_gallery_choice", None)
+        return gallery.choice(config.read("preferences.json"))
+
+    def set_gallery_choice(self, on):
+        self._gallery_choice = bool(on)
+        if self.remember:
+            err = config.write("preferences.json", {**config.read("preferences.json"), "gallery": bool(on)},
+                               "Preferences")
+            if err:
+                self._msg(err)
+
+    def use_shared(self, t):
+        """A template from the gallery, after asking as File → Import template asks (its name and description are
+        shown as plain text): on the work open now as one undo step, and with Add to Presets, kept as a preset too.
+        Whether it was used."""
+        ok, add = self._confirm_template(t)
+        if not ok:
+            return False
+        self._use_template(t, tr("Shared template"))
+        if add:
+            self._template_preset(t)
+        else:
+            self._msg(tr("Started from “{name}”. Undo takes it back.").format(name=t.name))
+        return True
 
     def use_starter(self, starter):
         """A starter template on the work open now, as importing one puts it (one undo step; the photos, class set

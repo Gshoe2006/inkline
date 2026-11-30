@@ -18,6 +18,7 @@ Välj en sida till vänster, eller skriv i sökrutan ovanför. F1 öppnar sidan 
 - [Affischer](posters.md): skriv ut ett mönster stort, över flera ark.
 - [Utskrift](printing.md): papper, marginaler, dubbelsidig utskrift och skrivarens testsida.
 - [Projekt och förinställningar](projects-and-presets.md): spara ditt arbete, börja från en förinställning, dela mallar och få tillbaka arbete efter en krasch.
+- [Delade mallar (online)](shared-templates.md): mallar som andra lärare har delat, och hur du delar dina egna.
 
 ## Ditt sätt att arbeta
 

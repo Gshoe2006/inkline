@@ -18,6 +18,7 @@ Escolha uma página à esquerda, ou digite na caixa de pesquisa acima dela. F1 a
 - [Pôsteres](posters.md): imprima um desenho em tamanho grande, em várias folhas.
 - [Impressão](printing.md): papel, margens, frente e verso e a página de teste da impressora.
 - [Projetos e predefinições](projects-and-presets.md): guarde o seu trabalho, comece de uma predefinição e recupere o trabalho depois de um fechamento inesperado.
+- [Moldes compartilhados (online)](shared-templates.md): moldes que outros professores compartilharam, e como compartilhar os seus.
 
 ## Do seu jeito
 

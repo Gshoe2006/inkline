@@ -42,6 +42,8 @@ Um molde deixa de fora suas fotos, os nomes da turma, os nomes digitados nas pá
 
 **Arquivo → Moldes para começar…** mostra os moldes que vêm com o Inkline, cada um com uma imagem da sua primeira página e uma linha que o descreve: **Semana de ortografia**, **Livreto de passatempos**, **Calendário para colorir**, **Lógica e códigos secretos** e mais. Digite na caixa de busca para encontrar um e escolha-o para começar com ele. Como ao importar um molde, ele substitui o desenho e as páginas do livreto; suas fotos, os nomes da turma e o papel ficam como estão, e **Editar → Desfazer** volta atrás. As palavras vêm do idioma do Inkline, por isso servem para qualquer turma.
 
+Abaixo deles, **Galeria (online)** mostra moldes que outros professores compartilharam, se você disser sim: veja [Moldes compartilhados (online)](shared-templates.md).
+
 ## Configurações que ficam
 
 O Inkline lembra as suas últimas configurações e o seu desenho para a próxima vez, e **Editar → Configurações…** guarda com o que os projetos novos começam: o papel, a impressora, o que Ctrl+E salva, as atualizações, o idioma e a aparência.

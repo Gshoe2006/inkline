@@ -18,6 +18,7 @@ Choisis une page à gauche, ou tape dans la zone de recherche au-dessus. F1 ouvr
 - [Affiches](posters.md) : imprime un dessin en grand, sur plusieurs feuilles.
 - [Impression](printing.md) : papier, marges, recto verso et page de test de l'imprimante.
 - [Projets et préréglages](projects-and-presets.md) : garde ton travail, pars d'un préréglage, et récupère ton travail après un plantage.
+- [Gabarits partagés (en ligne)](shared-templates.md) : des gabarits partagés par d'autres enseignants, et comment partager les tiens.
 
 ## À ta façon
 
