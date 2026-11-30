@@ -67,6 +67,20 @@ cp -a @TREE@/. %{buildroot}/
 # Python writes compiled caches beside the code the first time it runs: remove them with the package
 find /usr/share/inkline /usr/lib/inkline -name __pycache__ -type d -prune -exec rm -rf {} + 2>/dev/null || :
 
+%post
+# the menu and taskbar show the icon installed now: GTK's icon cache rebuilt, and the icon theme folder's time
+# changed, which KDE's own icon cache checks (a file replaced deeper down doesn't change it)
+touch /usr/share/icons/hicolor 2>/dev/null || :
+command -v gtk-update-icon-cache >/dev/null 2>&1 && gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor 2>/dev/null || :
+command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database -q /usr/share/applications 2>/dev/null || :
+
+%postun
+# the menu and taskbar show the icon installed now: GTK's icon cache rebuilt, and the icon theme folder's time
+# changed, which KDE's own icon cache checks (a file replaced deeper down doesn't change it)
+touch /usr/share/icons/hicolor 2>/dev/null || :
+command -v gtk-update-icon-cache >/dev/null 2>&1 && gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor 2>/dev/null || :
+command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database -q /usr/share/applications 2>/dev/null || :
+
 %files
 %license /usr/share/licenses/inkline/LICENSE
 /usr/bin/inkline

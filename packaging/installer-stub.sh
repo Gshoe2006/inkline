@@ -41,7 +41,10 @@ MIME="$PREFIX/share/mime"
 
 refresh_menus() {
   command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database "$DESK" >/dev/null 2>&1 || true
+  touch "$ICONS" 2>/dev/null || true   # KDE's icon cache checks the theme folder's time
   command -v gtk-update-icon-cache >/dev/null 2>&1 && gtk-update-icon-cache -q -t -f "$ICONS" >/dev/null 2>&1 || true
+  # installed for you alone: your own KDE icon cache goes too (it's only a cache; Plasma makes it again)
+  [ "$MODE" = user ] && rm -f "${XDG_CACHE_HOME:-$HOME/.cache}/icon-cache.kcache" 2>/dev/null || true
   [ -d "$MIME/packages" ] && command -v update-mime-database >/dev/null 2>&1 && update-mime-database "$MIME" >/dev/null 2>&1 || true
 }
 

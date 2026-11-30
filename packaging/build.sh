@@ -29,6 +29,7 @@ if command -v makepkg >/dev/null 2>&1; then
   (cd "$SRC" && tar -czf "$B/inkline-app.tar.gz" --exclude=__pycache__ $PKGS)
   (cd "$SRC/icons" && tar -czf "$B/inkline-icons.tar.gz" hicolor)
   sed "s/@VERSION@/$VERSION/" "$HERE/arch/PKGBUILD" > "$B/PKGBUILD"
+  cp "$HERE/arch/inkline.install" "$B/"
   (cd "$B" && SUMS="$(makepkg -g 2>/dev/null)" && \
      awk -v sums="$SUMS" '/^sha256sums=\(\)$/ { print sums; next } { print }' PKGBUILD > PKGBUILD.new && mv PKGBUILD.new PKGBUILD && \
      PKGDEST="$DIST" makepkg -f --nodeps >/dev/null)

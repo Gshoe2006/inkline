@@ -149,10 +149,11 @@ depends=('python' 'pyside6' 'python-numpy')
 optdepends=('cups: printing to local and network printers')
 source=("$pkgname-$pkgver.tar.gz::{HOMEPAGE}/archive/refs/tags/$pkgver.tar.gz")
 sha256sums=('{tarball_sha}')
+install=inkline.install
 
 package() {{
   cd "$srcdir/$pkgname-$pkgver"
-  for f in $(find inkengine inkapp -name '*.py' -o -name '*.json' -o -name '*.ttf' -o -name 'OFL*.txt' -o -name '*.md' -o -name '*.inklinetemplate' -o -name '*.png' | grep -v __pycache__); do
+  for f in $(find inkengine inkapp -name '*.py' -o -name '*.gz' -o -name '*.json' -o -name '*.ttf' -o -name 'OFL*.txt' -o -name 'COPYING-*.txt' -o -name '*.md' -o -name '*.inklinetemplate' -o -name '*.png' | grep -v __pycache__); do
     install -Dm644 "$f" "$pkgdir/usr/share/inkline/$f"
   done
   install -Dm755 inkline.py      "$pkgdir/usr/share/inkline/inkline.py"
@@ -191,10 +192,14 @@ package() {{
 \toptdepends = cups: printing to local and network printers
 \tsource = inkline-{version}.tar.gz::{HOMEPAGE}/archive/refs/tags/{version}.tar.gz
 \tsha256sums = {tarball_sha}
+\tinstall = inkline.install
 
 pkgname = inkline
 '''
-    return {"PKGBUILD": pkgbuild, ".SRCINFO": srcinfo}
+    with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "arch", "inkline.install"),
+              encoding="utf-8") as f:
+        install = f.read()   # the same as the release's Arch package: the menu's icon refreshed
+    return {"PKGBUILD": pkgbuild, ".SRCINFO": srcinfo, "inkline.install": install}
 
 
 # --- Flathub ----------------------------------------------------------------------------------------------------
