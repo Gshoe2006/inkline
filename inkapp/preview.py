@@ -14,7 +14,7 @@ import math
 import time
 
 from PySide6.QtCore import QEvent, QPointF, QRectF, QSize, Qt, Signal
-from PySide6.QtGui import QBrush, QColor, QEventPoint, QFont, QInputDevice, QPainter, QPen
+from PySide6.QtGui import QBrush, QColor, QCursor, QEventPoint, QFont, QInputDevice, QPainter, QPen
 from PySide6.QtWidgets import (QApplication, QFrame, QGraphicsDropShadowEffect, QHBoxLayout, QLabel, QVBoxLayout,
                                QWidget)
 
@@ -54,6 +54,7 @@ class Page(QWidget):
         self._touch = None        # one finger down: [where it went down, whether it has moved]
         self._tapped = None       # the last tap: (when, where), for a double tap
         self.setAttribute(Qt.WidgetAttribute.WA_AcceptTouchEvents, True)
+        self.setMouseTracking(True)   # the pointer's shape over an arranged page's boxes and handles (_cursor)
         self.setMinimumSize(200, 200)
         shadow = QGraphicsDropShadowEffect(self)
         shadow.setBlurRadius(theme.SHADOW_BLUR)
@@ -212,7 +213,7 @@ class Page(QWidget):
         """Sheet outlines, shared overlap strips and sheet names over the whole poster (preview only)."""
         P, t = self.poster, theme.tokens()
         k = r.width() / P.W
-        accent = QColor(t.accent)
+        accent = QColor(theme.paper_accent(t))   # on white paper: an accent that shows there in every theme
         strip = QColor(accent)
         strip.setAlpha(33)
         for c in range(1, P.cols):
@@ -231,15 +232,18 @@ class Page(QWidget):
             p.drawRect(rect)
             name = f"{row_name(row)}{c + 1}"
             tw = p.fontMetrics().horizontalAdvance(name) + 12
-            tag = QRectF(rect.x() + 3, rect.y() + 3, tw, p.fontMetrics().height() + 4)
+            # in the sheet's start corner: its top right, right to left
+            tx = rect.right() - 3 - tw if theme.is_rtl() else rect.x() + 3
+            tag = QRectF(max(rect.x() + 3, tx), rect.y() + 3, tw, p.fontMetrics().height() + 4)
             p.fillRect(tag, accent)
-            p.setPen(QColor(t.accent_ink))
+            p.setPen(QColor(theme.paper_accent_ink(t)))
             p.drawText(tag, Qt.AlignmentFlag.AlignCenter, name)
 
     # dragging: the zoomed view (to look round it), else the photo across its overhang
     def _press(self, pos, mods=Qt.KeyboardModifier.NoModifier, touch=False):
         if self.arranger.items and self.arranger.press(pos, mods, touch):   # on a box: it moves, not the page
             self._arranging = True
+            self._cursor(pos)
             return
         if self.zoomed():
             self._look = QPointF(pos)
@@ -268,13 +272,17 @@ class Page(QWidget):
         if self._drag is not None:
             self.pan_end.emit()
         self._drag = self._look = None
-        self._cursor()
+        self._cursor(self.mapFromGlobal(QCursor.pos()).toPointF() if self.arranger.items else None)
 
-    def _cursor(self):
-        if self._arranging:
-            self.setCursor(Qt.CursorShape.SizeAllCursor)
-            return
-        self.setCursor(Qt.CursorShape.OpenHandCursor if self.pannable or self.zoomed() else Qt.CursorShape.ArrowCursor)
+    def _cursor(self, pos=None):
+        """The pointer's shape: over an arranged page's boxes, the way a drag there moves or resizes (a box's whole
+        drag keeps it); else a hand where the view or the photo can be dragged."""
+        shape = self.arranger.cursor_at(pos) if self.arranger.items else None
+        if shape is None and self._arranging:
+            shape = Qt.CursorShape.SizeAllCursor
+        if shape is None:
+            shape = Qt.CursorShape.OpenHandCursor if self.pannable or self.zoomed() else Qt.CursorShape.ArrowCursor
+        self.setCursor(shape)
 
     def mousePressEvent(self, e):
         if e.button() == Qt.MouseButton.LeftButton:
@@ -283,6 +291,9 @@ class Page(QWidget):
             self.arranger.menu_at(e.position())
 
     def mouseMoveEvent(self, e):
+        if self.arranger.items and not e.buttons() and not self._arranging:   # hovering: resize or move, by shape
+            self._cursor(e.position())
+            return
         self._move(e.position(), e.modifiers())
 
     def mouseReleaseEvent(self, _e):

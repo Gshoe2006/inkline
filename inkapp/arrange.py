@@ -6,7 +6,8 @@ and the guides it snaps to, and turns the pointer, a finger and the keys into ch
 signals; the window makes them (an undo step each: one for a whole drag) and draws the page again.
 
 Boxes snap to a grid (GRID steps across and down the area) and to the edges and middles of the other boxes and the
-area; Shift held while dragging (or nudging) places them freely. A touch screen's handles are theme.TOUCH_TARGET
+area; Shift held while dragging (or nudging) places them freely. Alt and an arrow resize the selected box from its end
+(right; left, right to left) or bottom edge. A touch screen's handles are theme.TOUCH_TARGET
 across, and a long press opens the box's menu (a right click does with a mouse).
 """
 
@@ -27,6 +28,7 @@ NUDGE = 1 / 96         # one arrow key press, as a share of the area (Shift: a f
 FINE = 1 / 480
 LONG_PRESS_MS = 550
 DRAG_PX = 4            # a press that moves less than this is a click, not a drag
+UNSELECTED_ALPHA = 200  # the other boxes' dashed outlines: plainly lighter than the selected one's, still 3:1 on white
 KIND_NAMES = {"text": "Text box", "line": "Line", "title": "Title", "name": "Name line"}
 # the handles: which edges each one moves (left, top, right, bottom)
 HANDLES = {"nw": (1, 1, 0, 0), "n": (0, 1, 0, 0), "ne": (0, 1, 1, 0), "e": (0, 0, 1, 0), "se": (0, 0, 1, 1),
@@ -51,7 +53,7 @@ def snap(value, targets, reach):
 
 class Arranger(QObject):
     selected = Signal(int)            # a box was chosen (-1: none)
-    changed = Signal(list, str)       # the boxes, changed, and what changed them ("move", "resize", "nudge")
+    changed = Signal(list, str)       # the boxes, changed, and what changed them ("move", "resize", "nudge", "size")
     finished = Signal()               # a drag ended: the next change is a new undo step
     removed = Signal(int)
     duplicated = Signal(int)
@@ -101,10 +103,22 @@ class Arranger(QObject):
     def handle_size(self):
         return theme.TOUCH_TARGET // 2 if self._touch() else HANDLE_PX
 
+    def handle_out(self):
+        """How far a handle's centre sits outside the box's edge: a touch screen's large handles go just outside it,
+        so they never cover the box's own letters or lines; a mouse's small ones sit on the edge."""
+        return self.handle_size() / 2 if self._touch() else 0.0
+
     def handle_points(self, k):
         r = self.rect_of(k)
-        xs = {"w": r.left(), "c": r.center().x(), "e": r.right()}
-        ys = {"n": r.top(), "c": r.center().y(), "s": r.bottom()}
+        o = self.handle_out()
+        if o:   # outside the box, but never past the preview's edge (a box on a page that fills it), where it'd be cut
+            half, wd, ht = self.handle_size() / 2, self.page.width(), self.page.height()
+            out_x = lambda v: max(half, min(wd - half, v))
+            out_y = lambda v: max(half, min(ht - half, v))
+        else:
+            out_x = out_y = lambda v: v
+        xs = {"w": out_x(r.left() - o), "c": r.center().x(), "e": out_x(r.right() + o)}
+        ys = {"n": out_y(r.top() - o), "c": r.center().y(), "s": out_y(r.bottom() + o)}
         out = {}
         for name in HANDLES:
             v = name[0] if name[0] in "ns" else "c"
@@ -261,12 +275,16 @@ class Arranger(QObject):
 
     # --- the keys ----------------------------------------------------------------------------------------------
     def key(self, e):
-        """With the preview focused: the arrows nudge the selected box (Shift: a fine step), Delete removes it,
-        Ctrl+D duplicates it, Escape lets go of it, the Menu key opens its menu. True when the key was used."""
+        """With the preview focused: the arrows nudge the selected box (Shift: a fine step), Alt and an arrow resize it
+        (resize_by), Delete removes it, Ctrl+D duplicates it, Escape lets go of it, the Menu key opens its menu. True
+        when the key was used."""
         key, mods = e.key(), e.modifiers()
         if self.sel < 0 or self.sel >= len(self.items):
             return False
         moves = {Qt.Key.Key_Left: (-1, 0), Qt.Key.Key_Right: (1, 0), Qt.Key.Key_Up: (0, -1), Qt.Key.Key_Down: (0, 1)}
+        if key in moves and mods & Qt.KeyboardModifier.AltModifier:
+            self.resize_by(*moves[key], fine=bool(mods & Qt.KeyboardModifier.ShiftModifier))
+            return True
         if key in moves:
             step = FINE if mods & Qt.KeyboardModifier.ShiftModifier else NUDGE
             dx, dy = moves[key]
@@ -291,6 +309,24 @@ class Arranger(QObject):
             return True
         return False
 
+    def resize_by(self, dx, dy, fine=False):
+        """Alt and an arrow (or the box's menu → Box size): the selected box's end edge (its right one; its left one
+        right to left, where a box ends on the left) or its bottom edge moves the way the arrow points on the screen,
+        a nudge's step (fine: Shift's), kept on the page and at least MIN_SIZE across, as a drag of that handle is."""
+        if not 0 <= self.sel < len(self.items):
+            return False
+        step = FINE if fine else NUDGE
+        handle = ("w" if theme.is_rtl() else "e") if dx else "s"
+        box = list(self.items[self.sel]["box"])
+        new = self._moved_box(box, handle, dx * step, dy * step, True, self._area_rect())
+        self.guides = []
+        if new == self.items[self.sel]["box"]:
+            return False
+        self.items[self.sel] = {**self.items[self.sel], "box": new}
+        self.changed.emit([dict(it) for it in self.items], "size")
+        self.page.update()
+        return True
+
     def select(self, k):
         k = k if 0 <= k < len(self.items) else -1
         if k != self.sel:
@@ -309,11 +345,21 @@ class Arranger(QObject):
         return True
 
     # --- drawing -----------------------------------------------------------------------------------------------
+    def tag_rect(self, r, width, height):
+        """Where the selected box's name tag goes: above the box (inside it at the top of the page), clear of its
+        handles, from the box's start corner (its right one, right to left), kept inside the page across."""
+        hs, page = self.handle_size(), self.page.page_rect()
+        gap = hs / 2 + self.handle_out()
+        y = r.top() - height - gap if r.top() - height - gap >= page.top() else r.top() + hs / 2 + 2
+        x = r.right() - hs - width if theme.is_rtl() else r.left() + hs
+        x = max(page.left(), min(x, page.right() - width))
+        return QRectF(x, y, width, height)
+
     def paint(self, p):
         t = theme.tokens()
-        accent = QColor(t.accent)
+        accent = QColor(theme.paper_accent(t))   # drawn on white paper: an accent that shows there in every theme
         faint = QColor(accent)
-        faint.setAlpha(110)
+        faint.setAlpha(UNSELECTED_ALPHA)
         p.save()
         p.setRenderHint(p.RenderHint.Antialiasing, True)
         p.setBrush(Qt.BrushStyle.NoBrush)
@@ -345,13 +391,28 @@ class Arranger(QObject):
             f.setBold(True)
             p.setFont(f)
             name = item_name(self.items[self.sel])
-            tw = p.fontMetrics().horizontalAdvance(name) + 12
-            th = p.fontMetrics().height() + 4
-            ty = r.top() - th - hs / 2 if r.top() - th - hs / 2 >= 0 else r.top() + hs / 2 + 2
-            tag = QRectF(r.left() + hs, ty, tw, th)
+            tag = self.tag_rect(r, p.fontMetrics().horizontalAdvance(name) + 12, p.fontMetrics().height() + 4)
             p.setPen(Qt.PenStyle.NoPen)
             p.setBrush(accent)
             p.drawRect(tag)
-            p.setPen(QColor(t.accent_ink))
+            p.setPen(QColor(theme.paper_accent_ink(t)))
             p.drawText(tag, Qt.AlignmentFlag.AlignCenter, name)
         p.restore()
+
+    # the pointer's shape over a handle: the way it resizes (the handles are named as they sit on the screen, so right
+    # to left needs nothing more), and a move cross over a box
+    CURSORS = {"nw": Qt.CursorShape.SizeFDiagCursor, "se": Qt.CursorShape.SizeFDiagCursor,
+               "ne": Qt.CursorShape.SizeBDiagCursor, "sw": Qt.CursorShape.SizeBDiagCursor,
+               "e": Qt.CursorShape.SizeHorCursor, "w": Qt.CursorShape.SizeHorCursor,
+               "n": Qt.CursorShape.SizeVerCursor, "s": Qt.CursorShape.SizeVerCursor,
+               "move": Qt.CursorShape.SizeAllCursor}
+
+    def cursor_at(self, pos):
+        """The pointer's shape over pos: a resize arrow over the selected box's handles, a move cross over a box,
+        None elsewhere (the page's own cursor). During a drag, the dragged handle's."""
+        if self._drag is not None:
+            return self.CURSORS.get(self._drag[0])
+        if pos is None:
+            return None
+        _k, handle = self.hit(pos)
+        return self.CURSORS.get(handle)

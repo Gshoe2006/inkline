@@ -21,7 +21,8 @@ SHORTCUT_EXTRAS = [("Ctrl+1 … Ctrl+5", "Create, Photo, Booklet, Poster or Prin
                    ("Ctrl+D", "In the booklet's page list: duplicate the selected page"),
                    ("Alt+↑  Alt+↓", "In the photo or page list: move the selected one up or down"),
                    ("Delete", "In the photo or page list: remove the selected one"),
-                   ("+  −  0", "With the preview focused: zoom in, zoom out, whole page")]
+                   ("+  −  0", "With the preview focused: zoom in, zoom out, whole page"),
+                   ("Alt+← → ↑ ↓", "With a box chosen on the preview: make it wider, narrower, taller or shorter")]
 
 
 # the keys' names as a keyboard in the person's language prints them (Entf, Suppr, Intro...)
@@ -31,6 +32,15 @@ KEY_NAMES = {"Esc": "Esc", "Return": "Return", "Delete": "Del"}
 def key_names(keys):
     """A shortcut's keys with their names in the person's language."""
     return " ".join(tr(KEY_NAMES[k]) if k in KEY_NAMES else k for k in keys.split(" "))
+
+
+def native(seq):
+    """A shortcut as this computer writes it (Ctrl+D; ⌘D on a Mac), its keys' names in the person's language (Entf)
+    and its arrows as arrows (Alt+←), as a menu entry shows it after a tab."""
+    text = QKeySequence(seq).toString(QKeySequence.SequenceFormat.NativeText)
+    for name, arrow in (("Left", "←"), ("Right", "→"), ("Up", "↑"), ("Down", "↓")):
+        text = text.replace(name, arrow)
+    return "+".join(tr(k) if k in KEY_NAMES.values() else k for k in text.split("+"))
 
 
 def _plain(text):

@@ -987,8 +987,9 @@ class Window(QMainWindow):
         """A box moved or resized on the preview: one undo step for a whole drag; nudges close together join."""
         st = self.state
         st.set_layout(arrange.shown(items))   # (the boxes as drawn: mirrored back in Arabic and Hebrew)
-        self._step_name = {"move": tr("Move box"), "resize": tr("Resize box"), "nudge": tr("Move box")}[how]
-        self._timed = how == "nudge"
+        self._step_name = {"move": tr("Move box"), "resize": tr("Resize box"), "nudge": tr("Move box"),
+                           "size": tr("Resize box")}[how]
+        self._timed = how in ("nudge", "size")   # key presses close together: one step
         self.schedule()
         self.remember_soon()
 
@@ -1046,13 +1047,23 @@ class Window(QMainWindow):
         self._arranged()
 
     def _box_menu(self, k, pos):
-        """A box's menu (a right click, a long press, the Menu key): duplicate, delete, its place in the pile."""
+        """A box's menu (a right click, a long press, the Menu key): duplicate, delete, its size a step at a time (as
+        Alt and the arrows), its place in the pile. The keys are written as this computer writes them (⌘D on a Mac),
+        the arrows as they point on the screen: right to left, the box ends on the left, so Wider is Alt+←."""
+        from .shortcuts import native
         items = self.state.layout
         if not 0 <= k < len(items):
             return
         m = QMenu(self)
-        m.addAction(tr("Duplicate") + "\tCtrl+D", lambda: self._duplicate_box(k))
-        m.addAction(tr("Delete") + "\tDel", lambda: self._remove_box(k))
+        m.addAction(tr("Duplicate") + "\t" + native("Ctrl+D"), lambda: self._duplicate_box(k))
+        m.addAction(tr("Delete") + "\t" + native(QKeySequence.StandardKey.Delete), lambda: self._remove_box(k))
+        size = m.addMenu(tr("Box size"))
+        rtl = self.isRightToLeft()
+        out, back = ("Left", "Right") if rtl else ("Right", "Left")
+        for name, key, dx, dy in (("Wider", out, 1, 0), ("Narrower", back, -1, 0), ("Taller", "Down", 0, 1),
+                                  ("Shorter", "Up", 0, -1)):
+            dx = -dx if rtl else dx   # the arrow's way on the screen: the end edge moves that way
+            size.addAction(tr(name) + "\t" + native("Alt+" + key), lambda dx=dx, dy=dy: self._size_box(k, dx, dy))
         m.addSeparator()
         front = m.addAction(tr("Bring to front"), lambda: self._order_box(k, True))
         back = m.addAction(tr("Send to back"), lambda: self._order_box(k, False))
@@ -1060,6 +1071,13 @@ class Window(QMainWindow):
         back.setEnabled(k > 0)
         self._box_menu_shown = m
         m.popup(self.preview.page.mapToGlobal(pos.toPoint()))
+
+    def _size_box(self, k, dx, dy):
+        """The box's menu → Box size: a step wider, narrower, taller or shorter, as Alt and an arrow."""
+        ar = self.preview.page.arranger
+        if ar.sel != k:
+            ar.select(k)
+        ar.resize_by(dx, dy)
 
     def _arrange_text(self, key, value):
         """The selected text box's text, size, alignment or boldness (from Arrange's options)."""

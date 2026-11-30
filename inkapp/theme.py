@@ -140,6 +140,34 @@ def tokens(dark=None):
     return DARK if (is_dark() if dark is None else dark) else LIGHT
 
 
+def contrast(a, b):
+    """WCAG's contrast ratio of two "#rrggbb" colours (1 to 21)."""
+    def lum(c):
+        ch = [int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        ch = [v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4 for v in ch]
+        return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2]
+    hi, lo = sorted((lum(a), lum(b)), reverse=True)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+PAPER_MARK_CONTRAST = 3.0   # a mark drawn on the paper (a box's outline and handles): at least this on white (WCAG's
+                            # 3:1 for what you need to see to use a control)
+
+
+def paper_accent(t=None):
+    """The accent for marks drawn on the page (the arranged boxes' outlines, handles and name tag, a poster's sheet
+    outlines): the theme's own where it shows on white paper, else the light theme's (dark's and Slate's light cyan and
+    blue are about 2:1 there), as the printer's dead strip is hatched in the light theme's grey."""
+    t = t or tokens()
+    return t.accent if contrast(t.accent, PAPER_COLOUR) >= PAPER_MARK_CONTRAST else LIGHT.accent
+
+
+def paper_accent_ink(t=None):
+    """Text on paper_accent (a box's or a sheet's name tag)."""
+    t = t or tokens()
+    return t.accent_ink if paper_accent(t) == t.accent else LIGHT.accent_ink
+
+
 def offered(shown=()):
     """The themes to choose from: following the system, light and dark, then the extras turned on, in order."""
     return ["system", "light", "dark"] + [k for k in EXTRA_THEMES if k in (shown or ())]

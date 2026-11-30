@@ -156,6 +156,40 @@ def test_an_arranged_page_shows_its_boxes_mirrored_and_left_and_right_as_on_the_
     assert labels == [i18n.tr("Right"), i18n.tr("Centre"), i18n.tr("Left")]
 
 
+def test_a_box_is_resized_from_its_left_edge_and_named_at_its_right_right_to_left(hebrew_window):
+    """Right to left a box ends on the left: Alt+← makes it wider there (its start, on the right, stays put), the box's
+    menu writes Wider as Alt+←, and its name tag sits at its right corner."""
+    from conftest import settle
+    from inkengine import arrange
+    w = hebrew_window
+    st = w.state
+    st.update(gen="maze", sheet="free")
+    st.set_layout(arrange.with_page_keys(arrange.clean_layout(
+        [{"kind": "design", "box": [0, 0, 0.4, 0.4], "n": 0, "gen": "maze"}]), st.settings))
+    st.design_sel = 0
+    w._arranged()
+    settle(w)
+    page = w.preview.page
+    ar = page.arranger
+    ar.select(0)
+    shown = list(ar.items[0]["box"])
+    QApplication.sendEvent(page, QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_Left, Qt.KeyboardModifier.AltModifier))
+    settle(w)
+    x, _y, wd, _h = ar.items[0]["box"]
+    assert x < shown[0] and x + wd == pytest.approx(shown[0] + shown[2], abs=1e-3)   # the left edge went left
+    stored = st.settings.layout[0]["box"]
+    assert stored[0] == 0 and stored[2] > 0.4                                      # the start (right) edge kept
+    w._box_menu(0, ar.rect_of(0).center())
+    m = w._box_menu_shown
+    size = next(a.menu() for a in m.actions() if a.menu() is not None)
+    assert [a.text().split("\t")[1] for a in size.actions()] == ["Alt+←", "Alt+→", "Alt+↓", "Alt+↑"]
+    m.close()
+    r = ar.rect_of(0)
+    tag = ar.tag_rect(r, 60, 18)
+    assert tag.right() == pytest.approx(r.right() - ar.handle_size())
+    assert tag.left() >= page.page_rect().left() - 1e-6
+
+
 def test_the_gallerys_arrow_keys_start_at_the_top_right_and_go_where_they_point(hebrew_window):
     w = hebrew_window
     w.sidebar.show_page("make")

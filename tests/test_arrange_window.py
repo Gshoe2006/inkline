@@ -2,8 +2,8 @@
 the mouse, a finger and the keys, Add, the text box's options, Undo, and a booklet page arranged by hand."""
 
 import pytest
-from PySide6.QtCore import QEvent, QPoint, QPointF, Qt
-from PySide6.QtGui import QKeyEvent
+from PySide6.QtCore import QEvent, QPoint, QPointF, QRectF, Qt
+from PySide6.QtGui import QColor, QKeyEvent
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
@@ -341,3 +341,135 @@ def test_a_project_keeps_the_arranged_page(win, tmp_path):
     win._write_project(path)
     from inkapp import project
     assert project.load(path).settings.layout == win.state.settings.layout
+
+
+
+# --- resizing with the keys, the box's menu, the pointer's shape, the marks on the paper -------------------------
+
+def test_alt_and_an_arrow_resize_the_chosen_box_from_its_end_and_bottom_edges(win):
+    page = _arranged(win)
+    ar = page.arranger
+    page.setFocus()
+    wait_until(page.hasFocus)
+    ar.select(0)
+    alt = Qt.KeyboardModifier.AltModifier
+    _key(page, Qt.Key.Key_Right, alt)
+    _key(page, Qt.Key.Key_Down, alt)
+    settle(win)
+    x, y, w, h = win.state.settings.layout[0]["box"]
+    assert (x, y) == (0, 0) and w == pytest.approx(0.4 + 1 / 96, abs=1e-3) and h == pytest.approx(0.4 + 1 / 96, abs=1e-3)
+    assert win.history.count() == 1 and win.history.undoText() == "Resize box"   # presses close together: one step
+    _key(page, Qt.Key.Key_Left, alt | Qt.KeyboardModifier.ShiftModifier)          # Shift: a fine step
+    settle(win)
+    assert win.state.settings.layout[0]["box"][2] == pytest.approx(0.4 + 1 / 96 - 1 / 480, abs=1e-3)
+    for _ in range(80):                                                           # never smaller than a box can be
+        ar.resize_by(-1, 0)
+    assert ar.items[0]["box"][2] >= arrange.MIN_SIZE - 1e-9
+    ar.select(1)                                                                   # at the right edge: kept on the page
+    ar.resize_by(1, 0)
+    assert ar.items[1]["box"][0] + ar.items[1]["box"][2] <= 1 + 1e-9
+
+
+def test_the_box_menu_writes_its_keys_and_sizes_the_box(win):
+    page = _arranged(win)
+    ar = page.arranger
+    ar.select(0)
+    win._box_menu(0, QPointF(50, 50))
+    m = win._box_menu_shown
+    texts = [a.text() for a in m.actions() if not a.isSeparator()]
+    assert texts[0] == "Duplicate\tCtrl+D" and texts[1] == "Delete\tDel"
+    size = next(a.menu() for a in m.actions() if a.menu() is not None)
+    assert size.title() == "Box size"
+    entries = {a.text().split("\t")[0]: a for a in size.actions()}
+    assert [a.text() for a in size.actions()] == ["Wider\tAlt+→", "Narrower\tAlt+←", "Taller\tAlt+↓", "Shorter\tAlt+↑"]
+    m.close()
+    entries["Wider"].trigger()
+    settle(win)
+    assert win.state.settings.layout[0]["box"][2] == pytest.approx(0.4 + 1 / 96, abs=1e-3)
+    entries["Shorter"].trigger()
+    settle(win)
+    assert win.state.settings.layout[0]["box"][3] == pytest.approx(0.4 - 1 / 96, abs=1e-3)
+
+
+def _hover(page, p):
+    from PySide6.QtGui import QMouseEvent
+    page.mouseMoveEvent(QMouseEvent(QEvent.Type.MouseMove, QPointF(p), QPointF(p), Qt.MouseButton.NoButton,
+                                    Qt.MouseButton.NoButton, Qt.KeyboardModifier.NoModifier))
+    return page.cursor().shape()
+
+
+def test_the_pointer_shows_how_a_drag_will_resize_or_move(win):
+    page = _arranged(win)
+    ar = page.arranger
+    ar.select(0)
+    pts = ar.handle_points(0)
+    C = Qt.CursorShape
+    assert _hover(page, pts["se"]) == _hover(page, pts["nw"]) == C.SizeFDiagCursor
+    assert _hover(page, pts["ne"]) == _hover(page, pts["sw"]) == C.SizeBDiagCursor
+    assert _hover(page, pts["e"]) == _hover(page, pts["w"]) == C.SizeHorCursor
+    assert _hover(page, pts["n"]) == _hover(page, pts["s"]) == C.SizeVerCursor
+    assert _hover(page, ar.rect_of(1).center()) == C.SizeAllCursor                # another box's body: it moves
+    assert _hover(page, ar.rect_of(0).bottomRight() + QPointF(40, 120)) == C.ArrowCursor   # nothing there
+
+
+def test_the_marks_on_the_paper_show_on_white_in_every_theme():
+    for name, t in theme.THEMES.items():
+        assert theme.contrast(theme.paper_accent(t), theme.PAPER_COLOUR) >= 3, name
+        assert theme.contrast(theme.paper_accent_ink(t), theme.paper_accent(t)) >= 4.5, name
+    assert theme.paper_accent(theme.DARK) == theme.LIGHT.accent == theme.paper_accent(theme.SLATE)
+    assert theme.paper_accent(theme.CONTRAST) == theme.CONTRAST.accent   # a theme's own where it shows on white
+    from inkapp.arrange import UNSELECTED_ALPHA
+    c = QColor(theme.LIGHT.accent)
+    a = UNSELECTED_ALPHA / 255
+    faint = "#%02x%02x%02x" % tuple(round(v * a + 255 * (1 - a)) for v in (c.red(), c.green(), c.blue()))
+    assert theme.contrast(faint, theme.PAPER_COLOUR) >= 3   # the other boxes' dashed outlines too
+
+
+def test_the_dark_themes_outline_is_drawn_in_the_on_paper_accent(win):
+    page = _arranged(win)
+    ar = page.arranger
+    app = QApplication.instance()
+    before = theme.CHOSEN["name"]
+    try:
+        theme.CHOSEN["name"] = "dark"
+        theme.apply(app)
+        ar.select(0)
+        settle_layouts()
+        img = page.grab().toImage()
+        ratio = img.devicePixelRatio()
+        r = ar.rect_of(0)
+        y = int(r.center().y() * ratio)
+        near = lambda hexc: any(_close(img.pixelColor(int(r.right() * ratio) + dx, y), QColor(hexc)) for dx in range(-10, 11))   # (the shadow's margin shifts a grab a little)
+        assert near(theme.LIGHT.accent) and not near(theme.DARK.accent)
+    finally:
+        theme.CHOSEN["name"] = before
+        theme.apply(app)
+
+
+def _close(a, b, tol=40):
+    return abs(a.red() - b.red()) + abs(a.green() - b.green()) + abs(a.blue() - b.blue()) <= tol
+
+
+def test_touch_handles_sit_outside_the_box_and_cover_none_of_it(win):
+    page = _arranged(win)
+    win.set_touch(True, save=False)
+    settle(win)
+    ar = page.arranger
+    ar.select(2)   # the text box, the whole width: its letters run edge to edge
+    r = ar.rect_of(2).adjusted(1, 1, -1, -1)
+    hs = ar.handle_size()
+    for name, p in ar.handle_points(2).items():
+        handle = QRectF(p.x() - hs / 2, p.y() - hs / 2, hs, hs)
+        assert not handle.intersects(r), name
+        assert ar.hit(p) == (2, name)   # and each is still where a finger finds it
+
+
+def test_the_name_tag_starts_at_the_boxs_start_and_stays_on_the_page(win):
+    page = _arranged(win)
+    ar = page.arranger
+    pr = page.page_rect()
+    r = ar.rect_of(0)
+    tag = ar.tag_rect(r, 80, 18)
+    assert tag.left() == pytest.approx(r.left() + ar.handle_size())
+    wide = ar.tag_rect(ar.rect_of(1), pr.width(), 18)   # wider than the room after the box's corner
+    assert pr.left() - 1e-6 <= wide.left() and wide.right() <= pr.right() + 1e-6
