@@ -961,7 +961,7 @@ class Sidebar(QFrame):
         sec.add(self.copies_answer_book)
         self.copies_hint = sec.add(Hint())
         # look through the class set's copies in the preview: each one's designs, and its name
-        self.copy_pager = Pager()
+        self.copy_pager = Pager(one_line=True)   # "Copy 2 of 25 · Ava · Ages 4–6": the level left off when there's no room
         self.copy_pager.back.setAccessibleName(tr("Previous copy"))
         self.copy_pager.forward.setAccessibleName(tr("Next copy"))
         self.copy_pager.back.setToolTip(tr("Previous copy"))

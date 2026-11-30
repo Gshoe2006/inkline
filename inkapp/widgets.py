@@ -313,11 +313,16 @@ def arrows():
 
 
 class Pager(QWidget):
+    """‹ Page 3 of 14 ›. With one_line (the copy pager: "Copy 2 of 25 · Ava · Ages 4–6"), its text stays on one line:
+    the parts after a " · " that don't fit are left off from the end (the level first, then the name), and what's
+    left is cut short with … if even that doesn't fit; the whole text is then its tooltip."""
     prev = Signal()
     next = Signal()
+    SEP = " · "
 
-    def __init__(self):
+    def __init__(self, one_line=False):
         super().__init__()
+        self.one_line, self._full = one_line, ""
         lay = QHBoxLayout(self)
         lay.setContentsMargins(0, 0, 0, 0)
         lay.setSpacing(theme.PAIR_GAP)
@@ -328,7 +333,11 @@ class Pager(QWidget):
         self.forward.setAccessibleName(tr("Next page"))
         self.text = label("", "pager")
         self.text.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.text.setWordWrap(True)   # a long page name (or a longer language) wraps rather than widening the sidebar
+        if one_line:   # never wider than the room it's given: the text fits itself to it (_fit)
+            from PySide6.QtWidgets import QSizePolicy
+            self.text.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
+        else:
+            self.text.setWordWrap(True)   # a long page name (or a longer language) wraps rather than widening the sidebar
         lay.addWidget(self.back)
         lay.addWidget(self.text, 1)
         lay.addWidget(self.forward)
@@ -336,4 +345,27 @@ class Pager(QWidget):
         self.forward.clicked.connect(self.next)
 
     def set_text(self, text):
-        self.text.setText(text)
+        self._full = text
+        if self.one_line:
+            self._fit()
+        else:
+            self.text.setText(text)
+
+    def full_text(self):
+        return self._full
+
+    def resizeEvent(self, e):
+        super().resizeEvent(e)
+        if self.one_line:
+            self._fit()
+
+    def _fit(self):
+        from PySide6.QtCore import Qt as _Qt
+        fm, room = self.text.fontMetrics(), max(0, self.text.width() - 2)
+        parts = self._full.split(self.SEP)
+        while len(parts) > 1 and fm.horizontalAdvance(self.SEP.join(parts)) > room:
+            parts.pop()
+        shown = fm.elidedText(self.SEP.join(parts), _Qt.TextElideMode.ElideRight, room)
+        self.text.setText(shown)
+        self.text.setToolTip(self._full if shown != self._full else "")
+        self.text.setAccessibleName(self._full)
