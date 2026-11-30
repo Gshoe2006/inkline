@@ -1,7 +1,7 @@
 # Helping translate Inkline
 
-Inkline is in English, Spanish, French, Brazilian Portuguese, German, Italian, Dutch, Polish, Swedish, Japanese, Ukrainian
-and Russian. The
+Inkline is in English, Spanish, French, Brazilian Portuguese, German, Italian, Dutch, Polish, Swedish, Japanese, Ukrainian,
+Russian, Simplified Chinese and Korean. The
 translations were written without a native speaker, so they're probably understandable but not always natural, and
 some may be plain wrong. If you speak one of these languages, you can help a lot by reading through them and
 suggesting better wording. You don't need to know any programming.
@@ -154,6 +154,7 @@ English. They're printed for children to solve, so:
   thing. Sums are in hryvnias (1,20 грн, 50 коп.; no coins under 10 kopiyok) and roubles (1,20 ₽, 45 коп.).
   Handwriting is in print letters: Playwrite has no Cyrillic. Plurals in the window avoid number agreement
   ("копій: 3" rather than "3 копії").
+- **Simplified Chinese** and **Korean**: menu letters as in Japanese (文件(&F), 파일(&F)). Their word lists, clues, sayings and sentences are in `inkengine/words_zh.py` and `words_ko.py`. Chinese crossword clues end with the answer's pinyin after a `|` (printed for the youngest only); "Capital letters" and "Small letters" mean hanzi and pinyin in Chinese, jamo and syllables in Korean. Korean clue forms carry their particle (사과를, 귤을), and the logic puzzle's names end in a vowel so 는 and 예요 fit; keep it so. "There are more kana than symbols" is translated for each language's own characters. See [cjk-notes.md](cjk-notes.md).
 
 ## 3. Suggest changes
 

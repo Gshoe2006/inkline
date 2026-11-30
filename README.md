@@ -32,7 +32,7 @@ More screenshots: [a week's worksheet pack](docs/screenshots/worksheet-pack.png)
 - **Printer test page** (*View → Printer test page*): true-size squares and rulers, edge-margin marks, every dither style and dot size, and every line weight, to check your printer at a glance.
 - **Print-ready output:** Letter or A4 at 150/300 dpi, with Print, Save PNG and Save PDF at true paper size. Booklets and photo books can print or save only some pages (*Print → Paper → Print or save only*, e.g. `3-5, 8, cover`). The preview hatches the edge your printer can't reach and warns if the design runs into it.
 - **Posters:** print any design or photo big across 2×1 up to 4×4 sheets, with overlap strips, trim marks and sheet labels (A1, A2…) for assembly.
-- **English, Spanish, French, Portuguese, German, Italian, Dutch, Polish, Swedish, Japanese, Ukrainian and Russian:** Inkline uses your system's language, or choose one under *View → Language*. The window and everything printed are translated; word searches, crosswords and handwriting sheets use words and an alphabet in that language (Polish and Swedish puzzles keep their own letters, such as Ł, Ż, Å and Ö; Japanese puzzles are in hiragana, one kana a square, and handwriting is practised in squares; Ukrainian and Russian puzzles are in Cyrillic, with Ukrainian Ґ Є І Ї and Russian Ё written Е as Russian crosswords do), and money sums use that country's money (yen in Japanese, hryvnias in Ukrainian, roubles in Russian).
+- **English, Spanish, French, Portuguese, German, Italian, Dutch, Polish, Swedish, Japanese, Ukrainian, Russian, Simplified Chinese and Korean:** Inkline uses your system's language, or choose one under *View → Language*. The window and everything printed are translated; word searches, crosswords and handwriting sheets use words and an alphabet in that language (Polish and Swedish puzzles keep their own letters, such as Ł, Ż, Å and Ö; Japanese puzzles are in hiragana, one kana a square, and handwriting is practised in squares; Ukrainian and Russian puzzles are in Cyrillic, with Ukrainian Ґ Є І Ї and Russian Ё written Е as Russian crosswords do; Chinese and Korean puzzles put a hanzi or a hangul syllable in each square), and money sums use that country's money (yen, hryvnias, roubles, yuan with jiao, won). Japanese kanji and Chinese hanzi can be practised with their stroke order, and Japanese and Chinese reading and handwriting sheets can be written down in columns (縦書き).
 - **SVG export:** generated designs save as true vector lines at real paper size, for Inkscape, Cricut/Silhouette cutting machines and laser cutters.
 
 ## Install
@@ -305,12 +305,12 @@ python packaging/windows/build.py         # dist/Inkline/, the -windows-setup.ex
 
 ## Translations
 
-Inkline is in English, Spanish (`es`), French (`fr`), Brazilian Portuguese (`pt`), German (`de`), Italian (`it`), Dutch (`nl`), Polish (`pl`), Swedish (`sv`), Japanese (`ja`), Ukrainian (`uk`) and Russian (`ru`). Each translation is `inkengine/locale/<code>.json`: the
+Inkline is in English, Spanish (`es`), French (`fr`), Brazilian Portuguese (`pt`), German (`de`), Italian (`it`), Dutch (`nl`), Polish (`pl`), Swedish (`sv`), Japanese (`ja`), Ukrainian (`uk`), Russian (`ru`), Simplified Chinese (`zh`) and Korean (`ko`). Each translation is `inkengine/locale/<code>.json`: the
 English text as written in the code, and its translation. Word search themes, crossword words and clues, the logic
 puzzle's names and things, sayings, ladder words and the default handwriting words are written in each language in
 `inkengine/patterns/words.py`, `crossword.py`, `logic.py`, `cryptogram.py`, `ladder.py` and `trace.py`, and the
 reading passages in `inkengine/reading/<code>.json`. [docs/japanese-notes.md](docs/japanese-notes.md) says how
-Japanese is laid out (line breaks without spaces, kana grids, fonts) and what still falls back.
+Japanese is laid out (line breaks without spaces, kana grids, fonts) and what still falls back; [docs/cjk-notes.md](docs/cjk-notes.md) does the same for Chinese, Korean, stroke order and vertical writing.
 
 **Ukrainian and Russian fonts.** Cyrillic text uses the system's fonts (Noto Sans, Inter and DejaVu Sans on Linux,
 Segoe UI and Arial on Windows, Helvetica on macOS, Roboto on Android: all have Ukrainian Ґ Є І Ї). Two of
@@ -425,3 +425,7 @@ Inkline is free software: you can redistribute it and/or modify it under the ter
 The joined-up handwriting fonts in `inkengine/fonts` are Playwrite GB J, US Trad, US Modern, AU NSW, NZ, IE, CA, ES, MX, FR Trad, BR, PT, DE VA, IT Moderna, NL and PL (copyright 2023 The Playwrite Project Authors), under the SIL Open Font License 1.1; see [inkengine/fonts/OFL.txt](inkengine/fonts/OFL.txt).
 
 The Japanese fonts in `inkengine/fonts` are Noto Sans JP (copyright 2014-2021 Adobe, with Reserved Font Name 'Source'; [OFL-NotoSansJP.txt](inkengine/fonts/OFL-NotoSansJP.txt)) and Klee One (copyright 2020 The Klee Project Authors; [OFL-KleeOne.txt](inkengine/fonts/OFL-KleeOne.txt)), subset to the characters Inkline prints, under the SIL Open Font License 1.1.
+
+The Chinese and Korean fonts in `inkengine/fonts` are Noto Sans SC and Noto Sans KR (copyright 2014-2021 Adobe, with Reserved Font Name 'Source'; [OFL-NotoSansSC.txt](inkengine/fonts/OFL-NotoSansSC.txt), [OFL-NotoSansKR.txt](inkengine/fonts/OFL-NotoSansKR.txt)) and Inkline Kai, a subset of LXGW WenKai renamed as its Reserved Font Names require (copyright 2021-2026 LXGW; [OFL-InklineKai.txt](inkengine/fonts/OFL-InklineKai.txt)), under the SIL Open Font License 1.1.
+
+The kanji stroke order (`inkengine/fonts/kanji-strokes.json.gz`) is adapted from KanjiVG, copyright Ulrich Apel and contributors (https://kanjivg.tagaini.net), under CC BY-SA 3.0 ([COPYING-KanjiVG.txt](inkengine/fonts/COPYING-KanjiVG.txt)). The hanzi stroke order (`inkengine/fonts/hanzi-strokes.json.gz`) comes from Make Me a Hanzi by way of hanzi-writer-data, derived from Arphic Technology's fonts, under the Arphic Public License ([COPYING-ArphicPL.txt](inkengine/fonts/COPYING-ArphicPL.txt)). Both are separate data files the program reads, under their own licences.

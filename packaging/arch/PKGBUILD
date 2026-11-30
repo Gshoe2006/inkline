@@ -7,7 +7,7 @@ arch=('any')
 license=('GPL-3.0-or-later')
 depends=('python' 'pyside6' 'python-numpy')
 optdepends=('cups: printing to local and network printers'
-            'noto-fonts-cjk: Japanese kanji beyond the 2,965 in the bundled Noto Sans JP')
+            'noto-fonts-cjk: kanji, hanzi and hangul beyond those in the bundled Noto Sans JP, SC and KR')
 source=('inkline.py' 'inkline.svg' 'inkline.desktop' 'inkline-mime.xml' 'VERSION' 'LICENSE' 'CHANGELOG.md' 'inkline-app.tar.gz' 'inkline-icons.tar.gz')
 sha256sums=()
 
