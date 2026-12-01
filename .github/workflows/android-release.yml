@@ -67,6 +67,15 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      - name: Check the release key (before the long build)
+        if: env.HAVE_KEY == 'true'
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: sh packaging/android/check-key.sh "$RUNNER_TEMP/inkline.keystore"
+
       - uses: dtolnay/rust-toolchain@stable
         if: env.HAVE_KEY == 'true'
         with:
@@ -106,13 +115,11 @@ jobs:
       - name: Build and sign the APK (and, for arm64, the Play bundle)
         if: env.HAVE_KEY == 'true'
         env:
-          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE }}
           P4A_RELEASE_KEYSTORE_PASSWD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           P4A_RELEASE_KEYALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           P4A_RELEASE_KEYALIAS_PASSWD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          printf '%s' "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/inkline.keystore"
-          export P4A_RELEASE_KEYSTORE="$RUNNER_TEMP/inkline.keystore"
+          export P4A_RELEASE_KEYSTORE="$RUNNER_TEMP/inkline.keystore"   # (written and checked by check-key.sh)
           python packaging/android/build.py --release ${{ matrix.arch == 'aarch64' && '--aab' || '' }} \
             --arch ${{ matrix.arch }} --wheel-pyside "$WHEEL_PYSIDE6" --wheel-shiboken "$WHEEL_SHIBOKEN6" \
             --ndk "$ANDROID_HOME/ndk/$NDK_VERSION" --sdk "$ANDROID_HOME"
