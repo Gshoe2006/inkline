@@ -60,6 +60,6 @@ jobs:
           V: ${{ steps.release.outputs.version }}
         run: |
           NAME="inkline_${V}_${{ matrix.arch }}.snap"
-          cp "${{ steps.snap.outputs.snap }}" "$NAME"
+          [ "${{ steps.snap.outputs.snap }}" -ef "$NAME" ] || cp "${{ steps.snap.outputs.snap }}" "$NAME"   # (snapcraft usually names it so already)
           gh release upload "$V" "$NAME" --clobber --repo "$GITHUB_REPOSITORY"
           echo "::notice::Added $NAME to Inkline $V"

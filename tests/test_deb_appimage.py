@@ -93,3 +93,4 @@ def test_a_snap_store_outage_doesnt_hold_up_the_release():
     assert "workflow_dispatch" in later and "snapcore/action-build@v1" in later and "--install-kind snap" in later
     assert 'gh release upload "$V" "$NAME" --clobber' in later and "ref: ${{ steps.release.outputs.version }}" in later
     assert 'NAME="inkline_${V}_${{ matrix.arch }}.snap"' in later        # the name the release would have given it
+    assert '-ef "$NAME" ] || cp' in later   # snapcraft already gives it that name: copying it onto itself failed
