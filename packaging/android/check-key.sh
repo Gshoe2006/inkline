@@ -18,11 +18,22 @@ if ! base64 -d "$OUT.b64" > "$OUT" 2>/dev/null; then
 fi
 rm -f "$OUT.b64"
 
-# 2. the keystore password opens it (and it's a keystore at all)
+# encoded twice (base64 run on keystore.b64 rather than on the keystore): it decodes to base64 text, not a keystore.
+# Decode it once more and go on, saying so.
+if ! LC_ALL=C grep -q '[^A-Za-z0-9+/=[:space:]]' "$OUT" && tr -d ' \t\r\n' < "$OUT" | base64 -d > "$OUT.2" 2>/dev/null &&
+   [ -s "$OUT.2" ]; then
+  mv "$OUT.2" "$OUT"
+  echo "::warning::ANDROID_KEYSTORE was base64-encoded twice; it was decoded twice. Next time paste the output of: base64 -w0 inkline-release.keystore"
+fi
+rm -f "$OUT.2"
+
+# 2. the keystore password opens it (and it's a keystore at all). keytool's own words are shown too: they never
+#    include a password.
 LIST=$(keytool -list -v -keystore "$OUT" -storepass "${STORE_PASSWORD:-}" 2>&1) || {
+  WHY=$(printf '%s\n' "$LIST" | grep -m1 -i 'error\|exception' | sed 's/^keytool error: //')
   case "$LIST" in
-    *password*|*Password*) fail "ANDROID_KEYSTORE_PASSWORD doesn't open the keystore" ;;
-    *) fail "ANDROID_KEYSTORE doesn't hold a keystore (it decodes, but keytool can't read it)" ;;
+    *password*|*Password*) fail "ANDROID_KEYSTORE_PASSWORD doesn't open the keystore (keytool: ${WHY:-no reason given})" ;;
+    *) fail "ANDROID_KEYSTORE doesn't hold a keystore: it decodes to $(wc -c < "$OUT") bytes that keytool can't read (keytool: ${WHY:-no reason given}). Make it again with: base64 -w0 inkline-release.keystore > keystore.b64" ;;
   esac
 }
 
