@@ -75,3 +75,17 @@ def test_a_jks_key_with_its_own_password_is_checked(tmp_path):
     assert check(tmp_path, b64, key="keypass22")[0] == 0
     code, said, _ = check(tmp_path, b64, key="storepass1")
     assert code == 1 and "ANDROID_KEY_PASSWORD doesn't unlock" in said
+
+
+def test_a_keystore_encoded_twice_is_decoded_twice(tmp_path):
+    raw = make_key(tmp_path)
+    twice = base64.b64encode(base64.b64encode(raw)).decode()   # base64 run on keystore.b64, not on the keystore
+    code, said, out = check(tmp_path, twice)
+    assert code == 0 and "encoded twice" in said and out.read_bytes() == raw
+
+
+def test_keytools_own_reason_is_shown(tmp_path):
+    code, said, _ = check(tmp_path, base64.b64encode(b"just some bytes, not a keystore").decode())
+    assert code == 1 and "keytool:" in said and "bytes that keytool can't read" in said
+    code, said, _ = check(tmp_path, base64.b64encode(make_key(tmp_path)).decode(), store="wrong-one")
+    assert code == 1 and "keytool:" in said and "wrong-one" not in said
