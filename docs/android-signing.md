@@ -15,8 +15,15 @@ keytool -genkeypair -v -keystore inkline-release.keystore -alias inkline \
   -keyalg RSA -keysize 4096 -validity 10000
 ```
 
-It asks for a keystore password, your name (or Inkline's) and a key password. Keep `inkline-release.keystore` and
-both passwords somewhere safe and private (a password manager): **a lost key means users must uninstall to update**.
+It asks for a keystore password and your name (or Inkline's). Recent Java makes a PKCS12 keystore, whose key has no
+password of its own: the keystore password is the key's too, so `keytool` doesn't ask for a second one. (An older JKS
+keystore may have a separate key password; `keytool -list -v -keystore inkline-release.keystore` shows the type.)
+Keep `inkline-release.keystore` and the password somewhere safe and private (a password manager): **a lost key means
+users must uninstall to update**.
+
+`keytool` comes with a JDK: Arch `sudo pacman -S jdk21-openjdk`, Debian and Ubuntu `sudo apt install
+openjdk-21-jdk-headless`, Fedora `sudo dnf install java-21-openjdk-devel`, macOS `brew install openjdk`, Windows
+Eclipse Temurin from adoptium.net.
 
 ## 2. Add it to GitHub
 
@@ -24,10 +31,15 @@ Repository → Settings → Secrets and variables → Actions → New repository
 
 | Secret | Value |
 | --- | --- |
-| `ANDROID_KEYSTORE` | the keystore, base64: `base64 -w0 inkline-release.keystore` (macOS: `base64 -i inkline-release.keystore`) |
+| `ANDROID_KEYSTORE` | the keystore as base64 text: run `base64 -w0 inkline-release.keystore > keystore.b64` (macOS: `base64 -i inkline-release.keystore -o keystore.b64`) in the keystore's folder, then paste all of `keystore.b64` |
 | `ANDROID_KEYSTORE_PASSWORD` | the keystore password |
-| `ANDROID_KEY_ALIAS` | `inkline` (the `-alias` above) |
-| `ANDROID_KEY_PASSWORD` | the key password |
+| `ANDROID_KEY_ALIAS` | `inkline` (the `-alias` above; it's case-sensitive) |
+| `ANDROID_KEY_PASSWORD` | the keystore password again (PKCS12, the usual kind); for an older JKS keystore, its key's own password |
+
+Before the build, `packaging/android/check-key.sh` checks the four secrets and says which one is wrong, in a minute
+rather than after a 15-minute build: base64 that doesn't decode (line breaks, spaces and Windows `certutil`'s BEGIN
+and END lines are allowed), a password that doesn't open the keystore, an alias that names no key in it (it lists
+the ones that do), or a key password that doesn't match.
 
 ## 3. Add APKs to a release
 

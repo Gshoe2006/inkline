@@ -1,0 +1,65 @@
+# Adds the .snap packages (x86-64 and ARM64) to a release that went out without them, because the snap store, which
+# building a snap needs, couldn't be reached when the Release workflow ran (release.yml lets the release go ahead
+# without them). Run it from the Actions tab once the store answers again: it builds both snaps from the release's
+# tag, installs each and runs the self-test with it, as the Release workflow does, and adds them to that release.
+name: Add the snaps to a release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release to add the snaps to (for example 7.1.0); empty for the latest"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  snap:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: amd64, runner: ubuntu-24.04 }
+          - { arch: arm64, runner: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    steps:
+      - name: Which release?
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WANT: ${{ inputs.version }}
+        run: |
+          V="$WANT"
+          [ -n "$V" ] || V=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)
+          gh release view "$V" --repo "$GITHUB_REPOSITORY" > /dev/null || { echo "::error::No release $V"; exit 1; }
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ steps.release.outputs.version }}
+
+      - name: Build the .snap
+        id: snap
+        uses: snapcore/action-build@v1
+
+      - name: Install it and run the self-test with it
+        run: |
+          sudo snap install --dangerous "${{ steps.snap.outputs.snap }}"
+          sudo grep -ls packages.microsoft.com /etc/apt/sources.list.d/* | xargs -r sudo rm -f || true   # its apt source returns 403 at times; nothing here needs it
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends poppler-utils
+          QT_QPA_PLATFORM=offscreen INKLINE_EXPECT_FAST=1 inkline --selftest "$HOME/snap-selftest"
+          python3 packaging/check_selftest.py "$HOME/snap-selftest" --install-kind snap
+
+      - name: Add it to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          V: ${{ steps.release.outputs.version }}
+        run: |
+          NAME="inkline_${V}_${{ matrix.arch }}.snap"
+          cp "${{ steps.snap.outputs.snap }}" "$NAME"
+          gh release upload "$V" "$NAME" --clobber --repo "$GITHUB_REPOSITORY"
+          echo "::notice::Added $NAME to Inkline $V"

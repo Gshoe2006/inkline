@@ -75,3 +75,21 @@ def test_the_windows_installer_registers_the_app_and_its_file_type():
     with open(out, "rb") as f:
         reserved, kind, count = struct.unpack("<HHH", f.read(6))
     assert (reserved, kind) == (0, 1) and count >= 5                         # a real icon with several sizes
+
+
+def test_a_snap_store_outage_doesnt_hold_up_the_release():
+    """The snap store, which building a snap needs, was unreachable from GitHub's runners for hours (7.0.0, 7.1.0):
+    the release then goes out with the other 14 packages, and snap-release.yml adds the snaps later."""
+    wf = _read(".github", "workflows", "release.yml")
+    snap = wf[wf.index("\n  snap:\n"):wf.index("\n  windows:\n")]
+    assert "continue-on-error: true" in snap and "fail-fast: false" in snap   # the run passes; one arch doesn't cancel the other
+    release = wf[wf.index("\n  release:\n"):wf.index("\n  test-build-done:\n")]
+    for job in ("selftest", "run-and-arch", "flatpak", "deb", "appimage", "rpm", "rpm-opensuse", "windows", "windows-check",
+                "macos", "macos-check"):
+        assert f"needs.{job}.result == 'success'" in release, job          # everything else must still pass
+    assert "always()" in release and "needs.snap.result == 'failure'" in release
+    assert "grep -vc '\\.snap$')\" = 14" in release and "Add the snaps to a release" in release
+    later = _read(".github", "workflows", "snap-release.yml")
+    assert "workflow_dispatch" in later and "snapcore/action-build@v1" in later and "--install-kind snap" in later
+    assert 'gh release upload "$V" "$NAME" --clobber' in later and "ref: ${{ steps.release.outputs.version }}" in later
+    assert 'NAME="inkline_${V}_${{ matrix.arch }}.snap"' in later        # the name the release would have given it
