@@ -6,6 +6,64 @@ To release a new version, add a section headed `## <version>` (the same text as 
 pull request that bumps `VERSION`. When it merges, `.github/workflows/release.yml` builds the packages
 and publishes a GitHub Release with that section as its notes.
 
+## 7.1.0 - 2026-12-01
+
+Inkline 7.1 shows who made it and the work by others it's built on in **Help → About Inkline**, and its drawing engine, Inkengine, now has a version number of its own.
+
+### What's new
+
+- **Contributors and credits in About Inkline.** **Help → About Inkline** now lists the people who made Inkline and what each did, and credits the fonts, stroke order data and software it ships with, with their authors and licences, and links to Inkline's own licence. Its headings are in your language.
+- **Inkengine has its own version.** The drawing engine, Inkengine, is numbered apart from Inkline, starting at 1.0.0, so you can tell when the engine that draws your pages has changed. Its number changes in its first part only when the same settings would draw a different page. It's shown in **Help → About Inkline** and by `inkline --version` (`Inkline 7.1.0 (Inkengine 1.0.0)`).
+
+### Upgrading
+
+Nothing changes in what Inkline needs. Your presets, settings, projects, recent files and printer carry over. If you have 5.6 or later, Inkline offers this update itself (**Help → Check for updates…**); otherwise, install it as below.
+
+**Windows**
+Run `inkline-7.1.0-windows-setup.exe`, or unzip `inkline-7.1.0-windows-portable.zip` and run `Inkline\Inkline.exe`.
+
+**macOS**
+Open `inkline-7.1.0-macos.dmg` and drag Inkline to Applications. It isn't signed by Apple yet, so the first time, Control-click Inkline and choose **Open**.
+
+**Debian / Ubuntu / Linux Mint / Pop!_OS / Raspberry Pi OS**
+```sh
+sudo apt install ./inkline_7.1.0-1_amd64.deb     # or _arm64.deb on ARM64
+```
+
+**Fedora / openSUSE**
+```sh
+sudo dnf install ./inkline-7.1.0-1.x86_64.rpm    # or .aarch64.rpm; openSUSE: sudo zypper install --allow-unsigned-rpm …
+```
+
+**Arch / CachyOS / Manjaro**
+```sh
+sudo pacman -U inkline-7.1.0-1-any.pkg.tar.zst
+```
+
+**Snap**
+```sh
+sudo snap install --dangerous ./inkline_7.1.0_amd64.snap   # or _arm64.snap
+```
+
+**Any distro, nothing installed**
+```sh
+chmod +x inkline-7.1.0-x86_64.AppImage && ./inkline-7.1.0-x86_64.AppImage   # or -aarch64.AppImage
+```
+
+**Any other distro**
+```sh
+sh inkline-7.1.0.run            # or --system for every user
+```
+
+**Flatpak**
+```sh
+flatpak install --user inkline-7.1.0.flatpak
+```
+
+### Found a problem?
+
+Please open an issue saying what you did, what you expected, and what happened. Include your system (distro, Windows or macOS version), and the printer if it's about printing.
+
 ## 7.0.1 - 2026-12-01
 
 A fix for Linux: an old Inkline installed for just you no longer keeps its old icon in your menu and taskbar.

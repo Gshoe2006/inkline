@@ -309,9 +309,9 @@ def machine():
             version = f.read().strip()
     except OSError:
         version = "dev"
-    from inkengine import engine, fast
+    from inkengine import __version__ as inkengine_version, engine, fast
     from inkengine.patterns import contour
-    return {"inkline": version, "platform": platform.platform(), "system": platform.system(),
+    return {"inkline": version, "inkengine": inkengine_version, "platform": platform.platform(), "system": platform.system(),
             "machine": platform.machine(), "processor": platform.processor(), "python": platform.python_version(),
             "pyside6": PySide6.__version__, "qt": qVersion(), "numpy": numpy.__version__, "cpu_count": os.cpu_count(),
             "inkline_fast": getattr(contour, "inkline_fast", None) is not None,
@@ -350,7 +350,7 @@ def main(argv=None):
     if bad:
         ap.error(f"unknown pattern(s): {', '.join(bad)}")
     m = machine()
-    print(f"Inkline {m['inkline']} benchmark: {m['platform']}, {m['cpu_count']} CPUs, Python {m['python']}, "
+    print(f"Inkline {m['inkline']} (Inkengine {m.get('inkengine', '?')}) benchmark: {m['platform']}, {m['cpu_count']} CPUs, Python {m['python']}, "
           f"Qt {m['qt']}, inkline_fast {'on' if m['inkline_fast'] else 'off'}, puzzle engine {m['puzzle_engine']}; "
           f"median of {a.runs} run(s) at {a.dpi} dpi"
           f"{', with the bulk jobs' if a.bulk or a.only_bulk else ''}")

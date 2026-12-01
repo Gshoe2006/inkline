@@ -105,8 +105,10 @@ def _pdf(path, state):
 
 
 def run(window, outdir, app):
+    from inkengine import __version__ as engine
     os.makedirs(outdir, exist_ok=True)
     fails = []
+    print(f"selftest: Inkengine {engine}", flush=True)
 
     def step(name, fn):
         t0 = time.time()

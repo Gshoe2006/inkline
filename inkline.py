@@ -59,7 +59,8 @@ def main():
     if sys.stdout is None:   # the Windows app has no console: messages (the self-test's) go nowhere, not to a crash
         sys.stdout = sys.stderr = open(os.devnull, "w", encoding="utf-8")
     if len(sys.argv) > 1 and sys.argv[1] == "--version":   # what this copy is, and that it finds its own files
-        print(f"Inkline {app_version()}")
+        from inkengine import __version__ as engine
+        print(f"Inkline {app_version()} (Inkengine {engine})")
         return
     if len(sys.argv) > 1 and sys.argv[1] == "--benchmark":   # before anything imports Qt, so start-up is timed fresh
         from inkapp import benchmark
