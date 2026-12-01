@@ -18,3 +18,11 @@ repo-flatpak/
 
 # PyInstaller (packaging/windows/build.py)
 build/
+
+# Signing keys and certificates: never committed (docs/android-signing.md, docs/code-signing.md). They go in the
+# repository's secrets; these keep a key made in this folder out of `git add -A`.
+*.keystore
+*.jks
+keystore.b64
+*.p12
+*.pfx

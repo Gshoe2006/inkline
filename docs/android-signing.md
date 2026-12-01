@@ -8,6 +8,10 @@ make the key once, keep a backup, and never replace it.
 
 ## 1. Make the key (once)
 
+Make it in a private folder outside your Inkline checkout (for example `mkdir -p ~/keys && cd ~/keys`). The
+repository's `.gitignore` ignores `*.keystore` and `keystore.b64` in case one ends up there, but a key is safest where
+git never sees it.
+
 With a JDK installed (`keytool` comes with it):
 
 ```sh
