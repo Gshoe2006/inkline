@@ -2834,10 +2834,8 @@ class Window(QMainWindow):
             QDesktopServices.openUrl(QUrl(TRANSLATE_URL + page))
 
     def _about(self):
-        from inkengine import __version__ as engine
-        QMessageBox.about(self, tr("About Inkline"), f"<b>Inkline {self.version}</b><br>" + tr(
-            "Black &amp; white images for printing: colouring pages, puzzles, booklets, posters and photo conversions.")
-            + f"<br><br>Inkengine {engine}")   # (a name and a number: nothing to translate)
+        from .about import AboutDialog
+        AboutDialog(self, self.version).exec()
 
     def closeEvent(self, e):
         if self._busy_saving:   # a PDF or print job is still drawing from the work

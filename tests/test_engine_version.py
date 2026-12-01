@@ -6,7 +6,7 @@ import re
 import subprocess
 import sys
 
-from PySide6.QtWidgets import QApplication, QMessageBox
+from PySide6.QtWidgets import QApplication
 
 import inkengine
 
@@ -29,15 +29,10 @@ def test_version_option_names_both():
 def test_about_box_names_the_engine(tmp_path, monkeypatch):
     monkeypatch.setenv("INKLINE_CONFIG_DIR", str(tmp_path))
     QApplication.instance() or QApplication([])
-    from inkapp.window import Window
-    shown = {}
-    monkeypatch.setattr(QMessageBox, "about", lambda parent, title, text: shown.update(text=text))
-    w = Window("7.0.1", remember=False)
-    try:
-        w._about()
-    finally:
-        w.close()
-    assert "Inkline 7.0.1" in shown["text"] and f"Inkengine {inkengine.__version__}" in shown["text"]
+    from inkapp.about import AboutDialog
+    d = AboutDialog(None, "7.0.1")
+    text = d.view.toPlainText()
+    assert "Inkline 7.0.1" in text and f"Inkengine {inkengine.__version__}" in text
 
 
 def test_benchmark_records_the_engine_version():
