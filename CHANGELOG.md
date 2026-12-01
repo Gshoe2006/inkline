@@ -6,6 +6,64 @@ To release a new version, add a section headed `## <version>` (the same text as 
 pull request that bumps `VERSION`. When it merges, `.github/workflows/release.yml` builds the packages
 and publishes a GitHub Release with that section as its notes.
 
+## 7.0.1 - 2026-12-01
+
+A fix for Linux: an old Inkline installed for just you no longer keeps its old icon in your menu and taskbar.
+
+### Fixed
+
+- **The menu and taskbar showed Inkline's old icon after upgrading on Linux.** An Inkline installed for one person with the `.run` installer (in `~/.local`) comes before one installed for everyone, so that person kept seeing the old version's menu entry and icon. The `.deb`, `.rpm` and Arch packages now say so after installing if they find such a copy, with the command that removes it, and `sudo sh inkline-7.0.1.run --system` removes the installing person's own copy itself. Only Inkline's files go; your settings and designs stay.
+- Also in 7.0.0, though its notes didn't say so: the Linux packages refresh the icon caches when installed, upgraded or removed, so KDE shows the current icon, and pages draw at full speed on a Mac (an earlier, unreleased 7.0 build drew them about 90 times slower).
+
+### Upgrading
+
+Nothing changes in what Inkline needs. Your presets, settings, projects, recent files and printer carry over. If you have 5.6 or later, Inkline offers this update itself (**Help → Check for updates…**); otherwise, install it as below.
+
+**Windows**
+Run `inkline-7.0.1-windows-setup.exe`, or unzip `inkline-7.0.1-windows-portable.zip` and run `Inkline\Inkline.exe`.
+
+**macOS**
+Open `inkline-7.0.1-macos.dmg` and drag Inkline to Applications. It isn't signed by Apple yet, so the first time, Control-click Inkline and choose **Open**.
+
+**Debian / Ubuntu / Linux Mint / Pop!_OS / Raspberry Pi OS**
+```sh
+sudo apt install ./inkline_7.0.1-1_amd64.deb     # or _arm64.deb on ARM64
+```
+
+**Fedora / openSUSE**
+```sh
+sudo dnf install ./inkline-7.0.1-1.x86_64.rpm    # or .aarch64.rpm; openSUSE: sudo zypper install --allow-unsigned-rpm …
+```
+
+**Arch / CachyOS / Manjaro**
+```sh
+sudo pacman -U inkline-7.0.1-1-any.pkg.tar.zst
+```
+
+**Snap**
+```sh
+sudo snap install --dangerous ./inkline_7.0.1_amd64.snap   # or _arm64.snap
+```
+
+**Any distro, nothing installed**
+```sh
+chmod +x inkline-7.0.1-x86_64.AppImage && ./inkline-7.0.1-x86_64.AppImage   # or -aarch64.AppImage
+```
+
+**Any other distro**
+```sh
+sh inkline-7.0.1.run            # or --system for every user
+```
+
+**Flatpak**
+```sh
+flatpak install --user inkline-7.0.1.flatpak
+```
+
+### Found a problem?
+
+Please open an issue saying what you did, what you expected, and what happened. Include your system (distro, Windows or macOS version), and the printer if it's about printing.
+
 ## 7.0.0 - 2026-11-30
 
 Inkline 7 lets you arrange a page yourself, gives each child in a class set their own level, keeps your own word lists, adds a gallery of templates other teachers share, comes in sixteen languages (now with Arabic, Hebrew, Chinese, Korean, Ukrainian and Russian), and has a fresh look.
