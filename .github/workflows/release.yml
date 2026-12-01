@@ -324,10 +324,16 @@ jobs:
           QT_QPA_PLATFORM=offscreen INKLINE_EXPECT_FAST=1 inkline --selftest rpm-selftest
           python3 packaging/check_selftest.py rpm-selftest --install-kind rpm
 
+  # A snap that can't be built doesn't hold up the release: the snap store, which building one needs (for LXD and the
+  # base snaps), has been unreachable from GitHub's runners for hours at a time. The release goes out with the other
+  # 14 packages and says so; Actions -> "Add the snaps to a release" (snap-release.yml) adds them once the store
+  # answers. Each architecture is tried on its own (fail-fast off), so one store hiccup doesn't cancel the other.
   snap:
     needs: check
     if: needs.check.outputs.build == 'true'
+    continue-on-error: true   # (so the run still counts as passed, and Store manifests and Android release follow it)
     strategy:
+      fail-fast: false
       matrix:
         include:
           - { arch: amd64, runner: ubuntu-24.04 }
@@ -762,7 +768,15 @@ jobs:
 
   release:
     needs: [check, selftest, run-and-arch, flatpak, deb, appimage, rpm, rpm-opensuse, snap, windows, windows-check, macos, macos-check]
-    if: needs.check.outputs.publish == 'true'
+    # every job must have passed except the snaps, which may have failed (see the snap job)
+    if: >-
+      always() && needs.check.outputs.publish == 'true' &&
+      needs.selftest.result == 'success' && needs.run-and-arch.result == 'success' &&
+      needs.flatpak.result == 'success' && needs.deb.result == 'success' && needs.appimage.result == 'success' &&
+      needs.rpm.result == 'success' && needs.rpm-opensuse.result == 'success' &&
+      needs.windows.result == 'success' && needs.windows-check.result == 'success' &&
+      needs.macos.result == 'success' && needs.macos-check.result == 'success' &&
+      (needs.snap.result == 'success' || needs.snap.result == 'failure')
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -785,7 +799,9 @@ jobs:
           printf '\n## Code signing policy\n\nSee [Code signing policy](%s/%s/blob/main/README.md#code-signing-policy).\n' \
             "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" >> notes.md
           ls -l dist
-          test "$(ls dist | wc -l)" = 16 || { echo "::error::Expected the 16 packages in dist, found: $(ls dist)"; exit 1; }
+          SNAPS=$(ls dist | grep -c '\.snap$' || true)
+          test "$(ls dist | grep -vc '\.snap$')" = 14 || { echo "::error::Expected the 14 packages besides the snaps in dist, found: $(ls dist)"; exit 1; }
+          test "$(ls dist | wc -l)" = 16 || echo "::warning::Published without $((2 - SNAPS)) of the 2 snaps (the snap store couldn't be reached); add them with Actions -> Add the snaps to a release."
           gh release create "$V" dist/* \
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \

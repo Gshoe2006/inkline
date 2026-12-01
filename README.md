@@ -405,6 +405,11 @@ number for a fix or speed-up that changes no page. When it changed, the release'
 
 When it merges, `.github/workflows/release.yml` checks there are notes for the version, runs the self-test, builds the `.run` installer, the Arch package, the `.flatpak`, the `.deb`, the AppImage and the Windows installer (self-testing the `.deb`, the AppImage and `Inkline.exe` with each), and publishes the GitHub Release "Inkline <version>" with all six attached. It then tells the app portal, so the release shows there within a minute or two (this needs the `PORTAL_TOKEN` secret, otherwise the portal shows it on its next 3-hourly run). If any step fails nothing is published: fix it and press *Run workflow* on the Release workflow. `python3 packaging/release_notes.py` prints the notes the release will get.
 
+The snaps are the one exception to "if any step fails nothing is published": building a snap needs the snap store,
+which has been unreachable from GitHub's runners for hours at a time, so the release then goes out with the other 14
+packages and a warning. Once the store answers, Actions → **Add the snaps to a release** → *Run workflow* builds
+both snaps from the release's tag, self-tests them and adds them to it (leave the version empty for the latest).
+
 To check the release builds without publishing anything, open the Release workflow on the Actions tab, press *Run workflow*, tick *Test build only* and run it: the packages it builds are kept for 7 days under the run's *Artifacts*.
 
 For a packaging-only change, bump `pkgrel` in `packaging/arch/PKGBUILD`, run `packaging/build.sh` and install with `sudo pacman -U dist/inkline-*.pkg.tar.zst`; no release is made.
