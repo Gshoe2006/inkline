@@ -191,6 +191,12 @@ automatically → Never** before removing Inkline.
 | Snap | `sudo snap remove inkline` (Snap deletes its settings and keeps a snapshot of them for 31 days; `--purge` keeps none) |
 | Android | Hold Inkline's icon and choose Uninstall, or Settings → Apps → Inkline → Uninstall |
 
+**Moving from the `.run` (for you) to a package or `.run --system`:** remove the copy in `~/.local` first. It comes
+before an Inkline installed for everyone, so your menu and taskbar would keep showing its entry and its old icon. The
+`.deb`, `.rpm` and Arch packages say so after installing if they find one, with the command that removes it, and
+`sudo sh inkline-<version>.run --system` removes the copy of the person running it itself (only Inkline's files; your
+settings stay). If the old icon still shows after that, delete `~/.cache/icon-cache.kcache` (KDE) and log in again.
+
 **Your saved settings:** Inkline keeps its preferences, presets, saved class lists, recent files, the printer it
 uses and the recovery copies of unsaved work in one folder, and uninstalling keeps it (except for Snap and Android),
 so a new install starts where you left off. To remove them too, delete that folder:

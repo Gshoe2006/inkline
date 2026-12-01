@@ -139,6 +139,8 @@ command -v gtk-update-icon-cache >/dev/null 2>&1 && gtk-update-icon-cache -q -t 
 command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database -q /usr/share/applications 2>/dev/null || true
 ICONS
 cp "$R/DEBIAN/postinst" "$R/DEBIAN/postrm"
+# after installing, an Inkline left in someone's ~/.local is pointed out (their menu would show it first)
+{ cat "$HERE/../leftover-note.sh"; echo inkline_leftover_note; } >> "$R/DEBIAN/postinst"
 chmod 755 "$R/DEBIAN/postinst" "$R/DEBIAN/postrm"
 
 SIZE=$(du -sk "$R" | cut -f1)

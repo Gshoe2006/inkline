@@ -116,6 +116,33 @@ exec sh "$APP/installer.run" --uninstall $( [ "$MODE" = system ] && echo --syste
 EOF
 chmod 755 "$APP/uninstall.sh"
 
+# Installed for everyone: the copy the person installing it once installed for themselves (~/.local) goes, since
+# their menu would show its entry and old icon before this one's. Only Inkline's own files; settings and designs
+# (~/.config/inkline, their documents) stay. Its update check, if any, removes itself once its inkline is gone.
+remove_user_copy() {
+  uid="${PKEXEC_UID:-}"
+  [ -z "$uid" ] && [ -n "${SUDO_USER:-}" ] && uid=$(id -u "$SUDO_USER" 2>/dev/null || true)
+  [ -n "$uid" ] && [ "$uid" != 0 ] || return 0
+  home=$(getent passwd "$uid" 2>/dev/null | cut -d: -f6)
+  [ -n "$home" ] && [ "$home" != / ] || return 0
+  u="$home/.local"
+  gone=""
+  if [ -f "$u/share/inkline/inkline.py" ]; then rm -rf "$u/share/inkline"; gone=1; fi
+  if [ -f "$u/bin/inkline" ] && grep -q "share/inkline/inkline.py" "$u/bin/inkline" 2>/dev/null; then rm -f "$u/bin/inkline"; fi
+  for f in "$u/share/applications/inkline.desktop" "$u/share/icons/hicolor/scalable/apps/inkline.svg" \
+           "$u"/share/icons/hicolor/*/apps/inkline.png "$u/share/mime/packages/inkline.xml" \
+           "$u/share/icons/hicolor/scalable/mimetypes/application-x-inkline-project.svg" \
+           "$u/share/icons/hicolor/scalable/mimetypes/application-x-inkline-template.svg" \
+           "$u/share/icons/hicolor/scalable/mimetypes/application-x-inkline-words.svg"; do
+    if [ -e "$f" ]; then rm -f "$f"; gone=1; fi
+  done
+  [ -n "$gone" ] || return 0
+  touch "$u/share/icons/hicolor" 2>/dev/null || true
+  rm -f "$home/.cache/icon-cache.kcache" 2>/dev/null || true   # their KDE icon cache: Plasma makes it again
+  echo "Removed the Inkline installed for you alone in $u, so the menu shows this one (settings and designs stay)."
+}
+
+[ "$MODE" = system ] && remove_user_copy
 refresh_menus
 echo "Inkline $VERSION installed in $PREFIX."
 echo "Open it from your application menu, or run: inkline"

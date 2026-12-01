@@ -73,6 +73,26 @@ find /usr/share/inkline /usr/lib/inkline -name __pycache__ -type d -prune -exec 
 touch /usr/share/icons/hicolor 2>/dev/null || :
 command -v gtk-update-icon-cache >/dev/null 2>&1 && gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor 2>/dev/null || :
 command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database -q /usr/share/applications 2>/dev/null || :
+# and an Inkline left in someone's ~/.local, which their menu would show first (packaging/leftover-note.sh)
+inkline_leftover_note() {
+  for home in ${INKLINE_HOMES:-/home/* /root}; do   # (INKLINE_HOMES: the tests' own)
+    found=""
+    for f in "$home/.local/share/applications/inkline.desktop" "$home/.local/share/icons/hicolor/scalable/apps/inkline.svg" \
+             "$home"/.local/share/icons/hicolor/*/apps/inkline.png; do
+      [ -e "$f" ] && found=1
+    done
+    [ -n "$found" ] || continue
+    echo "Note: an Inkline installed for one person is still in $home/.local. Its menu entry and icon come before"
+    echo "this one's there, so that person sees the old ones. To remove it (settings and designs stay), they run:"
+    if [ -f "$home/.local/share/inkline/uninstall.sh" ]; then
+      echo "  sh $home/.local/share/inkline/uninstall.sh"
+    else
+      echo "  rm -f ~/.local/share/applications/inkline.desktop ~/.local/share/icons/hicolor/*/apps/inkline.*"
+    fi
+  done
+  return 0
+}
+inkline_leftover_note
 
 %postun
 # the menu and taskbar show the icon installed now: GTK's icon cache rebuilt, and the icon theme folder's time
