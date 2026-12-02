@@ -101,3 +101,30 @@ def test_save_project_and_open_it_again_at_an_address(phone, win, monkeypatch):
     assert phone[URI].startswith(b"{") and win.project_path == URI      # written there, and kept as its place
     win.new_project()
     assert win.open_project(URI) and win.state.settings.gen == "maze" and win.state.settings.complexity == 7
+
+
+def test_on_android_the_chooser_s_address_is_asked_for_as_a_url(monkeypatch):
+    """Qt's getSaveFileName gives Android's address as "" (it isn't a local file), though Android had made the file:
+    Save PDF said "Save cancelled." and left it empty (7.1.0). On Android the chooser is asked for a URL."""
+    from PySide6.QtCore import QUrl
+    QApplication.instance() or QApplication([])
+    monkeypatch.setattr(files, "_android", lambda: True)
+    address = QUrl("content://com.android.providers.downloads.documents/document/msf%3A1000123")
+    monkeypatch.setattr(QFileDialog, "getSaveFileUrl", lambda *a, **k: (address, ""), raising=False)
+    monkeypatch.setattr(QFileDialog, "getOpenFileUrl", lambda *a, **k: (address, ""), raising=False)
+    monkeypatch.setattr(QFileDialog, "getOpenFileUrls", lambda *a, **k: ([address, QUrl()], ""), raising=False)
+    got = files.ask_save(None, "Save", "/tmp/x.pdf", "PDF (*.pdf)")
+    assert files.is_uri(got) and "1000123" in got and QUrl(got) == address   # the address, not ""
+    assert files.ask_open(None, "Open", "/tmp", "*") == got
+    assert files.ask_open_many(None, "Open", "/tmp", "*") == [got]           # (empty ones left out)
+    monkeypatch.setattr(QFileDialog, "getSaveFileUrl", lambda *a, **k: (QUrl(), ""), raising=False)
+    assert files.ask_save(None, "Save", "/tmp/x.pdf", "*") == ""            # cancelled
+    local = QUrl.fromLocalFile("/home/someone/sheet.pdf")
+    monkeypatch.setattr(QFileDialog, "getSaveFileUrl", lambda *a, **k: (local, ""), raising=False)
+    assert files.ask_save(None, "Save", "/tmp/x.pdf", "*") == "/home/someone/sheet.pdf"   # a local file: its path
+
+
+def test_elsewhere_the_chooser_is_asked_as_before(monkeypatch):
+    monkeypatch.setattr(files, "_android", lambda: False)
+    monkeypatch.setattr(QFileDialog, "getSaveFileName", lambda *a, **k: ("/home/someone/sheet", ""), raising=False)
+    assert files.ask_save(None, "Save", "/tmp/x.pdf", "*") == "/home/someone/sheet"

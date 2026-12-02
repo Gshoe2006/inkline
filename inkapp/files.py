@@ -14,6 +14,51 @@ import tempfile
 URI_SCHEMES = ("content://",)
 
 
+def _android():
+    import sys
+    return sys.platform == "android"
+
+
+def _from_url(url):
+    """A chosen file as Inkline keeps it: a local file's path, or an address as the chooser gave it ("" if none)."""
+    from PySide6.QtCore import QUrl
+    if url is None or url.isEmpty():
+        return ""
+    return url.toLocalFile() if url.isLocalFile() else url.toString(QUrl.ComponentFormattingOption.FullyEncoded)
+
+
+def ask_save(parent, title, start, filters):
+    """Where to save, chosen with the system's file chooser: a path, or on Android the address it gives ("" if
+    cancelled). Qt's getSaveFileName gives Android's address as "" (it isn't a local file), though Android has made the
+    file: Save PDF said "Save cancelled." and left it empty (7.1.0); getSaveFileUrl gives the address itself."""
+    from PySide6.QtCore import QUrl
+    from PySide6.QtWidgets import QFileDialog
+    if _android():
+        url, _ = QFileDialog.getSaveFileUrl(parent, title, QUrl.fromLocalFile(start), filters)
+        return _from_url(url)
+    return QFileDialog.getSaveFileName(parent, title, start, filters)[0]
+
+
+def ask_open(parent, title, start, filters):
+    """A file to open, chosen with the system's file chooser: a path, or on Android an address ("" if cancelled)."""
+    from PySide6.QtCore import QUrl
+    from PySide6.QtWidgets import QFileDialog
+    if _android():
+        url, _ = QFileDialog.getOpenFileUrl(parent, title, QUrl.fromLocalFile(start), filters)
+        return _from_url(url)
+    return QFileDialog.getOpenFileName(parent, title, start, filters)[0]
+
+
+def ask_open_many(parent, title, start, filters):
+    """Files to open (several may be chosen): paths, or on Android addresses ([] if cancelled)."""
+    from PySide6.QtCore import QUrl
+    from PySide6.QtWidgets import QFileDialog
+    if _android():
+        urls, _ = QFileDialog.getOpenFileUrls(parent, title, QUrl.fromLocalFile(start), filters)
+        return [p for p in (_from_url(u) for u in urls) if p]
+    return QFileDialog.getOpenFileNames(parent, title, start, filters)[0]
+
+
 def is_uri(path):
     """Whether path is an address a file chooser gave (Android), not a path."""
     return isinstance(path, str) and path.startswith(URI_SCHEMES)

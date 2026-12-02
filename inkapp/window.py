@@ -1417,8 +1417,8 @@ class Window(QMainWindow):
 
     # --- photos --------------------------------------------------------------------------------------
     def open_images(self, append=False):
-        files, _ = QFileDialog.getOpenFileNames(self, tr("Add photos" if append else "Open image"), self.last_dir,
-                                                tr(IMAGE_FILTER))
+        files = chosen.ask_open_many(self, tr("Add photos" if append else "Open image"), self.last_dir,
+                                     tr(IMAGE_FILTER))
         if files:
             self.last_dir = chosen.folder(files[0], self.last_dir)
             self._load_files(files, append)
@@ -1544,7 +1544,7 @@ class Window(QMainWindow):
         if asked:   # asked before the file is chosen, as other apps do
             if not self._ask_to_save():
                 return False
-            path, _ = QFileDialog.getOpenFileName(self, tr("Open project"), self.last_dir, tr(project.FILTER))
+            path = chosen.ask_open(self, tr("Open project"), self.last_dir, tr(project.FILTER))
             if not path:
                 return False
         name = chosen.name(path)
@@ -1652,7 +1652,7 @@ class Window(QMainWindow):
         """File → Import template…, a template dropped on the window or opened from the file manager: its design
         on the work open now (one undo step), and with Add to Presets, kept as a saved preset too."""
         if path is None:
-            path, _ = QFileDialog.getOpenFileName(self, tr("Import template"), self.last_dir, tr(template.FILTER))
+            path = chosen.ask_open(self, tr("Import template"), self.last_dir, tr(template.FILTER))
             if not path:
                 return False
         name = chosen.name(path)
@@ -2326,8 +2326,7 @@ class Window(QMainWindow):
         file manager: kept in My word lists (as "Name (2)" when a list already has its name). The new list's name,
         or None."""
         if path is None:
-            path, _ = QFileDialog.getOpenFileName(parent or self, tr("Import word list"), self.last_dir,
-                                                  tr(wordlists.FILTER))
+            path = chosen.ask_open(parent or self, tr("Import word list"), self.last_dir, tr(wordlists.FILTER))
             if not path:
                 return None
         name = chosen.name(path)
@@ -2359,9 +2358,8 @@ class Window(QMainWindow):
         if not words:
             return False
         filename = "".join("-" if c in '/\\:*?"<>|' else c for c in name).strip(". ") or tr("Word list")
-        path, _ = QFileDialog.getSaveFileName(parent or self, tr("Export word list"),
-                                              os.path.join(self.last_dir, f"{filename}.{wordlists.EXT}"),
-                                              tr(wordlists.FILTER))
+        path = chosen.ask_save(parent or self, tr("Export word list"),
+                               os.path.join(self.last_dir, f"{filename}.{wordlists.EXT}"), tr(wordlists.FILTER))
         if not path:
             return False
         path = chosen.with_extension(path, wordlists.EXT)
@@ -2419,7 +2417,7 @@ class Window(QMainWindow):
 
     # --- saving and printing ----------------------------------------------------------------------------
     def _ask_path(self, title, name, ext, filt):
-        path, _ = QFileDialog.getSaveFileName(self, title, os.path.join(self.last_dir, f"{name}.{ext}"), tr(filt))
+        path = chosen.ask_save(self, title, os.path.join(self.last_dir, f"{name}.{ext}"), tr(filt))
         if not path:
             return None
         if android_print.available():   # (Android's log: what its file chooser gave)
