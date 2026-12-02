@@ -526,6 +526,54 @@ fn chamfer<'py>(py: Python<'py>, d: PyReadonlyArray1<'py, f32>, w: usize, h: usi
     Ok(out.into_pyarray(py))
 }
 
+/// mode_filter(val, w, h, k) -> int64 array: one pass of cbn.py's mode_filter. Each inner cell takes the crayon most of
+/// its 3x3 has (the first such crayon, 0..k-1), keeping its own when that has as many votes; cells on the border and
+/// cells of nothing (-1) stay as they are. The same answer as the numpy code, without its k full-size count arrays.
+#[pyfunction]
+fn mode_filter<'py>(py: Python<'py>, val: PyReadonlyArray1<'py, i64>, w: usize, h: usize, k: usize) -> PyResult<Bound<'py, PyArray1<i64>>> {
+    let src = val.as_slice()?;
+    if src.len() != w * h {
+        return Err(PyValueError::new_err("val needs w * h values"));
+    }
+    if k == 0 {
+        return Err(PyValueError::new_err("k must be at least 1"));
+    }
+    let mut out = src.to_vec();
+    if w >= 3 && h >= 3 {
+        py.allow_threads(|| {
+            let mut cnt = vec![0u8; k];
+            for y in 1..h - 1 {
+                for x in 1..w - 1 {
+                    let i = y * w + x;
+                    let own_v = src[i];
+                    if own_v < 0 {
+                        continue;
+                    }
+                    cnt.iter_mut().for_each(|c| *c = 0);
+                    for yy in y - 1..=y + 1 {
+                        for xx in x - 1..=x + 1 {
+                            let v = src[yy * w + xx];
+                            if v >= 0 && (v as usize) < k {
+                                cnt[v as usize] += 1;
+                            }
+                        }
+                    }
+                    let (mut top, mut first) = (0u8, 0usize);
+                    for (c, &n) in cnt.iter().enumerate() {
+                        if n > top {
+                            top = n;
+                            first = c;
+                        }
+                    }
+                    let own = cnt[(own_v as usize).min(k - 1)];
+                    out[i] = if own == top { own_v } else { first as i64 };
+                }
+            }
+        });
+    }
+    Ok(out.into_pyarray(py))
+}
+
 pub(crate) struct Sudoku {
     pub(crate) rows: [u16; 9],
     pub(crate) cols: [u16; 9],
@@ -615,6 +663,7 @@ fn inkline_fast(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(gauss_blur, m)?)?;
     m.add_function(wrap_pyfunction!(despeckle, m)?)?;
     m.add_function(wrap_pyfunction!(chamfer, m)?)?;
+    m.add_function(wrap_pyfunction!(mode_filter, m)?)?;
     m.add_function(wrap_pyfunction!(rng::mulberry32_draws, m)?)?;
     m.add_function(wrap_pyfunction!(kakuro::kakuro_make, m)?)?;
     m.add_function(wrap_pyfunction!(sudoku::sudoku_make, m)?)?;

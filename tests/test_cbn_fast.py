@@ -30,6 +30,13 @@ def test_mode_filter(val, w, h, k):
 
 
 @pytest.mark.parametrize("val, w, h, k", GRIDS)
+def test_mode_filter_in_numpy(val, w, h, k, monkeypatch):
+    """Without the Rust module's mode_filter (or with one built before it had it): the numpy code, the same answer."""
+    monkeypatch.setattr(cbn, "fn", lambda name: None)
+    assert cbn.mode_filter(val, w, h, k).tolist() == ref.mode_filter(val, w, h, k).tolist()
+
+
+@pytest.mark.parametrize("val, w, h, k", GRIDS)
 def test_regions_and_distances(val, w, h, k):
     want, n = ref.components(val, w, h)
     got, m = cbn.components(val, w, h)
