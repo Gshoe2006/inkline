@@ -72,7 +72,19 @@ fn solve_line(clue: &[usize], line: &[i8]) -> Option<Vec<i8>> {
             }
         }
     }
-    Some((0..n).map(|k| if shade[k] && blank[k] { -1 } else if shade[k] { 1 } else { 0 }).collect())
+    Some(
+        (0..n)
+            .map(|k| {
+                if shade[k] && blank[k] {
+                    -1
+                } else if shade[k] {
+                    1
+                } else {
+                    0
+                }
+            })
+            .collect(),
+    )
 }
 
 /// nonogram.py's solve: the grid (-1 where logic can't decide), or None.
@@ -153,8 +165,12 @@ fn make(rnd: &mut Mulberry32, c: i64) -> (usize, Option<(Vec<u8>, usize)>) {
         if !(0.4..=0.65).contains(&ink) {
             continue;
         }
-        let rows: Vec<Vec<usize>> = (0..n).map(|r| runs(pic[r * n..r * n + n].iter().copied())).collect();
-        let cols: Vec<Vec<usize>> = (0..n).map(|c| runs((0..n).map(|r| pic[r * n + c]))).collect();
+        let rows: Vec<Vec<usize>> = (0..n)
+            .map(|r| runs(pic[r * n..r * n + n].iter().copied()))
+            .collect();
+        let cols: Vec<Vec<usize>> = (0..n)
+            .map(|c| runs((0..n).map(|r| pic[r * n + c])))
+            .collect();
         if let Some(solved) = solve(&rows, &cols, None) {
             if solved.iter().zip(pic.iter()).all(|(&s, &p)| s == p as i8) {
                 return (n, Some((pic, attempt + 1)));
@@ -168,10 +184,17 @@ fn make(rnd: &mut Mulberry32, c: i64) -> (usize, Option<(Vec<u8>, usize)>) {
 /// elsewhere, or None for none).
 #[pyfunction]
 #[pyo3(signature = (rows, cols, start=None))]
-pub fn nonogram_solve(py: Python<'_>, rows: Vec<Vec<usize>>, cols: Vec<Vec<usize>>, start: Option<Vec<i8>>) -> PyResult<Option<Vec<i8>>> {
+pub fn nonogram_solve(
+    py: Python<'_>,
+    rows: Vec<Vec<usize>>,
+    cols: Vec<Vec<usize>>,
+    start: Option<Vec<i8>>,
+) -> PyResult<Option<Vec<i8>>> {
     if let Some(s) = &start {
         if s.len() != rows.len() * cols.len() {
-            return Err(pyo3::exceptions::PyValueError::new_err("start needs a value for every square"));
+            return Err(pyo3::exceptions::PyValueError::new_err(
+                "start needs a value for every square",
+            ));
         }
     }
     Ok(py.allow_threads(|| solve(&rows, &cols, start.as_deref())))

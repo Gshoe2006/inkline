@@ -84,7 +84,12 @@ impl Grid {
 }
 
 fn count(cells: &[u8; 81], limit: u64) -> u64 {
-    let mut s = Sudoku { rows: [0; 9], cols: [0; 9], boxes: [0; 9], empty: Vec::with_capacity(81) };
+    let mut s = Sudoku {
+        rows: [0; 9],
+        cols: [0; 9],
+        boxes: [0; 9],
+        empty: Vec::with_capacity(81),
+    };
     for (i, &d) in cells.iter().enumerate() {
         let (r, c, x) = unit(i);
         if d == 0 {
@@ -99,7 +104,12 @@ fn count(cells: &[u8; 81], limit: u64) -> u64 {
 }
 
 fn make(rnd: &mut Mulberry32, c: i64) -> ([u8; 81], [u8; 81], i64) {
-    let mut grid = Grid { g: [0; 81], rows: [0; 9], cols: [0; 9], boxes: [0; 9] };
+    let mut grid = Grid {
+        g: [0; 81],
+        rows: [0; 9],
+        cols: [0; 9],
+        boxes: [0; 9],
+    };
     grid.fill(rnd);
     let solution = grid.g;
     let mut puzzle = solution;

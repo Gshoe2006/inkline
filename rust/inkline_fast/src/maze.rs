@@ -7,10 +7,17 @@ use pyo3::prelude::*;
 
 type Carved = (Vec<u8>, Vec<u8>, Vec<u8>, Vec<i64>);
 
-fn carve(rnd: &mut Mulberry32, cols: usize, rows: usize, start: usize, mask: Option<&[u8]>) -> Carved {
+fn carve(
+    rnd: &mut Mulberry32,
+    cols: usize,
+    rows: usize,
+    start: usize,
+    mask: Option<&[u8]>,
+) -> Carved {
     let n = cols * rows;
     let inside = |i: i64| i >= 0 && (i as usize) < n && mask.map_or(true, |m| m[i as usize] != 0);
-    let (mut e, mut s, mut seen, mut parent) = (vec![1u8; n], vec![1u8; n], vec![0u8; n], vec![-1i64; n]);
+    let (mut e, mut s, mut seen, mut parent) =
+        (vec![1u8; n], vec![1u8; n], vec![0u8; n], vec![-1i64; n]);
     let mut stack = vec![start];
     seen[start] = 1;
     let c = cols as i64;
@@ -67,7 +74,9 @@ pub fn maze_carve(
     mask: Option<Vec<u8>>,
 ) -> PyResult<(u32, Vec<u8>, Vec<u8>, Vec<u8>, Vec<i64>)> {
     if cols == 0 || start >= cols * rows || mask.as_ref().is_some_and(|m| m.len() != cols * rows) {
-        return Err(PyValueError::new_err("start must be a cell, and mask needs a byte per cell"));
+        return Err(PyValueError::new_err(
+            "start must be a cell, and mask needs a byte per cell",
+        ));
     }
     Ok(py.allow_threads(|| {
         let mut rnd = Mulberry32::new(state);

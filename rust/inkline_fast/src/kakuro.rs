@@ -104,8 +104,10 @@ fn tidy(white: &mut [Vec<bool>], n: usize) -> bool {
             }
         }
     }
-    let cells: Vec<(usize, usize)> =
-        (0..ng).flat_map(|r| (0..ng).map(move |c| (r, c))).filter(|&(r, c)| white[r][c]).collect();
+    let cells: Vec<(usize, usize)> = (0..ng)
+        .flat_map(|r| (0..ng).map(move |c| (r, c)))
+        .filter(|&(r, c)| white[r][c])
+        .collect();
     if (cells.len() as f64) < (n * n) as f64 * 0.45 {
         return false;
     }
@@ -114,7 +116,12 @@ fn tidy(white: &mut [Vec<bool>], n: usize) -> bool {
     seen[cells[0].0][cells[0].1] = true;
     let mut reached = 1;
     while let Some((r, c)) = todo.pop() {
-        let near = [(r as i64 - 1, c as i64), (r as i64 + 1, c as i64), (r as i64, c as i64 - 1), (r as i64, c as i64 + 1)];
+        let near = [
+            (r as i64 - 1, c as i64),
+            (r as i64 + 1, c as i64),
+            (r as i64, c as i64 - 1),
+            (r as i64, c as i64 + 1),
+        ];
         for (y, x) in near {
             if y >= 0 && x >= 0 && (y as usize) < ng && (x as usize) < ng {
                 let (y, x) = (y as usize, x as usize);
@@ -133,7 +140,9 @@ fn tidy(white: &mut [Vec<bool>], n: usize) -> bool {
 fn layout(rnd: &mut Mulberry32, n: usize) -> Option<Vec<Vec<bool>>> {
     let ng = n + 1;
     for _attempt in 0..200 {
-        let mut white: Vec<Vec<bool>> = (0..ng).map(|r| (0..ng).map(|c| r > 0 && c > 0).collect()).collect();
+        let mut white: Vec<Vec<bool>> = (0..ng)
+            .map(|r| (0..ng).map(|c| r > 0 && c > 0).collect())
+            .collect();
         for r in 1..ng {
             for c in 1..ng {
                 let (rr, cc) = (ng - r, ng - c);
@@ -144,7 +153,10 @@ fn layout(rnd: &mut Mulberry32, n: usize) -> Option<Vec<Vec<bool>>> {
             }
         }
         if tidy(&mut white, n) {
-            let count: usize = white.iter().map(|row| row.iter().filter(|&&w| w).count()).sum();
+            let count: usize = white
+                .iter()
+                .map(|row| row.iter().filter(|&&w| w).count())
+                .sum();
             if count as f64 >= (n * n) as f64 * 0.6 {
                 return Some(white);
             }
@@ -154,9 +166,9 @@ fn layout(rnd: &mut Mulberry32, n: usize) -> Option<Vec<Vec<bool>>> {
 }
 
 struct Puzzle {
-    a: Vec<usize>,    // each square's across run
-    b: Vec<usize>,    // and down run
-    len: Vec<i32>,    // each run's length
+    a: Vec<usize>, // each square's across run
+    b: Vec<usize>, // and down run
+    len: Vec<i32>, // each run's length
     nruns: usize,
 }
 
@@ -180,7 +192,9 @@ impl Puzzle {
             }
         }
         if of.iter().any(|ks| ks.len() != 2) {
-            return Err(PyRuntimeError::new_err("every white square needs an across run and a down run"));
+            return Err(PyRuntimeError::new_err(
+                "every white square needs an across run and a down run",
+            ));
         }
         let p = Puzzle {
             a: of.iter().map(|ks| ks[0]).collect(),
@@ -245,7 +259,9 @@ impl Puzzle {
                 }
             }
         }
-        let avail = (0..self.nruns).map(|k| open(left[k], rest[k], used[k])).collect();
+        let avail = (0..self.nruns)
+            .map(|k| open(left[k], rest[k], used[k]))
+            .collect();
         let mut s = Search {
             p: self,
             left,
@@ -311,7 +327,14 @@ impl Search<'_> {
         self.open.remove(at);
         let (a, b) = (self.p.a[best], self.p.b[best]);
         let (la, lb) = (self.left[a] - 1, self.left[b] - 1);
-        let (ra, rb, ua, ub, sa, sb) = (self.rest[a], self.rest[b], self.used[a], self.used[b], self.avail[a], self.avail[b]);
+        let (ra, rb, ua, ub, sa, sb) = (
+            self.rest[a],
+            self.rest[b],
+            self.used[a],
+            self.used[b],
+            self.avail[a],
+            self.avail[b],
+        );
         self.left[a] = la;
         self.left[b] = lb;
         let mut stop = false;
@@ -369,7 +392,10 @@ fn make(rnd: &mut Mulberry32, c: i64) -> PyResult<Made> {
                 }
             }
         }
-        let sums: Vec<i32> = rs.iter().map(|(_a, run)| run.iter().map(|&(r, c2)| val[index[r][c2]] as i32).sum()).collect();
+        let sums: Vec<i32> = rs
+            .iter()
+            .map(|(_a, run)| run.iter().map(|&(r, c2)| val[index[r][c2]] as i32).sum())
+            .collect();
         let cells = p.cells();
         let mut given: Vec<usize> = Vec::new();
         let mut is_given = vec![false; cells];
@@ -402,7 +428,11 @@ fn make(rnd: &mut Mulberry32, c: i64) -> PyResult<Made> {
         // easier settings get a little more help
         let extra = ((cells as f64 * 0.12) * ((10 - c) as f64) / 9.0).round_ties_even();
         let mut spare: Vec<usize> = (0..cells).filter(|&q| !is_given[q]).collect();
-        let times = if extra > 0.0 { (extra as usize).min(spare.len()) } else { 0 };
+        let times = if extra > 0.0 {
+            (extra as usize).min(spare.len())
+        } else {
+            0
+        };
         for _ in 0..times {
             let q = spare.remove(rnd.pick(spare.len()));
             given.push(q);
@@ -417,7 +447,11 @@ fn make(rnd: &mut Mulberry32, c: i64) -> PyResult<Made> {
 /// in reading order, the starters (square numbers in reading order) in the order chosen): engine 2's
 /// make_kakuro, drawing from mulberry32 at state.
 #[pyfunction]
-pub fn kakuro_make(py: Python<'_>, state: u32, c: i64) -> PyResult<(u32, usize, Vec<bool>, Vec<i32>, Vec<u8>, Vec<usize>)> {
+pub fn kakuro_make(
+    py: Python<'_>,
+    state: u32,
+    c: i64,
+) -> PyResult<(u32, usize, Vec<bool>, Vec<i32>, Vec<u8>, Vec<usize>)> {
     let (st, made) = py.allow_threads(|| {
         let mut rnd = Mulberry32::new(state);
         let made = make(&mut rnd, c);

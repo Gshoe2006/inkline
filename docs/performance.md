@@ -154,6 +154,9 @@ one of contour's, and (from 7.0) the puzzle makers of puzzle engine 2:
 | `despeckle` | clearing away black blobs too small to colour | photo: line |
 | `chamfer` | the two passes of a region's distance map | photo: cbn, page: spot |
 | `mode_filter` | one pass of the 3x3 majority vote that smooths region edges | photo: cbn |
+| `cbn_channels` | the photo's red, green and blue after contrast and brightness | photo: cbn |
+| `cbn_components` | regions of equal value, numbered in scan order | photo: cbn |
+| `cbn_region_stats` | each region's value, area, sums, edge, depth and deepest cell | photo: cbn |
 | `contour_level` | marching squares for one contour level | page: contour |
 | `sudoku_count` | how many solutions a sudoku has, up to a limit (only the count matters) | sudoku (see Bulk work) |
 | `kakuro_make` | a whole kakuro, puzzle engine 2 | kakuro (see Puzzle engine 2) |
@@ -560,3 +563,19 @@ Saving the page as PNG, before and after, with the Rust module (this container, 
 | photo: engrave, Letter 300 dpi | 0.91 | 0.36 | 2.5× |
 | photo: engrave, A4 150 dpi | 0.14 | 0.09 | 1.6× |
 | photo: cbn, Letter 300 dpi (drawing only) | 1.04 | 0.91–0.98 | about 1.1× |
+
+### Inkengine 1.2.1: colour by number's region steps in Rust
+
+Three more of colour by number's steps moved to the Rust module, each giving exactly the numpy code's results (only
+additions, multiplications and integer bookkeeping, in the same order): the colour channels before the blur
+(`cbn_channels`), finding the regions (`cbn_components`, a union-find in scan order) and each region's figures
+(`cbn_region_stats`). Pages are identical (the same nine pages, pixel by pixel), and the tests check each against the
+pixel-by-pixel reference with and without the module. The colour conversion to Lab stays in numpy: its `** 2.4` could
+round differently in Rust and change which crayon wins a tie.
+
+| item (this container, drawing only, median of 9) | Inkengine 1.2.0 | 1.2.1 |
+|---|---:|---:|
+| photo: cbn, Letter 300 dpi | 0.91–0.98 s | 0.74–0.77 s |
+
+Against 7.2.0 (Inkengine 1.1) that's about 1.4x. What's left is spread thin: the Lab conversion (0.1 s), tracing the
+borders (0.1 s), choosing the palette (0.07 s) and the region steps themselves.

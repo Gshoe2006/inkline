@@ -107,13 +107,8 @@ class KeepPopupsInWindow(QObject):
         if obj.windowType() == Qt.WindowType.Dialog:   # its desktop minimum size mustn't keep it wider than the phone
             obj.setMinimumSize(min(obj.minimumWidth(), bounds.width()), min(obj.minimumHeight(), bounds.height()))
         g = fit(obj.geometry(), bounds)
-        if not self.said:   # once, in Android's log: what the window and its safe area are
-            print(f"inkline: popups kept in {bounds.getRect()} (window {top.geometry().getRect()})")
-            self.said = True
         if g != obj.geometry():
             obj.setGeometry(g)
-
-    said = False
 
 
 def main_window():

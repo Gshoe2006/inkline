@@ -24,7 +24,10 @@ fn part(x: usize, y: usize) -> usize {
 
 impl Grid {
     fn new(n: usize) -> Grid {
-        Grid { n, p: [vec![-1; n * n], vec![-1; n * n], vec![-1; n * n]] }
+        Grid {
+            n,
+            p: [vec![-1; n * n], vec![-1; n * n], vec![-1; n * n]],
+        }
     }
 
     /// Grid.set: false if it disagrees with what's there.
@@ -140,7 +143,11 @@ fn search(rnd: &mut Mulberry32, n: usize, c: i64) -> (Vec<usize>, Vec<usize>, Ve
     let mut b: Vec<usize> = (0..n).collect();
     rnd.shuffle(&mut b);
     let pos = |v: &[usize], j: usize| v.iter().position(|&x| x == j).unwrap();
-    let owner: [Vec<usize>; 3] = [(0..n).collect(), (0..n).map(|j| pos(&a, j)).collect(), (0..n).map(|j| pos(&b, j)).collect()];
+    let owner: [Vec<usize>; 3] = [
+        (0..n).collect(),
+        (0..n).map(|j| pos(&a, j)).collect(),
+        (0..n).map(|j| pos(&b, j)).collect(),
+    ];
     let mut candidates: Vec<(f64, Clue)> = Vec::new();
     for (x, y) in [(0, 1), (0, 2), (1, 2), (2, 1), (1, 0), (2, 0)] {
         for i in 0..n {
@@ -155,7 +162,10 @@ fn search(rnd: &mut Mulberry32, n: usize, c: i64) -> (Vec<usize>, Vec<usize>, Ve
     let mut clues: Vec<Clue> = Vec::new();
     for &(_k, clue) in &candidates {
         let (_yes, x, i, y, j) = clue;
-        if clues.iter().any(|q| (x, i, y, j) == (q.3, q.4, q.1, q.2) || (x, i, y, j) == (q.1, q.2, q.3, q.4)) {
+        if clues
+            .iter()
+            .any(|q| (x, i, y, j) == (q.3, q.4, q.1, q.2) || (x, i, y, j) == (q.1, q.2, q.3, q.4))
+        {
             continue; // the same pair said the other way round
         }
         clues.push(clue);
@@ -180,7 +190,12 @@ fn search(rnd: &mut Mulberry32, n: usize, c: i64) -> (Vec<usize>, Vec<usize>, Ve
 /// from mulberry32 at state: the answer (child i has item a[i] of the first kind and b[i] of the second) and the
 /// clues as printed, each (yes, x, i, y, j).
 #[pyfunction]
-pub fn logic_search(py: Python<'_>, state: u32, n: usize, c: i64) -> (u32, Vec<usize>, Vec<usize>, Vec<Clue>) {
+pub fn logic_search(
+    py: Python<'_>,
+    state: u32,
+    n: usize,
+    c: i64,
+) -> (u32, Vec<usize>, Vec<usize>, Vec<Clue>) {
     py.allow_threads(|| {
         let mut rnd = Mulberry32::new(state);
         let (a, b, clues) = search(&mut rnd, n, c);
