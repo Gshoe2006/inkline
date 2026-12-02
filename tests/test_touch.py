@@ -136,6 +136,22 @@ def test_the_bottom_bar_follows_what_the_rail_allows(make_win):
     assert not w.bottom.buttons["booklet"].isEnabled()
 
 
+def test_the_menus_still_work_after_a_phone_lays_the_window_out(make_win):
+    """One column replaces the window's middle; the menus the Menu button holds must outlive the old one. They did in
+    C++, but PySide forgot them (QMenu.addMenu told it the button's panel owned them): on a phone, opening an image
+    then failed at Open recent image ("Internal C++ object already deleted") and the image never showed (7.1.0)."""
+    import shiboken6
+    w = make_win()
+    w.set_touch(True, save=False)
+    w.resize(360, 760)
+    settle_layouts()
+    for m in w._top_menus + [w.recent_menu, w.recent_projects_menu, w.theme_menu]:
+        assert shiboken6.isValid(m), m
+    w._set_recent(["photo.png"])
+    w._fill_recent()
+    assert w.recent_menu.isEnabled() and w.recent_menu.actions()
+
+
 def test_presets_open_from_the_menu_on_a_phone(make_win):
     w = make_win()
     w.set_touch(True, save=False)

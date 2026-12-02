@@ -145,7 +145,7 @@ class MenuButton(QToolButton):
         self.presets.setVisible(False)
         self.panel.addSeparator()
         for m in menus:
-            self.panel.addMenu(m)
+            self.panel.addAction(m.menuAction())   # (addMenu would make PySide think the panel owns m)
         self.setMenu(self.panel)
 
     @staticmethod
