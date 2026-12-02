@@ -197,3 +197,26 @@ def test_linux_packages_refresh_the_menus_icon():
     assert "'*.gz'" in aur["PKGBUILD"] and "'COPYING-*.txt'" in aur["PKGBUILD"]   # the stroke data and its licences
     stub = open(os.path.join(ROOT, "packaging", "installer-stub.sh"), encoding="utf-8").read()
     assert 'touch "$ICONS"' in stub and "icon-cache.kcache" in stub
+
+
+def test_a_release_without_the_mac_disk_images_gets_every_manifest_but_the_cask(tmp_path):
+    """GitHub at times has no Mac for the Mac builds, and the release goes out without their disk images (7.2.1):
+    winget, the AUR and Flathub are written as ever, and the Homebrew tap keeps its last cask."""
+    no_mac = {k: v for k, v in DIGESTS.items() if not k.endswith(".dmg")}
+    files = mm.write_all(str(tmp_path), V, "f" * 40, no_mac, "ef" * 32)
+    assert "homebrew/inkline.rb" not in files and any(f.startswith("winget/") for f in files)
+    assert any(f.startswith("aur/") for f in files) and mm.FLATHUB_FILE in files
+    flow = open(os.path.join(ROOT, ".github", "workflows", "stores.yml"), encoding="utf-8").read()
+    assert "if [ ! -f ../store-manifests/homebrew/inkline.rb ]" in flow
+
+
+def test_the_release_goes_out_without_the_macs_only_when_they_got_no_machine():
+    """The release job: a Mac job cancelled with its check skipped (no machine) lets the release go out, without
+    any Mac disk image and saying so; a Mac build that fails, or cancelling the whole run, still stops it."""
+    flow = open(os.path.join(ROOT, ".github", "workflows", "release.yml"), encoding="utf-8").read()
+    job = flow[flow.index("\n  release:\n"):flow.index("\n  test-build-done:")]
+    assert "if: >-\n      !cancelled() &&" in job and "if: >-\n      always()" not in job
+    assert "(needs.macos.result == 'success' && needs.macos-check.result == 'success') ||" in job
+    assert "(needs.macos.result == 'cancelled' && needs.macos-check.result == 'skipped')" in job
+    assert "needs.macos.result == 'failure'" not in job
+    assert 'rm -f dist/*.dmg' in job and "WANT=11" in job and "No Mac disk images in this release" in job

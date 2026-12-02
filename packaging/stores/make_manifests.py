@@ -264,12 +264,14 @@ FLATHUB_FILE = "flathub/io.github.gshoe2006.Inkline.yml"
 
 
 def write_all(out, version, commit, digests, tarball_sha, macos_notarized=False):
-    need = {"setup": f"inkline-{version}-windows-setup.exe", "dmg": f"inkline-{version}-macos.dmg"}
-    missing = [n for n in need.values() if n not in digests]
-    if missing:
-        raise SystemExit(f"make_manifests.py: the release has no SHA-256 digest for {', '.join(missing)}")
-    files = {f"winget/{k}": v for k, v in winget(version, digests[need["setup"]]).items()}
-    files["homebrew/inkline.rb"] = homebrew(version, digests[need["dmg"]], notarized=macos_notarized)
+    setup, dmg = f"inkline-{version}-windows-setup.exe", f"inkline-{version}-macos.dmg"
+    if setup not in digests:
+        raise SystemExit(f"make_manifests.py: the release has no SHA-256 digest for {setup}")
+    files = {f"winget/{k}": v for k, v in winget(version, digests[setup]).items()}
+    if dmg in digests:
+        files["homebrew/inkline.rb"] = homebrew(version, digests[dmg], notarized=macos_notarized)
+    else:   # a release without the Mac disk images (GitHub had no Mac for them): the tap keeps the last cask
+        print(f"make_manifests.py: no {dmg} in the release, so no Homebrew cask this time", file=sys.stderr)
     files.update({f"aur/{k}": v for k, v in aur(version, tarball_sha).items()})
     files[FLATHUB_FILE] = flathub(version, commit)
     return _write(out, files)
