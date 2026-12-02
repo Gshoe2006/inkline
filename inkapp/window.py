@@ -32,6 +32,7 @@ from inkengine.engine import CURRENT as ENGINE
 from inkengine.page import PAGE_KEYS, Settings, clean_page, design_box, geometry, single_page
 from inkengine.patterns import NAMES
 
+from . import files as chosen
 from . import (android_print, classset, config, ios_print, jobs, project, recovery, settings, template, theme,
                update_ui, whatsnew, wordlists)
 from .layout import BottomBar, MenuButton
@@ -260,6 +261,7 @@ class Window(QMainWindow):
         self._busy_saving = False
         self._cancel = threading.Event()   # set by Cancel (or Esc) while a print or save is drawing
         self._job_path = None              # the PDF being written, deleted if it's cancelled
+        self._job_deliver = None           # (Android) the PDF written here, and the address it goes to
         self._job_stopped = ""             # what the status line says when it's cancelled
         self._pending_save = None          # a PNG or SVG being drawn, before its file is chosen
         self._pan_start = None
@@ -1415,22 +1417,23 @@ class Window(QMainWindow):
 
     # --- photos --------------------------------------------------------------------------------------
     def open_images(self, append=False):
-        files, _ = QFileDialog.getOpenFileNames(self, tr("Add photos" if append else "Open image"), self.last_dir,
-                                                tr(IMAGE_FILTER))
+        files = chosen.ask_open_many(self, tr("Add photos" if append else "Open image"), self.last_dir,
+                                     tr(IMAGE_FILTER))
         if files:
-            self.last_dir = os.path.dirname(files[0])
+            self.last_dir = chosen.folder(files[0], self.last_dir)
             self._load_files(files, append)
 
     def _load_files(self, files, append):
         ok, bad, opened = [], [], []
         for f in (files if append else files[:1]):
             try:
-                p = photo.load_photo(f)
-                p.name = os.path.basename(f)
+                with chosen.reading(f) as local:   # (Android: a copy of what its file chooser gave)
+                    p = photo.load_photo(local)
+                p.name = chosen.name(f)
                 ok.append(p)
-                opened.append(os.path.abspath(f))
+                opened.append(chosen.absolute(f))
             except OSError:
-                bad.append(os.path.basename(f))
+                bad.append(chosen.name(f))
         if bad:
             self._msg(tr("Couldn't read {files} as an image. Try PNG, JPEG or WebP.").format(files=", ".join(bad)))
         st = self.state
@@ -1541,11 +1544,11 @@ class Window(QMainWindow):
         if asked:   # asked before the file is chosen, as other apps do
             if not self._ask_to_save():
                 return False
-            path, _ = QFileDialog.getOpenFileName(self, tr("Open project"), self.last_dir, tr(project.FILTER))
+            path = chosen.ask_open(self, tr("Open project"), self.last_dir, tr(project.FILTER))
             if not path:
                 return False
-        name = os.path.basename(path)
-        if not os.path.isfile(path):   # found missing before asking about the work open now
+        name = chosen.name(path)
+        if not chosen.exists(path):   # found missing before asking about the work open now
             self._msg(tr("Couldn't find {name}. It may have been moved or deleted.").format(name=name))
             if path in self.recent_projects:
                 self._set_recent_projects([p for p in self.recent_projects if p != path])
@@ -1553,7 +1556,8 @@ class Window(QMainWindow):
         if not asked and not self._ask_to_save():
             return False
         try:
-            proj = project.load(path)
+            with chosen.reading(path) as local:
+                proj = project.load(local)
         except project.ProjectError as why:
             self._msg(tr("Couldn't open {name}: it {why}. Choose another project, or a copy of this one.").format(
                 name=name, why=tr(str(why))))
@@ -1561,8 +1565,8 @@ class Window(QMainWindow):
         except OSError:
             self._msg(tr("Couldn't open {name}. Check that you're allowed to read it.").format(name=name))
             return False
-        self.last_dir = os.path.dirname(os.path.abspath(path))
-        self._use_project(proj, os.path.abspath(path))
+        self.last_dir = chosen.folder(path, self.last_dir)
+        self._use_project(proj, chosen.absolute(path))
         self._add_recent_project(self.project_path)
         lost = proj.skipped
         self._msg(((tr("Opened {name}, without {n} damaged photos.") if lost > 1 else
@@ -1583,20 +1587,21 @@ class Window(QMainWindow):
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)   # big photos take a moment to pack
         try:
             cs = self.sidebar.class_set()
-            project.save(path, self.state, self.version, project.class_set_json(cs))
+            with chosen.writing(path) as local:
+                project.save(local, self.state, self.version, project.class_set_json(cs))
         except (OSError, ValueError):
             self._msg(tr("Couldn't save {name}. Check that the folder exists and you can write to it.").format(
-                name=os.path.basename(path)))
+                name=chosen.name(path)))
             return False
         finally:
             QApplication.restoreOverrideCursor()
-        self.project_path = os.path.abspath(path)
+        self.project_path = chosen.absolute(path)
         self._saved_class_set = project.class_set(cs)
         self.history.setClean()
         self._keep_copy()           # saved: the recovery copy goes
         self._update_title()
         self._add_recent_project(self.project_path)
-        self._msg(tr("Saved {name}.").format(name=os.path.basename(path)))
+        self._msg(tr("Saved {name}.").format(name=chosen.name(path)))
         return True
 
     def open_file(self, path):
@@ -1630,12 +1635,13 @@ class Window(QMainWindow):
         if not path:
             return False
         try:
-            template.save(path, s, name, description, self.version)
+            with chosen.writing(path) as local:
+                template.save(local, s, name, description, self.version)
         except (OSError, ValueError):
             self._msg(tr("Couldn't save {name}. Check that the folder exists and you can write to it.").format(
-                name=os.path.basename(path)))
+                name=chosen.name(path)))
             return False
-        self._msg(tr("Exported the template {name}. Photos and names aren't in it.").format(name=os.path.basename(path)))
+        self._msg(tr("Exported the template {name}. Photos and names aren't in it.").format(name=chosen.name(path)))
         return True
 
     def _export_dialog(self, name):
@@ -1646,15 +1652,16 @@ class Window(QMainWindow):
         """File → Import template…, a template dropped on the window or opened from the file manager: its design
         on the work open now (one undo step), and with Add to Presets, kept as a saved preset too."""
         if path is None:
-            path, _ = QFileDialog.getOpenFileName(self, tr("Import template"), self.last_dir, tr(template.FILTER))
+            path = chosen.ask_open(self, tr("Import template"), self.last_dir, tr(template.FILTER))
             if not path:
                 return False
-        name = os.path.basename(path)
-        if not os.path.isfile(path):
+        name = chosen.name(path)
+        if not chosen.exists(path):
             self._msg(tr("Couldn't find {name}. It may have been moved or deleted.").format(name=name))
             return False
         try:
-            t = template.load(path)
+            with chosen.reading(path) as local:
+                t = template.load(local)
         except template.TemplateError as why:
             self._msg(tr("Couldn't import {name}: it {why}.").format(name=name, why=why.text()))
             return False
@@ -1850,7 +1857,7 @@ class Window(QMainWindow):
         m = self.recent_menu
         m.clear()
         for i, path in enumerate(self.recent):
-            label = os.path.basename(path).replace("&", "&&")
+            label = chosen.name(path).replace("&", "&&")
             a = m.addAction(f"&{i + 1} {label}" if i < 9 else f"1&0 {label}")
             a.setToolTip(path)
             a.triggered.connect(lambda _c=False, p=path: self.open_recent(p))
@@ -1859,11 +1866,11 @@ class Window(QMainWindow):
         m.addAction("&Clear list", lambda: self._set_recent([]))
 
     def open_recent(self, path):
-        if not os.path.isfile(path):
-            self._msg(tr("Couldn't find {name}. It may have been moved or deleted.").format(name=os.path.basename(path)))
+        if not chosen.exists(path):   # (an Android address may not be readable after Inkline restarts)
+            self._msg(tr("Couldn't find {name}. It may have been moved or deleted.").format(name=chosen.name(path)))
             self._set_recent([p for p in self.recent if p != path])
             return
-        self.last_dir = os.path.dirname(path)
+        self.last_dir = chosen.folder(path, self.last_dir)
         self._load_files([path], self.state.settings.photobook)
 
     def add_photos(self, new, append):
@@ -2319,23 +2326,23 @@ class Window(QMainWindow):
         file manager: kept in My word lists (as "Name (2)" when a list already has its name). The new list's name,
         or None."""
         if path is None:
-            path, _ = QFileDialog.getOpenFileName(parent or self, tr("Import word list"), self.last_dir,
-                                                  tr(wordlists.FILTER))
+            path = chosen.ask_open(parent or self, tr("Import word list"), self.last_dir, tr(wordlists.FILTER))
             if not path:
                 return None
-        name = os.path.basename(path)
-        if not os.path.isfile(path):
+        name = chosen.name(path)
+        if not chosen.exists(path):
             self._msg(tr("Couldn't find {name}. It may have been moved or deleted.").format(name=name))
             return None
         try:
-            wl = wordlists.load(path)
+            with chosen.reading(path) as local:
+                wl = wordlists.load(local)
         except wordlists.WordListError as why:
             self._msg(tr("Couldn't import {name}: it {why}.").format(name=name, why=why.text()))
             return None
         except OSError:
             self._msg(tr("Couldn't open {name}. Check that you're allowed to read it.").format(name=name))
             return None
-        self.last_dir = os.path.dirname(os.path.abspath(path))
+        self.last_dir = chosen.folder(path, self.last_dir)
         if len(self.word_lists) >= wordlists.MAX_LISTS:
             self._msg(tr("You have {n} word lists, the most Inkline keeps. Delete one under Edit → My word lists first.")
                       .format(n=wordlists.MAX_LISTS))
@@ -2351,21 +2358,20 @@ class Window(QMainWindow):
         if not words:
             return False
         filename = "".join("-" if c in '/\\:*?"<>|' else c for c in name).strip(". ") or tr("Word list")
-        path, _ = QFileDialog.getSaveFileName(parent or self, tr("Export word list"),
-                                              os.path.join(self.last_dir, f"{filename}.{wordlists.EXT}"),
-                                              tr(wordlists.FILTER))
+        path = chosen.ask_save(parent or self, tr("Export word list"),
+                               os.path.join(self.last_dir, f"{filename}.{wordlists.EXT}"), tr(wordlists.FILTER))
         if not path:
             return False
-        if not path.lower().endswith("." + wordlists.EXT):
-            path += "." + wordlists.EXT
-        self.last_dir = os.path.dirname(path)
+        path = chosen.with_extension(path, wordlists.EXT)
+        self.last_dir = chosen.folder(path, self.last_dir)
         try:
-            wordlists.save(path, wordlists.WordList(name, words), self.version)
+            with chosen.writing(path) as local:
+                wordlists.save(local, wordlists.WordList(name, words), self.version)
         except (OSError, ValueError):
             self._msg(tr("Couldn't save {name}. Check that the folder exists and you can write to it.").format(
-                name=os.path.basename(path)))
+                name=chosen.name(path)))
             return False
-        self._msg(tr("Exported the word list {name}.").format(name=os.path.basename(path)))
+        self._msg(tr("Exported the word list {name}.").format(name=chosen.name(path)))
         return True
 
     def _delete_class_list(self, name):
@@ -2411,12 +2417,13 @@ class Window(QMainWindow):
 
     # --- saving and printing ----------------------------------------------------------------------------
     def _ask_path(self, title, name, ext, filt):
-        path, _ = QFileDialog.getSaveFileName(self, title, os.path.join(self.last_dir, f"{name}.{ext}"), tr(filt))
+        path = chosen.ask_save(self, title, os.path.join(self.last_dir, f"{name}.{ext}"), tr(filt))
         if not path:
             return None
-        if not path.lower().endswith("." + ext):
-            path += "." + ext
-        self.last_dir = os.path.dirname(path)
+        if android_print.available():   # (Android's log: what its file chooser gave)
+            print(f"inkline: chose {path!r} to save")
+        path = chosen.with_extension(path, ext)   # (not an Android address: another ending is another address)
+        self.last_dir = chosen.folder(path, self.last_dir)
         return path
 
     def save(self, kind):
@@ -2442,15 +2449,17 @@ class Window(QMainWindow):
             if not path:
                 self._msg(tr("Save cancelled."))
                 return
-            dev = QPdfWriter(path)
+            scratch = chosen.scratch_for(path)   # Android: written here, then copied to the address chosen
+            self._job_deliver = (scratch, path)
+            dev = QPdfWriter(scratch)
             dev.setPageLayout(jobs.page_layout(s, j.orient))
             dev.setResolution(j.geometry.dpi)
             dev.setTitle(j.name)
             dev.setCreator("Inkline")
             done = (tr("Saved {what} as {name}") if j.count > 1 else tr("Saved {name}")).format(
-                what=j.amount(), name=os.path.basename(path))
-            self._start(j, dev, done, tr("Couldn't write {path}. Check the folder permissions.").format(path=path),
-                        stopped=tr("Save cancelled: the PDF wasn't kept."), path=path)
+                what=j.amount(), name=chosen.name(path))
+            self._start(j, dev, done, tr("Couldn't write {path}. Check the folder permissions.").format(
+                path=chosen.name(path)), stopped=tr("Save cancelled: the PDF wasn't kept."), path=scratch)
             return
         ext, filt = ("png", "PNG image (*.png)") if kind == "png" else ("svg", "SVG vector image (*.svg)")
 
@@ -2684,6 +2693,20 @@ class Window(QMainWindow):
                     os.remove(path)
                 except OSError:
                     pass
+            deliver, self._job_deliver = getattr(self, "_job_deliver", None), None
+            if deliver:
+                device = None   # (the PDF writer finishes its file as it goes)
+                if ok:
+                    try:
+                        size = os.path.getsize(deliver[0]) if os.path.exists(deliver[0]) else -1
+                        chosen.deliver(*deliver)   # Android: the PDF copied to the address its chooser gave
+                        if deliver[0] != deliver[1]:
+                            print(f"inkline: copied the PDF ({size} bytes) to {deliver[1]!r}")
+                    except OSError as why:
+                        print(f"inkline: couldn't copy the PDF to {deliver[1]!r}: {why}")
+                        ok, message = False, failed
+                else:
+                    chosen.discard(*deliver)
             self._job_path = None
             self._busy(False, message)
             then, self._job_then = getattr(self, "_job_then", None), None
@@ -2698,17 +2721,22 @@ class Window(QMainWindow):
             self._msg(tr("Save cancelled."))
             return
         try:
-            if k == "png":
-                if not data.save(path, "PNG"):
-                    raise OSError
-            else:
-                with open(path, "w", encoding="utf-8") as f:
-                    f.write(data)
-            self._msg(tr("Saved {name}").format(name=os.path.basename(path)))
+            with chosen.writing(path) as local:   # (Android: copied to the address its chooser gave)
+                if k == "png":
+                    if not data.save(local, "PNG"):
+                        raise OSError
+                else:
+                    with open(local, "w", encoding="utf-8") as f:
+                        f.write(data)
+            self._msg(tr("Saved {name}").format(name=chosen.name(path)))
         except OSError:
-            self._msg(tr("Couldn't write {path}. Check the folder permissions.").format(path=path))
+            self._msg(tr("Couldn't write {path}. Check the folder permissions.").format(path=chosen.name(path)))
 
-    def _job_failed(self, _why):
+    def _job_failed(self, why):
+        print(f"inkline: a print or save failed: {why!r}")
+        deliver, self._job_deliver = getattr(self, "_job_deliver", None), None
+        if deliver:
+            chosen.discard(*deliver)
         self._job_path = None
         self._cancel.clear()
         self._busy(False, tr("That couldn't be finished. Check the folder permissions or the printer, then try again."))
@@ -2781,20 +2809,28 @@ class Window(QMainWindow):
         self._history_view.raise_()
         self._history_view.activateWindow()
 
-    def show_tour(self, first=False):
-        """The window's tour; the first time, finishing or skipping it is remembered."""
+    def show_tour(self, first=False, then=None):
+        """The window's tour; the first time, finishing or skipping it is remembered. then() runs when it ends."""
         from . import tour
         if getattr(self, "_tour", None) is not None and self._tour.isVisible():
             return self._tour
-        self._tour = tour.Tour(self, done=(tour.mark_seen if first and self.remember else None))
+        seen = tour.mark_seen if first and self.remember else None
+
+        def done():
+            if seen:
+                seen()
+            if then:   # just after: not inside the tap or key that ended the tour (Android waits for that to finish)
+                QTimer.singleShot(0, then)
+        self._tour = tour.Tour(self, done=done if (seen or then) else None)
         self._tour.start()
         return self._tour
 
-    def offer_tour(self):
-        """At start: the tour, the first time 6.0 opens."""
+    def offer_tour(self, then=None):
+        """At start: the tour, the first time 6.0 opens; then() when it ends (the question about updates waits for it:
+        on a phone it opened over the tour, 7.1.0). Whether the tour was shown."""
         from . import tour
         if tour.due(self.remember):
-            self.show_tour(first=True)
+            self.show_tour(first=True, then=then)
             return True
         return False
 

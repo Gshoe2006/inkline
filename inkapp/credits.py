@@ -25,6 +25,8 @@ FONTS = [
     "Inkline Kai (LXGW WenKai, renamed): copyright 2021-2026 LXGW, SIL Open Font License 1.1",
     "Noto Naskh Arabic and Noto Sans Hebrew: copyright 2022 The Noto Project Authors, SIL Open Font License 1.1",
     "Playpen Sans Arabic and Hebrew: copyright 2023 The Playpen Sans Project Authors, SIL Open Font License 1.1",
+    "Inkline Symbols (DejaVu Sans, renamed): copyright 2003 Bitstream, Inc., DejaVu changes in the public domain, "
+    "Bitstream Vera licence",
 ]
 
 STROKES = [

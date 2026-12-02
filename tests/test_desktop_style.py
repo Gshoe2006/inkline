@@ -1,7 +1,7 @@
 """View → Use my desktop's style: the desktop's own look instead of Inkline's, where this copy can load it."""
 
 import pytest
-from PySide6.QtWidgets import QApplication
+from PySide6.QtWidgets import QApplication, QLabel
 
 from helpers import settle_layouts
 from inkapp import config, theme
@@ -122,3 +122,26 @@ def test_every_menu_button_writes_its_arrow_once_in_either_look(desktop, win):
             assert b.sizeHint().width() >= b.fontMetrics().horizontalAdvance(b.text()), b.text()
     names = {b.accessibleName() for b in buttons}
     assert {"Add", "Start again", "Word lists"} <= names
+
+
+def test_the_menu_arrow_is_drawn_not_typed(desktop, win):
+    """The ▾ ending a menu button's text is painted as a triangle: Android's fonts have no ▾, so a phone showed a box
+    after "Menu" (7.1.0). The text keeps it (for its size and the tests); what's drawn as text is a space."""
+    from PySide6.QtGui import QImage, QPainter
+    from PySide6.QtWidgets import QStyleOptionButton
+    from inkapp.layout import MenuButton, Popup
+    from inkapp.widgets import MenuPushButton, paint_with_arrow
+    QApplication.instance()
+    seen = []
+    b = MenuPushButton("Add")
+    b.resize(140, 36)
+    img = QImage(140, 36, QImage.Format.Format_ARGB32)
+    img.fill(0)
+    p = QPainter(img)
+    paint_with_arrow(b, p, b._option(), lambda opt: seen.append(opt.text))
+    p.end()
+    assert seen and "▾" not in seen[0] and seen[0].startswith("Add")   # the style never draws the character
+    assert any(img.pixelColor(x, y).alpha() for x in range(140) for y in range(36))   # but the triangle is there
+    for button in (MenuButton([]), Popup("Presets", QLabel("x")), MenuPushButton("Word lists")):
+        button.resize(button.sizeHint())
+        assert not button.grab().isNull() and button.text().endswith("  ▾")

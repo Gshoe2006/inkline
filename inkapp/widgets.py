@@ -114,7 +114,8 @@ class MenuPushButton(QPushButton):
 
     def paintEvent(self, _event):
         from PySide6.QtWidgets import QStyle, QStylePainter
-        QStylePainter(self).drawControl(QStyle.ControlElement.CE_PushButton, self._option())
+        p = QStylePainter(self)
+        paint_with_arrow(self, p, self._option(), lambda opt: p.drawControl(QStyle.ControlElement.CE_PushButton, opt))
 
     def sizeHint(self):
         """As wide as its text: without the room Qt keeps for the arrow it no longer draws."""
@@ -123,6 +124,38 @@ class MenuPushButton(QPushButton):
         size.setWidth(size.width() - self.style().pixelMetric(QStyle.PixelMetric.PM_MenuButtonIndicator,
                                                                self._option(), self))
         return size
+
+
+ARROW = "▾"
+_SLOT = "\u2002"   # (an en space: where the ▾ was, about as wide)
+
+
+def paint_with_arrow(button, painter, opt, draw):
+    """Draws a menu button whose text ends in "  ▾" (MenuPushButton, the toolbar's Popup and Menu) with the ▾ as a
+    small triangle of its own: some systems' fonts don't have the character (Android drew a box). draw(opt) draws the
+    button; its text keeps the ▾, so its size, accessible name and tests are as before."""
+    from PySide6.QtCore import QPointF
+    from PySide6.QtGui import QPainter, QPalette, QPolygonF
+    text = opt.text
+    if not text.endswith(ARROW):
+        draw(opt)
+        return
+    opt.text = text[:-1] + _SLOT
+    draw(opt)
+    fm = button.fontMetrics()
+    shown, slot = fm.horizontalAdvance(opt.text), fm.horizontalAdvance(_SLOT)
+    r = button.rect()
+    left = r.x() + (r.width() - shown) / 2   # (the style centres the text)
+    x = left + slot / 2 if button.isRightToLeft() else left + shown - slot / 2   # (right to left, it ends on the left)
+    half = max(3.0, fm.height() * 0.17)
+    y = r.center().y() + 1 - half / 2
+    group = QPalette.ColorGroup.Active if button.isEnabled() else QPalette.ColorGroup.Disabled
+    painter.save()
+    painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+    painter.setPen(Qt.PenStyle.NoPen)
+    painter.setBrush(opt.palette.color(group, QPalette.ColorRole.ButtonText))
+    painter.drawPolygon(QPolygonF([QPointF(x - half, y), QPointF(x + half, y), QPointF(x, y + half)]))
+    painter.restore()
 
 
 def menu_indicator_shown(button):

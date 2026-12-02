@@ -1669,7 +1669,7 @@ class Sidebar(QFrame):
             for txt, tip, key, fn, off in (
                     ("↑", "Move up", "Alt+↑", lambda _c=False, i=i: self.book_page_moved.emit(i, -1), i == 0),
                     ("↓", "Move down", "Alt+↓", lambda _c=False, i=i: self.book_page_moved.emit(i, 1), i == len(pl) - 1),
-                    ("⧉", "Duplicate with a new design", "Ctrl+D", lambda _c=False, i=i: self.book_page_copied.emit(i), full),
+                    ("❐", "Duplicate with a new design", "Ctrl+D", lambda _c=False, i=i: self.book_page_copied.emit(i), full),
                     ("✕", "Remove", "Delete", lambda _c=False, i=i: self.book_page_removed.emit(i), len(pl) < 2)):
                 b = button(txt, "mini")
                 b.setToolTip(f"{tr(tip)} ({key})")

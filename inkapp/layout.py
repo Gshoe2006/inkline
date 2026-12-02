@@ -145,7 +145,7 @@ class MenuButton(QToolButton):
         self.presets.setVisible(False)
         self.panel.addSeparator()
         for m in menus:
-            self.panel.addMenu(m)
+            self.panel.addAction(m.menuAction())   # (addMenu would make PySide think the panel owns m)
         self.setMenu(self.panel)
 
     @staticmethod
@@ -157,10 +157,12 @@ class MenuButton(QToolButton):
 
     def paintEvent(self, _event):
         from PySide6.QtWidgets import QStyleOptionToolButton, QStylePainter
+        from .widgets import paint_with_arrow
         opt = QStyleOptionToolButton()
         self.initStyleOption(opt)
         self._strip(opt)
-        QStylePainter(self).drawComplexControl(QStyle.ComplexControl.CC_ToolButton, opt)
+        p = QStylePainter(self)
+        paint_with_arrow(self, p, opt, lambda o: p.drawComplexControl(QStyle.ComplexControl.CC_ToolButton, o))
 
 
 class HelpButton(QToolButton):
@@ -538,6 +540,15 @@ class Popup(QToolButton):
         self.frame.setMinimumWidth(320)
         self.panel = panel
         self.clicked.connect(lambda: self.open())
+
+    def paintEvent(self, _event):
+        """Its ▾ drawn, not typed (widgets.paint_with_arrow: Android's fonts have none)."""
+        from PySide6.QtWidgets import QStyleOptionToolButton, QStylePainter
+        from .widgets import paint_with_arrow
+        opt = QStyleOptionToolButton()
+        self.initStyleOption(opt)
+        p = QStylePainter(self)
+        paint_with_arrow(self, p, opt, lambda o: p.drawComplexControl(QStyle.ComplexControl.CC_ToolButton, o))
 
     def open(self, under=None):
         """Show the panel under the button (or under another widget: the Menu button, on a phone), kept on the
