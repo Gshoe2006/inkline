@@ -30,6 +30,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: The Rust module's code is formatted (cargo fmt; the runner's Rust has rustfmt)
+        run: cargo fmt --manifest-path rust/inkline_fast/Cargo.toml --check
+
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
