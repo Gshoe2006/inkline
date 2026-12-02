@@ -2422,6 +2422,8 @@ class Window(QMainWindow):
         path, _ = QFileDialog.getSaveFileName(self, title, os.path.join(self.last_dir, f"{name}.{ext}"), tr(filt))
         if not path:
             return None
+        if android_print.available():   # (Android's log: what its file chooser gave)
+            print(f"inkline: chose {path!r} to save")
         path = chosen.with_extension(path, ext)   # (not an Android address: another ending is another address)
         self.last_dir = chosen.folder(path, self.last_dir)
         return path
@@ -2698,8 +2700,12 @@ class Window(QMainWindow):
                 device = None   # (the PDF writer finishes its file as it goes)
                 if ok:
                     try:
+                        size = os.path.getsize(deliver[0]) if os.path.exists(deliver[0]) else -1
                         chosen.deliver(*deliver)   # Android: the PDF copied to the address its chooser gave
-                    except OSError:
+                        if deliver[0] != deliver[1]:
+                            print(f"inkline: copied the PDF ({size} bytes) to {deliver[1]!r}")
+                    except OSError as why:
+                        print(f"inkline: couldn't copy the PDF to {deliver[1]!r}: {why}")
                         ok, message = False, failed
                 else:
                     chosen.discard(*deliver)
@@ -2728,7 +2734,8 @@ class Window(QMainWindow):
         except OSError:
             self._msg(tr("Couldn't write {path}. Check the folder permissions.").format(path=chosen.name(path)))
 
-    def _job_failed(self, _why):
+    def _job_failed(self, why):
+        print(f"inkline: a print or save failed: {why!r}")
         deliver, self._job_deliver = getattr(self, "_job_deliver", None), None
         if deliver:
             chosen.discard(*deliver)
