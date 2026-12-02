@@ -251,3 +251,23 @@ def test_the_docs_list_every_secret():
                  "APPLE_API_KEY_ID", "APPLE_API_ISSUER"):
         assert f"`{name}`" in doc, name
     assert "docs/code-signing.md" in _read("README.md")
+
+
+def test_the_disk_image_is_made_again_when_hdiutil_is_busy():
+    """GitHub's Mac runners fail hdiutil create at times with "Resource busy" (7.2.0's Intel build): it's tried
+    again after a pause, and a failure that lasts is still raised."""
+    import subprocess
+    calls, waits = [], []
+
+    def run(cmd, check):
+        calls.append(cmd)
+        if len(calls) < 3:
+            raise subprocess.CalledProcessError(1, cmd)
+        return "made"
+    assert mac.make_image(["hdiutil", "create"], run=run, wait=waits.append) == "made"
+    assert len(calls) == 3 and waits == [5, 10]
+
+    def never(cmd, check):
+        raise subprocess.CalledProcessError(1, cmd)
+    with pytest.raises(subprocess.CalledProcessError):
+        mac.make_image(["hdiutil", "create"], tries=2, run=never, wait=lambda s: None)

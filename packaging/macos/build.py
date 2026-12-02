@@ -27,6 +27,7 @@ import plistlib
 import shutil
 import subprocess
 import sys
+import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sign  # noqa: E402  (packaging/macos/sign.py)
@@ -145,6 +146,19 @@ def app(arch="arm64"):
     return bundle
 
 
+def make_image(cmd, tries=5, run=subprocess.run, wait=time.sleep):
+    """Run hdiutil create, again after a pause when it fails: on GitHub's Mac runners it fails at times with "Resource
+    busy" while macOS is still indexing the folder just copied (7.2.0's Intel build). The last failure is raised."""
+    for attempt in range(1, tries + 1):
+        try:
+            return run(cmd, check=True)
+        except subprocess.CalledProcessError:
+            if attempt == tries:
+                raise
+            print(f"build.py: hdiutil failed (try {attempt} of {tries}); trying again in {5 * attempt} s", flush=True)
+            wait(5 * attempt)
+
+
 def dmg(bundle, arch="arm64"):
     """A disk image with the app and a link to Applications, to drag it across."""
     v = version()
@@ -156,8 +170,7 @@ def dmg(bundle, arch="arm64"):
     out = os.path.join(DIST, dmg_name(arch, v))
     if os.path.exists(out):
         os.remove(out)
-    subprocess.run(["hdiutil", "create", "-volname", f"Inkline {v}", "-srcfolder", stage, "-ov", "-format", "UDZO",
-                    out], check=True)
+    make_image(["hdiutil", "create", "-volname", f"Inkline {v}", "-srcfolder", stage, "-ov", "-format", "UDZO", out])
     identity, keychain = signing()
     if identity:
         sign.sign_and_notarize_dmg(out, identity, keychain)
