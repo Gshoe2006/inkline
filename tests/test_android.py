@@ -568,3 +568,32 @@ def test_release_apks_and_the_bundle_carry_inkline_fast():
     assert flow.index("dtolnay/rust-toolchain") < flow.index("packaging/android/build.py --release")
     assert 'check_16kb.py --bundled inkline_fast.abi3.so "$APK"' in flow
     assert 'check_16kb.py --bundled inkline_fast.abi3.so "$AAB"' in flow
+
+
+def test_activity_results_are_passed_on_to_qt():
+    """python-for-android's activity keeps onActivityResult to itself, so the file chooser's answer never reached Qt:
+    Save PDF left an empty file and Inkline stuck waiting (7.1.0). A Java listener passes each result on to Qt."""
+    from inkapp import android_print
+    calls = []
+
+    class Activity:
+        mActivity = "the activity"
+
+    class Results:
+        @staticmethod
+        def install(activity):
+            calls.append(activity)
+            return True
+
+    def autoclass(name):
+        return {android_print.ACTIVITY: Activity, android_print.RESULTS_CLASS: Results}[name]
+    assert android_print.forward_activity_results(autoclass) is True and calls == ["the activity"]
+
+    def broken(name):
+        raise RuntimeError("no such class")
+    assert android_print.forward_activity_results(broken) is False   # never stops Inkline starting
+    java = open(os.path.join(ROOT, "packaging", "android", "java", "io", "github", "gshoe2006", "inkline",
+                             "ActivityResults.java"), encoding="utf-8").read()
+    assert "registerActivityResultListener" in java and '"onActivityResult", int.class, int.class, Intent.class' in java
+    assert "org.qtproject.qt.android.QtNative" in java
+    assert "forward_activity_results()" in open(os.path.join(ROOT, "inkline.py"), encoding="utf-8").read()

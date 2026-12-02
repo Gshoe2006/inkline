@@ -81,6 +81,9 @@ def main():
     gcguard.install(app)   # garbage collected on this thread only, never a worker's (Qt objects must die here)
     from inkapp import popups
     popups.install(app)   # Android, iOS: menus kept inside the window, clear of the system's navigation buttons
+    from inkapp import android_print
+    if android_print.available():   # the file chooser's answers reach Qt (python-for-android's activity keeps them)
+        android_print.forward_activity_results()
     icon = os.path.join(HERE, "inkline.svg")
     if os.path.exists(icon):
         app.setWindowIcon(window_icon(QIcon, icon))
