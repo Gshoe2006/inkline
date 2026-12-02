@@ -199,5 +199,6 @@ def read(path):
 
 def title(path):
     """The project's name, as the window title and recent list show it."""
-    name = os.path.basename(path)
+    from .files import name as file_name   # (an Android address: the name its file chooser shows)
+    name = file_name(path)
     return name[:-len(EXT) - 1] if name.lower().endswith("." + EXT) else name
