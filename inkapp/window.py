@@ -2781,20 +2781,28 @@ class Window(QMainWindow):
         self._history_view.raise_()
         self._history_view.activateWindow()
 
-    def show_tour(self, first=False):
-        """The window's tour; the first time, finishing or skipping it is remembered."""
+    def show_tour(self, first=False, then=None):
+        """The window's tour; the first time, finishing or skipping it is remembered. then() runs when it ends."""
         from . import tour
         if getattr(self, "_tour", None) is not None and self._tour.isVisible():
             return self._tour
-        self._tour = tour.Tour(self, done=(tour.mark_seen if first and self.remember else None))
+        seen = tour.mark_seen if first and self.remember else None
+
+        def done():
+            if seen:
+                seen()
+            if then:
+                then()
+        self._tour = tour.Tour(self, done=done if (seen or then) else None)
         self._tour.start()
         return self._tour
 
-    def offer_tour(self):
-        """At start: the tour, the first time 6.0 opens."""
+    def offer_tour(self, then=None):
+        """At start: the tour, the first time 6.0 opens; then() when it ends (the question about updates waits for it:
+        on a phone it opened over the tour, 7.1.0). Whether the tour was shown."""
         from . import tour
         if tour.due(self.remember):
-            self.show_tour(first=True)
+            self.show_tour(first=True, then=then)
             return True
         return False
 

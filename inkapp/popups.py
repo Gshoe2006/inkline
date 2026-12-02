@@ -1,11 +1,11 @@
-"""Popups (menus and their submenus, drop-down lists, the toolbar's panels) kept inside Inkline's window on a phone or
-tablet.
+"""Popups (menus and their submenus, drop-down lists, the toolbar's panels) on a phone or tablet: kept inside
+Inkline's window, and closed by Android's Back button (back()).
 
 Qt places a popup within the whole screen, but on Android the screen's bottom edge is under the system's navigation
 buttons and its top under the status bar: File → Quit opened under Android's navigation buttons, where it couldn't be
-tapped (7.1.0). Inkline's own window already stays clear of them, so each popup is moved, when it's shown, to lie
-inside that window: up when it would run past its bottom, left when past its right edge, and no taller or wider than
-the window.
+tapped (7.1.0). Android 15 and later draw the window under them too (edge to edge); what they leave clear is the
+window's safe area. So each popup is moved, when it's shown, to lie inside that: up when it would run past its bottom,
+left when past its right edge, and no taller or wider than it.
 """
 
 import sys
@@ -46,19 +46,68 @@ def fit(geometry, bounds):
     return g
 
 
+def back(app=None):
+    """Android's Back button (or gesture): closes the open popup (a menu, with its submenus) or cancels the open dialog.
+    Returns whether it did; if not, Back does what Android does with it (leaves Inkline), as before. A menu didn't take
+    Back itself, so one press with a menu open closed Inkline (7.1.0)."""
+    from PySide6.QtWidgets import QApplication, QDialog
+    app = app or QApplication.instance()
+    popup = app.activePopupWidget()
+    if popup is not None:
+        while popup is not None:   # (each submenu is a popup of its own)
+            popup.close()
+            popup = app.activePopupWidget()
+        return True
+    dialog = app.activeModalWidget()
+    if isinstance(dialog, QDialog):
+        dialog.reject()
+        return True
+    for top in app.topLevelWidgets():   # the first-start tour (it floats over the window): skipped, as Escape does
+        tour = getattr(top, "_tour", None)
+        if tour is not None and tour.isVisible():
+            tour.finish()
+            return True
+    return False
+
+
 class KeepPopupsInWindow(QObject):
-    """An application-wide event filter: as each popup is shown, fit() it into its window."""
+    """An application-wide event filter: as each popup is shown, fit() it into its window; and Back closes it."""
+
+    ate_back = False   # (Back's release goes to Android, which leaves Inkline, unless it's taken too)
 
     def eventFilter(self, obj, event):
+        kind = event.type()
+        if kind in (QEvent.Type.KeyPress, QEvent.Type.KeyRelease) and event.key() == Qt.Key.Key_Back:
+            if kind == QEvent.Type.KeyPress and not event.isAutoRepeat():
+                self.ate_back = back()
+                return self.ate_back
+            if kind == QEvent.Type.KeyRelease and self.ate_back:
+                self.ate_back = False
+                return True
+            return self.ate_back
         if event.type() == QEvent.Type.Show and isinstance(obj, QWidget) and obj.isWindow() and \
                 obj.windowType() == Qt.WindowType.Popup:
             top = window_of(obj)
             if top is not None and top.isVisible():
-                bounds = QRect(top.mapToGlobal(top.rect().topLeft()), top.size())
+                bounds = safe_bounds(top)
                 g = fit(obj.geometry(), bounds)
+                if not self.said:   # once, in Android's log: what the window and its safe area are
+                    print(f"inkline: popups kept in {bounds.getRect()} (window {top.geometry().getRect()})")
+                    self.said = True
                 if g != obj.geometry():
                     obj.setGeometry(g)
         return False
+
+    said = False
+
+
+def safe_bounds(top):
+    """Where a popup may go, in screen coordinates: the window less its safe area margins. Android 15 and later draw
+    the window under the status bar and the navigation buttons (edge to edge), and the safe area is what they leave."""
+    bounds = QRect(top.mapToGlobal(top.rect().topLeft()), top.size())
+    handle = top.windowHandle()
+    margins = handle.safeAreaMargins() if handle is not None and hasattr(handle, "safeAreaMargins") else None
+    return bounds.marginsRemoved(margins) if margins is not None else bounds
 
 
 def install(app, platform=None):

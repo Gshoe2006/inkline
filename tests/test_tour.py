@@ -114,3 +114,15 @@ def test_the_card_has_its_own_background_with_the_desktops_style(make_win):
     finally:
         app.setPalette(pal)
         app.setStyleSheet(sheet)
+
+
+def test_the_question_about_updates_waits_for_the_tour(make_win):
+    """On a phone the "Check for updates?" question opened over the first-start tour (7.1.0): it's asked when the tour
+    ends instead, and Android's Back skips the tour rather than leaving Inkline."""
+    from inkapp import popups
+    w = make_win()
+    asked = []
+    assert w.offer_tour(then=lambda: asked.append(1))
+    assert asked == [] and w._tour.isVisible()                  # not while the tour is showing
+    assert popups.back() is True and not w._tour.isVisible()    # Back skips it
+    assert asked == [1] and config.read("preferences.json")["tour_seen"] is True

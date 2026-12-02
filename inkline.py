@@ -128,8 +128,10 @@ def main():
     path = startup_project(sys.argv[1:])
     if not recovered and not path:
         win.offer_whats_new()          # the first start after an update (not when opening a project): what's changed
-        win.offer_tour()               # the first start of 6.0: a short tour of the window
-        win.updates.at_start()   # ask once whether to check for updates; then at most once a day, in the background
+        # the first start: a short tour of the window; then (after it, not over it) ask once whether to check for
+        # updates, and at most once a day after that, in the background
+        if not win.offer_tour(then=win.updates.at_start):
+            win.updates.at_start()
     if path and not recovered:   # recovered work isn't put aside for the project named: it can be opened next
         win.open_file(path)
     if "--update" in sys.argv[1:]:   # from the update notification's button
