@@ -46,7 +46,8 @@ def forward_activity_results(autoclass=None):
         if autoclass is None:
             from jnius import autoclass
         ok = bool(autoclass(RESULTS_CLASS).install(_activity(autoclass)))
-        print(f"inkline: activity results {'passed on to Qt' if ok else 'not passed on (no PythonActivity)'}")
+        if not ok:
+            print("inkline: activity results not passed on to Qt (no PythonActivity)")
         return ok
     except Exception as e:   # noqa: BLE001 — pyjnius raises its own Java exceptions
         print(f"inkline: couldn't pass activity results on to Qt: {e!r}")

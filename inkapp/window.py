@@ -499,7 +499,7 @@ class Window(QMainWindow):
         h.addSeparator()
         act(h, "&What's new", lambda: self.show_whats_new())
         act(h, "T&our of the window", lambda: self.show_tour())
-        act(h, "&Keyboard shortcuts", self.show_shortcuts)
+        self.act_shortcuts = act(h, "&Keyboard shortcuts", self.show_shortcuts)   # (hidden with touch: no keyboard)
         act(h, "Check for &updates…", lambda: self.updates.check(asked=True))
         self.updates.add_menu(h.addMenu(tr("Check for updates au&tomatically")))
         self.act_translate = act(h, "Help t&ranslate Inkline…", self._help_translate)
@@ -1169,6 +1169,7 @@ class Window(QMainWindow):
         self.menuBar().setVisible(not on)
         self.menu_btn.setVisible(bool(on))
         self.sidebar.keys.setVisible(not on)   # the keyboard shortcuts: no keyboard
+        self.act_shortcuts.setVisible(not on)  # (and Help → Keyboard shortcuts)
         self.sidebar.set_touch(on)             # hints say tap and pinch rather than click and scroll
         if on:
             self.setMinimumSize(360, 480)   # the bottom bar's six entries
@@ -2420,8 +2421,6 @@ class Window(QMainWindow):
         path = chosen.ask_save(self, title, os.path.join(self.last_dir, f"{name}.{ext}"), tr(filt))
         if not path:
             return None
-        if android_print.available():   # (Android's log: what its file chooser gave)
-            print(f"inkline: chose {path!r} to save")
         path = chosen.with_extension(path, ext)   # (not an Android address: another ending is another address)
         self.last_dir = chosen.folder(path, self.last_dir)
         return path
@@ -2698,10 +2697,7 @@ class Window(QMainWindow):
                 device = None   # (the PDF writer finishes its file as it goes)
                 if ok:
                     try:
-                        size = os.path.getsize(deliver[0]) if os.path.exists(deliver[0]) else -1
                         chosen.deliver(*deliver)   # Android: the PDF copied to the address its chooser gave
-                        if deliver[0] != deliver[1]:
-                            print(f"inkline: copied the PDF ({size} bytes) to {deliver[1]!r}")
                     except OSError as why:
                         print(f"inkline: couldn't copy the PDF to {deliver[1]!r}: {why}")
                         ok, message = False, failed

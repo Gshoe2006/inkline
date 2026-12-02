@@ -152,6 +152,16 @@ def test_the_menus_still_work_after_a_phone_lays_the_window_out(make_win):
     assert w.recent_menu.isEnabled() and w.recent_menu.actions()
 
 
+def test_keyboard_shortcuts_are_left_out_of_help_with_touch(make_win):
+    """A phone or tablet has no keyboard: Help → Keyboard shortcuts goes, as the sidebar's shortcut hints do."""
+    w = make_win()
+    assert w.act_shortcuts.isVisible()
+    w.set_touch(True, save=False)
+    assert not w.act_shortcuts.isVisible()
+    w.set_touch(False, save=False)
+    assert w.act_shortcuts.isVisible()
+
+
 def test_presets_open_from_the_menu_on_a_phone(make_win):
     w = make_win()
     w.set_touch(True, save=False)
