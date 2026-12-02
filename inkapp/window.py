@@ -2791,8 +2791,8 @@ class Window(QMainWindow):
         def done():
             if seen:
                 seen()
-            if then:
-                then()
+            if then:   # just after: not inside the tap or key that ended the tour (Android waits for that to finish)
+                QTimer.singleShot(0, then)
         self._tour = tour.Tour(self, done=done if (seen or then) else None)
         self._tour.start()
         return self._tour

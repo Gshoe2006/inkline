@@ -5,7 +5,7 @@ from PySide6.QtCore import QRect, Qt
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
-from helpers import settle_layouts, wait_preview
+from helpers import wait_until, settle_layouts, wait_preview
 from inkapp import config, tour
 
 
@@ -124,5 +124,7 @@ def test_the_question_about_updates_waits_for_the_tour(make_win):
     asked = []
     assert w.offer_tour(then=lambda: asked.append(1))
     assert asked == [] and w._tour.isVisible()                  # not while the tour is showing
-    assert popups.back() is True and not w._tour.isVisible()    # Back skips it
-    assert asked == [1] and config.read("preferences.json")["tour_seen"] is True
+    assert popups.back() is True
+    assert w._tour.isVisible() and asked == []   # nothing while Back is handled (Android waits: Inkline froze, 7.1.0)
+    wait_until(lambda: asked == [1])             # then the tour is skipped, and only after that the question
+    assert not w._tour.isVisible() and config.read("preferences.json")["tour_seen"] is True

@@ -47,25 +47,32 @@ def fit(geometry, bounds):
 
 
 def back(app=None):
-    """Android's Back button (or gesture): closes the open popup (a menu, with its submenus) or cancels the open dialog.
-    Returns whether it did; if not, Back does what Android does with it (leaves Inkline), as before. A menu didn't take
-    Back itself, so one press with a menu open closed Inkline (7.1.0)."""
+    """Android's Back button (or gesture): closes the open popup (a menu, with its submenus), cancels the open dialog or
+    skips the first-start tour. Returns whether there was one; if not, Back does what Android does with it (leaves
+    Inkline), as before. A menu didn't take Back itself, so one press with a menu open closed Inkline (7.1.0).
+
+    The closing happens just after, not while Back is being handled: Android waits for Qt to say whether it took the
+    key, and anything that waits in between (skipping the tour opens the question about updates) left Inkline not
+    responding."""
+    from PySide6.QtCore import QTimer
     from PySide6.QtWidgets import QApplication, QDialog
     app = app or QApplication.instance()
-    popup = app.activePopupWidget()
-    if popup is not None:
-        while popup is not None:   # (each submenu is a popup of its own)
-            popup.close()
+    if app.activePopupWidget() is not None:
+        def close_popups():
             popup = app.activePopupWidget()
+            while popup is not None:   # (each submenu is a popup of its own)
+                popup.close()
+                popup = app.activePopupWidget()
+        QTimer.singleShot(0, close_popups)
         return True
     dialog = app.activeModalWidget()
     if isinstance(dialog, QDialog):
-        dialog.reject()
+        QTimer.singleShot(0, dialog.reject)
         return True
     for top in app.topLevelWidgets():   # the first-start tour (it floats over the window): skipped, as Escape does
         tour = getattr(top, "_tour", None)
         if tour is not None and tour.isVisible():
-            tour.finish()
+            QTimer.singleShot(0, tour.finish)
             return True
     return False
 

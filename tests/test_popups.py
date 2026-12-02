@@ -84,7 +84,9 @@ def test_back_closes_the_open_menu_and_stays_in_inkline():
         wait_until(menu.isVisible)
         press = QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_Back, Qt.KeyboardModifier.NoModifier)
         release = QKeyEvent(QEvent.Type.KeyRelease, Qt.Key.Key_Back, Qt.KeyboardModifier.NoModifier)
-        assert keeper.eventFilter(menu, press) is True and not menu.isVisible()
+        assert keeper.eventFilter(menu, press) is True
+        assert menu.isVisible()   # not closed while Back is handled: Android waits for that (Inkline stopped responding)
+        wait_until(lambda: not menu.isVisible())
         assert keeper.eventFilter(menu, release) is True                  # its release taken too
         assert keeper.eventFilter(win, press) is False                    # nothing open: Android's, as before
         assert keeper.eventFilter(win, release) is False
@@ -100,4 +102,6 @@ def test_back_cancels_an_open_dialog():
     d.setModal(True)
     d.show()
     wait_until(d.isVisible)
-    assert popups.back(app) is True and not d.isVisible() and d.result() == QDialog.DialogCode.Rejected
+    assert popups.back(app) is True
+    wait_until(lambda: not d.isVisible())
+    assert d.result() == QDialog.DialogCode.Rejected
