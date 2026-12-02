@@ -54,3 +54,29 @@ def test_merge_and_spots(val, w, h, k):
         label, info, d = cbn.merge(val, w, h, min_r)
         assert label.tolist() == want_label and info == want_info
         assert cbn.spots(label, info, w, h, min_r, 6, d) == ref.spots(want_label, want_info, w, h, min_r, 6)
+
+
+@pytest.mark.parametrize("val, w, h, k", GRIDS[::3])
+def test_regions_merge_and_channels_in_numpy(val, w, h, k, monkeypatch):
+    """Without the Rust module's region steps (or with one built before it had them): the numpy code, the same
+    regions, figures and merges."""
+    monkeypatch.setattr(cbn, "fn", lambda name: None)
+    test_regions_and_distances(val, w, h, k)
+    test_merge_and_spots(val, w, h, k)
+
+
+def test_the_colour_channels_are_the_same_with_and_without_rust(monkeypatch):
+    """The photo's channels after contrast and brightness: the Rust module's, bit for bit the numpy code's."""
+    from inkengine.fast import fn
+    if fn("cbn_channels") is None:
+        pytest.skip("the Rust module isn't installed, or was built before it had cbn_channels")
+    rng = np.random.default_rng(5)
+    rgba = rng.integers(0, 256, 40000 * 4).astype(np.uint8)
+    rgba[3::16] = 0   # some see-through pixels, and some part-see-through
+    for ct, br in ((1.0, 0), (1.37, -12), (0.6, 25.5)):
+        D = rgba.reshape(-1, 4).astype(np.float64)
+        al = D[:, 3] / 255
+        want = [np.minimum(255, np.maximum(0, ((D[:, c] * al + 255 * (1 - al)) - 128) * ct + 128 + br))
+                .astype(np.float32) for c in range(3)]
+        got = fn("cbn_channels")(rgba, float(ct), float(br))
+        assert all(g.tobytes() == x.tobytes() for g, x in zip(got, want))

@@ -152,6 +152,10 @@ def mode_filter(val, w, h, k):
 def components(val, w, h):
     """Regions: 4-connected cells of equal value (-1 is nothing). (label, count); label -1 for nothing.
     Regions are numbered in the order their first cell comes in a row-by-row scan, as the flood fill did."""
+    rust = fn("cbn_components")   # the same regions and numbers, cell by cell (rust/inkline_fast)
+    if rust is not None:
+        label, n = rust(np.ascontiguousarray(np.asarray(val, np.int64).reshape(-1)), w, h)
+        return label, n
     V = np.asarray(val, np.int64).reshape(h, w)
     # runs: stretches of one value along a row, numbered in scan order
     start = np.ones((h, w), bool)
@@ -248,6 +252,11 @@ def region_info(label, n, val, w, h, d=None):
         d = distance(label, w, h)
     L = np.asarray(label, np.int64).reshape(-1)
     V = np.asarray(val, np.int64).reshape(-1)
+    rust = fn("cbn_region_stats")   # the same figures, cell by cell (rust/inkline_fast)
+    if rust is not None:
+        c, area, sx, sy, edge, top, at = rust(np.ascontiguousarray(L), n, np.ascontiguousarray(V),
+                                              np.ascontiguousarray(np.asarray(d, np.float32).reshape(-1)), w, h)
+        return _region_dicts(c, area, sx, sy, edge.astype(bool), top, at, w)
     cells = np.flatnonzero(L >= 0)
     lab = L[cells]
     xs, ys = cells % w, cells // w
@@ -269,9 +278,13 @@ def region_info(label, n, val, w, h, d=None):
     regions, first = np.unique(lab[deep], return_index=True)
     at = np.zeros(n, np.int64)
     at[regions] = cells[np.flatnonzero(deep)[first]]
+    return _region_dicts(c, area, sx, sy, edge, top, at, w)
+
+
+def _region_dicts(c, area, sx, sy, edge, top, at, w):
     info = []
-    for l, (cl, ar, x_, y_, e, r, i) in enumerate(zip(c.tolist(), area.tolist(), sx.tolist(), sy.tolist(), edge.tolist(),
-                                                       top.tolist(), at.tolist())):
+    for cl, ar, x_, y_, e, r, i in zip(c.tolist(), area.tolist(), sx.tolist(), sy.tolist(), edge.tolist(),
+                                       top.tolist(), at.tolist()):
         info.append({"c": cl, "area": ar, "sx": int(x_), "sy": int(y_), "x": i % w if r > 0 else 0,
                      "y": i // w if r > 0 else 0, "r": r, "edge": e})
     return info
@@ -440,12 +453,15 @@ def process_photo(D, mask, ww, wh, p):
     (per region, an index into pal), spots and lines."""
     from .photo import gauss_blur
     N = ww * wh
-    D = np.asarray(D, np.uint8).reshape(N, 4).astype(np.float64)
-    al = D[:, 3] / 255
-    ch = []
-    for c in range(3):
-        a = np.minimum(255, np.maximum(0, ((D[:, c] * al + 255 * (1 - al)) - 128) * p["ct"] + 128 + p["br"]))
-        ch.append(gauss_blur(a.astype(np.float32), ww, wh, 2.4))
+    rust = fn("cbn_channels")   # the same three channels, pixel by pixel (rust/inkline_fast)
+    if rust is not None:
+        raw = rust(np.ascontiguousarray(np.asarray(D, np.uint8).reshape(-1)), float(p["ct"]), float(p["br"]))
+    else:
+        D = np.asarray(D, np.uint8).reshape(N, 4).astype(np.float64)
+        al = D[:, 3] / 255
+        raw = [np.minimum(255, np.maximum(0, ((D[:, c] * al + 255 * (1 - al)) - 128) * p["ct"] + 128 + p["br"]))
+               .astype(np.float32) for c in range(3)]
+    ch = [gauss_blur(a, ww, wh, 2.4) for a in raw]
     R, G, B = ch
     pal = palette(R, G, B, mask, p["k"])
     pal_lab = [lab(*CRAYONS[c][1:]) for c in pal]

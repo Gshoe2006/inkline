@@ -11,6 +11,10 @@
 //!   gauss_blur         separable Gaussian blur (inkengine/photo.py: line drawing, colour by number)
 //!   despeckle          clear away small black blobs (inkengine/photo.py: line drawing)
 //!   chamfer            the two chamfer passes of a distance map (inkengine/cbn.py, distance)
+//!   mode_filter        one pass of the 3x3 majority vote (inkengine/cbn.py, mode_filter)
+//!   cbn_channels       a photo's red, green and blue after contrast and brightness (inkengine/cbn.py, process_photo)
+//!   cbn_components     regions of equal value, numbered in scan order (inkengine/cbn.py, components)
+//!   cbn_region_stats   each region's value, area, sums, edge, depth and deepest cell (inkengine/cbn.py, region_info)
 //!   sudoku_count       how many solutions a sudoku has, up to a limit (inkengine/patterns/sudoku.py)
 //!
 //! and the puzzle makers of puzzle engine 2 (inkengine/engine.py; docs/performance.md, "Puzzle engine 2"), each
@@ -63,7 +67,13 @@ const SEGMENTS: [[(i8, i8); 2]; 16] = [
     [(-1, -1), (-1, -1)], // 15: nothing
 ];
 
-fn contour_segments(f: &numpy::ndarray::ArrayView2<f64>, level: f64, box_x: f64, box_y: f64, step: i64) -> Vec<f64> {
+fn contour_segments(
+    f: &numpy::ndarray::ArrayView2<f64>,
+    level: f64,
+    box_x: f64,
+    box_y: f64,
+    step: i64,
+) -> Vec<f64> {
     let (rows, cols) = f.dim();
     let stepf = step as f64;
     let mut out = Vec::new();
@@ -122,7 +132,8 @@ fn contour_level<'py>(
     let view = f.as_array();
     let flat = py.allow_threads(|| contour_segments(&view, level, box_x, box_y, step));
     let n = flat.len() / 4;
-    let arr = Array2::from_shape_vec((n, 4), flat).map_err(|e| PyValueError::new_err(e.to_string()))?;
+    let arr =
+        Array2::from_shape_vec((n, 4), flat).map_err(|e| PyValueError::new_err(e.to_string()))?;
     Ok(arr.into_pyarray(py))
 }
 
@@ -131,7 +142,12 @@ fn diffuse(lum: &[f32], mask: &[u8], ww: usize, wh: usize, t: f64, atkinson: boo
     // exactly what Python does with array("f") (and the JavaScript with a Float32Array).
     let mut l: Vec<f32> = lum.to_vec();
     let mut out = vec![255u8; ww * wh];
-    const FS: [(i64, i64, f64); 4] = [(1, 0, 7.0 / 16.0), (-1, 1, 3.0 / 16.0), (0, 1, 5.0 / 16.0), (1, 1, 1.0 / 16.0)];
+    const FS: [(i64, i64, f64); 4] = [
+        (1, 0, 7.0 / 16.0),
+        (-1, 1, 3.0 / 16.0),
+        (0, 1, 5.0 / 16.0),
+        (1, 1, 1.0 / 16.0),
+    ];
     const AT: [(i64, i64); 6] = [(1, 0), (2, 0), (-1, 1), (0, 1), (1, 1), (0, 2)];
     let (wwi, whi) = (ww as i64, wh as i64);
     for y in 0..whi {
@@ -188,7 +204,9 @@ fn error_diffusion<'py>(
 ) -> PyResult<Bound<'py, PyBytes>> {
     let (lum, mask) = (lum.as_slice()?, mask.as_slice()?);
     if lum.len() != ww * wh || mask.len() != ww * wh {
-        return Err(PyValueError::new_err("lum and mask need ww * wh values each"));
+        return Err(PyValueError::new_err(
+            "lum and mask need ww * wh values each",
+        ));
     }
     let out = py.allow_threads(|| diffuse(lum, mask, ww, wh, t, atkinson));
     Ok(PyBytes::new(py, &out))
@@ -230,7 +248,12 @@ fn stipple(lum: &[f32], mask: &[u8], ww: usize, wh: usize, inv: bool, table: &[f
             l[i] = table[js_round(darkness(lum[i] as f64, inv) * 255.0) as usize];
         }
     }
-    const FS: [(i64, i64, f64); 4] = [(1, 0, 7.0 / 16.0), (-1, 1, 3.0 / 16.0), (0, 1, 5.0 / 16.0), (1, 1, 1.0 / 16.0)];
+    const FS: [(i64, i64, f64); 4] = [
+        (1, 0, 7.0 / 16.0),
+        (-1, 1, 3.0 / 16.0),
+        (0, 1, 5.0 / 16.0),
+        (1, 1, 1.0 / 16.0),
+    ];
     let (wwi, whi) = (ww as i64, wh as i64);
     let mut sites = Vec::new();
     for y in 0..whi {
@@ -242,7 +265,11 @@ fn stipple(lum: &[f32], mask: &[u8], ww: usize, wh: usize, inv: bool, table: &[f
                 continue;
             }
             let v = l[i] as f64;
-            let o = if v >= 0.5 + STIPPLE_WOBBLE * stipple_nudge(i as u32, 3) { 1.0 } else { 0.0 };
+            let o = if v >= 0.5 + STIPPLE_WOBBLE * stipple_nudge(i as u32, 3) {
+                1.0
+            } else {
+                0.0
+            };
             let err = v - o;
             if o > 0.0 {
                 sites.push(i as i64);
@@ -276,7 +303,9 @@ fn stipple_sites<'py>(
 ) -> PyResult<Bound<'py, PyArray1<i64>>> {
     let (lum, mask, table) = (lum.as_slice()?, mask.as_slice()?, table.as_slice()?);
     if lum.len() != ww * wh || mask.len() != ww * wh {
-        return Err(PyValueError::new_err("lum and mask need ww * wh values each"));
+        return Err(PyValueError::new_err(
+            "lum and mask need ww * wh values each",
+        ));
     }
     if table.len() != 256 {
         return Err(PyValueError::new_err("table needs 256 values"));
@@ -289,7 +318,16 @@ fn stipple_sites<'py>(
 }
 
 #[allow(clippy::too_many_arguments)]
-fn engrave(lum: &[f32], mask: &[u8], ww: usize, wh: usize, inv: bool, band: usize, pitch: usize, step: usize) -> (Vec<f64>, Vec<i64>) {
+fn engrave(
+    lum: &[f32],
+    mask: &[u8],
+    ww: usize,
+    wh: usize,
+    inv: bool,
+    band: usize,
+    pitch: usize,
+    step: usize,
+) -> (Vec<f64>, Vec<i64>) {
     let mut pts: Vec<f64> = Vec::new();
     let mut lens: Vec<i64> = Vec::new();
     let y0 = band * pitch;
@@ -350,14 +388,17 @@ fn engrave_band<'py>(
 ) -> PyResult<(Bound<'py, PyArray2<f64>>, Bound<'py, PyArray1<i64>>)> {
     let (lum, mask) = (lum.as_slice()?, mask.as_slice()?);
     if lum.len() != ww * wh || mask.len() != ww * wh {
-        return Err(PyValueError::new_err("lum and mask need ww * wh values each"));
+        return Err(PyValueError::new_err(
+            "lum and mask need ww * wh values each",
+        ));
     }
     if pitch == 0 || step == 0 {
         return Err(PyValueError::new_err("pitch and step must be at least 1"));
     }
     let (pts, lens) = engrave(lum, mask, ww, wh, inv, band, pitch, step);
     let n = pts.len() / 3;
-    let arr = Array2::from_shape_vec((n, 3), pts).map_err(|e| PyValueError::new_err(e.to_string()))?;
+    let arr =
+        Array2::from_shape_vec((n, 3), pts).map_err(|e| PyValueError::new_err(e.to_string()))?;
     Ok((arr.into_pyarray(py), lens.into_pyarray(py)))
 }
 
@@ -374,7 +415,7 @@ fn blur(src: &[f32], w: usize, h: usize, k: &[f64]) -> Vec<f32> {
     for y in 0..h {
         let row = &src[y * w..(y + 1) * w];
         for (j, p) in pad.iter_mut().enumerate() {
-            *p = row[j.saturating_sub(r).min(w - 1)] as f64;   // clamped edges
+            *p = row[j.saturating_sub(r).min(w - 1)] as f64; // clamped edges
         }
         acc.iter_mut().for_each(|v| *v = 0.0);
         for (n, &kn) in k.iter().enumerate() {
@@ -396,7 +437,10 @@ fn blur(src: &[f32], w: usize, h: usize, k: &[f64]) -> Vec<f32> {
                 *a += v as f64 * kn;
             }
         }
-        for (o, &a) in out[y as usize * w..(y as usize + 1) * w].iter_mut().zip(&acc) {
+        for (o, &a) in out[y as usize * w..(y as usize + 1) * w]
+            .iter_mut()
+            .zip(&acc)
+        {
             *o = a as f32;
         }
     }
@@ -468,7 +512,13 @@ fn despeckle_blobs(img: &mut [u8], w: usize, h: usize, min_size: usize) {
 /// despeckle(img, w, h, min_size) -> bytes: img (w*h bytes of 0 and 255) with the black blobs (8-connected)
 /// smaller than min_size pixels turned white.
 #[pyfunction]
-fn despeckle<'py>(py: Python<'py>, img: &[u8], w: usize, h: usize, min_size: usize) -> PyResult<Bound<'py, PyBytes>> {
+fn despeckle<'py>(
+    py: Python<'py>,
+    img: &[u8],
+    w: usize,
+    h: usize,
+    min_size: usize,
+) -> PyResult<Bound<'py, PyBytes>> {
     if img.len() != w * h {
         return Err(PyValueError::new_err("img needs w * h bytes"));
     }
@@ -516,7 +566,12 @@ fn chamfer_passes(d: &mut [f32], w: usize, h: usize) {
 /// chamfer(d, w, h) -> float32 array: the forward and backward chamfer passes over a distance map whose cells
 /// start at 0 (outside every region), 1 (on a region's edge) or 1e9 (inside), as cbn.py's distance.
 #[pyfunction]
-fn chamfer<'py>(py: Python<'py>, d: PyReadonlyArray1<'py, f32>, w: usize, h: usize) -> PyResult<Bound<'py, PyArray1<f32>>> {
+fn chamfer<'py>(
+    py: Python<'py>,
+    d: PyReadonlyArray1<'py, f32>,
+    w: usize,
+    h: usize,
+) -> PyResult<Bound<'py, PyArray1<f32>>> {
     let src = d.as_slice()?;
     if src.len() != w * h {
         return Err(PyValueError::new_err("d needs w * h values"));
@@ -530,7 +585,13 @@ fn chamfer<'py>(py: Python<'py>, d: PyReadonlyArray1<'py, f32>, w: usize, h: usi
 /// its 3x3 has (the first such crayon, 0..k-1), keeping its own when that has as many votes; cells on the border and
 /// cells of nothing (-1) stay as they are. The same answer as the numpy code, without its k full-size count arrays.
 #[pyfunction]
-fn mode_filter<'py>(py: Python<'py>, val: PyReadonlyArray1<'py, i64>, w: usize, h: usize, k: usize) -> PyResult<Bound<'py, PyArray1<i64>>> {
+fn mode_filter<'py>(
+    py: Python<'py>,
+    val: PyReadonlyArray1<'py, i64>,
+    w: usize,
+    h: usize,
+    k: usize,
+) -> PyResult<Bound<'py, PyArray1<i64>>> {
     let src = val.as_slice()?;
     if src.len() != w * h {
         return Err(PyValueError::new_err("val needs w * h values"));
@@ -572,6 +633,179 @@ fn mode_filter<'py>(py: Python<'py>, val: PyReadonlyArray1<'py, i64>, w: usize, 
         });
     }
     Ok(out.into_pyarray(py))
+}
+
+/// cbn_channels(rgba, ct, br) -> (r, g, b) float32 arrays: each of red, green and blue put over white by its alpha,
+/// then contrast ct and brightness br applied and clamped to 0..255, in 64 bits and stored in 32, as cbn.py's
+/// process_photo (the same operations in the same order).
+#[pyfunction]
+fn cbn_channels<'py>(
+    py: Python<'py>,
+    rgba: PyReadonlyArray1<'py, u8>,
+    ct: f64,
+    br: f64,
+) -> PyResult<(
+    Bound<'py, PyArray1<f32>>,
+    Bound<'py, PyArray1<f32>>,
+    Bound<'py, PyArray1<f32>>,
+)> {
+    let src = rgba.as_slice()?;
+    if src.len() % 4 != 0 {
+        return Err(PyValueError::new_err("rgba needs 4 values a pixel"));
+    }
+    let n = src.len() / 4;
+    let (mut r, mut g, mut b) = (vec![0f32; n], vec![0f32; n], vec![0f32; n]);
+    py.allow_threads(|| {
+        for i in 0..n {
+            let al = src[4 * i + 3] as f64 / 255.0;
+            let one = |c: u8| -> f32 {
+                let v = (((c as f64) * al + 255.0 * (1.0 - al)) - 128.0) * ct + 128.0 + br;
+                v.max(0.0).min(255.0) as f32
+            };
+            r[i] = one(src[4 * i]);
+            g[i] = one(src[4 * i + 1]);
+            b[i] = one(src[4 * i + 2]);
+        }
+    });
+    Ok((r.into_pyarray(py), g.into_pyarray(py), b.into_pyarray(py)))
+}
+
+fn find(parent: &mut [usize], mut i: usize) -> usize {
+    while parent[i] != i {
+        parent[i] = parent[parent[i]];
+        i = parent[i];
+    }
+    i
+}
+
+/// cbn_components(val, w, h) -> (label int64 array, n): regions of 4-connected cells of equal value (-1 is nothing,
+/// label -1), numbered in the order their first cell comes in a row-by-row scan, as cbn.py's components.
+#[pyfunction]
+fn cbn_components<'py>(
+    py: Python<'py>,
+    val: PyReadonlyArray1<'py, i64>,
+    w: usize,
+    h: usize,
+) -> PyResult<(Bound<'py, PyArray1<i64>>, usize)> {
+    let v = val.as_slice()?;
+    if v.len() != w * h {
+        return Err(PyValueError::new_err("val needs w * h values"));
+    }
+    let (label, n) = py.allow_threads(|| {
+        let mut parent: Vec<usize> = (0..v.len()).collect();
+        for y in 0..h {
+            for x in 0..w {
+                let i = y * w + x;
+                if v[i] < 0 {
+                    continue;
+                }
+                if x > 0 && v[i - 1] == v[i] {
+                    let (a, b) = (find(&mut parent, i - 1), find(&mut parent, i));
+                    if a != b {
+                        parent[a.max(b)] = a.min(b);
+                    }
+                }
+                if y > 0 && v[i - w] == v[i] {
+                    let (a, b) = (find(&mut parent, i - w), find(&mut parent, i));
+                    if a != b {
+                        parent[a.max(b)] = a.min(b);
+                    }
+                }
+            }
+        }
+        let mut id = vec![-1i64; v.len()]; // by root: the region's number, given when its first cell is met
+        let mut label = vec![-1i64; v.len()];
+        let mut n = 0usize;
+        for i in 0..v.len() {
+            if v[i] < 0 {
+                continue;
+            }
+            let r = find(&mut parent, i);
+            if id[r] < 0 {
+                id[r] = n as i64;
+                n += 1;
+            }
+            label[i] = id[r];
+        }
+        (label, n)
+    });
+    Ok((label.into_pyarray(py), n))
+}
+
+/// cbn_region_stats(label, n, val, d, w, h) -> (c, area, sx, sy, edge, top, at): per region its value (-1 if it has
+/// no cell), cell count, sums of x and of y, whether it touches the edge (0/1), greatest depth in d (at least 0) and
+/// the first cell, row by row, at that depth (0 if none), as cbn.py's region_info.
+#[pyfunction]
+#[allow(clippy::type_complexity)]
+fn cbn_region_stats<'py>(
+    py: Python<'py>,
+    label: PyReadonlyArray1<'py, i64>,
+    n: usize,
+    val: PyReadonlyArray1<'py, i64>,
+    d: PyReadonlyArray1<'py, f32>,
+    w: usize,
+    h: usize,
+) -> PyResult<(
+    Bound<'py, PyArray1<i64>>,
+    Bound<'py, PyArray1<i64>>,
+    Bound<'py, PyArray1<i64>>,
+    Bound<'py, PyArray1<i64>>,
+    Bound<'py, PyArray1<u8>>,
+    Bound<'py, PyArray1<f32>>,
+    Bound<'py, PyArray1<i64>>,
+)> {
+    let (l, v, dd) = (label.as_slice()?, val.as_slice()?, d.as_slice()?);
+    if l.len() != w * h || v.len() != w * h || dd.len() != w * h {
+        return Err(PyValueError::new_err("label, val and d need w * h values"));
+    }
+    if l.iter().any(|&x| x >= n as i64) {
+        return Err(PyValueError::new_err("a label is n or more"));
+    }
+    let out = py.allow_threads(|| {
+        let (mut c, mut area, mut sx, mut sy) =
+            (vec![-1i64; n], vec![0i64; n], vec![0i64; n], vec![0i64; n]);
+        let (mut edge, mut top, mut at) = (vec![0u8; n], vec![0f32; n], vec![-1i64; n]);
+        for i in 0..l.len() {
+            if l[i] < 0 {
+                continue;
+            }
+            let (r, x, y) = (l[i] as usize, i % w, i / w);
+            c[r] = v[i];
+            area[r] += 1;
+            sx[r] += x as i64;
+            sy[r] += y as i64;
+            if x == 0 || y == 0 || x == w - 1 || y == h - 1 {
+                edge[r] = 1;
+            }
+            if dd[i] > top[r] {
+                top[r] = dd[i];
+            }
+        }
+        for i in 0..l.len() {
+            // the first cell at the greatest depth
+            if l[i] >= 0 {
+                let r = l[i] as usize;
+                if at[r] < 0 && dd[i] == top[r] {
+                    at[r] = i as i64;
+                }
+            }
+        }
+        at.iter_mut().for_each(|a| {
+            if *a < 0 {
+                *a = 0
+            }
+        });
+        (c, area, sx, sy, edge, top, at)
+    });
+    Ok((
+        out.0.into_pyarray(py),
+        out.1.into_pyarray(py),
+        out.2.into_pyarray(py),
+        out.3.into_pyarray(py),
+        out.4.into_pyarray(py),
+        out.5.into_pyarray(py),
+        out.6.into_pyarray(py),
+    ))
 }
 
 pub(crate) struct Sudoku {
@@ -636,7 +870,12 @@ fn sudoku_count(py: Python<'_>, cells: &[u8], limit: u64) -> PyResult<u64> {
     if cells.len() != 81 || cells.iter().any(|&d| d > 9) {
         return Err(PyValueError::new_err("cells needs 81 digits from 0 to 9"));
     }
-    let mut s = Sudoku { rows: [0; 9], cols: [0; 9], boxes: [0; 9], empty: Vec::with_capacity(81) };
+    let mut s = Sudoku {
+        rows: [0; 9],
+        cols: [0; 9],
+        boxes: [0; 9],
+        empty: Vec::with_capacity(81),
+    };
     for (i, &d) in cells.iter().enumerate() {
         let (r, c, x) = (i / 9, i % 9, (i / 27) * 3 + (i % 9) / 3);
         if d == 0 {
@@ -664,6 +903,9 @@ fn inkline_fast(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(despeckle, m)?)?;
     m.add_function(wrap_pyfunction!(chamfer, m)?)?;
     m.add_function(wrap_pyfunction!(mode_filter, m)?)?;
+    m.add_function(wrap_pyfunction!(cbn_channels, m)?)?;
+    m.add_function(wrap_pyfunction!(cbn_components, m)?)?;
+    m.add_function(wrap_pyfunction!(cbn_region_stats, m)?)?;
     m.add_function(wrap_pyfunction!(rng::mulberry32_draws, m)?)?;
     m.add_function(wrap_pyfunction!(kakuro::kakuro_make, m)?)?;
     m.add_function(wrap_pyfunction!(sudoku::sudoku_make, m)?)?;
