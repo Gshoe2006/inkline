@@ -97,8 +97,10 @@ def _families(fams):
     """A CSS font-family list; in Japanese, Chinese and Korean, with the language's fonts (Inkline's own Noto Sans JP,
     SC or KR among them, registered here) before the generic fallback, so the window's text has a font wherever it
     runs; in Arabic and Hebrew, with Inkline's Noto Naskh Arabic and Noto Sans Hebrew (they have no Latin letters, so
-    Latin text keeps its font)."""
-    from inkengine import i18n
+    Latin text keeps its font). Always with Inkline Symbols, for the symbols the other fonts lack."""
+    from inkengine import i18n, qt
+    if qt.register_symbols():   # the symbols the other fonts lack (▾ ✕ ❐ ↺ ↻), before the generic fallback
+        fams = fams[:-1] + [qt.SYMBOLS_FAMILY] + fams[-1:]
     if i18n.LANG in ("ja", "zh", "ko"):
         from inkengine import qt
         qt.cjk_family(i18n.LANG)

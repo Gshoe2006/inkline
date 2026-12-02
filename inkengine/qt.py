@@ -38,6 +38,11 @@ KR_FAMILIES = ["Noto Sans CJK KR", "Noto Sans KR", "Source Han Sans KR", "Source
 # fonts here; in Arabic and Hebrew make_font() puts them before DejaVu Sans, whose own Arabic and Hebrew would otherwise
 # win on Linux.
 RTL_FAMILIES = ["Noto Naskh Arabic", "Noto Sans Hebrew"]
+# Symbols the other fonts lack (▾ ✕ ❐ ↺ ↻ ↔ ↕ ⌘, arrows; on pages ✓ ₽ ₴ ₩): Inkline Symbols, a subset of DejaVu Sans
+# (packaging/make_symbols_font.py). After the Latin fonts, which it can't change (it has no letters); Android's fonts
+# have these only in a symbol font Qt doesn't fall back to, so they were boxes on a phone.
+SYMBOLS_FAMILY = "Inkline Symbols"
+SYMBOLS_FILES = ("InklineSymbols-Regular.ttf",)
 
 
 def cjk_families(lang="ja"):
@@ -57,7 +62,7 @@ def cjk_families(lang="ja"):
 def families(lang="ja"):
     """Every family a page's text is drawn with, in order: the Latin fonts, Inkline's Arabic and Hebrew ones, then the
     East Asian ones as the language wants them, then the generic fallback."""
-    return LATIN_FAMILIES + RTL_FAMILIES + cjk_families(lang) + ["sans-serif"]
+    return LATIN_FAMILIES + [SYMBOLS_FAMILY] + RTL_FAMILIES + cjk_families(lang) + ["sans-serif"]
 
 
 FONT_FAMILIES = families()
@@ -170,6 +175,12 @@ def _register(key, files):
     return _registered[key]
 
 
+def register_symbols():
+    """Inkline Symbols, registered with Qt (once): its family name, or "" if it couldn't be loaded."""
+    ensure_app()
+    return _register("symbols", SYMBOLS_FILES)
+
+
 def register_cjk():
     """Inkline's Japanese, Chinese and Korean fonts, registered with Qt (once)."""
     for key, files in (("ja", JAPANESE_FILES), ("zh", CHINESE_FILES), ("ko", KOREAN_FILES)):
@@ -261,6 +272,8 @@ def make_font(size, weight=400, family="", easy=False):
         register_cjk()
     if "rtl" not in _registered:   # and its Arabic and Hebrew ones
         _register("rtl", RTL_FILES)
+    if "symbols" not in _registered:   # and its symbols
+        register_symbols()
     from . import i18n
     first = [family] if family else ([easy_family()] if easy and easy_family() and easy_covers() else [])
     key = (size, weight, tuple(first), bool(easy and not family), i18n.LANG)

@@ -71,5 +71,5 @@ def test_every_licence_file_has_a_credit():
         words = {"ArphicPL": "Arphic", "InklineKai": "Inkline Kai", "NotoSansJP": "Noto Sans JP", "NotoSansSC": "Noto Sans SC",
                  "NotoSansKR": "Noto Sans KR", "KleeOne": "Klee One", "NotoNaskhArabic": "Noto Naskh Arabic",
                  "NotoSansHebrew": "Noto Sans Hebrew", "PlaypenSans": "Playpen Sans",
-                 "AtkinsonHyperlegibleNext": "Atkinson Hyperlegible Next"}.get(what, what)
+                 "AtkinsonHyperlegibleNext": "Atkinson Hyperlegible Next", "DejaVu": "DejaVu Sans"}.get(what, what)
         assert words in text, f
