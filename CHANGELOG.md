@@ -8,13 +8,17 @@ and publishes a GitHub Release with that section as its notes.
 
 ## 7.2.1 - 2026-12-02
 
-More speed, with Inkengine 1.2: engraved photos draw two to three times faster, and colour by numbers is a little faster. Your pages look the same.
+More speed, with Inkengine 1.2.1: engraved photos draw two to three times faster and colour by numbers about 1.4 times faster, and a tidier Help menu on phones. Your pages look the same.
 
 ### Faster
 
 - **Engraved photos draw two to three times faster** in the preview and as PNG (a Letter page at 300 dpi: about 0.4 s instead of 0.9 s). Each engraved line is filled in short pieces that meet exactly between pixels, so the picture is the same. PDFs and SVGs are unchanged.
-- **Colour by numbers is about 10% faster,** with exactly the same spaces, numbers and lines as before.
-- Inkengine is now 1.2.0 (**Help → About Inkline**, `inkline --version`).
+- **Colour by numbers is about 1.4 times faster** (a Letter page at 300 dpi: about 0.75 s instead of 1.05 s), with exactly the same spaces, numbers and lines as before.
+- Inkengine is now 1.2.1 (**Help → About Inkline**, `inkline --version`).
+
+### Changed
+
+- **Phones and tablets:** **Help → Keyboard shortcuts** is left out with touch, as there's no keyboard (the sidebar's shortcut hints already were).
 
 ### Upgrading
 
