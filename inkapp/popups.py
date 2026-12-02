@@ -92,20 +92,52 @@ class KeepPopupsInWindow(QObject):
                 self.ate_back = False
                 return True
             return self.ate_back
-        if event.type() == QEvent.Type.Show and isinstance(obj, QWidget) and obj.isWindow() and \
-                obj.windowType() == Qt.WindowType.Popup:
-            top = window_of(obj)
-            if top is not None and top.isVisible():
-                bounds = safe_bounds(top)
-                g = fit(obj.geometry(), bounds)
-                if not self.said:   # once, in Android's log: what the window and its safe area are
-                    print(f"inkline: popups kept in {bounds.getRect()} (window {top.geometry().getRect()})")
-                    self.said = True
-                if g != obj.geometry():
-                    obj.setGeometry(g)
+        if event.type() == QEvent.Type.Show and isinstance(obj, QWidget):
+            if obj.isWindow() and obj.windowType() in (Qt.WindowType.Popup, Qt.WindowType.Dialog):
+                self._keep_in_window(obj)
+            touch_scrolling(obj)
         return False
 
+    def _keep_in_window(self, obj):
+        """A popup or dialog fitted into its window's safe area (About, sized for a desktop, ran off a phone)."""
+        top = window_of(obj) or main_window()
+        if top is None or not top.isVisible() or top is obj:
+            return
+        bounds = safe_bounds(top)
+        if obj.windowType() == Qt.WindowType.Dialog:   # its desktop minimum size mustn't keep it wider than the phone
+            obj.setMinimumSize(min(obj.minimumWidth(), bounds.width()), min(obj.minimumHeight(), bounds.height()))
+        g = fit(obj.geometry(), bounds)
+        if not self.said:   # once, in Android's log: what the window and its safe area are
+            print(f"inkline: popups kept in {bounds.getRect()} (window {top.geometry().getRect()})")
+            self.said = True
+        if g != obj.geometry():
+            obj.setGeometry(g)
+
     said = False
+
+
+def main_window():
+    """Inkline's main window (a dialog opened without a parent belongs to it), or None."""
+    from PySide6.QtWidgets import QApplication, QMainWindow
+    return next((w for w in QApplication.topLevelWidgets() if isinstance(w, QMainWindow) and w.isVisible()), None)
+
+
+def touch_scrolling(widget):
+    """A finger scrolls a scrolling area (a text view, a list, a scroll area) as on any phone: on Android a drag comes
+    to Qt as a mouse drag, which moves no scroll bar, so About and the guide couldn't be scrolled (7.1.0). Not in a
+    list whose rows are dragged to reorder them (booklet pages, photos): there a drag moves the row, as before."""
+    from PySide6.QtWidgets import QAbstractItemView, QAbstractScrollArea, QDialog, QScroller, QTextEdit
+    if not isinstance(widget, QAbstractScrollArea) or widget.property("inklineTouchScroll"):
+        return False
+    if isinstance(widget, QAbstractItemView) and widget.dragEnabled():
+        return False
+    # text to read anywhere, and anything that scrolls in a dialog; not the main window's options, whose sliders a
+    # finger drags sideways (and which scroll as they did)
+    if not (isinstance(widget, QTextEdit) and widget.isReadOnly()) and not isinstance(widget.window(), QDialog):
+        return False
+    widget.setProperty("inklineTouchScroll", True)
+    QScroller.grabGesture(widget.viewport(), QScroller.ScrollerGestureType.LeftMouseButtonGesture)
+    return True
 
 
 def safe_bounds(top):

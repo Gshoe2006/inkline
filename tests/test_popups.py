@@ -105,3 +105,47 @@ def test_back_cancels_an_open_dialog():
     assert popups.back(app) is True
     wait_until(lambda: not d.isVisible())
     assert d.result() == QDialog.DialogCode.Rejected
+
+
+def test_a_dialog_sized_for_a_desktop_fits_the_phone():
+    """About was 560 wide on a 384-wide phone, cut off on the right (7.1.0): dialogs fit the window as they open."""
+    from PySide6.QtWidgets import QDialog, QMainWindow
+    app = QApplication.instance() or QApplication([])
+    keeper = popups.install(app, platform="android")
+    try:
+        win = QMainWindow()
+        win.setGeometry(0, 0, 384, 832)
+        win.show()
+        wait_until(win.isVisible)
+        d = QDialog(win)
+        d.setMinimumWidth(500)
+        d.resize(560, 560)
+        d.show()
+        wait_until(d.isVisible)
+        bounds = QRect(win.mapToGlobal(QPoint(0, 0)), win.size())
+        assert d.width() <= 384 and bounds.contains(d.frameGeometry().intersected(d.geometry())), d.geometry()
+        d.close()
+        win.close()
+    finally:
+        app.removeEventFilter(keeper)
+
+
+def test_a_finger_scrolls_text_and_dialogs_but_not_the_options_or_rows_dragged_to_reorder():
+    """About and the guide couldn't be scrolled with a finger (7.1.0): their views take a touch scroller; the main
+    window's options (sliders dragged sideways) and lists whose rows are dragged (booklet pages) don't."""
+    from PySide6.QtWidgets import QDialog, QListWidget, QMainWindow, QScrollArea, QScroller, QTextBrowser, QVBoxLayout
+    QApplication.instance() or QApplication([])
+    d = QDialog()
+    lay = QVBoxLayout(d)
+    text, area, rows = QTextBrowser(), QScrollArea(), QListWidget()
+    rows.setDragEnabled(True)
+    for w in (text, area, rows):
+        lay.addWidget(w)
+    assert popups.touch_scrolling(text) and popups.touch_scrolling(area)
+    assert QScroller.hasScroller(text.viewport()) and QScroller.hasScroller(area.viewport())
+    assert not popups.touch_scrolling(rows)                              # its rows are dragged to reorder
+    assert not popups.touch_scrolling(text)                              # once is enough
+    main = QMainWindow()
+    options = QScrollArea()
+    main.setCentralWidget(options)
+    assert not popups.touch_scrolling(options)                           # the main window's options: as before
