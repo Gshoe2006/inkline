@@ -607,11 +607,8 @@ def _draw_engraving(ctx, box, e, inv, view):
             bottom = (box.y + (seg[:, 1] + seg[:, 2]) * sy).tolist()
             ctx.begin_path()
             ctx.move_to(xs[0], top[0])
-            line_to = ctx.line_to
-            for x, y in zip(xs, top):
-                line_to(x, y)
-            for x, y in zip(reversed(xs), reversed(bottom)):
-                line_to(x, y)
+            ctx.lines_to(xs, top)
+            ctx.lines_to(xs[::-1], bottom[::-1])
             ctx.close_path()
             ctx.fill()
         band += 1

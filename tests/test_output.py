@@ -127,3 +127,21 @@ def test_settings_read_2x_presets_with_text_values():
     assert (s.complexity, s.overlap, s.booklet, s.page_nums, s.maze_shape) == (4, 0.25, True, False, "word")
     assert s.weight == 4                     # unreadable values keep the default
     assert Settings.from_dict(s.to_dict()) == s
+
+
+def test_a_grey_page_is_saved_as_a_greyscale_png_with_the_same_pixels_and_dpi(tmp_path):
+    """Every page Inkline draws is grey: saved as 8-bit greyscale it's the same picture, faster and half the size.
+    A picture with colour in it is saved in colour."""
+    from PySide6.QtGui import QColor, QImage
+    from inkengine.output import render_image, save_png
+    s = Settings(gen="mandala", paper="letter", dpi=100, seed=7)
+    img = render_image(s)
+    path = tmp_path / "page.png"
+    output.write_png(path, s)
+    back = QImage(str(path))
+    assert back.format() == QImage.Format.Format_Grayscale8 and back.dotsPerMeterX() == img.dotsPerMeterX()
+    assert back.convertToFormat(QImage.Format.Format_RGB32) == img
+    red = QImage(20, 20, QImage.Format.Format_RGB32)
+    red.fill(QColor("#c00"))
+    assert save_png(red, str(tmp_path / "red.png"))
+    assert QImage(str(tmp_path / "red.png")).pixelColor(5, 5) == QColor("#c00")

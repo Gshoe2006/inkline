@@ -41,6 +41,10 @@ machine's JSON is kept as an artifact `benchmark-<os>` for 30 days, and the run'
 every machine side by side (`packaging/benchmark_summary.py`). Every run includes `--bulk`; the bulk items get a
 second table of their own ("Bulk work"), left out of the first table's total.
 
+Each machine builds the Rust module for itself and times Inkline with it, as every release package ships it (before
+Inkengine 1.1 they timed it without, which showed atkinson at 2.3 s where people got 0.4 s). The `rust` job still times
+one machine without and then with the module, to show what it's worth.
+
 Android isn't timed in CI. To time it by hand: install the Android build on a phone, and with a stopwatch time
 three times each from tapping the icon to the first preview, saving a contour page as PNG, and saving a photo in the
 smooth dither style. Note the phone's model next to the numbers.
@@ -490,3 +494,46 @@ the rest on the Python alone.
 - **Shipping the module** is done for every package with its own Python, Android included (above).
 - **Start-up**: profiled and roughly halved (Start-up, above), then each pattern's options built when first wanted
   (about 0.14 s less again). What's left is Qt polishing about 650 widgets.
+
+## Inkengine 1.1: saving and drawing in Qt
+
+Profiling 7.1.1 with the Rust module showed three costs left that were Qt's or the canvas's, not the patterns':
+
+- **The PNG.** Most pages took longer to save than to draw (a mandala: 0.07 s to draw, 0.21 s to save). Every page
+  Inkline draws is grey, so `output.save_png` saves one as an 8-bit greyscale PNG when `QImage.allGray()` says it
+  is: the same pixels, about 40% faster to write and half the size. A picture with colour is saved as before. Saving
+  a page from the window, `write_png`, the printer test page and the benchmark use it; so do photos embedded in an SVG.
+- **One big stroke.** Qt's raster painter strokes one path of many separate pieces far slower than the same pieces a
+  few at a time: truchet spent 0.39 s of its 0.41 s in one `drawPath`. `canvas._stroke_pieces` now strokes such a
+  path eight commands at a time (whole pieces only, so every piece keeps its joins), for the raster painter (preview,
+  PNG) and an opaque colour only: PDFs and SVGs keep the one path. Only antialiased edge pixels where two pieces
+  meet change, by a shade (maze: 0.26% less ink, mostly 1-3 grey levels on wall edges; truchet 0.04%); mandala,
+  contour, flow and spot draw exactly as before. It also makes a maze's preview about 4x faster.
+- **The canvas's own Python.** `ctx.line_width` and the rest of the state were reached through `__getattr__` and
+  `__setattr__`, which ran Python for every attribute the canvas set itself (a quarter of a million times for one
+  engraving); they're plain properties now. A whole circle no longer works out its end point, and `lines_to(xs, ys)`
+  adds a run of lines without a call per point (the engraving's outlines). Batching halftone's dots into one shape
+  per row, as stipple does, made it slower (its dots touch, so the groups were large) and was left out.
+
+Saving a Letter page as PNG at 300 dpi, before and after, with the Rust module (this container, median of 5, seconds):
+
+| item | Inkengine 1.0 | 1.1 | faster |
+|---|---:|---:|---:|
+| page: truchet | 0.64 | 0.18 | 3.7× |
+| page: maze | 0.23 | 0.11 | 2.2× |
+| page: sudoku | 0.16 | 0.11 | 1.5× |
+| page: maths | 0.17 | 0.11 | 1.5× |
+| page: flow | 0.29 | 0.20 | 1.4× |
+| page: mandala | 0.26 | 0.19 | 1.3× |
+| page: contour | 0.41 | 0.33 | 1.3× |
+| page: spot | 0.33 | 0.27 | 1.3× |
+| photo: line | 0.30 | 0.20 | 1.5× |
+| photo: halftone | 0.56 | 0.45 | 1.3× |
+| photo: cbn | 1.34 | 1.04 | 1.3× |
+| photo: fs | 0.33 | 0.27 | 1.2× |
+| photo: atkinson | 0.31 | 0.26 | 1.2× |
+| photo: stipple | 0.85 | 0.79 | 1.1× |
+| photo: engrave | 1.01 | 0.89 | 1.1× |
+
+Left for later: engrave still spends about 0.6 s in Qt filling its 486 long outlines, and colour by number about 0.9 s
+in numpy on the full-size photo.

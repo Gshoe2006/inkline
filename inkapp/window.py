@@ -2723,7 +2723,8 @@ class Window(QMainWindow):
         try:
             with chosen.writing(path) as local:   # (Android: copied to the address its chooser gave)
                 if k == "png":
-                    if not data.save(local, "PNG"):
+                    from inkengine.output import save_png
+                    if not save_png(data, local):   # (greyscale when it is all grey: faster, half the size)
                         raise OSError
                 else:
                     with open(local, "w", encoding="utf-8") as f:

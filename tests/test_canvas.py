@@ -100,3 +100,80 @@ def test_fast_lines_draw_the_same_as_a_path(monkeypatch):
     slow = draw()
     assert sum(fast) > 1000
     assert sum(a != b for a, b in zip(fast, slow)) <= 5
+
+
+def test_state_is_read_and_set_through_the_canvas_and_kept_by_save_and_restore():
+    from inkengine.canvas import RecordingCanvas
+    ctx = RecordingCanvas()
+    ctx.line_width, ctx.fill_style = 3, "#fff"
+    assert (ctx.line_width, ctx.st.fill_style) == (3, "#fff")
+    ctx.save()
+    ctx.line_width = 7
+    ctx.restore()
+    assert ctx.line_width == 3
+    ctx.anything_else = 1   # other attributes are the canvas's own
+    assert "anything_else" not in vars(ctx.st)
+
+
+def test_lines_to_makes_the_same_path_as_line_to_point_by_point():
+    from inkengine.canvas import RecordingCanvas
+    xs, ys = [1.0, 2.5, 4.0, 6.0], [0.0, 1.0, 0.5, 2.0]
+    for start in (True, False):   # after a move, and as a path's first call (its first point is a move)
+        one, many = RecordingCanvas(), RecordingCanvas()
+        for ctx in (one, many):
+            ctx.begin_path()
+            if start:
+                ctx.move_to(0, 0)
+        for x, y in zip(xs, ys):
+            one.line_to(x, y)
+        many.lines_to(xs, ys)
+        assert many.path == one.path and many.ops == one.ops and many._cur == one._cur
+    ctx = RecordingCanvas()
+    ctx.lines_to([], [])
+    assert ctx.path == []
+
+
+def test_a_stroke_of_separate_pieces_is_drawn_a_few_pieces_at_a_time_only_where_it_looks_the_same(tmp_path):
+    """Qt strokes one big path many times slower than its pieces; on a raster painter with an opaque colour the
+    pieces are drawn a few at a time and cover the same pixels (but for a shade on edges where pieces cross)."""
+    import inkengine.canvas as canvas
+    from PySide6.QtGui import QColor, QImage, QPainter, QPdfWriter
+    ensure_app()
+    cmds = []
+    for k in range(40):   # 40 separate arcs
+        cmds += [("M", 10 + k * 5, 50), ("A", k * 5, 50, 10, 0, 3)]
+    img = QImage(300, 100, QImage.Format.Format_RGB32)
+    p = QPainter(img)
+    pieces = canvas._stroke_pieces(cmds, p, QColor("#000"))
+    assert pieces and [c for piece in pieces for c in piece] == cmds and all(pc[0][0] == "M" for pc in pieces)
+    assert canvas._stroke_pieces(cmds, p, QColor(0, 0, 0, 128)) is None        # see-through: overlaps would show
+    assert canvas._stroke_pieces(cmds[:2], p, QColor("#000")) is None           # one piece: nothing to split
+    p.end()
+    pdf = QPdfWriter(str(tmp_path / "x.pdf"))
+    q = QPainter(pdf)
+    assert canvas._stroke_pieces(cmds, q, QColor("#000")) is None               # a PDF keeps the one path
+    q.end()
+
+    def draw():
+        im = QImage(300, 100, QImage.Format.Format_RGB32)
+        im.fill(0xFFFFFFFF)
+        pt = QPainter(im)
+        ctx = QtCanvas(pt, 300, 100)
+        ctx.line_width, ctx.line_cap = 3, "round"
+        ctx.begin_path()
+        for k in range(40):
+            ctx.move_to(10 + k * 5 + 10, 50)
+            ctx.arc(10 + k * 5, 50, 10, 0, 3)
+        ctx.stroke()
+        pt.end()
+        return [im.pixelColor(x, y).lightness() for y in range(100) for x in range(300)]
+
+    split = draw()
+    orig = canvas._stroke_pieces
+    canvas._stroke_pieces = lambda *a: None
+    try:
+        whole = draw()
+    finally:
+        canvas._stroke_pieces = orig
+    assert sum(v < 128 for v in whole) > 1000
+    assert sum(abs(a - b) > 40 for a, b in zip(split, whole)) <= len(whole) // 200

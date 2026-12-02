@@ -1,10 +1,11 @@
 # Times Inkline on each kind of machine it ships for: `inkline.py --benchmark` (start-up, every pattern as a Letter
 # page at 300 dpi, PDFs, photo styles, a 30-page booklet; with --bulk, 30-copy class sets of each puzzle, 40-page
 # booklets and worksheet packs). Each machine keeps its numbers as an artifact
-# benchmark-<os>; the summary job puts them side by side in one table on the run's page.
+# benchmark-<os>; the summary job puts them side by side in one table on the run's page. Each machine times Inkline
+# with the Rust module (rust/inkline_fast) built for it, as every release package ships it, so the numbers are the
+# ones people get.
 #
-# The rust job builds the optional Rust module (rust/inkline_fast) and runs the benchmark without and then with it
-# on the same machine. Most release packages ship the module (docs/performance.md says which).
+# The rust job runs the benchmark without and then with the module on the same machine, to show what it's worth.
 # Android isn't timed here: see docs/performance.md for doing it by hand.
 name: Benchmark
 
@@ -48,6 +49,15 @@ jobs:
 
       - name: Install PySide6 and numpy (the versions the packages ship)
         run: python -m pip install --disable-pip-version-check PySide6-Essentials==6.12.0 shiboken6==6.12.0 numpy==2.3.5
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Build and install the Rust module (as the packages ship it)
+        shell: bash
+        run: |
+          python -m pip install --disable-pip-version-check "maturin>=1.5,<2"
+          python packaging/build_fast.py --out "$RUNNER_TEMP/wheels" --install
+          python -c "import inkline_fast; print('inkline_fast', inkline_fast.__file__)"
 
       - name: Run the benchmark
         env:
