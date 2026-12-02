@@ -6,6 +6,71 @@ To release a new version, add a section headed `## <version>` (the same text as 
 pull request that bumps `VERSION`. When it merges, `.github/workflows/release.yml` builds the packages
 and publishes a GitHub Release with that section as its notes.
 
+## 7.2.0 - 2026-12-02
+
+Inkline 7.2 saves and draws pages faster, with Inkengine 1.1. Your pages look the same.
+
+### Faster
+
+- **Saving a PNG is two to three times faster, and the file is half the size.** Every page Inkline draws is black, white and grey, so it's now saved as a greyscale PNG: the same picture, written faster in half the space. A sudoku or worksheet page saves in about 0.1 s instead of 0.3 s.
+- **Truchet pages draw four to six times faster, and mazes about twice as fast,** in the preview and as PNG. Qt draws their many separate curves and walls a few at a time instead of as one huge shape. PDFs and SVGs are unchanged.
+- **Halftone, stipple, engraving and line drawing photos are 5–20% faster,** from less work per dot and line in the drawing engine.
+- Inkengine is now 1.1.0 (**Help → About Inkline**, `inkline --version`).
+
+### Upgrading
+
+Nothing changes in what Inkline needs. Your presets, settings, projects, recent files and printer carry over. If you have 5.6 or later, Inkline offers this update itself (**Help → Check for updates…**); otherwise, install it as below.
+
+**Windows**
+Run `inkline-7.2.0-windows-setup.exe`, or unzip `inkline-7.2.0-windows-portable.zip` and run `Inkline\Inkline.exe`.
+
+**macOS**
+Open `inkline-7.2.0-macos.dmg` and drag Inkline to Applications. It isn't signed by Apple yet, so the first time, Control-click Inkline and choose **Open**.
+
+**Debian / Ubuntu / Linux Mint / Pop!_OS / Raspberry Pi OS**
+```sh
+sudo apt install ./inkline_7.2.0-1_amd64.deb     # or _arm64.deb on ARM64
+```
+
+**Fedora / openSUSE**
+```sh
+sudo dnf install ./inkline-7.2.0-1.x86_64.rpm    # or .aarch64.rpm; openSUSE: sudo zypper install --allow-unsigned-rpm …
+```
+
+**Arch / CachyOS / Manjaro**
+```sh
+sudo pacman -U inkline-7.2.0-1-any.pkg.tar.zst
+```
+
+**Snap**
+```sh
+sudo snap install --dangerous ./inkline_7.2.0_amd64.snap   # or _arm64.snap
+```
+
+**Any distro, nothing installed**
+```sh
+chmod +x inkline-7.2.0-x86_64.AppImage && ./inkline-7.2.0-x86_64.AppImage   # or -aarch64.AppImage
+```
+
+**Any other distro**
+```sh
+sh inkline-7.2.0.run            # or --system for every user
+```
+
+**Flatpak**
+```sh
+flatpak install --user inkline-7.2.0.flatpak
+```
+
+**Android** (phones and tablets with Android 9 or later)
+Download `inkline-7.2.0-android-aarch64.apk` on the phone (`-x86_64.apk` for an emulator or a Chromebook with an Intel or AMD processor) and open it. Android asks once to allow installing apps from your browser or file manager.
+
+### Found a problem?
+
+Please open an issue saying what you did, what you expected, and what happened. Include your system (distro, Windows or macOS version), and the printer if it's about printing.
+
+
+
 ## 7.1.1 - 2026-12-02
 
 Inkline on Android phones, fixed after testing on a real phone: menus stay clear of the system's buttons, Back works as expected, and opening and saving files works.
