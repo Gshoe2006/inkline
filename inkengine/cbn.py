@@ -27,7 +27,7 @@ from .box import Box
 from .i18n import tr
 
 # optional: the chamfer passes in Rust (rust/inkline_fast); the numpy code below gives the same distances (None without it; fast.py)
-from .fast import inkline_fast
+from .fast import fn, inkline_fast
 
 CBN_DPI, CBN_PAT_DPI = 150, 100
 CRAYONS = [("White", 255, 255, 255), ("Light grey", 200, 200, 200), ("Grey", 128, 128, 128), ("Black", 30, 30, 30),
@@ -118,19 +118,27 @@ def palette(R, G, B, mask, k):
 
 def mode_filter(val, w, h, k):
     """Majority of the 3x3 round each cell (ties keep their own value): smooths ragged region edges."""
+    rust = fn("mode_filter")   # the same pass cell by cell (rust/inkline_fast), about 10x faster
+    if rust is not None and k >= 1:
+        return rust(np.ascontiguousarray(np.asarray(val, np.int64).reshape(-1)), w, h, k)
     V = np.asarray(val, np.int64).reshape(h, w)
     out = V.copy()
     if h < 3 or w < 3:
         return out.reshape(-1)
     inner = V[1:-1, 1:-1]
-    cnt = np.empty((k,) + inner.shape, np.uint8)
+    own_c = np.clip(inner, 0, k - 1)
+    top = np.zeros(inner.shape, np.uint8)            # the most votes so far, the first crayon with them, and the
+    first = np.zeros(inner.shape, np.int64)          # votes for the cell's own crayon: kept as each crayon is
+    own = np.zeros(inner.shape, np.uint8)            # counted, not all k counts at once (the same answer, faster)
     for c in range(k):                               # votes for c in each 3x3: a row sum, then a column sum
         b = (V == c).view(np.uint8)
         row = b[:, :-2] + b[:, 1:-1] + b[:, 2:]
-        cnt[c] = row[:-2] + row[1:-1] + row[2:]
-    top = cnt.max(axis=0)
-    first = cnt.argmax(axis=0)                       # the first crayon with the most votes
-    own = np.take_along_axis(cnt, np.clip(inner, 0, k - 1)[None], axis=0)[0]
+        cnt = row[:-2] + row[1:-1] + row[2:]
+        more = cnt > top                             # strictly more: the first crayon with the most votes stays
+        top[more] = cnt[more]
+        first[more] = c
+        here = own_c == c
+        own[here] = cnt[here]
     best = np.where(own == top, inner, first)
     out[1:-1, 1:-1] = np.where(inner < 0, inner, best)
     return out.reshape(-1)
@@ -252,7 +260,11 @@ def region_info(label, n, val, w, h, d=None):
     c[lab] = V[cells]
     dc = d[cells]
     top = np.zeros(n, np.float32)
-    np.maximum.at(top, lab, dc)
+    if lab.size:   # each region's greatest depth (np.maximum.at gives the same, many times slower)
+        order = np.argsort(lab, kind="stable")
+        sl = lab[order]
+        starts = np.flatnonzero(np.r_[True, sl[1:] != sl[:-1]])
+        top[sl[starts]] = np.maximum(np.maximum.reduceat(dc[order], starts), 0)
     deep = dc == top[lab]
     regions, first = np.unique(lab[deep], return_index=True)
     at = np.zeros(n, np.int64)
@@ -438,8 +450,16 @@ def process_photo(D, mask, ww, wh, p):
     pal = palette(R, G, B, mask, p["k"])
     pal_lab = [lab(*CRAYONS[c][1:]) for c in pal]
     L, A, Bb = _lab_np(R.astype(np.float64), G.astype(np.float64), B.astype(np.float64))
-    dists = np.stack([(L - q[0]) ** 2 + (A - q[1]) ** 2 + (Bb - q[2]) ** 2 for q in pal_lab])
-    val = np.where(np.asarray(mask) == 1, np.argmin(dists, axis=0), -1)   # the first nearest, as the JavaScript's loop
+    nearest, best = np.zeros(L.shape, np.int64), None   # the first nearest, as the JavaScript's loop: a crayon
+    for j, q in enumerate(pal_lab):                       # replaces the best so far only when strictly nearer
+        dist = (L - q[0]) ** 2 + (A - q[1]) ** 2 + (Bb - q[2]) ** 2
+        if best is None:
+            best = dist
+            continue
+        closer = dist < best
+        nearest[closer] = j
+        best = np.where(closer, dist, best)
+    val = np.where(np.asarray(mask) == 1, nearest, -1)
     for _ in range(3):
         val = mode_filter(val, ww, wh, len(pal))
     min_r = 7 + (254 - p["t"]) / 254 * 8   # narrowest region, in 1/150 in: 7 (most detail) to 15

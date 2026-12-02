@@ -107,3 +107,57 @@ def test_work_image_pixels_outlive_the_qimage():
     owner = data if data.base is None else data.base
     assert owner.flags.owndata and (ww, wh) == (100, 75)
     assert int(data.reshape(-1, 4)[:, 3].min()) == 255        # the photo fills it (64x48 is 4:3, like the box)
+
+
+def test_an_engraving_line_is_filled_in_pieces_that_meet_on_pixel_boundaries(tmp_path):
+    """Into pixels, a long engraving line is filled in pieces (Qt fills one long thin shape about 7x slower), each
+    ending where the next starts, on a point added on the line's own edges at a boundary between pixels: no pixel is
+    shared, so no grey line shows across the black. A PDF keeps one shape a stretch."""
+    import math
+    from PySide6.QtGui import QImage, QPainter, QPdfWriter
+    from inkengine.canvas import QtCanvas
+    from inkengine.photo import ENGRAVE_PIECE, _engrave_pieces
+    from inkengine.qt import ensure_app
+    ensure_app()
+    n = 300
+    xs = [10.3 + k * 2.6 for k in range(n)]
+    top = [50 + 3 * math.sin(k / 9) for k in range(n)]
+    bottom = [60 + 2 * math.cos(k / 7) for k in range(n)]
+    img = QImage(900, 120, QImage.Format.Format_RGB32)
+    p = QPainter(img)
+    p.translate(0.25, 0)
+    p.scale(1.0, 1.0)
+    pieces = _engrave_pieces(QtCanvas(p, 900, 120), xs, top, bottom)
+    p.end()
+    assert len(pieces) > n // ENGRAVE_PIECE - 2
+    for (ax, at, ab), (bx, bt, bb) in zip(pieces, pieces[1:]):
+        assert (ax[-1], at[-1], ab[-1]) == (bx[0], bt[0], bb[0])            # each piece starts where the last ended
+        assert abs((ax[-1] + 0.25) - round(ax[-1] + 0.25)) < 1e-9          # on a device pixel boundary
+    joined = [x for k, (px, _t, _b) in enumerate(pieces) for x in (px if k == 0 else px[1:])]
+    assert set(xs) <= set(joined) and joined == sorted(joined)            # every point kept, in order
+    pdf = QPdfWriter(str(tmp_path / "e.pdf"))
+    q = QPainter(pdf)
+    assert _engrave_pieces(QtCanvas(q, 900, 120), xs, top, bottom) == [(xs, top, bottom)]
+    q.end()
+
+
+def test_an_engraving_looks_the_same_filled_in_pieces(monkeypatch):
+    from inkengine import photo as ph
+    from inkengine.output import render_image
+    from inkengine.page import Settings, single_page
+    from inkengine.qt import ensure_app
+    ensure_app()
+    from PySide6.QtGui import QImage
+    g = (np.add.outer(np.arange(300), np.arange(400)) % 256).astype(np.uint8)   # a gradient: dark and light lines
+    img = ph.Photo(QImage(g.data, 400, 300, 400, QImage.Format.Format_Grayscale8).copy(), name="t")
+    s = Settings(mode="convert", style="engrave", paper="a4", dpi=150)
+
+    def draw():
+        ph.clear_cache()
+        out = render_image(s, single_page(s, img))
+        return [out.pixelColor(x, y).lightness() for y in range(0, out.height(), 3) for x in range(0, out.width(), 3)]
+    pieces = draw()
+    monkeypatch.setattr(ph, "_engrave_pieces", lambda ctx, xs, top, bottom: [(xs, top, bottom)])
+    whole = draw()
+    assert sum(v < 128 for v in whole) > 1000
+    assert max(abs(a - b) for a, b in zip(pieces, whole)) <= 6

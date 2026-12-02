@@ -100,6 +100,7 @@ def _halftone_r():
 HALFTONE_R = _halftone_r()
 
 ENGRAVE_PITCH, ENGRAVE_STEP = 4, 2
+ENGRAVE_PIECE = 32   # points in each piece of an engraving's line drawn into pixels (_draw_engraving)
 STIPPLE_R, STIPPLE_JITTER, STIPPLE_WOBBLE = 0.75, 0.3, 0.15
 # Ink coverage measured by simulation at 0/32 .. 32/32 of sites dotted (dots overlap where it's dark).
 STIPPLE_COVER = [0, .055, .11, .165, .22, .275, .329, .381, .431, .476, .517, .559, .598, .634, .672, .713, .756,
@@ -605,14 +606,45 @@ def _draw_engraving(ctx, box, e, inv, view):
             xs = (box.x + seg[:, 0] * sx).tolist()
             top = (box.y + (seg[:, 1] - seg[:, 2]) * sy).tolist()
             bottom = (box.y + (seg[:, 1] + seg[:, 2]) * sy).tolist()
-            ctx.begin_path()
-            ctx.move_to(xs[0], top[0])
-            ctx.lines_to(xs, top)
-            ctx.lines_to(xs[::-1], bottom[::-1])
-            ctx.close_path()
-            ctx.fill()
+            for xs_, top_, bottom_ in _engrave_pieces(ctx, xs, top, bottom):
+                ctx.begin_path()
+                ctx.move_to(xs_[0], top_[0])
+                ctx.lines_to(xs_, top_)
+                ctx.lines_to(xs_[::-1], bottom_[::-1])
+                ctx.close_path()
+                ctx.fill()
         band += 1
     ctx.restore()
+
+
+def _engrave_pieces(ctx, xs, top, bottom):
+    """One stretch of an engraving's line as the shapes to fill: lists of x, top y and bottom y. Into pixels, pieces of
+    about ENGRAVE_PIECE points: Qt fills a long thin shape of 800 points about 7x slower than the same in pieces. Each
+    piece ends, and the next starts, on a point added on the line's own edges at a boundary between device pixels
+    (ctx.pixel_edge), so no pixel is shared and they cover exactly the pixels the whole shape would (a join inside a
+    pixel leaves a thin grey line across the black). A PDF, an SVG or a rotated page gets the one shape."""
+    n = len(xs)
+    if n <= ENGRAVE_PIECE + 1 or ctx.pixel_edge(xs[0]) is None:
+        return [(xs, top, bottom)]
+    pieces, i, cur = [], 0, ([xs[0]], [top[0]], [bottom[0]])
+    for k in range(1, n):
+        cut = None
+        if k - i >= ENGRAVE_PIECE and k < n - 1:
+            edge = ctx.pixel_edge(xs[k - 1])
+            if xs[k - 1] < edge < xs[k] or edge == xs[k - 1]:
+                cut = edge
+        if cut is not None and cut != xs[k - 1]:
+            t = (cut - xs[k - 1]) / (xs[k] - xs[k - 1])   # on the edges between the two points: the same shape
+            yt, yb = top[k - 1] + t * (top[k] - top[k - 1]), bottom[k - 1] + t * (bottom[k] - bottom[k - 1])
+            cur[0].append(cut), cur[1].append(yt), cur[2].append(yb)
+            pieces.append(cur)
+            cur, i = ([cut], [yt], [yb]), k
+        elif cut is not None:   # the point is on a boundary already
+            pieces.append(cur)
+            cur, i = ([xs[k - 1]], [top[k - 1]], [bottom[k - 1]]), k
+        cur[0].append(xs[k]), cur[1].append(top[k]), cur[2].append(bottom[k])
+    pieces.append(cur)
+    return pieces
 
 
 def _engrave_band(lum, mask, ww, wh, inv, band):

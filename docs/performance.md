@@ -153,6 +153,7 @@ one of contour's, and (from 7.0) the puzzle makers of puzzle engine 2:
 | `gauss_blur` | separable Gaussian blur | photo: line, cbn |
 | `despeckle` | clearing away black blobs too small to colour | photo: line |
 | `chamfer` | the two passes of a region's distance map | photo: cbn, page: spot |
+| `mode_filter` | one pass of the 3x3 majority vote that smooths region edges | photo: cbn |
 | `contour_level` | marching squares for one contour level | page: contour |
 | `sudoku_count` | how many solutions a sudoku has, up to a limit (only the count matters) | sudoku (see Bulk work) |
 | `kakuro_make` | a whole kakuro, puzzle engine 2 | kakuro (see Puzzle engine 2) |
@@ -535,5 +536,27 @@ Saving a Letter page as PNG at 300 dpi, before and after, with the Rust module (
 | photo: stipple | 0.85 | 0.79 | 1.1× |
 | photo: engrave | 1.01 | 0.89 | 1.1× |
 
-Left for later: engrave still spends about 0.6 s in Qt filling its 486 long outlines, and colour by number about 0.9 s
-in numpy on the full-size photo.
+## Inkengine 1.2: engraving and colour by number
+
+- **Engraving.** Qt spent about 0.6 s filling the engraving's long thin outlines (one per stretch of line, about 800
+  points each); a single polygon was slower still. Into pixels (`ctx.raster`), each stretch is now filled in pieces of
+  about 32 points (`photo._engrave_pieces`), about 7x faster to fill. Pieces that simply share an end point leave a
+  thin grey line across the black wherever the join falls inside a pixel, and overlapping them darkens the edges
+  instead. So each piece ends, and the next starts, on a point added on the line's own edges at a boundary between
+  device pixels (`ctx.pixel_edge`, which follows the painter's scale and offset): no pixel is shared, and the pieces
+  cover the pixels the whole shape did. At Letter 300 dpi and 96 dpi the page is identical; at A4 sizes a few
+  thousand pixels differ by at most 4 grey levels (Qt's rounding). PDFs, SVGs and rotated pages keep one shape a stretch.
+- **Colour by number** must give exactly the regions, numbers and lines it gave before (its tests compare it with
+  index.html's), so only changes with the same results were made: the nearest crayon kept as each crayon is tried
+  instead of a k-by-N table searched afterwards; the 3x3 majority vote (three passes) in Rust (`mode_filter`), and in
+  numpy without a k-by-N table of votes; each region's greatest depth by sorting instead of `np.maximum.at`. Pages are
+  identical. The rest of its time is spread over many steps of a few hundredths of a second each (the colour
+  conversion, finding and merging regions, tracing borders); going further would mean moving the region steps to Rust.
+
+Saving the page as PNG, before and after, with the Rust module (this container, median of 5 or 9, seconds):
+
+| item | Inkengine 1.1 | 1.2 | faster |
+|---|---:|---:|---:|
+| photo: engrave, Letter 300 dpi | 0.91 | 0.36 | 2.5× |
+| photo: engrave, A4 150 dpi | 0.14 | 0.09 | 1.6× |
+| photo: cbn, Letter 300 dpi (drawing only) | 1.04 | 0.91–0.98 | about 1.1× |

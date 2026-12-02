@@ -47,6 +47,7 @@ class Canvas:
 
     easy_read = False   # Page text → Easier to read: the clearer font, spaced wider (draw_page sets it)
     eastern_digits = False   # Arabic with Page text → Digits on eastern: 0-9 printed as ٠-٩ (draw_page sets it)
+    raster = False   # drawing into pixels (the preview, a PNG), where many small shapes fill faster than a few big ones
 
     def __init__(self, width, height):
         self.width, self.height = width, height
@@ -175,6 +176,11 @@ class Canvas:
         edge now ends at its right edge."""
         self.transform(-1, 0, 0, 1, 2 * axis, 0)
         self.st.mirrored = not self.st.mirrored
+
+    def pixel_edge(self, x):
+        """Drawing into pixels without rotation: the first x at or right of x that falls on a boundary between two
+        device pixels (two shapes that meet there share no pixel). None elsewhere (a PDF, an SVG, a rotated page)."""
+        return None
 
     def circle(self, x, y, r):
         """Stroke a whole circle in a fresh path (index.html's circle() helper)."""
@@ -405,8 +411,18 @@ class QtCanvas(Canvas):
     def __init__(self, painter, width, height):
         super().__init__(width, height)
         self.p = painter
+        engine = painter.paintEngine()
+        self.raster = engine is not None and engine.type() == QPaintEngine.Type.Raster
         painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
         painter.setRenderHint(QPainter.RenderHint.TextAntialiasing, True)
+
+    def pixel_edge(self, x):
+        if not self.raster:
+            return None
+        t = self.p.combinedTransform()
+        if t.type() not in _AXIS_ALIGNED or t.m11() <= 0:
+            return None
+        return (math.ceil(x * t.m11() + t.dx() - 1e-9) - t.dx()) / t.m11()
 
     def _pen(self):
         pen = QPen(QColor(self.st.stroke_style))
