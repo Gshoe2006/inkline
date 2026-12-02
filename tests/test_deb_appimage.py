@@ -52,7 +52,7 @@ def test_every_release_has_all_sixteen_packages():
     for arch, runner in (("arm64", "ubuntu-24.04-arm"), ("aarch64", "ubuntu-24.04-arm"), ("intel", "macos-15-intel"),
                          ("universal", "macos-15"), ("arm64", "macos-15")):
         assert f"{{ arch: {arch}, runner: {runner} }}" in wf, (arch, runner)
-    assert "pattern: pkg-*" in wf and 'test "$(ls dist | wc -l)" = 16' in wf
+    assert "pattern: pkg-*" in wf and "WANT=14" in wf and 'test "$SNAPS" = 2' in wf   # 14 + 2 snaps
     assert 'check_selftest.py "selftest/macos-$d" --install-kind macos' in wf and "arm64 intel universal rosetta" in wf
     assert "check_selftest.py windows-selftest/portable --install-kind windows-portable" in wf
     assert "check_selftest.py rpm-selftest --install-kind rpm" in wf and "container: opensuse/tumbleweed" in wf
@@ -87,8 +87,8 @@ def test_a_snap_store_outage_doesnt_hold_up_the_release():
     for job in ("selftest", "run-and-arch", "flatpak", "deb", "appimage", "rpm", "rpm-opensuse", "windows", "windows-check",
                 "macos", "macos-check"):
         assert f"needs.{job}.result == 'success'" in release, job          # everything else must still pass
-    assert "always()" in release and "needs.snap.result == 'failure'" in release
-    assert "grep -vc '\\.snap$')\" = 14" in release and "Add the snaps to a release" in release
+    assert "!cancelled()" in release and "needs.snap.result == 'failure'" in release
+    assert "grep -vc '\\.snap$')\" = \"$WANT\"" in release and "Add the snaps to a release" in release
     later = _read(".github", "workflows", "snap-release.yml")
     assert "workflow_dispatch" in later and "snapcore/action-build@v1" in later and "--install-kind snap" in later
     assert 'gh release upload "$V" "$NAME" --clobber' in later and "ref: ${{ steps.release.outputs.version }}" in later

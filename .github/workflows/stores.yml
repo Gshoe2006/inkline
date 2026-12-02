@@ -77,6 +77,10 @@ jobs:
         if: env.HAVE_TAP_TOKEN == 'true'
         working-directory: tap
         run: |
+          if [ ! -f ../store-manifests/homebrew/inkline.rb ]; then   # a release without the Mac disk images
+            echo "::notice::This release has no Mac disk image, so the tap keeps its cask."
+            exit 0
+          fi
           mkdir -p Casks
           cp ../store-manifests/homebrew/inkline.rb Casks/inkline.rb
           git add Casks/inkline.rb

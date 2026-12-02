@@ -768,14 +768,18 @@ jobs:
 
   release:
     needs: [check, selftest, run-and-arch, flatpak, deb, appimage, rpm, rpm-opensuse, snap, windows, windows-check, macos, macos-check]
-    # every job must have passed except the snaps, which may have failed (see the snap job)
+    # every job must have passed except the snaps, which may have failed (see the snap job), and the Macs, which may
+    # have been cancelled: GitHub at times has no Mac to give them ("not acquired by Runner of type hosted", 7.2.1's
+    # three tries), and then the release goes out without the Mac disk images. A Mac build that fails still stops it,
+    # and so does cancelling the run (!cancelled(), not always()).
     if: >-
-      always() && needs.check.outputs.publish == 'true' &&
+      !cancelled() && needs.check.outputs.publish == 'true' &&
       needs.selftest.result == 'success' && needs.run-and-arch.result == 'success' &&
       needs.flatpak.result == 'success' && needs.deb.result == 'success' && needs.appimage.result == 'success' &&
       needs.rpm.result == 'success' && needs.rpm-opensuse.result == 'success' &&
       needs.windows.result == 'success' && needs.windows-check.result == 'success' &&
-      needs.macos.result == 'success' && needs.macos-check.result == 'success' &&
+      ((needs.macos.result == 'success' && needs.macos-check.result == 'success') ||
+       (needs.macos.result == 'cancelled' && needs.macos-check.result == 'skipped')) &&
       (needs.snap.result == 'success' || needs.snap.result == 'failure')
     runs-on: ubuntu-24.04
     permissions:
@@ -794,14 +798,22 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           V: ${{ needs.check.outputs.version }}
+          MACS: ${{ needs.macos.result }}
         run: |
           python3 packaging/release_notes.py "$V" > notes.md
+          WANT=14   # the packages besides the snaps
+          if [ "$MACS" != success ]; then   # no Mac could be had: none of the Mac disk images (any built went unchecked)
+            rm -f dist/*.dmg
+            WANT=11
+            { printf '> **No Mac disk images in this release.** GitHub had no Mac to build them on. On a Mac, keep the version you have; the next release will have them.\n\n'; cat notes.md; } > notes.tmp && mv notes.tmp notes.md
+            echo "::warning::Published without the Mac disk images: GitHub couldn't give the Mac builds a machine."
+          fi
           printf '\n## Code signing policy\n\nSee [Code signing policy](%s/%s/blob/main/README.md#code-signing-policy).\n' \
             "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" >> notes.md
           ls -l dist
           SNAPS=$(ls dist | grep -c '\.snap$' || true)
-          test "$(ls dist | grep -vc '\.snap$')" = 14 || { echo "::error::Expected the 14 packages besides the snaps in dist, found: $(ls dist)"; exit 1; }
-          test "$(ls dist | wc -l)" = 16 || echo "::warning::Published without $((2 - SNAPS)) of the 2 snaps (the snap store couldn't be reached); add them with Actions -> Add the snaps to a release."
+          test "$(ls dist | grep -vc '\.snap$')" = "$WANT" || { echo "::error::Expected the $WANT packages besides the snaps in dist, found: $(ls dist)"; exit 1; }
+          test "$SNAPS" = 2 || echo "::warning::Published without $((2 - SNAPS)) of the 2 snaps (the snap store couldn't be reached); add them with Actions -> Add the snaps to a release."
           gh release create "$V" dist/* \
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
