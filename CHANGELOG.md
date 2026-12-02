@@ -6,6 +6,71 @@ To release a new version, add a section headed `## <version>` (the same text as 
 pull request that bumps `VERSION`. When it merges, `.github/workflows/release.yml` builds the packages
 and publishes a GitHub Release with that section as its notes.
 
+## 7.1.1 - 2026-12-02
+
+Inkline on Android phones, fixed after testing on a real phone: menus stay clear of the system's buttons, Back works as expected, and opening and saving files works.
+
+### Fixed
+
+- **Opening and saving files on Android.** Save PDF left an empty file and Inkline stopped responding to taps, and Open image didn't open the picture. Files chosen with Android's file chooser (images, projects, templates, word lists, PDFs, PNGs and SVGs) now open and save.
+- **Menus and dialogs fit the screen on phones.** Menus no longer go under Android's navigation buttons (so **File → Quit** can be reached), and dialogs such as **Help → About Inkline** fit the screen's width and scroll with a finger.
+- **Back on Android** closes the open menu or dialog, or skips the tour, instead of leaving Inkline, and never freezes it.
+- **The first start on a phone** shows the tour first, then asks whether to check for updates, instead of both at once.
+- **Symbols showed as boxes on Android** (arrows, ✕, ❐ and ▾). Inkline now brings its own small symbols font (from DejaVu Sans), and the menu buttons' ▾ is drawn.
+
+### Upgrading
+
+Nothing changes in what Inkline needs. Your presets, settings, projects, recent files and printer carry over. If you have 5.6 or later, Inkline offers this update itself (**Help → Check for updates…**); otherwise, install it as below.
+
+**Windows**
+Run `inkline-7.1.1-windows-setup.exe`, or unzip `inkline-7.1.1-windows-portable.zip` and run `Inkline\Inkline.exe`.
+
+**macOS**
+Open `inkline-7.1.1-macos.dmg` and drag Inkline to Applications. It isn't signed by Apple yet, so the first time, Control-click Inkline and choose **Open**.
+
+**Debian / Ubuntu / Linux Mint / Pop!_OS / Raspberry Pi OS**
+```sh
+sudo apt install ./inkline_7.1.1-1_amd64.deb     # or _arm64.deb on ARM64
+```
+
+**Fedora / openSUSE**
+```sh
+sudo dnf install ./inkline-7.1.1-1.x86_64.rpm    # or .aarch64.rpm; openSUSE: sudo zypper install --allow-unsigned-rpm …
+```
+
+**Arch / CachyOS / Manjaro**
+```sh
+sudo pacman -U inkline-7.1.1-1-any.pkg.tar.zst
+```
+
+**Snap**
+```sh
+sudo snap install --dangerous ./inkline_7.1.1_amd64.snap   # or _arm64.snap
+```
+
+**Any distro, nothing installed**
+```sh
+chmod +x inkline-7.1.1-x86_64.AppImage && ./inkline-7.1.1-x86_64.AppImage   # or -aarch64.AppImage
+```
+
+**Any other distro**
+```sh
+sh inkline-7.1.1.run            # or --system for every user
+```
+
+**Flatpak**
+```sh
+flatpak install --user inkline-7.1.1.flatpak
+```
+
+**Android** (phones and tablets with Android 9 or later)
+Download `inkline-7.1.1-android-aarch64.apk` on the phone (`-x86_64.apk` for an emulator or a Chromebook with an Intel or AMD processor) and open it. Android asks once to allow installing apps from your browser or file manager.
+
+### Found a problem?
+
+Please open an issue saying what you did, what you expected, and what happened. Include your system (distro, Windows or macOS version), and the printer if it's about printing.
+
+
 ## 7.1.0 - 2026-12-01
 
 Inkline 7.1 shows who made it and the work by others it's built on in **Help → About Inkline**, and its drawing engine, Inkengine, now has a version number of its own.
