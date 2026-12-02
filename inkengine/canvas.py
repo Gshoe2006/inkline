@@ -57,17 +57,9 @@ class Canvas:
         self._start = None
 
     # --- state ----------------------------------------------------------------------------------
-    def __getattr__(self, name):        # ctx.line_width etc. read the current state
-        st = self.__dict__.get("st")
-        if st is not None and name in State.__dataclass_fields__:
-            return getattr(st, name)
-        raise AttributeError(name)
-
-    def __setattr__(self, name, value):
-        if name in State.__dataclass_fields__:
-            setattr(self.st, name, value)
-        else:
-            super().__setattr__(name, value)
+    # ctx.line_width etc. read and set the current state: properties made for State's fields below the class
+    # (not __getattr__ and __setattr__, which ran Python for every attribute the canvas sets itself: a quarter of
+    # a million times for one engraving)
 
     def set_font(self, size, weight=400, family=""):
         self.st.font_size, self.st.font_weight, self.st.font_family = size, weight, family
@@ -103,6 +95,19 @@ class Canvas:
 
     def line_to(self, x, y):
         self._line(x, y)
+
+    def lines_to(self, xs, ys):
+        """line_to each (x, y) of xs and ys in turn: the same path, without a Python call per point (an engraving's
+        outlines are a quarter of a million points)."""
+        if self._cur is None:
+            for x, y in zip(xs, ys):   # the first is a move, as line_to would make it
+                self._line(x, y)
+                break
+            xs, ys = xs[1:], ys[1:]
+        if not len(xs):
+            return
+        self.path.extend([("L", x, y) for x, y in zip(xs, ys)])
+        self._cur = (xs[-1], ys[-1])
 
     def quadratic_curve_to(self, cx, cy, x, y):
         if self._cur is None:
@@ -145,6 +150,9 @@ class Canvas:
         if ccw:
             sweep = -sweep
         self.path.append(("A", cx, cy, r, a0, sweep))
+        if sweep == TAU or sweep == -TAU:   # a whole circle (dots) ends where it started
+            self._cur = (sx, sy)
+            return
         end = a0 + sweep
         self._cur = (cx + r * math.cos(end), cy + r * math.sin(end))
 
@@ -239,6 +247,16 @@ class Canvas:
         if self.st.mirrored:
             return x + self.measure_text(text) * scale, y, -scale
         return x, y, scale
+
+
+def _state_property(name):
+    return property(lambda self: getattr(self.st, name), lambda self, value: setattr(self.st, name, value),
+                    doc=f"The current state's {name} (kept by save() and restore()).")
+
+
+for _name in State.__dataclass_fields__:
+    setattr(Canvas, _name, _state_property(_name))
+del _name
 
 
 def text_path(text, font):
@@ -359,6 +377,28 @@ def _dot_groups(cmds, painter):
     return [[c for k in sorted(g) for c in cmds[k:k + 2]] for g in groups]
 
 
+_PIECE_CMDS = 8   # path commands per drawPath when a stroke is drawn in pieces (see _stroke_pieces)
+
+
+def _stroke_pieces(cmds, painter, colour):
+    """A stroked path of several separate pieces (each starting with a move: truchet's arcs, a mandala's rings, flow
+    lines) split into smaller paths of whole pieces, or None to draw it as one. Qt's raster painter strokes one big
+    antialiased path many times slower than the same pieces a few at a time (truchet: 0.4 s instead of 0.03 s). A
+    piece keeps its own joins; only antialiased edge pixels where two pieces cross can come out a shade darker, so
+    only for the raster painter (PNG, preview: PDFs and SVGs keep the one path) and an opaque colour."""
+    if colour.alpha() != 255 or painter.paintEngine() is None or \
+            painter.paintEngine().type() != QPaintEngine.Type.Raster:
+        return None
+    pieces, cur = [], []
+    for c in cmds:
+        if c[0] == "M" and len(cur) >= _PIECE_CMDS:
+            pieces.append(cur)
+            cur = []
+        cur.append(c)
+    pieces.append(cur)
+    return pieces if len(pieces) > 1 else None
+
+
 class QtCanvas(Canvas):
     """Draws with a QPainter that the caller owns (begin/end are the caller's job)."""
 
@@ -392,11 +432,17 @@ class QtCanvas(Canvas):
         if not self.path:
             return
         lines = _as_lines(self.path)
-        if lines is None:
-            self._draw_stroke(to_qpath(self.path))
-            return
-        if self.st.line_dash:
-            self._draw_stroke(to_qpath(self.path))
+        if lines is None or self.st.line_dash:
+            pieces = None if self.st.line_dash else _stroke_pieces(self.path, self.p, QColor(self.st.stroke_style))
+            if pieces is None:
+                self._draw_stroke(to_qpath(self.path))
+                return
+            self.p.save()
+            self.p.setPen(self._pen())
+            self.p.setBrush(Qt.BrushStyle.NoBrush)
+            for piece in pieces:
+                self.p.drawPath(to_qpath(piece))
+            self.p.restore()
             return
         # Qt's raster painter strokes separate lines about 10x faster than one big path with
         # antialiasing (a contour page is 40,000 segments: 0.3 s instead of 3 s).
@@ -569,6 +615,9 @@ class SvgCanvas(Canvas):
         data = QByteArray()
         buf = QBuffer(data)
         buf.open(QIODevice.OpenModeFlag.WriteOnly)
+        from PySide6.QtGui import QImage
+        if image.allGray():   # a photo's dither or a picture: the same pixels in a third of the size
+            image = image.convertToFormat(QImage.Format.Format_Grayscale8)
         image.save(buf, "PNG")
         src = base64.b64encode(bytes(data)).decode("ascii")
         self.out.append(f'<image x="{fx(x)}" y="{fx(y)}" width="{fx(w)}" height="{fx(h)}" preserveAspectRatio="none" '
@@ -684,6 +733,10 @@ class RecordingCanvas(Canvas):
     def line_to(self, x, y):
         super().line_to(x, y)
         self.ops.append(("L", x, y))
+
+    def lines_to(self, xs, ys):   # logged point by point, as line_to calls
+        for x, y in zip(xs, ys):
+            self.line_to(x, y)
 
     def quadratic_curve_to(self, cx, cy, x, y):
         super().quadratic_curve_to(cx, cy, x, y)

@@ -4,6 +4,8 @@ PDFs are vector (lines stay sharp at any zoom and print at the printer's full re
 2.x, which placed a picture of the page in the PDF.
 """
 
+import os
+
 from PySide6.QtCore import QMarginsF, QSizeF
 from PySide6.QtGui import QImage, QPageLayout, QPageSize, QPainter, QPdfWriter
 
@@ -27,8 +29,16 @@ def render_image(s, spec=None):
     return img
 
 
+def save_png(img, target):
+    """Save img as PNG to target (a path or an open QIODevice); whether it worked. A page that is all grey (every page
+    Inkline draws is) is saved as 8-bit greyscale: the same pixels, written about 40% faster in half the size."""
+    if img.allGray():
+        img = img.convertToFormat(QImage.Format.Format_Grayscale8)   # (keeps the dpi)
+    return img.save(target if not isinstance(target, os.PathLike) else str(target), "PNG")
+
+
 def write_png(path, s, spec=None):
-    if not render_image(s, spec).save(str(path), "PNG"):
+    if not save_png(render_image(s, spec), str(path)):
         raise OSError(f"couldn't write {path}")
 
 
@@ -152,7 +162,7 @@ def write_test_page(path, s, version=""):
         draw_test_page(QtCanvas(p, g.W, g.H), s, version)
     finally:
         p.end()
-    if ext == "png" and not dev.save(str(path), "PNG"):
+    if ext == "png" and not save_png(dev, str(path)):
         raise OSError(f"couldn't write {path}")
 
 

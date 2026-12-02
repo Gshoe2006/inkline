@@ -132,7 +132,8 @@ def _png_bytes(img):
     data = QByteArray()
     buf = QBuffer(data)
     buf.open(QIODevice.OpenModeFlag.WriteOnly)
-    if not img.save(buf, "PNG"):
+    from inkengine.output import save_png
+    if not save_png(img, buf):   # as Inkline saves a page (greyscale when it's all grey)
         raise RuntimeError("couldn't encode PNG")
     buf.close()
     return data.size()
