@@ -7,7 +7,9 @@ import glob
 import os
 import unicodedata
 
-from fontTools.ttLib import TTFont
+from PySide6.QtGui import QRawFont
+
+from inkengine import qt
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONTS = os.path.join(ROOT, "inkengine", "fonts")
@@ -29,26 +31,29 @@ def symbols_in_texts():
     return found
 
 
+def raw_fonts():
+    qt.ensure_app()   # (Qt's own reader: the test machines have no fontTools)
+    return [QRawFont(f, 12) for f in glob.glob(os.path.join(FONTS, "*.ttf"))]
+
+
 def test_every_symbol_has_a_font_of_inklines():
-    covered = set()
-    for f in glob.glob(os.path.join(FONTS, "*.ttf")):
-        covered |= set(TTFont(f).getBestCmap())
-    missing = {ch: where for ch, where in symbols_in_texts().items() if ord(ch) not in covered}
+    fonts = raw_fonts()
+    missing = {ch: where for ch, where in symbols_in_texts().items()
+               if not any(f.supportsCharacter(ord(ch)) for f in fonts)}
     assert missing == {}, "add them to SYMBOLS in packaging/make_symbols_font.py and run it: " + repr(missing)
 
 
 def test_inkline_symbols_is_renamed_and_has_its_licence():
-    font = TTFont(os.path.join(FONTS, "InklineSymbols-Regular.ttf"))
-    names = {r.nameID: r.toUnicode() for r in font["name"].names if r.platformID == 3}
-    assert names[1] == "Inkline Symbols"
-    assert not any(w in names[n] for n in (1, 4, 6) for w in ("Vera", "Bitstream"))   # the licence's condition
+    qt.ensure_app()
+    font = QRawFont(os.path.join(FONTS, "InklineSymbols-Regular.ttf"), 12)
+    assert font.isValid() and font.familyName() == "Inkline Symbols"   # no "Vera" or "Bitstream": the licence's condition
+    assert all(font.supportsCharacter(ord(c)) for c in "▾✕❐✓₽₴₩↺↻")
     licence = open(os.path.join(FONTS, "COPYING-DejaVu.txt"), encoding="utf-8").read()
     assert "Bitstream" in licence and "renamed" in licence
 
 
 def test_it_is_among_the_families_text_is_drawn_with():
     from inkapp import theme
-    from inkengine import qt
     qt.ensure_app()
     assert qt.register_symbols() == qt.SYMBOLS_FAMILY
     fams = qt.font_families("en")
