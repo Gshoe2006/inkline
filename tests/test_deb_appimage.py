@@ -100,12 +100,20 @@ def test_the_opensuse_check_tries_again_when_opensuse_doesnt_answer(tmp_path):
     """openSUSE's download server at times doesn't answer (7.2.1's first try failed so): the job's zypper steps refresh
     and try again, up to ZYPPER_TRIES times, and fail only when every try has. The step's own script, run with a
     zypper that fails a given number of times and a sleep that doesn't wait."""
+    import re
     import subprocess
-    import yaml
-    wf = yaml.safe_load(_read(".github", "workflows", "release.yml"))
-    job = wf["jobs"]["rpm-opensuse"]
-    tries = int(job["env"]["ZYPPER_TRIES"])
-    script = next(s for s in job["steps"] if s.get("name") == "Install tools")["run"]
+    import textwrap
+    wf = _read(".github", "workflows", "release.yml")   # (read as text: CI has no YAML module)
+    job = wf[wf.index("\n  rpm-opensuse:\n"):wf.index("\n  snap:\n")]
+    tries = int(re.search(r"ZYPPER_TRIES: (\d+)", job).group(1))
+    step = job[job.index("- name: Install tools"):]
+    body = step[step.index("run: |\n") + len("run: |\n"):]
+    lines = []
+    for line in body.splitlines():
+        if line.strip() and not line.startswith(" " * 10):   # the block ends where its indent does
+            break
+        lines.append(line)
+    script = textwrap.dedent("\n".join(lines))
     bins = tmp_path / "bin"
     bins.mkdir()
     (bins / "zypper").write_text('#!/bin/sh\necho "$@" >> "$LOG"\ncase "$*" in *refresh*) exit 0;; esac\n'
