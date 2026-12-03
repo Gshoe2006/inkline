@@ -307,9 +307,20 @@ jobs:
     runs-on: ubuntu-24.04
     container: opensuse/tumbleweed
     timeout-minutes: 20
+    # openSUSE's download server doesn't always answer ("Failed to retrieve new repository metadata", 7.2.1's first
+    # try): each zypper step refreshes and tries again, up to 5 times over about 5 minutes, before the job fails
+    env:
+      ZYPPER_TRIES: 5
     steps:
       - name: Install tools
-        run: zypper --non-interactive install --no-recommends tar gzip poppler-tools python3
+        shell: bash
+        run: |
+          for i in $(seq 1 "$ZYPPER_TRIES"); do
+            zypper --non-interactive refresh && zypper --non-interactive install --no-recommends tar gzip poppler-tools python3 && break
+            [ "$i" = "$ZYPPER_TRIES" ] && { echo "::error::openSUSE's repositories didn't answer after $ZYPPER_TRIES tries"; exit 1; }
+            echo "::warning::zypper failed (try $i of $ZYPPER_TRIES); trying again in $((30 * i)) s"
+            sleep $((30 * i))
+          done
 
       - uses: actions/checkout@v7
 
@@ -319,8 +330,14 @@ jobs:
           path: dist
 
       - name: Install it on openSUSE and run the self-test with it
+        shell: bash
         run: |
-          zypper --non-interactive install --allow-unsigned-rpm "./dist/inkline-${{ needs.check.outputs.version }}-1.x86_64.rpm"
+          for i in $(seq 1 "$ZYPPER_TRIES"); do   # (its dependencies come from openSUSE's repositories too)
+            zypper --non-interactive install --allow-unsigned-rpm "./dist/inkline-${{ needs.check.outputs.version }}-1.x86_64.rpm" && break
+            [ "$i" = "$ZYPPER_TRIES" ] && { echo "::error::Couldn't install the RPM's dependencies after $ZYPPER_TRIES tries"; exit 1; }
+            echo "::warning::zypper failed (try $i of $ZYPPER_TRIES); trying again in $((30 * i)) s"
+            sleep $((30 * i)); zypper --non-interactive refresh || true
+          done
           QT_QPA_PLATFORM=offscreen INKLINE_EXPECT_FAST=1 inkline --selftest rpm-selftest
           python3 packaging/check_selftest.py rpm-selftest --install-kind rpm
 

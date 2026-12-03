@@ -94,3 +94,30 @@ def test_a_snap_store_outage_doesnt_hold_up_the_release():
     assert 'gh release upload "$V" "$NAME" --clobber' in later and "ref: ${{ steps.release.outputs.version }}" in later
     assert 'NAME="inkline_${V}_${{ matrix.arch }}.snap"' in later        # the name the release would have given it
     assert '-ef "$NAME" ] || cp' in later   # snapcraft already gives it that name: copying it onto itself failed
+
+
+def test_the_opensuse_check_tries_again_when_opensuse_doesnt_answer(tmp_path):
+    """openSUSE's download server at times doesn't answer (7.2.1's first try failed so): the job's zypper steps refresh
+    and try again, up to ZYPPER_TRIES times, and fail only when every try has. The step's own script, run with a
+    zypper that fails a given number of times and a sleep that doesn't wait."""
+    import subprocess
+    import yaml
+    wf = yaml.safe_load(_read(".github", "workflows", "release.yml"))
+    job = wf["jobs"]["rpm-opensuse"]
+    tries = int(job["env"]["ZYPPER_TRIES"])
+    script = next(s for s in job["steps"] if s.get("name") == "Install tools")["run"]
+    bins = tmp_path / "bin"
+    bins.mkdir()
+    (bins / "zypper").write_text('#!/bin/sh\necho "$@" >> "$LOG"\ncase "$*" in *refresh*) exit 0;; esac\n'
+                                 'n=$(grep -c install "$LOG"); [ "$n" -gt "$FAILS" ] || exit 104\n')
+    (bins / "sleep").write_text("#!/bin/sh\necho slept $1 >> \"$LOG\"\n")
+    for f in ("zypper", "sleep"):
+        (bins / f).chmod(0o755)
+    for fails, ok in ((2, True), (tries, False)):
+        log = tmp_path / f"log{fails}"
+        env = {"PATH": f"{bins}:/usr/bin:/bin", "LOG": str(log), "FAILS": str(fails), "ZYPPER_TRIES": str(tries)}
+        r = subprocess.run(["bash", "-e", "-c", script], env=env, capture_output=True, text=True)
+        installs = log.read_text().count("install")
+        assert (r.returncode == 0) == ok, r.stdout + r.stderr
+        assert installs == (fails + 1 if ok else tries)
+        assert ("slept 30" in log.read_text()) and ("slept 60" in log.read_text())
