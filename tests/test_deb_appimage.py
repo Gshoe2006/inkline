@@ -121,11 +121,16 @@ def test_the_opensuse_check_tries_again_when_opensuse_doesnt_answer(tmp_path):
     (bins / "sleep").write_text("#!/bin/sh\necho slept $1 >> \"$LOG\"\n")
     for f in ("zypper", "sleep"):
         (bins / f).chmod(0o755)
+    repos = tmp_path / "repos.d"   # the container's repository files: moved to openSUSE's CDN first (7.3.0)
+    repos.mkdir()
+    (repos / "repo-oss.repo").write_text("[repo-oss]\nbaseurl=http://download.opensuse.org/tumbleweed/repo/oss/\n")
     for fails, ok in ((2, True), (tries, False)):
         log = tmp_path / f"log{fails}"
-        env = {"PATH": f"{bins}:/usr/bin:/bin", "LOG": str(log), "FAILS": str(fails), "ZYPPER_TRIES": str(tries)}
+        env = {"PATH": f"{bins}:/usr/bin:/bin", "LOG": str(log), "FAILS": str(fails), "ZYPPER_TRIES": str(tries),
+               "ZYPP_REPOS": str(repos)}
         r = subprocess.run(["bash", "-e", "-c", script], env=env, capture_output=True, text=True)
         installs = log.read_text().count("install")
         assert (r.returncode == 0) == ok, r.stdout + r.stderr
         assert installs == (fails + 1 if ok else tries)
         assert ("slept 30" in log.read_text()) and ("slept 60" in log.read_text())
+    assert (repos / "repo-oss.repo").read_text() == "[repo-oss]\nbaseurl=https://cdn.opensuse.org/tumbleweed/repo/oss/\n"
