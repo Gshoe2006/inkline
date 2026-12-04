@@ -21,6 +21,7 @@ Scegli un modello in **Crea**: dalla galleria, dall'elenco **Modello** o da **Tu
 - **Riordina**: **Lettere mescolate** o **Lettere mancanti**.
 - **Problema di logica**: indizi e una griglia: chi ha quale animale, colore o sport.
 - **Crittogramma**: un proverbio, o **Il tuo testo**, in un **Codice** di numeri o simboli.
+- **Calcudoku**: ogni gabbia dà il suo numero con il suo segno; ogni numero una volta per riga e colonna.
 
 ## Matematica
 
@@ -31,6 +32,8 @@ Scegli un modello in **Crea**: dalla galleria, dall'elenco **Modello** o da **Tu
 - **Leggere l'ora**: **Orologi** da leggere, lancette da disegnare, o tutte e due.
 - **Frazioni e linee dei numeri**: **Scheda** sceglie frazioni di figure, linee dei numeri o una tavola pitagorica.
 - **Piano cartesiano**: segna i punti per disegnare un'immagine, o battaglia navale per due giocatori.
+- **Operazioni in colonna**: **Metodo** sceglie addizione o sottrazione in colonna, moltiplicazione o divisione.
+- **Grafici e dati**: **Grafico** sceglie una tabella di conteggio, un ideogramma o un istogramma, con domande.
 
 ## Leggere e scrivere
 
@@ -51,5 +54,6 @@ Scegli un modello in **Crea**: dalla galleria, dall'elenco **Modello** o da **Tu
 - **Tabella dei premi**: una tabella di adesivi o un attestato; **Per** dice il motivo.
 - **Carta a quadretti e a righe**: a quadretti, a puntini, isometrica, a righe, righe di scrittura o pentagrammi.
 - **Calendario**: un calendario del mese o un'agenda settimanale, con un'**Immagine** da colorare.
+- **Carte a catena**: carte «Io ho… chi ha…?» da giocare in classe.
 
 Sotto le opzioni del modello: **Traccia un bordo intorno al disegno**, e **Testo della pagina** per un **Titolo**, una riga per il nome e **Più facile da leggere**.

@@ -21,6 +21,7 @@ Choisis un modèle dans **Créer** : dans la galerie, la liste **Modèle** ou *
 - **Lettres mélangées** : lettres en désordre ou **Lettres manquantes**.
 - **Problème de logique** : des indices et une grille : qui a quel animal, quelle couleur ou quel sport.
 - **Cryptogramme** : un proverbe, ou **Ton propre texte**, dans un **Code** de nombres ou de symboles.
+- **Calcudoku** : chaque cage donne son nombre avec son signe ; chaque nombre une fois par ligne et par colonne.
 
 ## Maths
 
@@ -31,6 +32,8 @@ Choisis un modèle dans **Créer** : dans la galerie, la liste **Modèle** ou *
 - **Lire l'heure** : des **Horloges** à lire, des aiguilles à dessiner, ou les deux.
 - **Fractions et droites numériques** : **Fiche** choisit fractions de formes, droites numériques ou table de multiplication.
 - **Repère de coordonnées** : place les points pour dessiner une image, ou une bataille navale à deux joueurs.
+- **Opérations posées** : **Méthode** choisit l'addition ou la soustraction posée, la multiplication ou la division.
+- **Graphiques et données** : **Graphique** choisit un tableau de comptage, un pictogramme ou un diagramme en barres, avec des questions.
 
 ## Lire et écrire
 
@@ -51,5 +54,6 @@ Choisis un modèle dans **Créer** : dans la galerie, la liste **Modèle** ou *
 - **Tableau de récompenses** : un tableau d'autocollants ou un diplôme ; **Pour** dit pourquoi.
 - **Papier quadrillé et ligné** : quadrillé, à points, isométrique, ligné, lignes d'écriture ou portées.
 - **Calendrier** : un calendrier du mois ou un agenda de la semaine, avec une **Image** à colorier.
+- **Cartes en chaîne** : des cartes « J'ai… Qui a… ? » pour jouer en classe.
 
 Sous les options du modèle : **Tracer une bordure autour du dessin**, et **Texte de la page** pour un **Titre**, une ligne pour le prénom et **Plus facile à lire**.

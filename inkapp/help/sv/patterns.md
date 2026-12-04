@@ -21,6 +21,7 @@ Välj ett mönster under **Skapa**: i galleriet, i listan **Mönster** eller med
 - **Ordpussel**: **Blandade bokstäver** eller **Saknade bokstäver**.
 - **Logikpussel**: ledtrådar och ett rutnät, vem som har vilket husdjur, vilken färg eller vilken sport.
 - **Kryptogram**: ett ordspråk, eller **Din egen text**, i en **Kod** av siffror eller symboler.
+- **Calcudoku**: varje bur ger sitt tal med sitt tecken; varje tal en gång per rad och kolumn.
 
 ## Matte
 
@@ -31,6 +32,8 @@ Välj ett mönster under **Skapa**: i galleriet, i listan **Mönster** eller med
 - **Klockan**: **Klockor** att läsa av, visare att rita, eller båda.
 - **Bråk och tallinjer**: **Arbetsblad** väljer bråk av former, tallinjer eller ett multiplikationsrutnät.
 - **Koordinatsystem**: pricka in punkterna för att rita en bild, eller sänka skepp för två spelare.
+- **Uppställningar**: **Metod** väljer addition eller subtraktion med uppställning, multiplikation eller kort division.
+- **Diagram och data**: **Diagram** väljer streckräkning, bilddiagram eller stapeldiagram, med frågor.
 
 ## Läsa och skriva
 
@@ -51,5 +54,6 @@ Välj ett mönster under **Skapa**: i galleriet, i listan **Mönster** eller med
 - **Belöningsschema**: ett klistermärkesschema eller ett diplom; **För** säger vad det gäller.
 - **Rutat och linjerat papper**: rutat, prickat, isometriskt, linjerat, skrivlinjer eller notsystem.
 - **Kalender**: en månadskalender eller veckoplanering, med en **Bild** att färglägga.
+- **Kedjekort**: kort med ”Jag har… vem har…?” att spela med klassen.
 
 Under mönstrets alternativ: **Rita en ram runt mönstret**, och **Sidtext** för en **Rubrik**, en namnrad och **Lättare att läsa**.

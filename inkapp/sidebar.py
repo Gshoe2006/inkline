@@ -16,7 +16,7 @@ from inkengine.i18n import tr
 from inkengine.page import DIGITS, PAGE_KEYS, PANELS, SHEETS, has_answer, pattern_name, sheet_gens
 from inkengine.patterns import (NAMES, WRITES_NAME, blanks, bonds, bingo, clock, coords, drawread, early, crossword, cryptogram, fractions, ladder, lscwc, memory, phonics, planner,
                                 reward, ruled, maths, maze, money, name, scramble, speed, spot, trace, wordday, words,
-                                frames, glass)
+                                frames, glass, charts, column)
 
 from . import jobs, theme, thumbs
 from .jobs import MAX_COPIES
@@ -54,7 +54,11 @@ GEN_OPTIONS = [("mandala", "Mandala (colouring page)"), ("maze", "Maze"), ("truc
                ("blanks", "Fill in the blanks (sentences with a word missing, and a word bank)"),
                ("gridcopy", "Copy the grid (copy a picture square by square)"),
                ("frames", "Comic strips and story frames (panels, story maps, writing frames)"),
-               ("glass", "Stained glass (a window of pieces to colour)")]
+               ("glass", "Stained glass (a window of pieces to colour)"),
+               ("calcudoku", "Calcudoku (cages of numbers that make a sum, every number once a row and column)"),
+               ("column", "Written methods (column adding and taking away, multiplication, short division)"),
+               ("charts", "Charts and data (tally charts, pictograms, bar charts)"),
+               ("loopcards", "Loop cards (I have… who has…? Cut out and play round the class)")]
 GRID_OPTIONS = [("2x2", "2 × 2"), ("3x3", "3 × 3"), ("4x4", "4 × 4"), ("2x1", "2 across × 1"), ("3x2", "3 across × 2"),
                 ("1x2", "1 across × 2"), ("2x3", "2 across × 3")]
 CBN_PATTERN_NOTE = "Repeated spaces share a number, and spaces side by side get different colours."
@@ -91,6 +95,10 @@ COMPLEXITY_HINTS = {
     "gridcopy": "Complexity sets the picture: simpler ones up to 3, numbered squares from 4, and from 7 a bigger copy.",
     "frames": "Complexity sets how many panels or boxes there are, and how many lines to write on.",
     "glass": "Complexity sets how many pieces of glass: about 10 at 1, up to about 150 at 10.",
+    "calcudoku": "Complexity sets the grid and the signs: 3 × 3 adding at 1, up to 6 × 6 with all four signs at 8.",
+    "column": "Complexity sets how many digits, and from when there is carrying, long multiplication or a remainder.",
+    "charts": "Complexity sets how many things, how big the numbers are and what one picture or step stands for.",
+    "loopcards": "Complexity sets how many cards (8 to 20) and the facts: adding, then times tables, then sharing.",
 }
 # hints that say how to do something with a mouse, and how on a touch screen (Sidebar.set_touch)
 TOUCH_HINTS = {
@@ -1043,6 +1051,16 @@ class Sidebar(QFrame):
         self.frames_opts = SubOptions()
         self.frame_kind = self._combo("frame_kind", list(frames.KINDS.items()))
         self.frames_opts.add(OptionRow("Frames", self.frame_kind))
+
+    def _panel_column(self):
+        self.column_opts = SubOptions()
+        self.column_kind = self._combo("column_kind", list(column.KINDS.items()))
+        self.column_opts.add(OptionRow("Method", self.column_kind))
+
+    def _panel_charts(self):
+        self.charts_opts = SubOptions()
+        self.chart_kind = self._combo("chart_kind", list(charts.KINDS.items()))
+        self.charts_opts.add(OptionRow("Chart", self.chart_kind))
 
     def _panel_glass(self):
         self.glass_opts = SubOptions()
@@ -2176,6 +2194,10 @@ def _page_detail(gen, p):
         return tr(frames.KINDS.get(p.get("frame_kind", "comic"), ""))
     if gen == "glass":
         return tr(glass.SHAPES.get(p.get("glass_shape", "arch"), ""))
+    if gen == "column":
+        return tr(column.KINDS.get(p.get("column_kind", "add"), ""))
+    if gen == "charts":
+        return tr(charts.KINDS.get(p.get("chart_kind", "tally"), ""))
     if gen == "reward":
         return tr(reward.KINDS.get(p.get("reward_kind", "chart"), ""))
     if gen == "early":
@@ -2269,6 +2291,8 @@ PATTERN_PANELS = {
     "ruled": (("ruled",), "ruled_kind ruled_opts"),
     "frames": (("frames",), "frame_kind frames_opts"),
     "glass": (("glass",), "glass_opts glass_shape"),
+    "column": (("column",), "column_kind column_opts"),
+    "charts": (("charts",), "chart_kind charts_opts"),
     "reward": (("reward",), "reward_kind reward_opts reward_text"),
     "early": (("early",), "early_kind early_opts"),
     "bingo": (("bingo",), "bingo_kind bingo_note bingo_opts bingo_theme bingo_theme_row bingo_words bingo_words_row"),

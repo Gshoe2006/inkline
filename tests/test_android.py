@@ -309,8 +309,8 @@ def test_the_screenshot_pass_shows_each_page_and_waits_for_each_picture(tmp_path
     assert os.environ["INKLINE_CONFIG_DIR"] == cfg
     prefs = json.load(open(os.path.join(cfg, "preferences.json"), encoding="utf-8"))
     assert prefs == {"tour_seen": True, "update_check": False}   # no tour, no "Check for updates?" box
-    assert [n for n, _a in screens.STEPS] == ["1-create", "2-preview", "3-booklet", "4-print-options",
-                                               "5-print-dialog"]
+    assert [n for n, _a in screens.STEPS] == ["1-create", "2-preview", "3-stained-glass", "4-worksheet", "5-booklet",
+                                               "6-print-options", "7-print-dialog"]
     done = []
     steps = [("a", lambda w: done.append("a")), ("b", lambda w: done.append("b")),
              ("c", lambda w: 1 / 0)]   # a step that fails still gets its turn
@@ -345,7 +345,7 @@ def test_the_print_dialog_step_is_announced_before_it_opens(tmp_path):
     d._next()
     assert seen == ["z-print"]
     sh = open(os.path.join(ROOT, "packaging", "android", "screenshots.sh"), encoding="utf-8").read()
-    assert '[ "$taken" -ge 5 ] && break' in sh
+    assert '[ "$taken" -ge 7 ] && break' in sh
 
 
 def test_the_screenshot_pass_drives_the_real_window(tmp_path, monkeypatch):

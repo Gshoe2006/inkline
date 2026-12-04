@@ -49,7 +49,7 @@ LENGTHS = {"title": 80, "pack_words": 600, "pack_days": 200, "reward_text": 60, 
 
 def _choices():
     from . import pack, poster, vertical
-    from .patterns import (blanks, bonds, bingo, clock, coords, drawread, early, crossword, cryptogram, fractions, frames, glass, ladder, maths, memory, money, phonics, planner,
+    from .patterns import (blanks, bonds, bingo, charts, clock, column, coords, drawread, early, crossword, cryptogram, fractions, frames, glass, ladder, maths, memory, money, phonics, planner,
                            reward, ruled, name, scramble, speed, spot, trace, wordday, words)
     try:
         from .photo import STYLES
@@ -57,7 +57,7 @@ def _choices():
         STYLES = None
     return {"gen": set(NAMES), "paper": set(PAPER), "orient": {"portrait", "landscape"}, "maze_shape": set(maze.SHAPE_NAMES),
             "spot_base": set(spot.BASES), "ws_theme": set(words.THEME_NAMES) | {"custom"}, "name_bg": set(name.BACKGROUNDS),
-            "age": {"any", "4-6", "7-9", "10+"}, "sheet": set(SHEETS) | {"free"}, "maths_kind": set(maths.KINDS), "clock_task": set(clock.TASKS), "frac_kind": set(fractions.KINDS), "ruled_kind": set(ruled.KINDS), "frame_kind": set(frames.KINDS), "glass_shape": set(glass.SHAPES), "reward_kind": set(reward.KINDS), "bingo_kind": set(bingo.KINDS), "early_kind": set(early.KINDS), "bingo_theme": set(words.THEME_NAMES) | {"custom"}, "money": set(money.CURRENCIES), "pack_theme": set(pack.THEME_NAMES), "trace_source": set(trace.SOURCES), "trace_dir": set(vertical.DIRECTIONS), "read_dir": set(vertical.DIRECTIONS), "trace_style": set(trace.LETTERS), "trace_hand": set(trace.HANDS), "cross_theme": set(crossword.THEME_NAMES),
+            "age": {"any", "4-6", "7-9", "10+"}, "sheet": set(SHEETS) | {"free"}, "maths_kind": set(maths.KINDS), "clock_task": set(clock.TASKS), "frac_kind": set(fractions.KINDS), "ruled_kind": set(ruled.KINDS), "frame_kind": set(frames.KINDS), "glass_shape": set(glass.SHAPES), "column_kind": set(column.KINDS), "chart_kind": set(charts.KINDS), "reward_kind": set(reward.KINDS), "bingo_kind": set(bingo.KINDS), "early_kind": set(early.KINDS), "bingo_theme": set(words.THEME_NAMES) | {"custom"}, "money": set(money.CURRENCIES), "pack_theme": set(pack.THEME_NAMES), "trace_source": set(trace.SOURCES), "trace_dir": set(vertical.DIRECTIONS), "read_dir": set(vertical.DIRECTIONS), "trace_style": set(trace.LETTERS), "trace_hand": set(trace.HANDS), "cross_theme": set(crossword.THEME_NAMES),
             "crypto_code": set(cryptogram.KINDS), "crypto_source": set(cryptogram.SOURCES), "ladder_kind": set(ladder.KINDS),
             "cal_kind": set(planner.KINDS), "cal_art": set(planner.BACKGROUNDS), "cal_start": set(planner.WEEK_STARTS),
             "scramble_kind": set(scramble.KINDS), "speed_count": set(dict(speed.COUNTS)), "speed_order": set(speed.ORDERS),
@@ -118,6 +118,8 @@ class Settings:
     ruled_kind: str = "squared"  # graph and lined paper: patterns.ruled.KINDS
     frame_kind: str = "comic"    # comic and story frames: patterns.frames.KINDS (comic strip, story map, writing frame)
     glass_shape: str = "arch"    # stained glass: patterns.glass.SHAPES (arched window, round window, whole page)
+    column_kind: str = "add"     # written methods: patterns.column.KINDS (adding, taking away, multiplication, division)
+    chart_kind: str = "tally"    # charts and data: patterns.charts.KINDS (tally chart, pictogram, bar chart)
     reward_kind: str = "chart"   # rewards: patterns.reward.KINDS (sticker chart, certificate)
     reward_text: str = ""        # rewards: what it's for ("reading every day")
     bingo_kind: str = "numbers"  # bingo: patterns.bingo.KINDS (numbers, words, sums)
@@ -245,7 +247,7 @@ class Settings:
 
 # What each page of a booklet built page by page keeps for itself; the rest is the booklet's.
 PAGE_KEYS = ("gen", "seed", "complexity", "cbn", "cbn_colours", "cbn_maths", "maze_shape", "maze_word", "ws_theme", "ws_words",
-             "name_text", "name_bg", "spot_base", "maths_kind", "money", "frac_kind", "ruled_kind", "frame_kind", "glass_shape", "reward_kind", "reward_text", "bingo_kind", "bingo_theme", "bingo_words", "early_kind", "crypto_code", "crypto_source", "crypto_text", "ladder_kind",
+             "name_text", "name_bg", "spot_base", "maths_kind", "money", "frac_kind", "ruled_kind", "frame_kind", "glass_shape", "column_kind", "chart_kind", "reward_kind", "reward_text", "bingo_kind", "bingo_theme", "bingo_words", "early_kind", "crypto_code", "crypto_source", "crypto_text", "ladder_kind",
              "cal_kind", "cal_month", "cal_year", "cal_start", "cal_art", "scramble_kind", "speed_count", "speed_tables",
              "speed_order", "speed_op", "speed_chart", "draw_source", "draw_text", "coord_kind", "coord_answer", "memory_kind", "memory_words", "bonds_to", "bonds_missing", "bonds_style", "bonds_count",
              "phonics_stage", "phonics_task", "wotd_word", "wotd_boxes", "blanks_source", "blanks_text", "blanks_count",
@@ -689,7 +691,7 @@ def draw_page(ctx, g, spec, s, keep=False):
 
 
 # patterns whose page is no picture for a cover (worksheets with nothing to solve): their books get a mandala
-NO_COVER_ART = ("trace", "calendar", "lscwc", "drawread", "memory", "wordday", "frames")
+NO_COVER_ART = ("trace", "calendar", "lscwc", "drawread", "memory", "wordday", "frames", "loopcards")
 
 
 def backs_page(spec):

@@ -10,27 +10,30 @@ Choose a pattern on **Create**, from the gallery, the **Pattern** list or **All 
 - **Name page**: a name or word in bubble letters. **Around the letters** fills the page round it.
 - **Symmetry**: shade the mirror half.
 - **Stained glass**: glass pieces to colour, in an arched or round **Window** or the whole page; it can be **Colour by number**.
-- **Copy the grid**: copy a picture square by square; numbered squares from complexity 4, a bigger copy from 7.
+- **Copy the grid**: copy a picture square by square; bigger from complexity 7.
 
 ## Puzzles
 
 - **Maze**: **Maze shape** can be a heart, star, fish, house or **A word or name**.
 - **Dot-to-dot**, **Sudoku**, **Kakuro** and **Nonogram**: every sudoku, kakuro and nonogram has exactly one solution.
 - **Word search** and **Crossword**: **Words from** a theme, sight words or **Your own list**.
-- **Spot the difference**: **Picture** chooses what the two copies are drawn from.
+- **Spot the difference**: **Picture** chooses the drawing.
 - **Unscramble**: **Mixed-up letters** or **Missing letters**.
 - **Logic puzzle**: clues and a grid, who has which pet, colour or sport.
 - **Cryptogram**: a saying, or **Your own text**, in a **Code** of numbers or symbols.
+- **Calcudoku**: each cage makes its number with its sign; each number once a row and column.
 
 ## Maths
 
 - **Maths drill**: **Sums** chooses adding, taking away, times tables, number bonds, sharing, missing numbers or **Money**.
-- **Times-table speed test**: **How many facts**, **Tables**, **Order**, **Times or sharing**, and a progress chart.
-- **Number bonds**: a whole and its two parts, one left empty; **Numbers**, **Missing number**, **Drawn as** circles or a bar model, and **How many**.
+- **Times-table speed test**: facts against the clock, with a progress chart.
+- **Number bonds**: a whole and its two parts, as circles or a bar model.
 - **Early maths**: **Pictures** chooses ten frames, number bonds, tens and ones, or counting, for ages 4–6.
 - **Telling the time**: **Clocks** to read, hands to draw, or both.
 - **Fractions and number lines**: **Worksheet** chooses fractions of shapes, number lines or a times grid.
 - **Coordinate grid**: plot the points to draw a picture, or Battleships for two players.
+- **Written methods**: **Method** chooses column adding, taking away, multiplication or short division.
+- **Charts and data**: **Chart** chooses a tally chart, pictogram or bar chart, with questions.
 
 ## Reading and writing
 
@@ -39,7 +42,7 @@ Choose a pattern on **Create**, from the gallery, the **Pattern** list or **All 
 - **Reading comprehension**: a passage for the age, with questions; in Japanese and Chinese, **Writing direction** can write it down in columns.
 - **Draw what you read**: **Sentences** with a box to draw in.
 - **Word ladder**: change one letter at a time; **Clue** can mark the letter that changes.
-- **Sound sort**: words to sort into columns by their sounds; **Sounds** chooses the stage, and **Task** whether they're written in or cut out and stuck (**Cut and stick**).
+- **Sound sort**: words to sort into columns by their sounds, written in or cut out and stuck.
 - **Word of the day**: type a **Word**, or leave it empty for one for the age; **Boxes** chooses what's on the sheet.
 - **Fill in the blanks**: Inkline's **Sentences**, or **Your words**: words, or sentences with the missing word in [brackets].
 - **Comic and story frames**: **Frames** chooses a comic strip, a story map or a writing frame.
@@ -47,9 +50,10 @@ Choose a pattern on **Create**, from the gallery, the **Pattern** list or **All 
 ## Classroom
 
 - **Bingo**: **Call out** numbers, words or sums. With copies, every card is different, and the answer page is the caller's sheet.
-- **Memory cards**: **Cards** to cut out; **Card backs** adds a page to print on the back (print double-sided, flipping on the long edge).
+- **Memory cards**: **Cards** to cut out; **Card backs** adds a page for their backs.
 - **Reward chart**: a sticker chart or certificate; **For** says what it's for.
 - **Graph and lined paper**: squared, dot, isometric, lined, handwriting lines or music staves.
 - **Calendar**: a month calendar or weekly planner, with a **Picture** to colour.
+- **Loop cards**: I have… who has…? cards to play round the class.
 
 Under the pattern's options: **Draw a border around the design**, and **Page text** for a **Title**, a name line and **Easier to read**.

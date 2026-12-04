@@ -12,14 +12,28 @@ SETTLE = 4000    # ms for a page to be drawn after it's shown
 WAIT = 90000     # ms to wait for the screenshot before going on without it
 POLL = 500
 
+
+
+def _show(w, **settings):
+    """Another design, shown in the preview (its own page on a phone)."""
+    w.state.update(**settings)
+    w.sidebar.load()
+    w._changed(next(iter(settings)))
+    w._rail_key("make")
+    w._bottom_chosen("preview")
+
+
 # (name, what to do to the window): Create with the mandala Inkline opens on, the preview (its own page on a
-# phone), Booklet, Print's options, then Print itself, which opens Android's print dialog
+# phone), a stained glass window and a maths worksheet in the preview, Booklet, Print's options, then Print itself,
+# which opens Android's print dialog
 STEPS = [
     ("1-create", lambda w: w._rail_key("make")),
     ("2-preview", lambda w: w._bottom_chosen("preview")),
-    ("3-booklet", lambda w: w._rail_key("booklet")),
-    ("4-print-options", lambda w: w._rail_key("print")),
-    ("5-print-dialog", lambda w: w.print_()),
+    ("3-stained-glass", lambda w: _show(w, gen="glass", glass_shape="arch", seed=4242, complexity=5)),
+    ("4-worksheet", lambda w: _show(w, gen="column", column_kind="add", seed=17, complexity=4)),
+    ("5-booklet", lambda w: w._rail_key("booklet")),
+    ("6-print-options", lambda w: w._rail_key("print")),
+    ("7-print-dialog", lambda w: w.print_()),
 ]
 
 

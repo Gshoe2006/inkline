@@ -6,6 +6,70 @@ To release a new version, add a section headed `## <version>` (the same text as 
 pull request that bumps `VERSION`. When it merges, `.github/workflows/release.yml` builds the packages
 and publishes a GitHub Release with that section as its notes.
 
+## 7.4.0 - 2026-12-04
+
+Inkline 7.4 has four new maths things to make: Calcudoku puzzles, sums set out to work on paper, charts to read, and loop cards to play as a class.
+
+### What's new
+
+- **Calcudoku.** A square grid split into cages. Every row and column has each number once, and the numbers in each cage make the number in its corner with its sign. **Complexity** goes from 3 × 3 with adding only, through 4 × 4 with taking away and 5 × 5 with times, to 6 × 6 with all four signs. Every puzzle has exactly one answer, and the answer page fills it in.
+- **Written methods.** Sums in squared columns, a digit to a square: **Method** chooses **Column adding**, **Column taking away**, **Multiplication** (long multiplication from complexity 7) or **Short division** (with remainders from 7). The youngest get sums with no carrying or exchanging. The answer page shows the working: carried digits, the two rows of a long multiplication, and the remainders in a short division.
+- **Charts and data.** **Chart** chooses a **Tally chart**, a **Pictogram** with its picture key, or a **Bar chart**, with questions to answer from it: how many of one thing, which has the most and the fewest, how many altogether, and the difference between two. Older children get more things, bigger numbers and half pictures. The answer page writes the answers in.
+- **Loop cards.** "I have… Who has…?" cards to cut out and hand round a class: 8 to 20 cards of adding and taking away, times tables or sharing, each answering the card before, all the way round the loop back to **Start here**.
+- All four are in the gallery, can be searched for, follow **Age**, go in booklets and projects, and are in the user guide in every language. Inkengine is now 1.4.0 (**Help → About Inkline**, `inkline --version`).
+
+### Upgrading
+
+Nothing changes in what Inkline needs. Your presets, settings, projects, recent files and printer carry over. If you have 5.6 or later, Inkline offers this update itself (**Help → Check for updates…**); otherwise, install it as below.
+
+**Windows**
+Run `inkline-7.4.0-windows-setup.exe`, or unzip `inkline-7.4.0-windows-portable.zip` and run `Inkline\Inkline.exe`.
+
+**macOS**
+Open `inkline-7.4.0-macos.dmg` and drag Inkline to Applications. It isn't signed by Apple yet, so the first time, Control-click Inkline and choose **Open**.
+
+**Debian / Ubuntu / Linux Mint / Pop!_OS / Raspberry Pi OS**
+```sh
+sudo apt install ./inkline_7.4.0-1_amd64.deb     # or _arm64.deb on ARM64
+```
+
+**Fedora / openSUSE**
+```sh
+sudo dnf install ./inkline-7.4.0-1.x86_64.rpm    # or .aarch64.rpm; openSUSE: sudo zypper install --allow-unsigned-rpm …
+```
+
+**Arch / CachyOS / Manjaro**
+```sh
+sudo pacman -U inkline-7.4.0-1-any.pkg.tar.zst
+```
+
+**Snap**
+```sh
+sudo snap install --dangerous ./inkline_7.4.0_amd64.snap   # or _arm64.snap
+```
+
+**Any distro, nothing installed**
+```sh
+chmod +x inkline-7.4.0-x86_64.AppImage && ./inkline-7.4.0-x86_64.AppImage   # or -aarch64.AppImage
+```
+
+**Any other distro**
+```sh
+sh inkline-7.4.0.run            # or --system for every user
+```
+
+**Flatpak**
+```sh
+flatpak install --user inkline-7.4.0.flatpak
+```
+
+**Android** (phones and tablets with Android 9 or later)
+Download `inkline-7.4.0-android-aarch64.apk` on the phone (`-x86_64.apk` for an emulator or a Chromebook with an Intel or AMD processor) and open it. Android asks once to allow installing apps from your browser or file manager.
+
+### Found a problem?
+
+Please open an issue saying what you did, what you expected, and what happened. Include your system (distro, Windows or macOS version), and the printer if it's about printing.
+
 ## 7.3.0 - 2026-12-04
 
 Inkline 7.3 has three new things to make: stained glass windows to colour, pictures to copy square by square, and comic strips and story frames to plan and write a story.

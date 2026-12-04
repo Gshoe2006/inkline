@@ -38,6 +38,10 @@
     python3 -m inkengine gridcopy --complexity 8 --answers -o copy.pdf    (copy the grid, an enlargement)
     python3 -m inkengine frames --frames story -o story.pdf    (comic strip, story map or writing frame)
     python3 -m inkengine glass --window round -o window.pdf    (stained glass)
+    python3 -m inkengine calcudoku --complexity 8 --answers -o calcudoku.pdf
+    python3 -m inkengine column --method div --complexity 8 --answers -o division.pdf    (written methods)
+    python3 -m inkengine charts --chart bar --answers -o bars.pdf    (tally chart, pictogram or bar chart)
+    python3 -m inkengine loopcards --complexity 6 -o loop.pdf    (I have... who has...?)
     python3 -m inkengine memory --cards words --card-backs -o cards.pdf    (memory cards, backs on page 2)
     python3 -m inkengine memory --cards custom --pairs "cat: chat; dog: chien" -o french.pdf
     python3 -m inkengine bonds --bonds-to 20 --bonds-style bar --answers -o bonds.pdf    (number bonds)
@@ -54,7 +58,7 @@ import sys
 
 from .page import PageSpec, Settings, answer_page, backs_page, has_answer, pattern_name, single_page
 from . import i18n, photo, poster
-from .patterns import (GENERATORS, blanks, bonds, frames, glass, phonics, wordday, coords, cryptogram, drawread, maze, memory, name, planner, scramble, speed, spot,
+from .patterns import (GENERATORS, blanks, bonds, charts, column, frames, glass, phonics, wordday, coords, cryptogram, drawread, maze, memory, name, planner, scramble, speed, spot,
                        words)
 
 
@@ -90,6 +94,8 @@ def main(argv=None):
     sp.add_argument("--progress-chart", action="store_true", help="a chart to colour in after each try")
     ap.add_argument("--draw-sentences", default="", help="draw what you read: your own sentences, separated by ;")
     ap.add_argument("--frames", default="comic", choices=sorted(frames.KINDS), help="comic and story frames: which page")
+    ap.add_argument("--method", default="add", choices=sorted(column.KINDS), help="written methods: which method")
+    ap.add_argument("--chart", default="tally", choices=sorted(charts.KINDS), help="charts and data: which chart")
     ap.add_argument("--window", default="arch", choices=sorted(glass.SHAPES), help="stained glass: the window's shape")
     ap.add_argument("--coords", default="plot", choices=sorted(coords.KINDS), help="coordinate grid: plot the points or battleships")
     mc = ap.add_argument_group("memory cards (pattern: memory)")
@@ -178,7 +184,7 @@ def main(argv=None):
                  speed_tables=a.tables[:speed.MAX_TABLES], speed_order="order" if a.in_order else "mixed",
                  speed_op=a.sharing, speed_chart=a.progress_chart,
                  draw_source="custom" if a.draw_sentences.strip() else "sentences", draw_text=a.draw_sentences[:drawread.MAX_TEXT],
-                 coord_kind=a.coords, frame_kind=a.frames, glass_shape=a.window, memory_kind="custom" if a.pairs.strip() else a.cards,
+                 coord_kind=a.coords, frame_kind=a.frames, glass_shape=a.window, column_kind=a.method, chart_kind=a.chart, memory_kind="custom" if a.pairs.strip() else a.cards,
                  memory_words=a.pairs[:memory.MAX_TEXT], memory_backs=a.card_backs,
                  bonds_to=a.bonds_to, bonds_missing=a.bonds_missing, bonds_style=a.bonds_style,
                  bonds_count=a.how_many if a.how_many in dict(bonds.COUNTS) else 8,

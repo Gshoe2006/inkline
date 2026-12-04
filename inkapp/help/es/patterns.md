@@ -21,6 +21,7 @@ Elige un diseño en **Crear**: en la galería, en la lista **Diseño** o en **To
 - **Letras desordenadas**: letras mezcladas o **Letras que faltan**.
 - **Problema de lógica**: pistas y una cuadrícula: quién tiene qué mascota, color o deporte.
 - **Criptograma**: un refrán, o **Tu propio texto**, en un **Código** de números o símbolos.
+- **Calcudoku**: cada jaula da su número con su signo; cada número una vez por fila y columna.
 
 ## Matemáticas
 
@@ -31,6 +32,8 @@ Elige un diseño en **Crear**: en la galería, en la lista **Diseño** o en **To
 - **La hora**: **Relojes** para leer, agujas para dibujar, o ambas cosas.
 - **Fracciones y rectas numéricas**: **Ficha** elige fracciones de figuras, rectas numéricas o una tabla de multiplicar.
 - **Cuadrícula de coordenadas**: coloca los puntos para dibujar una imagen, o Hundir la flota para dos jugadores.
+- **Operaciones en columna**: **Método** elige suma o resta en columna, multiplicación o división corta.
+- **Gráficos y datos**: **Gráfico** elige una tabla de conteo, un pictograma o un gráfico de barras, con preguntas.
 
 ## Leer y escribir
 
@@ -51,5 +54,6 @@ Elige un diseño en **Crear**: en la galería, en la lista **Diseño** o en **To
 - **Tabla de premios**: una tabla de pegatinas o un diploma; **Por** dice el motivo.
 - **Papel cuadriculado y pautado**: cuadriculado, de puntos, isométrico, de rayas, de caligrafía o pentagramas.
 - **Calendario**: un calendario del mes o una agenda semanal, con un **Dibujo** para colorear.
+- **Tarjetas en cadena**: tarjetas de «Yo tengo… ¿quién tiene…?» para jugar en clase.
 
 Bajo las opciones del diseño: **Dibujar un borde alrededor del diseño**, y **Texto de la página** para un **Título**, una línea para el nombre y **Más fácil de leer**.

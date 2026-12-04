@@ -99,6 +99,9 @@ release, next to the APKs. Everything for the listing is in the repository or th
 
 ### Before the first submission
 
+- **Try the signed build on a real phone first.** Install `inkline-<version>-android-aarch64.apk` from the GitHub
+  release (it's signed with the release key, as the bundle is; uninstall a debug build first, as its key differs) and
+  check opening an image, Save PDF, Print, Back, the menus and Help → About, and a few patterns at phone size.
 - **Updates on Android** are handled: Play's policy doesn't let an app installed from Play point people to a newer
   version elsewhere, so a copy Android says came from Play (installer `com.android.vending`, install kind
   `android-play` in `updater.py`) never checks; Help → Check for updates says Google Play keeps it up to date. A
@@ -130,7 +133,8 @@ release, next to the APKs. Everything for the listing is in the repository or th
      deletion requests then don't apply. Inkline is open source, and this matches `privacy.md`.
    - Government app, financial features, health, news, COVID-19: no.
 4. **Store listing** (Grow users → Store presence → Main store listing): paste the fields from `listing.md`; upload
-   the icon, the feature graphic, 2 to 8 phone screenshots from **play-screenshots**, and tablet ones from
+   the icon, the feature graphic, the 7 phone screenshots from **play-screenshots** (Create, the preview, a stained
+   glass window, a maths worksheet, Booklet, Print's options and Android's print dialog; Play takes 2 to 8), and tablet ones from
    **play-screenshots-tablet** if there are some. Store settings: category Education (or Art & Design), contact
    email, website `https://github.com/Gshoe2006/inkline`.
 

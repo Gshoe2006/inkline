@@ -9,43 +9,51 @@ workflow's **play-graphics** download), the screenshots from its **play-screensh
 Inkline: Printable Pages
 
 ## Short description
-Colouring pages, mazes, puzzles and worksheets to print, made up or from photos
+Colouring pages, puzzles and worksheets to print, made up or from your photos
 
 ## Full description
-Inkline makes black-and-white pages for printing: colouring pages, puzzles, classroom worksheets and little books, made up fresh every time or made from your own photos.
+Inkline makes black-and-white pages for printing: colouring pages, puzzles, classroom worksheets and little books, made up fresh every time or made from your own photos. Choose a child's age and it sets everything to suit them.
 
-MAKE ONE UP
-• Mandala colouring pages, woven tiles, topographic contours and flow lines
-• Mazes: rectangular, or shaped like a heart, a star, a fish, a house, or any word or name
-• Dot-to-dots, word searches and spot the difference, with answer pages
-• Sudoku, kakuro and nonograms, each with exactly one solution
-• Name pages in bubble letters, and colour-by-number pages with a crayon key
+COLOURING AND ART
+• Mandalas, woven tiles, topographic contours, flow lines and stained glass windows, any of them as colour by number with a crayon key
+• Name pages in bubble letters, symmetry to finish, and pictures to copy square by square
 
-CLASSROOM WORKSHEETS
-• Maths drills (adding, taking away, times tables, number bonds, money), fractions, number lines and telling the time
-• Handwriting to trace, crosswords, unscramble sheets, spelling tests and reading comprehension, each with an answer page
-• Early maths with pictures for ages 4 to 6: ten frames, number bonds and counting
-• Bingo cards, a different card for every child, with a caller's sheet
-• A worksheet pack for the whole week, set for the age you choose, with a name line and answers
-• Grid, dot, lined and handwriting paper, sticker charts and certificates with each child's name
+PUZZLES
+• Mazes, rectangular or shaped like a heart, a star, a fish, a house, or any word or name
+• Sudoku, kakuro, Calcudoku and nonograms, each with exactly one solution
+• Dot-to-dots, word searches, crosswords from your own words, spot the difference, logic puzzles, cryptograms and word ladders, with answer pages
+
+MATHS
+• Maths drills (adding, taking away, times tables, number bonds, sharing, missing numbers, money) and times-table speed tests
+• Written methods: column adding and taking away, long multiplication and short division, with the working on the answer page
+• Charts and data: tally charts, pictograms and bar charts with questions
+• Fractions, number lines, telling the time, coordinate grids and Battleships, and early maths with pictures for ages 4 to 6
+
+READING AND WRITING
+• Handwriting to trace in your country's school style, print or joined-up
+• Spelling tests, look-say-cover-write-check, reading comprehension, fill in the blanks, sound sorts and a word of the day
+• Comic strips, story maps and writing frames to plan and write a story
+
+CLASSROOM
+• A different bingo card for every child, memory cards, and "I have… who has…?" loop cards for the whole class
+• A worksheet pack for the week, class sets with each child's name, sticker charts, certificates, calendars, and grid, dot and lined paper
+• Save word lists and templates, and share them with other teachers
 
 FROM YOUR PHOTOS
-• Turn a photo into a colouring page (a line drawing), colour by number, halftone dots, engraving lines, stippling or a nonogram puzzle that reveals the picture
-• Rotate, zoom and crop before converting
-• Make a colouring book from several photos, one page each, with a cover
+• Turn a photo into a line drawing to colour, colour by number, halftone dots, engraving lines, stippling, a dot-to-dot or a nonogram that reveals the picture
+• Make a colouring book from several photos, with a cover
 
 BOOKLETS AND POSTERS
-• Booklets of any pattern with a cover, page numbers, difficulty that rises page by page and answer pages
-• Fold-and-staple books: two half-size pages per side, double-sided, that fold into a real little book
-• Posters printed big across several sheets, with trim marks for putting them together
+• Booklets with a cover, page numbers, difficulty that rises page by page and answer pages
+• Fold-and-staple books that fold into a real little book, and posters printed big across several sheets
 
-EASY TO PRINT
-• Print straight to your printer through Android's print service, or save a PDF or PNG
-• Letter or A4, with the page shown exactly as it will print
-• "Easier to read" text in Atkinson Hyperlegible Next, made for readers with low vision
+MADE FOR PHONES AND TABLETS
+• Big controls for fingers, one column on a phone, the preview beside the options on a tablet
+• Print straight to your printer through Android's print service, or save a PDF, PNG or SVG
+• "Easier to read" text for readers with low vision, and a built-in guide
 • In English, Spanish, French, Portuguese, German, Italian, Dutch, Polish, Swedish, Ukrainian, Russian, Japanese, Chinese, Korean, Arabic and Hebrew
 
-Inkline is free and open source (GPL-3.0). It has no ads, no accounts and no in-app purchases, and it collects no data: everything you make stays on your device. It works offline; it only uses the internet if you let it check GitHub for a new version or show templates other teachers have shared.
+Inkline is free and open source (GPL-3.0). It has no ads, no accounts and no in-app purchases, and it collects no data: everything you make stays on your device. It works offline, and only goes online if you let it show templates other teachers have shared.
 
 ## App category
 Education (or Art & Design)
