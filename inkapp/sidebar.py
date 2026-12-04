@@ -15,7 +15,8 @@ from inkengine import ages, arrange, book, cbn, i18n, pack, photo
 from inkengine.i18n import tr
 from inkengine.page import DIGITS, PAGE_KEYS, PANELS, SHEETS, has_answer, pattern_name, sheet_gens
 from inkengine.patterns import (NAMES, WRITES_NAME, blanks, bonds, bingo, clock, coords, drawread, early, crossword, cryptogram, fractions, ladder, lscwc, memory, phonics, planner,
-                                reward, ruled, maths, maze, money, name, scramble, speed, spot, trace, wordday, words)
+                                reward, ruled, maths, maze, money, name, scramble, speed, spot, trace, wordday, words,
+                                frames, glass)
 
 from . import jobs, theme, thumbs
 from .jobs import MAX_COPIES
@@ -50,7 +51,10 @@ GEN_OPTIONS = [("mandala", "Mandala (colouring page)"), ("maze", "Maze"), ("truc
                ("bonds", "Number bonds (a whole and its two parts, as circles or bar models)"),
                ("phonics", "Sound sort (sort words into columns by their sounds)"),
                ("wordday", "Word of the day (write it, draw it, say what it means)"),
-               ("blanks", "Fill in the blanks (sentences with a word missing, and a word bank)")]
+               ("blanks", "Fill in the blanks (sentences with a word missing, and a word bank)"),
+               ("gridcopy", "Copy the grid (copy a picture square by square)"),
+               ("frames", "Comic strips and story frames (panels, story maps, writing frames)"),
+               ("glass", "Stained glass (a window of pieces to colour)")]
 GRID_OPTIONS = [("2x2", "2 × 2"), ("3x3", "3 × 3"), ("4x4", "4 × 4"), ("2x1", "2 across × 1"), ("3x2", "3 across × 2"),
                 ("1x2", "1 across × 2"), ("2x3", "2 across × 3")]
 CBN_PATTERN_NOTE = "Repeated spaces share a number, and spaces side by side get different colours."
@@ -84,6 +88,9 @@ COMPLEXITY_HINTS = {
     "wordday": "Complexity sets Inkline's word for the age and, with Boxes on Automatic, the boxes.",
     "blanks": "Complexity sets the sentences: shorter ones up to 3; from 7 the word bank has two words too many.",
     "clock": "Complexity goes from o'clock and half past to quarters, five minutes and any minute.",
+    "gridcopy": "Complexity sets the picture: simpler ones up to 3, numbered squares from 4, and from 7 a bigger copy.",
+    "frames": "Complexity sets how many panels or boxes there are, and how many lines to write on.",
+    "glass": "Complexity sets how many pieces of glass: about 10 at 1, up to about 150 at 10.",
 }
 # hints that say how to do something with a mouse, and how on a touch screen (Sidebar.set_touch)
 TOUCH_HINTS = {
@@ -1031,6 +1038,16 @@ class Sidebar(QFrame):
         self.ruled_opts = SubOptions()
         self.ruled_kind = self._combo("ruled_kind", list(ruled.KINDS.items()))
         self.ruled_opts.add(OptionRow("Paper", self.ruled_kind))
+
+    def _panel_frames(self):
+        self.frames_opts = SubOptions()
+        self.frame_kind = self._combo("frame_kind", list(frames.KINDS.items()))
+        self.frames_opts.add(OptionRow("Frames", self.frame_kind))
+
+    def _panel_glass(self):
+        self.glass_opts = SubOptions()
+        self.glass_shape = self._combo("glass_shape", list(glass.SHAPES.items()))
+        self.glass_opts.add(OptionRow("Window", self.glass_shape))
 
     def _panel_reward(self):
         self.reward_opts = SubOptions()
@@ -2155,6 +2172,10 @@ def _page_detail(gen, p):
         return tr(maths.KINDS.get(p.get("maths_kind", "add"), ""))
     if gen == "ruled":
         return tr(ruled.KINDS.get(p.get("ruled_kind", "squared"), ""))
+    if gen == "frames":
+        return tr(frames.KINDS.get(p.get("frame_kind", "comic"), ""))
+    if gen == "glass":
+        return tr(glass.SHAPES.get(p.get("glass_shape", "arch"), ""))
     if gen == "reward":
         return tr(reward.KINDS.get(p.get("reward_kind", "chart"), ""))
     if gen == "early":
@@ -2246,6 +2267,8 @@ PATTERN_PANELS = {
     "maths": (("maths",), "maths_kind maths_opts money money_row"),
     "frac": (("fractions",), "frac_kind frac_opts"),
     "ruled": (("ruled",), "ruled_kind ruled_opts"),
+    "frames": (("frames",), "frame_kind frames_opts"),
+    "glass": (("glass",), "glass_opts glass_shape"),
     "reward": (("reward",), "reward_kind reward_opts reward_text"),
     "early": (("early",), "early_kind early_opts"),
     "bingo": (("bingo",), "bingo_kind bingo_note bingo_opts bingo_theme bingo_theme_row bingo_words bingo_words_row"),

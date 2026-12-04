@@ -35,8 +35,8 @@
    "what": "booklet",
    "pages": 5,
    "file": "templates/spelling-week.inklinetemplate",
-   "sha256": "a536993bb823cdf434084464757b26551ce696e58fdc8294badb8820373fc3d6",
-   "size": 3104,
+   "sha256": "e65b0dd694c1fd57c663110557e909e4fae8cb0adf8c48e5dc22d7f581d2f56c",
+   "size": 3154,
    "preview": "previews/spelling-week.png",
    "preview_sha256": "18d04da05d7383275609ff6406e3d80360c51d55da10b1ec0eb00a2697a0c02c",
    "preview_size": 3770
@@ -73,11 +73,11 @@
    "what": "booklet",
    "pages": 8,
    "file": "templates/puzzle-booklet.inklinetemplate",
-   "sha256": "16890d35d7fcfb15cf3cae994d0117432e113cc9c5f71a95f587eceb340d1bb7",
-   "size": 3259,
+   "sha256": "3173a5f3908cebcb6647ce840a39432224969cea2238b39ba75831bcf6c0e5fa",
+   "size": 3309,
    "preview": "previews/puzzle-booklet.png",
-   "preview_sha256": "b1ecc2c63512afa2e611c27ef545fdbae65dbb67195e20e2efe13b732120cf75",
-   "preview_size": 7254
+   "preview_sha256": "2469325f5d546408557e2d25907cf6f628d7ecd48817a34ebe56bd65b6c0e8e6",
+   "preview_size": 7048
   },
   {
    "id": "maths-practice",
@@ -111,8 +111,8 @@
    "what": "booklet",
    "pages": 6,
    "file": "templates/maths-practice.inklinetemplate",
-   "sha256": "c54b8ace80b97be4ae2ca7bb033533884503f2ef00235d33390bcb77df99fa35",
-   "size": 3172,
+   "sha256": "af6dcce299e173a5b9a3b1f7f076bde65454e244147b2e36c50d87d048a40d18",
+   "size": 3222,
    "preview": "previews/maths-practice.png",
    "preview_sha256": "12e43f1742da8db2d04a0e6b6fcf10fbc2ff60ba5ca180676a2aa97bd17d5370",
    "preview_size": 2490
@@ -148,8 +148,8 @@
    "what": "design",
    "pages": 1,
    "file": "templates/sticker-charts.inklinetemplate",
-   "sha256": "e78f18492a98eda336d111daa91e353e84c78a3fc774e7eab3eb1a91be8884bf",
-   "size": 2586,
+   "sha256": "682adb7ea47672c8e733f07322374eaccdf6e9d1d3643b5211cb8317055d891e",
+   "size": 2636,
    "preview": "previews/sticker-charts.png",
    "preview_sha256": "1ff5b2316b01d1b95eda73af0605c11a52978853f9462d88e40fa5a186c99c21",
    "preview_size": 7042
@@ -185,11 +185,11 @@
    "what": "design",
    "pages": 1,
    "file": "templates/calendar-to-colour.inklinetemplate",
-   "sha256": "15bcf74bd2affed7b7c0037da32a1072b58cba00d583eae6f3c465ee91d743fc",
-   "size": 2578,
+   "sha256": "e1d3f1be826980cbcc0b74594d80e211f112ca7180c76398bd33e6afb2f9186c",
+   "size": 2628,
    "preview": "previews/calendar-to-colour.png",
-   "preview_sha256": "5968b0e807019161ebda11d3a399358f53a21fb965e3c1fd363033eea222ed03",
-   "preview_size": 5267
+   "preview_sha256": "396fb3cd95eb0b508197eeac7c7d4cb5daee170fa454c96700ad585bf4735178",
+   "preview_size": 5412
   },
   {
    "id": "handwriting",
@@ -222,8 +222,8 @@
    "what": "booklet",
    "pages": 6,
    "file": "templates/handwriting.inklinetemplate",
-   "sha256": "73df51ebd09ca94f580333a5256f47a63a6f5d3b253dbdac8428586800648228",
-   "size": 3219,
+   "sha256": "4ed054483a3e4bb18626db3c1ea7246e9d72377b584cf17191715a63223a6c97",
+   "size": 3269,
    "preview": "previews/handwriting.png",
    "preview_sha256": "3fe266e1bfeb4464e625755a1d6b08d5fac23288b78b07a737dc9b57a3d1ea0e",
    "preview_size": 4874
@@ -259,8 +259,8 @@
    "what": "booklet",
    "pages": 5,
    "file": "templates/reading-pack.inklinetemplate",
-   "sha256": "56289f346142b74da1c1b20e5b190510808b461cc775d227868b60a47913cef1",
-   "size": 2949,
+   "sha256": "aedfb5ce8b76ce9f3966142ed04f159d83c1f2097170d57947f2dee3dc56d250",
+   "size": 2999,
    "preview": "previews/reading-pack.png",
    "preview_sha256": "1a45bab5e74b01857ef9338a17b8d3794e9e04151b77ee2f7068b0f5ac628787",
    "preview_size": 5323
@@ -296,8 +296,8 @@
    "what": "booklet",
    "pages": 8,
    "file": "templates/colouring-booklet.inklinetemplate",
-   "sha256": "ef6591e6a8893072ae38d3352e7f8390b15d99aad144aa202cf94fd39d9fb17b",
-   "size": 3254,
+   "sha256": "b339c3ec8964b92560cc57e9e750bc9df6819682711385d513b6aa6e464010db",
+   "size": 3304,
    "preview": "previews/colouring-booklet.png",
    "preview_sha256": "ca884cd7d87d9ed6f099f485dcd1183de86f5bab442cfb0125288ed63114b426",
    "preview_size": 9171
@@ -334,8 +334,8 @@
    "what": "booklet",
    "pages": 6,
    "file": "templates/logic-and-codes.inklinetemplate",
-   "sha256": "be5312f8dee501332fa41f970985bb58380badd4e8cef3419c1003e8b37f61c3",
-   "size": 3203,
+   "sha256": "992ac871fd409ef0ca659e0830becedf4d86a22fbc091312ed3b757b22006cac",
+   "size": 3253,
    "preview": "previews/logic-and-codes.png",
    "preview_sha256": "b2edbacd112b913caec99d858f5cd2e9b91d9c7baca0f76950259861bf51cd72",
    "preview_size": 4484
@@ -372,8 +372,8 @@
    "what": "booklet",
    "pages": 6,
    "file": "templates/early-maths.inklinetemplate",
-   "sha256": "351c8770a8143cc3057023213cd314f01ac07af0442610c37cbd458e6b6ef6c7",
-   "size": 3148,
+   "sha256": "948840c92543c2503c80420508c666ab92bc850eeffdb0f1e5df430d1699535b",
+   "size": 3198,
    "preview": "previews/early-maths.png",
    "preview_sha256": "aab267c9b7000661661e28e045ff12917387328613e13e4d46ba6d9b0776846f",
    "preview_size": 3001

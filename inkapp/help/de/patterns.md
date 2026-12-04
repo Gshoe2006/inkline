@@ -9,6 +9,8 @@ Wähle eine Art unter **Gestalten**: in der Galerie, in der Liste **Art** oder u
 - **Mandala**, **Flechtmuster**, **Höhenlinien** und **Fließlinien**: Bilder zum Ausmalen. Mandalas, Flechtmuster und Höhenlinien können **Malen nach Zahlen** sein, mit **Farben** und **Malen nach Rechnen** (eine Aufgabe in jedem Feld).
 - **Namensseite**: ein Name oder Wort in Ballonbuchstaben. **Um die Buchstaben** füllt die Seite drumherum.
 - **Symmetrie**: die gespiegelte Hälfte ausmalen.
+- **Buntglasfenster**: ein Fenster aus Glasstücken zum Ausmalen, als **Fenster** mit Bogen oder rund, oder über die ganze Seite. Es kann **Malen nach Zahlen** sein.
+- **Raster abzeichnen**: ein Bild Kästchen für Kästchen in das leere Raster abzeichnen; ab Komplexität 4 sind die Kästchen nummeriert, ab 7 wird die Kopie größer.
 
 ## Rätsel
 
@@ -40,6 +42,7 @@ Wähle eine Art unter **Gestalten**: in der Galerie, in der Liste **Art** oder u
 - **Laute sortieren**: Wörter nach ihren Lauten in Spalten sortieren; **Laute** wählt die Stufe, **Aufgabe**, ob sie geschrieben oder ausgeschnitten und eingeklebt werden (**Schneiden**).
 - **Wort des Tages**: tippe ein **Wort** oder lass es leer für eines fürs Alter; **Kästen** wählt, was auf dem Blatt steht.
 - **Lückentext**: **Sätze** von Inkline oder **Deine Wörter**: Wörter oder Sätze mit dem fehlenden Wort in [eckigen Klammern].
+- **Comics und Geschichtenpläne**: **Vorlage** wählt einen Comic, einen Geschichtenplan (Anfang, Mitte und Schluss oder Figuren, Ort, Problem, was passiert und wie es endet) oder einen Schreibrahmen.
 
 ## Für die Klasse
 

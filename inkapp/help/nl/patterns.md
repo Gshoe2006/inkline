@@ -9,6 +9,8 @@ Kies een soort onder **Maken**: in de galerij, de lijst **Soort** of **Alle soor
 - **Mandala**, **Vlechtpatroon**, **Hoogtelijnen** en **Stroomlijnen**: tekeningen om in te kleuren. Mandala's, vlechtpatronen en hoogtelijnen kunnen **Kleuren op nummer** zijn, met **Kleuren** en **Kleuren met sommen** (een som in elk vak).
 - **Naampagina**: een naam of woord in ballonletters. **Rond de letters** vult de pagina eromheen.
 - **Symmetrie**: kleur de gespiegelde helft.
+- **Glas-in-lood**: een raam van stukjes glas om in te kleuren, in een **Venster** met een boog of rond, of op de hele pagina. Het kan **Kleuren op nummer** zijn.
+- **Raster natekenen**: teken een plaatje hokje voor hokje na in het lege raster; vanaf complexiteit 4 zijn de hokjes genummerd, vanaf 7 wordt de kopie groter.
 
 ## Puzzels
 
@@ -40,6 +42,7 @@ Kies een soort onder **Maken**: in de galerij, de lijst **Soort** of **Alle soor
 - **Klanken sorteren**: woorden in kolommen sorteren op hun klanken; **Klanken** kiest de fase en **Opdracht** of ze worden geschreven of geknipt en geplakt (**Knippen**).
 - **Woord van de dag**: typ een **Woord**, of laat het leeg voor een woord voor de leeftijd; **Vakken** kiest wat er op het blad staat.
 - **Invuloefening**: **Zinnen** van Inkline, of **Jouw woorden**: woorden, of zinnen met het ontbrekende woord tussen [haken].
+- **Strips en verhaalplannen**: **Kaders** kiest een stripverhaal, een verhaalplan (begin, midden en einde, of personages, plaats, probleem, wat er gebeurt en hoe het afloopt) of een schrijfkader.
 
 ## Voor de klas
 

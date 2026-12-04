@@ -9,6 +9,8 @@ Välj ett mönster under **Skapa**: i galleriet, i listan **Mönster** eller med
 - **Mandala**, **Vävda plattor**, **Höjdkurvor** och **Flödeslinjer**: teckningar att färglägga. Mandalor, vävda plattor och höjdkurvor kan bli **Måla efter nummer**, med **Färger** och **Måla med matte** (en uppgift i varje fält).
 - **Namnsida**: ett namn eller ord med bubbelbokstäver. **Runt bokstäverna** fyller sidan runt omkring.
 - **Symmetri**: skugga spegelhalvan.
+- **Blyinfattat glas**: ett fönster av glasbitar att färglägga, i ett rundbågigt eller runt **Fönster** eller över hela sidan. Det kan vara **Måla efter nummer**.
+- **Rita av rutnätet**: rita av en bild i det tomma rutnätet, ruta för ruta; från komplexitet 4 är rutorna numrerade och från 7 blir kopian större.
 
 ## Pussel
 
@@ -40,6 +42,7 @@ Välj ett mönster under **Skapa**: i galleriet, i listan **Mönster** eller med
 - **Ljudsortering**: ord att sortera i kolumner efter sina ljud; **Ljud** väljer steget och **Uppgift** om orden skrivs in eller klipps ut och klistras in (**Klippa ut**).
 - **Dagens ord**: skriv ett **Ord**, eller lämna tomt för ett ord för åldern; **Rutor** väljer vad som finns på bladet.
 - **Fyll i luckorna**: **Meningar** från Inkline, eller **Dina ord**: ord, eller meningar med det saknade ordet inom [hakparenteser].
+- **Serier och berättelseplaner**: **Mall** väljer en serie, en berättelsekarta (början, mitten och slutet, eller personer, miljö, problem, vad som händer och hur det slutar) eller en skrivmall.
 
 ## Klassrummet
 

@@ -38,7 +38,7 @@ CRAYONS = [("White", 255, 255, 255), ("Light grey", 200, 200, 200), ("Grey", 128
            ("Dark brown", 70, 45, 30)]
 PATTERN_COLOURS = ["Yellow", "Sky blue", "Pink", "Light green", "Orange", "Purple", "Red", "Blue", "Peach", "Green",
                    "Lavender", "Brown"]
-CBN_GENS = {"mandala", "truchet", "contour", "name"}   # patterns made of closed spaces
+CBN_GENS = {"mandala", "truchet", "contour", "name", "glass"}   # patterns made of closed spaces
 SQRT2 = math.sqrt(2)
 
 

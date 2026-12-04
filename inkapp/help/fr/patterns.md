@@ -9,6 +9,8 @@ Choisis un modèle dans **Créer** : dans la galerie, la liste **Modèle** ou *
 - **Mandala**, **Carreaux entrelacés**, **Courbes de niveau** et **Lignes de flux** : des dessins à colorier. Les mandalas, les carreaux et les courbes de niveau peuvent être en **Coloriage magique**, avec **Couleurs** et **Coloriage magique (calculs)** (un calcul dans chaque zone).
 - **Page de prénom** : un prénom ou un mot en lettres bulles. **Autour des lettres** remplit la page autour.
 - **Symétrie** : colorie la moitié en miroir.
+- **Vitrail** : une fenêtre de morceaux de verre à colorier, dans une **Fenêtre** en arc ou ronde, ou sur toute la page. Il peut être en **Coloriage magique**.
+- **Copie sur quadrillage** : recopier un dessin dans le quadrillage vide, case par case ; dès la complexité 4 les cases sont numérotées, et dès 7 la copie est plus grande.
 
 ## Jeux
 
@@ -40,6 +42,7 @@ Choisis un modèle dans **Créer** : dans la galerie, la liste **Modèle** ou *
 - **Tri de sons** : des mots à ranger en colonnes selon leurs sons ; **Sons** choisit l'étape et **Consigne** s'ils sont écrits ou découpés et collés (**Découper**).
 - **Mot du jour** : tape un **Mot**, ou laisse vide pour un mot adapté à l'âge ; **Cases** choisit ce qu'il y a sur la feuille.
 - **Texte à trous** : les **Phrases** d'Inkline, ou **Tes mots** : des mots, ou des phrases avec le mot manquant entre [crochets].
+- **Bandes dessinées et plans d'histoire** : **Cadres** choisit une bande dessinée, un plan de l'histoire (début, milieu et fin, ou personnages, lieu, problème, ce qui se passe et comment ça finit) ou un cadre d'écriture.
 
 ## Pour la classe
 
