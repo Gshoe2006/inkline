@@ -48,8 +48,17 @@ fi
 
 say "Setting up Flathub, the freedesktop $RUNTIME runtime and its Rust extension (only downloads the first time)..."
 flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak install --user --noninteractive -y flathub "org.freedesktop.Platform//$RUNTIME" "org.freedesktop.Sdk//$RUNTIME" \
-  "org.freedesktop.Sdk.Extension.rust-stable//$RUNTIME"   # Rust, for the optional module rust/inkline_fast
+# Tried three times: Flathub's servers fail now and then, and a broken update file (a "static delta")
+# can fail every time, so the second and third tries fetch without them.
+for try in 1 2 3; do
+  NODELTAS=""
+  [ "$try" = 1 ] || NODELTAS="--no-static-deltas"
+  flatpak install --user --noninteractive -y $NODELTAS flathub "org.freedesktop.Platform//$RUNTIME" \
+    "org.freedesktop.Sdk//$RUNTIME" "org.freedesktop.Sdk.Extension.rust-stable//$RUNTIME" && break   # Rust, for rust/inkline_fast
+  [ "$try" = 3 ] && { say "Couldn't download the runtime from Flathub. Try again later."; exit 1; }
+  say "Flathub didn't answer properly; trying again..."
+  sleep $((try * 20))
+done
 
 # Without FUSE (some containers), flatpak-builder needs telling not to use it.
 EXTRA=""
