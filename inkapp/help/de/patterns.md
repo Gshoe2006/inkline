@@ -21,7 +21,7 @@ Wähle eine Art unter **Gestalten**: in der Galerie, in der Liste **Art** oder u
 - **Schüttelwörter**: **Gemischte Buchstaben** oder **Fehlende Buchstaben**.
 - **Logikrätsel**: Hinweise und ein Raster: Wer hat welches Tier, welche Farbe, welchen Sport?
 - **Geheimschrift**: ein Spruch, oder **Dein eigener Text**, in einem **Code** aus Zahlen oder Zeichen.
-- **Calcudoku**: Jeder Käfig ergibt seine Zahl mit seinem Zeichen; jede Zahl einmal pro Zeile und Spalte.
+- **Calcudoku**, **Futoshiki** und **Wolkenkratzer**: jede Zahl einmal pro Zeile und Spalte; Käfige ergeben ihre Zahl mit ihrem Zeichen, Zeichen zeigen mit der Spitze auf die kleinere Zahl, und Zahlen am Rand zählen die Häuser, die man sieht.
 
 ## Mathe
 

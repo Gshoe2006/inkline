@@ -21,7 +21,7 @@ Elige un diseño en **Crear**: en la galería, en la lista **Diseño** o en **To
 - **Letras desordenadas**: letras mezcladas o **Letras que faltan**.
 - **Problema de lógica**: pistas y una cuadrícula: quién tiene qué mascota, color o deporte.
 - **Criptograma**: un refrán, o **Tu propio texto**, en un **Código** de números o símbolos.
-- **Calcudoku**: cada jaula da su número con su signo; cada número una vez por fila y columna.
+- **Calcudoku**, **Futoshiki** y **Rascacielos**: cada número una vez por fila y columna; las jaulas dan su número con su signo, los signos apuntan al número menor y los números del borde cuentan los edificios que se ven.
 
 ## Matemáticas
 

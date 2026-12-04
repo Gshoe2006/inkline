@@ -21,7 +21,7 @@ Escolha um modelo em **Criar**: na galeria, na lista **Modelo** ou em **Todos os
 - **Palavras embaralhadas**: **Letras embaralhadas** ou **Letras que faltam**.
 - **Problema de lógica**: dicas e uma grade: quem tem qual bicho, cor ou esporte.
 - **Criptograma**: um ditado, ou **Seu próprio texto**, em um **Código** de números ou símbolos.
-- **Calcudoku**: cada gaiola dá o seu número com o seu sinal; cada número uma vez por linha e coluna.
+- **Calcudoku**, **Futoshiki** e **Arranha-céus**: cada número uma vez por linha e coluna; as gaiolas dão o seu número com o seu sinal, os sinais apontam para o número menor e os números da borda contam os prédios que se veem.
 
 ## Matemática
 

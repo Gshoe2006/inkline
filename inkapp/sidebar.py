@@ -58,7 +58,9 @@ GEN_OPTIONS = [("mandala", "Mandala (colouring page)"), ("maze", "Maze"), ("truc
                ("calcudoku", "Calcudoku (cages of numbers that make a sum, every number once a row and column)"),
                ("column", "Written methods (column adding and taking away, multiplication, short division)"),
                ("charts", "Charts and data (tally charts, pictograms, bar charts)"),
-               ("loopcards", "Loop cards (I have… who has…? Cut out and play round the class)")]
+               ("loopcards", "Loop cards (I have… who has…? Cut out and play round the class)"),
+               ("futoshiki", "Futoshiki (every number once a row and column, and signs saying which is bigger)"),
+               ("skyscrapers", "Skyscrapers (buildings of every height once a row and column; clues say how many can be seen)")]
 GRID_OPTIONS = [("2x2", "2 × 2"), ("3x3", "3 × 3"), ("4x4", "4 × 4"), ("2x1", "2 across × 1"), ("3x2", "3 across × 2"),
                 ("1x2", "1 across × 2"), ("2x3", "2 across × 3")]
 CBN_PATTERN_NOTE = "Repeated spaces share a number, and spaces side by side get different colours."
@@ -96,6 +98,8 @@ COMPLEXITY_HINTS = {
     "frames": "Complexity sets how many panels or boxes there are, and how many lines to write on.",
     "glass": "Complexity sets how many pieces of glass: about 10 at 1, up to about 150 at 10.",
     "calcudoku": "Complexity sets the grid and the signs: 3 × 3 adding at 1, up to 6 × 6 with all four signs at 8.",
+    "futoshiki": "Complexity sets the grid and the help: 4 × 4 with numbers given at 1, up to 6 × 6 with few signs at 10.",
+    "skyscrapers": "Complexity sets the grid and the help: 4 × 4 with heights given at 1, up to 6 × 6 with few clues at 10.",
     "column": "Complexity sets how many digits, and from when there is carrying, long multiplication or a remainder.",
     "charts": "Complexity sets how many things, how big the numbers are and what one picture or step stands for.",
     "loopcards": "Complexity sets how many cards (8 to 20) and the facts: adding, then times tables, then sharing.",

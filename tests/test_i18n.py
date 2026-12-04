@@ -94,7 +94,7 @@ def _walk_states(w):
     for gen in ("mandala", "maze", "truchet", "contour", "flow", "dots", "sudoku", "name", "words", "nonogram",
                 "spot", "kakuro", "maths", "trace", "crossword", "clock", "scramble", "spelltest", "fractions", "symmetry",
                 "ruled", "reward", "reading", "bingo", "early", "logic", "cryptogram", "ladder", "calendar", "lscwc", "speed",
-                "drawread", "coords", "memory", "bonds", "phonics", "wordday", "blanks", "gridcopy", "frames", "glass", "calcudoku", "column", "charts", "loopcards"):
+                "drawread", "coords", "memory", "bonds", "phonics", "wordday", "blanks", "gridcopy", "frames", "glass", "calcudoku", "column", "charts", "loopcards", "futoshiki", "skyscrapers"):
         go(gen=gen)
     go(gen="blanks", blanks_source="custom", blanks_text="zzqx")
     go(blanks_text="")

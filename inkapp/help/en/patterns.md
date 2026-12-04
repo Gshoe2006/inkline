@@ -2,7 +2,7 @@
 
 Choose a pattern on **Create**, from the gallery, the **Pattern** list or **All patterns…**. Every pattern has **Complexity** and **Line weight**; the hint under Complexity says what it changes for that pattern. **Age** sets them to suit a child. Most puzzles get an answer page (see [Booklets](booklets-and-worksheet-packs.md) and [Class sets](class-sets-and-copies.md)).
 
-**On the sheet** puts two, three or four designs on one page; they share Complexity and the options.
+**On the sheet** puts two to four designs on one page; they share Complexity and the options.
 
 ## Colouring and art
 
@@ -19,9 +19,9 @@ Choose a pattern on **Create**, from the gallery, the **Pattern** list or **All 
 - **Word search** and **Crossword**: **Words from** a theme, sight words or **Your own list**.
 - **Spot the difference**: **Picture** chooses the drawing.
 - **Unscramble**: **Mixed-up letters** or **Missing letters**.
-- **Logic puzzle**: clues and a grid, who has which pet, colour or sport.
+- **Logic puzzle**: clues and a grid: who has which pet?
 - **Cryptogram**: a saying, or **Your own text**, in a **Code** of numbers or symbols.
-- **Calcudoku**: each cage makes its number with its sign; each number once a row and column.
+- **Calcudoku**, **Futoshiki** and **Skyscrapers**: each number once a row and column; cages make their number with their sign, signs point to the smaller number, and edge numbers count the buildings seen.
 
 ## Maths
 
@@ -31,29 +31,29 @@ Choose a pattern on **Create**, from the gallery, the **Pattern** list or **All 
 - **Early maths**: **Pictures** chooses ten frames, number bonds, tens and ones, or counting, for ages 4–6.
 - **Telling the time**: **Clocks** to read, hands to draw, or both.
 - **Fractions and number lines**: **Worksheet** chooses fractions of shapes, number lines or a times grid.
-- **Coordinate grid**: plot the points to draw a picture, or Battleships for two players.
+- **Coordinate grid**: plot points to draw a picture, or Battleships for two.
 - **Written methods**: **Method** chooses column adding, taking away, multiplication or short division.
 - **Charts and data**: **Chart** chooses a tally chart, pictogram or bar chart, with questions.
 
 ## Reading and writing
 
-- **Handwriting**: **Trace** letters, numbers, your words or a name, in print or joined-up letters, in your country's school **Style**. In Japanese and Chinese, **Stroke order** shows each kanji or hanzi with its strokes numbered, then built up a stroke at a time.
+- **Handwriting**: **Trace** letters, numbers, your words or a name, in print or joined-up letters, in your country's school **Style**. In Japanese and Chinese, **Stroke order** numbers each kanji or hanzi's strokes and builds it up stroke by stroke.
 - **Spelling test** and **Look, say, cover, write, check**: lines for spelling words; fold along the dashed line to cover them.
-- **Reading comprehension**: a passage for the age, with questions; in Japanese and Chinese, **Writing direction** can write it down in columns.
+- **Reading comprehension**: a passage for the age, with questions; in Japanese and Chinese, **Writing direction** can set it in columns.
 - **Draw what you read**: **Sentences** with a box to draw in.
 - **Word ladder**: change one letter at a time; **Clue** can mark the letter that changes.
-- **Sound sort**: words to sort into columns by their sounds, written in or cut out and stuck.
-- **Word of the day**: type a **Word**, or leave it empty for one for the age; **Boxes** chooses what's on the sheet.
+- **Sound sort**: words to sort by their sounds, written in or cut out and stuck.
+- **Word of the day**: type a **Word**, or none for one for the age; **Boxes** chooses what's on the sheet.
 - **Fill in the blanks**: Inkline's **Sentences**, or **Your words**: words, or sentences with the missing word in [brackets].
 - **Comic and story frames**: **Frames** chooses a comic strip, a story map or a writing frame.
 
 ## Classroom
 
-- **Bingo**: **Call out** numbers, words or sums. With copies, every card is different, and the answer page is the caller's sheet.
+- **Bingo**: **Call out** numbers, words or sums. With copies, every card differs; the answer page is the caller's sheet.
 - **Memory cards**: **Cards** to cut out; **Card backs** adds a page for their backs.
 - **Reward chart**: a sticker chart or certificate; **For** says what it's for.
 - **Graph and lined paper**: squared, dot, isometric, lined, handwriting lines or music staves.
-- **Calendar**: a month calendar or weekly planner, with a **Picture** to colour.
+- **Calendar**: a month or a weekly planner, with a **Picture** to colour.
 - **Loop cards**: I have… who has…? cards to play round the class.
 
 Under the pattern's options: **Draw a border around the design**, and **Page text** for a **Title**, a name line and **Easier to read**.

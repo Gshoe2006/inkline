@@ -39,6 +39,8 @@
     python3 -m inkengine frames --frames story -o story.pdf    (comic strip, story map or writing frame)
     python3 -m inkengine glass --window round -o window.pdf    (stained glass)
     python3 -m inkengine calcudoku --complexity 8 --answers -o calcudoku.pdf
+    python3 -m inkengine futoshiki --complexity 6 --answers -o futoshiki.pdf    (signs say which is bigger)
+    python3 -m inkengine skyscrapers --complexity 6 --answers -o skyscrapers.pdf    (how many buildings can be seen)
     python3 -m inkengine column --method div --complexity 8 --answers -o division.pdf    (written methods)
     python3 -m inkengine charts --chart bar --answers -o bars.pdf    (tally chart, pictogram or bar chart)
     python3 -m inkengine loopcards --complexity 6 -o loop.pdf    (I have... who has...?)
