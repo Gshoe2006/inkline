@@ -9,6 +9,8 @@ Scegli un modello in **Crea**: dalla galleria, dall'elenco **Modello** o da **Tu
 - **Mandala**, **Piastrelle intrecciate**, **Curve di livello** e **Linee di flusso**: disegni da colorare. Mandala, piastrelle e curve di livello possono essere **Colora per numeri**, con **Colori** e **Colora con i calcoli** (un'operazione in ogni spazio).
 - **Pagina del nome**: un nome o una parola in lettere a palloncino. **Intorno alle lettere** riempie la pagina tutto intorno.
 - **Simmetria**: colora la metà speculare.
+- **Vetrata**: una finestra di pezzi di vetro da colorare, in una **Finestra** ad arco o rotonda, o sulla pagina intera. Può essere **Colora per numeri**.
+- **Copia sulla griglia**: copia un disegno nella griglia vuota, quadretto per quadretto; dalla complessità 4 i quadretti sono numerati e da 7 la copia è più grande.
 
 ## Giochi
 
@@ -40,6 +42,7 @@ Scegli un modello in **Crea**: dalla galleria, dall'elenco **Modello** o da **Tu
 - **Ordina i suoni**: parole da mettere in colonne secondo i suoni; **Suoni** sceglie il livello e **Compito** se si scrivono o si ritagliano e incollano (**Ritagliare**).
 - **Parola del giorno**: scrivi una **Parola** o lascia vuoto per una adatta all'età; **Riquadri** sceglie cosa c'è sul foglio.
 - **Riempi gli spazi**: le **Frasi** di Inkline o **Le tue parole**: parole, o frasi con la parola mancante tra [parentesi quadre].
+- **Fumetti e schemi del racconto**: **Schema** sceglie una striscia a fumetti, uno schema del racconto (inizio, svolgimento e fine, oppure personaggi, luogo, problema, cosa succede e come finisce) o una traccia di scrittura.
 
 ## Per la classe
 

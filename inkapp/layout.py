@@ -579,11 +579,11 @@ class Popup(QToolButton):
 # --- every pattern, as pictures ------------------------------------------------------------------------------------
 GROUP_NAMES = {"art": "Colouring and art", "puzzles": "Puzzles", "maths": "Maths", "literacy": "Reading and writing",
                "classroom": "Classroom"}
-GROUPS = [("art", ["mandala", "truchet", "contour", "flow", "name", "symmetry"]),
+GROUPS = [("art", ["mandala", "truchet", "contour", "flow", "name", "symmetry", "glass", "gridcopy"]),
           ("puzzles", ["maze", "dots", "words", "crossword", "sudoku", "kakuro", "nonogram", "spot", "scramble", "logic",
                        "cryptogram"]),
           ("maths", ["maths", "speed", "bonds", "early", "clock", "fractions", "coords"]),
-          ("literacy", ["trace", "spelltest", "lscwc", "phonics", "wordday", "blanks", "reading", "drawread", "ladder"]),
+          ("literacy", ["trace", "spelltest", "lscwc", "phonics", "wordday", "blanks", "reading", "drawread", "ladder", "frames"]),
           ("classroom", ["bingo", "memory", "reward", "ruled", "calendar"])]
 # more words a search finds a pattern by, besides its name and description (in this language or in English)
 KEYWORDS = {"logic": "Einstein, reasoning, deduction, clues", "cryptogram": "Secret code, cipher, decode, quote, proverb",
@@ -596,7 +596,10 @@ KEYWORDS = {"logic": "Einstein, reasoning, deduction, clues", "cryptogram": "Sec
             "bonds": "Part-whole, parts, whole, bar model, adding, number facts, addition, subtraction",
             "phonics": "Phonics, sounds, letters, digraphs, vowels, sorting, cut and stick, columns",
             "wordday": "Vocabulary, new word, meaning, definition, synonyms, opposites, syllables",
-            "blanks": "Gaps, cloze, missing words, sentences, word bank, grammar, your own words"}
+            "blanks": "Gaps, cloze, missing words, sentences, word bank, grammar, your own words",
+            "gridcopy": "Drawing, copy, grid, squares, enlarge, picture, art",
+            "frames": "Comic, cartoon, panels, speech bubbles, story, plan, story map, writing frame, beginning, middle, end",
+            "glass": "Window, church, mosaic, pieces, colouring, lead, rose window, colour by number"}
 
 
 def _plain(text):

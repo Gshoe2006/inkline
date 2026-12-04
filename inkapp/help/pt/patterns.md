@@ -9,6 +9,8 @@ Escolha um modelo em **Criar**: na galeria, na lista **Modelo** ou em **Todos os
 - **Mandala**, **Ladrilhos entrelaçados**, **Curvas de nível** e **Linhas de fluxo**: desenhos para colorir. Mandalas, ladrilhos e curvas de nível podem ser **Pintar por números**, com **Cores** e **Pintar por contas** (uma conta em cada espaço).
 - **Página de nome**: um nome ou uma palavra em letras de balão. **Em volta das letras** preenche a página ao redor.
 - **Simetria**: pinte a metade espelhada.
+- **Vitral**: uma janela de peças de vidro para colorir, numa **Janela** em arco ou redonda, ou na página inteira. Pode ser **Pintar por números**.
+- **Cópia na quadrícula**: copie um desenho na quadrícula vazia, quadrado por quadrado; a partir da complexidade 4 os quadrados são numerados e, a partir de 7, a cópia é maior.
 
 ## Passatempos
 
@@ -40,6 +42,7 @@ Escolha um modelo em **Criar**: na galeria, na lista **Modelo** ou em **Todos os
 - **Classificar sons**: palavras para separar em colunas pelos sons; **Sons** escolhe a etapa e **Tarefa** se são escritas ou recortadas e coladas (**Recortar**).
 - **Palavra do dia**: digite uma **Palavra** ou deixe vazio para uma da idade; **Quadros** escolhe o que vai na folha.
 - **Complete as lacunas**: as **Frases** do Inkline ou **Suas palavras**: palavras, ou frases com a palavra que falta entre [colchetes].
+- **Quadrinhos e roteiros de história**: **Modelo** escolhe uma tirinha, um mapa da história (começo, meio e fim, ou personagens, cenário, problema, o que acontece e como termina) ou um modelo de escrita.
 
 ## Para a turma
 

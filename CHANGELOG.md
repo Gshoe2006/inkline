@@ -6,6 +6,73 @@ To release a new version, add a section headed `## <version>` (the same text as 
 pull request that bumps `VERSION`. When it merges, `.github/workflows/release.yml` builds the packages
 and publishes a GitHub Release with that section as its notes.
 
+## 7.3.0 - 2026-12-04
+
+Inkline 7.3 has three new things to make: stained glass windows to colour, pictures to copy square by square, and comic strips and story frames to plan and write a story.
+
+### What's new
+
+- **Stained glass.** A window of irregular pieces of glass held in thick lead lines, to colour. **Window** chooses an arched window, a round rose window (its pieces set in rings, the same in every slice) or the whole page, and **Complexity** goes from about 10 pieces to about 150. Like a mandala, it can be **Colour by number**, with its colour key and an answer page.
+- **Copy the grid.** A picture on a grid of squares, and an empty grid to copy it into, one square at a time. The youngest get the simplest pictures; from complexity 4 the rows and columns are numbered, so a square can be found by its numbers; from 7 the empty grid is bigger, so the picture is copied larger. The answer page shows the copy drawn in.
+- **Comic and story frames.** **Frames** chooses a **Comic strip** (two to eight panels with lines for captions, and empty speech bubbles from complexity 5), a **Story map** (Beginning, Middle and End with a box to draw in beside each; from complexity 7, Characters, Setting, Problem, What happens and How it ends) or a **Writing frame** (a box to draw in, and lines). The lines get closer for older children, and a title line is at the top unless the page has a title of its own. In Arabic and Hebrew the page reads from the right.
+- All three are in the gallery, can be searched for, follow **Age**, go in booklets and projects, and are in the user guide in every language. Inkengine is now 1.3.0 (**Help → About Inkline**, `inkline --version`).
+
+### Upgrading
+
+Nothing changes in what Inkline needs. Your presets, settings, projects, recent files and printer carry over. If you have 5.6 or later, Inkline offers this update itself (**Help → Check for updates…**); otherwise, install it as below.
+
+**Windows**
+Run `inkline-7.3.0-windows-setup.exe`, or unzip `inkline-7.3.0-windows-portable.zip` and run `Inkline\Inkline.exe`.
+
+**macOS**
+Open `inkline-7.3.0-macos.dmg` and drag Inkline to Applications. It isn't signed by Apple yet, so the first time, Control-click Inkline and choose **Open**.
+
+**Debian / Ubuntu / Linux Mint / Pop!_OS / Raspberry Pi OS**
+```sh
+sudo apt install ./inkline_7.3.0-1_amd64.deb     # or _arm64.deb on ARM64
+```
+
+**Fedora / openSUSE**
+```sh
+sudo dnf install ./inkline-7.3.0-1.x86_64.rpm    # or .aarch64.rpm; openSUSE: sudo zypper install --allow-unsigned-rpm …
+```
+
+**Arch / CachyOS / Manjaro**
+```sh
+sudo pacman -U inkline-7.3.0-1-any.pkg.tar.zst
+```
+
+**Snap**
+```sh
+sudo snap install --dangerous ./inkline_7.3.0_amd64.snap   # or _arm64.snap
+```
+
+**Any distro, nothing installed**
+```sh
+chmod +x inkline-7.3.0-x86_64.AppImage && ./inkline-7.3.0-x86_64.AppImage   # or -aarch64.AppImage
+```
+
+**Any other distro**
+```sh
+sh inkline-7.3.0.run            # or --system for every user
+```
+
+**Flatpak**
+```sh
+flatpak install --user inkline-7.3.0.flatpak
+```
+
+**Android** (phones and tablets with Android 9 or later)
+Download `inkline-7.3.0-android-aarch64.apk` on the phone (`-x86_64.apk` for an emulator or a Chromebook with an Intel or AMD processor) and open it. Android asks once to allow installing apps from your browser or file manager.
+
+### Found a problem?
+
+Please open an issue saying what you did, what you expected, and what happened. Include your system (distro, Windows or macOS version), and the printer if it's about printing.
+
+
+
+
+
 ## 7.2.1 - 2026-12-02
 
 More speed, with Inkengine 1.2.1: engraved photos draw two to three times faster and colour by numbers about 1.4 times faster, and a tidier Help menu on phones. Your pages look the same.

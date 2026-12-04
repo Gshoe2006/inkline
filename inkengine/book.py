@@ -30,7 +30,7 @@ def _page_seed(s, key, default):
 
 
 WORKSHEETS = {"maths", "trace", "clock", "scramble", "spelltest", "fractions", "symmetry", "reading", "lscwc", "speed", "drawread",
-              "coords", "bonds", "phonics", "wordday", "blanks"}   # a booklet with these among other kinds is a set of worksheets
+              "coords", "bonds", "phonics", "wordday", "blanks", "gridcopy", "frames"}   # a booklet with these among other kinds is a set of worksheets
 
 
 def calendar_months(s, n):

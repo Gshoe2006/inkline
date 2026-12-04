@@ -9,6 +9,8 @@ Wybierz wzór w sekcji **Twórz**: z galerii, z listy **Wzór** albo przez **Wsz
 - **Mandala**, **Plecione kafelki**, **Poziomice** i **Linie przepływu**: rysunki do kolorowania. Mandale, plecione kafelki i poziomice mogą być w wersji **Kolorowanie według numerów**, z opcjami **Kolory** i **Kolorowanie z matematyką** (w każdym polu działanie).
 - **Strona z imieniem**: imię lub słowo literami-balonami. **Wokół liter** wypełnia stronę dookoła.
 - **Symetria**: zamaluj lustrzaną połowę.
+- **Witraż**: okno z kawałków szkła do pokolorowania, jako **Okno** łukowe lub okrągłe albo na całą stronę. Może być **Kolorowanie według numerów**.
+- **Przerysuj z siatki**: przerysuj obrazek do pustej siatki kratka po kratce; od złożoności 4 kratki są ponumerowane, a od 7 kopia jest większa.
 
 ## Łamigłówki
 
@@ -40,6 +42,7 @@ Wybierz wzór w sekcji **Twórz**: z galerii, z listy **Wzór** albo przez **Wsz
 - **Sortowanie głosek**: słowa do posortowania w kolumnach według głosek; **Głoski** wybiera etap, a **Zadanie**, czy słowa się wpisuje, czy wycina i wkleja (**Wytnij**).
 - **Słowo dnia**: wpisz **Słowo** albo zostaw puste, a Inkline wybierze słowo dla wieku; **Pola** wybiera, co jest na kartce.
 - **Uzupełnij luki**: **Zdania** Inkline albo **Twoje słowa**: słowa lub zdania z brakującym słowem w [nawiasach].
+- **Komiksy i plany opowiadań**: **Szablon** wybiera komiks, plan opowiadania (początek, rozwinięcie i zakończenie albo postacie, miejsce akcji, problem, co się dzieje i jak się kończy) lub szablon do pisania.
 
 ## Klasa
 

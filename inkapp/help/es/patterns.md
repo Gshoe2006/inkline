@@ -9,6 +9,8 @@ Elige un diseño en **Crear**: en la galería, en la lista **Diseño** o en **To
 - **Mandala**, **Baldosas entrelazadas**, **Curvas de nivel** y **Líneas de flujo**: dibujos para colorear. Los mandalas, las baldosas y las curvas de nivel pueden ser **Colorear por números**, con **Colores** y **Colorear por cálculos** (una cuenta en cada espacio).
 - **Página de nombre**: un nombre o una palabra en letras de burbuja. **Alrededor de las letras** llena la página a su alrededor.
 - **Simetría**: sombrea la mitad reflejada.
+- **Vidriera**: una ventana de piezas de vidrio para colorear, en una **Ventana** en arco o redonda, o en la página entera. Puede ser **Colorear por números**.
+- **Copia en cuadrícula**: copia un dibujo en la cuadrícula vacía, cuadro a cuadro; desde la complejidad 4 los cuadros van numerados y desde 7 la copia es más grande.
 
 ## Pasatiempos
 
@@ -40,6 +42,7 @@ Elige un diseño en **Crear**: en la galería, en la lista **Diseño** o en **To
 - **Clasificar sonidos**: palabras para clasificar en columnas por sus sonidos; **Sonidos** elige la etapa y **Tarea** si se escriben o se recortan y pegan (**Recortar**).
 - **Palabra del día**: escribe una **Palabra** o déjala vacía para que Inkline elija una para la edad; **Recuadros** elige lo que sale en la hoja.
 - **Completa los huecos**: las **Frases** de Inkline o **Tus palabras**: palabras, o frases con la palabra que falta entre [corchetes].
+- **Viñetas y planificador de cuentos**: **Plantilla** elige una tira cómica, un mapa del cuento (inicio, nudo y desenlace, o personajes, lugar, problema, qué pasa y cómo termina) o una plantilla de escritura.
 
 ## Para la clase
 
