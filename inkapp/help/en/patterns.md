@@ -9,8 +9,8 @@ Choose a pattern on **Create**, from the gallery, the **Pattern** list or **All 
 - **Mandala**, **Woven tiles**, **Contours** and **Flow lines**: drawings to colour. Mandalas, woven tiles and contours can be **Colour by number**, with **Colours** and **Colour by maths** (a sum in each space).
 - **Name page**: a name or word in bubble letters. **Around the letters** fills the page round it.
 - **Symmetry**: shade the mirror half.
-- **Stained glass**: a window of pieces of glass to colour, in an arched or round **Window** or the whole page. It can be **Colour by number**.
-- **Copy the grid**: copy a picture into the empty grid, square by square; from complexity 4 the squares are numbered, and from 7 the copy is bigger.
+- **Stained glass**: glass pieces to colour, in an arched or round **Window** or the whole page; it can be **Colour by number**.
+- **Copy the grid**: copy a picture square by square; numbered squares from complexity 4, a bigger copy from 7.
 
 ## Puzzles
 
@@ -42,7 +42,7 @@ Choose a pattern on **Create**, from the gallery, the **Pattern** list or **All 
 - **Sound sort**: words to sort into columns by their sounds; **Sounds** chooses the stage, and **Task** whether they're written in or cut out and stuck (**Cut and stick**).
 - **Word of the day**: type a **Word**, or leave it empty for one for the age; **Boxes** chooses what's on the sheet.
 - **Fill in the blanks**: Inkline's **Sentences**, or **Your words**: words, or sentences with the missing word in [brackets].
-- **Comic and story frames**: **Frames** chooses a comic strip, a story map (beginning, middle and end, or characters, setting, problem, what happens and how it ends) or a writing frame.
+- **Comic and story frames**: **Frames** chooses a comic strip, a story map or a writing frame.
 
 ## Classroom
 
