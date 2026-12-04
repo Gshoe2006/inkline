@@ -96,6 +96,19 @@ def test_a_snap_store_outage_doesnt_hold_up_the_release():
     assert '-ef "$NAME" ] || cp' in later   # snapcraft already gives it that name: copying it onto itself failed
 
 
+def test_the_release_can_go_out_without_the_flatpak_only_when_asked():
+    """Flathub served its Rust extension broken for hours (7.4.0): a run started by hand with skip_flatpak publishes
+    without the .flatpak and says so in the notes. Never automatic: a Flatpak that fails still stops the release."""
+    wf = _read(".github", "workflows", "release.yml")
+    assert "skip_flatpak:" in wf[:wf.index("\njobs:\n")]
+    flatpak = wf[wf.index("\n  flatpak:\n"):wf.index("\n  deb:\n")]
+    assert "inputs.skip_flatpak != true" in flatpak
+    release = wf[wf.index("\n  release:\n"):wf.index("\n  test-build-done:\n")]
+    assert "(inputs.skip_flatpak == true && needs.flatpak.result == 'skipped')" in release
+    assert "needs.flatpak.result == 'failure'" not in release
+    assert "WANT=$((WANT - 1))" in release and "No Flatpak in this release." in release
+
+
 def test_the_opensuse_check_tries_again_when_opensuse_doesnt_answer(tmp_path):
     """openSUSE's download server at times doesn't answer (7.2.1's first try failed so): the job's zypper steps refresh
     and try again, up to ZYPPER_TRIES times, and fail only when every try has. The step's own script, run with a
