@@ -21,6 +21,7 @@ Wybierz wzór w sekcji **Twórz**: z galerii, z listy **Wzór** albo przez **Wsz
 - **Rozsypanka**: **Wymieszane litery** albo **Brakujące litery**.
 - **Zagadka logiczna**: wskazówki i tabela, kto ma jakie zwierzątko, kolor albo sport.
 - **Kryptogram**: powiedzenie albo **Twój własny tekst**, zapisany tajnym kodem; **Szyfr** to liczby albo symbole.
+- **Kalkudoku**: każda klatka daje swoją liczbę ze swoim znakiem; każda liczba raz w wierszu i kolumnie.
 
 ## Matematyka
 
@@ -31,6 +32,8 @@ Wybierz wzór w sekcji **Twórz**: z galerii, z listy **Wzór** albo przez **Wsz
 - **Odczytywanie godzin**: **Zegary** do odczytania, wskazówki do narysowania albo jedno i drugie.
 - **Ułamki i osie liczbowe**: **Karta pracy** wybiera ułamki figur, osie liczbowe albo tabliczkę mnożenia.
 - **Układ współrzędnych**: zaznacz punkty, żeby narysować obrazek, albo gra w statki dla dwóch graczy.
+- **Działania pisemne**: **Sposób** wybiera dodawanie lub odejmowanie pisemne, mnożenie albo dzielenie.
+- **Wykresy i dane**: **Wykres** wybiera tabelę kreskową, piktogram lub wykres słupkowy, z pytaniami.
 
 ## Czytanie i pisanie
 
@@ -51,5 +54,6 @@ Wybierz wzór w sekcji **Twórz**: z galerii, z listy **Wzór** albo przez **Wsz
 - **Tabela nagród**: tabela naklejek albo dyplom; **Dla** mówi, za co jest.
 - **Papier w kratkę i w linie**: w kratkę, w kropki, izometryczny, w linie, linie do pisania albo pięciolinie.
 - **Kalendarz**: kalendarz miesięczny albo planer tygodniowy, z obrazkiem do pokolorowania (**Obrazek**).
+- **Karty łańcuszkowe**: karty „Mam… Kto ma…?” do gry z całą klasą.
 
 Pod opcjami wzoru: **Narysuj ramkę wokół wzoru** oraz **Tekst na stronie**, gdzie są **Tytuł**, linia na imię i **Łatwiejsze czytanie**.

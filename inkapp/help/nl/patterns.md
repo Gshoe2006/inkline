@@ -21,6 +21,7 @@ Kies een soort onder **Maken**: in de galerij, de lijst **Soort** of **Alle soor
 - **Husselwoorden**: **Husselletters** of **Ontbrekende letters**.
 - **Logicapuzzel**: aanwijzingen en een rooster: wie heeft welk huisdier, welke kleur of welke sport?
 - **Cryptogram**: een spreekwoord, of **Je eigen tekst**, in een **Code** van getallen of symbolen.
+- **Calcudoku**: elke kooi maakt zijn getal met zijn teken; elk getal één keer per rij en kolom.
 
 ## Rekenen
 
@@ -31,6 +32,8 @@ Kies een soort onder **Maken**: in de galerij, de lijst **Soort** of **Alle soor
 - **Klokkijken**: **Klokken** om af te lezen, wijzers om te tekenen, of allebei.
 - **Breuken en getallenlijnen**: **Werkblad** kiest breuken van figuren, getallenlijnen of een tafelrooster.
 - **Assenstelsel**: zet de punten om een plaatje te tekenen, of zeeslag voor twee spelers.
+- **Cijferen**: **Methode** kiest onder elkaar optellen of aftrekken, vermenigvuldigen of een staartdeling.
+- **Grafieken en gegevens**: **Grafiek** kiest een turftabel, een beeldgrafiek of een staafgrafiek, met vragen.
 
 ## Lezen en schrijven
 
@@ -51,5 +54,6 @@ Kies een soort onder **Maken**: in de galerij, de lijst **Soort** of **Alle soor
 - **Beloningskaart**: een stickerkaart of een oorkonde; **Voor** zegt waarvoor.
 - **Ruitjes- en lijntjespapier**: ruitjes, stippen, isometrisch, lijntjes, schrijflijnen of notenbalken.
 - **Kalender**: een maandkalender of weekplanner, met een **Plaatje** om in te kleuren.
+- **Kettingkaarten**: kaarten met ‘Ik heb… wie heeft…?’ om met de klas te spelen.
 
 Onder de opties van de soort: **Kader om het ontwerp tekenen**, en **Paginatekst** voor een **Titel**, een naamregel en **Makkelijker leesbaar**.

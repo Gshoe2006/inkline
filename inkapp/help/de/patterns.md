@@ -21,6 +21,7 @@ Wähle eine Art unter **Gestalten**: in der Galerie, in der Liste **Art** oder u
 - **Schüttelwörter**: **Gemischte Buchstaben** oder **Fehlende Buchstaben**.
 - **Logikrätsel**: Hinweise und ein Raster: Wer hat welches Tier, welche Farbe, welchen Sport?
 - **Geheimschrift**: ein Spruch, oder **Dein eigener Text**, in einem **Code** aus Zahlen oder Zeichen.
+- **Calcudoku**: Jeder Käfig ergibt seine Zahl mit seinem Zeichen; jede Zahl einmal pro Zeile und Spalte.
 
 ## Mathe
 
@@ -31,6 +32,8 @@ Wähle eine Art unter **Gestalten**: in der Galerie, in der Liste **Art** oder u
 - **Uhrzeit**: **Uhren** zum Ablesen, Zeiger zum Einzeichnen, oder beides.
 - **Brüche und Zahlenstrahl**: **Arbeitsblatt** wählt Brüche von Formen, Zahlenstrahlen oder eine Einmaleinstafel.
 - **Koordinatensystem**: Punkte eintragen, die ein Bild ergeben, oder Schiffe versenken für zwei.
+- **Schriftliches Rechnen**: **Verfahren** wählt schriftliche Addition, Subtraktion, Multiplikation oder Division.
+- **Diagramme und Daten**: **Diagramm** wählt eine Strichliste, ein Bilddiagramm oder ein Säulendiagramm, mit Fragen.
 
 ## Lesen und Schreiben
 
@@ -51,5 +54,6 @@ Wähle eine Art unter **Gestalten**: in der Galerie, in der Liste **Art** oder u
 - **Belohnungstafel**: eine Stickertafel oder eine Urkunde; **Für** sagt, wofür.
 - **Kariertes und liniertes Papier**: kariert, gepunktet, isometrisch, liniert, Schreiblinien oder Notenlinien.
 - **Kalender**: ein Monatskalender oder ein Wochenplaner, mit einem **Bild** zum Ausmalen.
+- **Kettenkarten**: „Ich habe … wer hat …?“-Karten für die ganze Klasse.
 
 Unter den Optionen der Art: **Rahmen um das Design zeichnen**, und **Seitentext** für einen **Titel**, eine Namenszeile und **Leichter lesbar**.

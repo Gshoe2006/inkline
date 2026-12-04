@@ -581,10 +581,10 @@ GROUP_NAMES = {"art": "Colouring and art", "puzzles": "Puzzles", "maths": "Maths
                "classroom": "Classroom"}
 GROUPS = [("art", ["mandala", "truchet", "contour", "flow", "name", "symmetry", "glass", "gridcopy"]),
           ("puzzles", ["maze", "dots", "words", "crossword", "sudoku", "kakuro", "nonogram", "spot", "scramble", "logic",
-                       "cryptogram"]),
-          ("maths", ["maths", "speed", "bonds", "early", "clock", "fractions", "coords"]),
+                       "cryptogram", "calcudoku"]),
+          ("maths", ["maths", "speed", "bonds", "early", "clock", "fractions", "coords", "column", "charts"]),
           ("literacy", ["trace", "spelltest", "lscwc", "phonics", "wordday", "blanks", "reading", "drawread", "ladder", "frames"]),
-          ("classroom", ["bingo", "memory", "reward", "ruled", "calendar"])]
+          ("classroom", ["bingo", "memory", "reward", "ruled", "calendar", "loopcards"])]
 # more words a search finds a pattern by, besides its name and description (in this language or in English)
 KEYWORDS = {"logic": "Einstein, reasoning, deduction, clues", "cryptogram": "Secret code, cipher, decode, quote, proverb",
             "ladder": "Words, spelling, letters, doublets", "calendar": "Month, week, planner, diary, schedule, dates",
@@ -599,7 +599,11 @@ KEYWORDS = {"logic": "Einstein, reasoning, deduction, clues", "cryptogram": "Sec
             "blanks": "Gaps, cloze, missing words, sentences, word bank, grammar, your own words",
             "gridcopy": "Drawing, copy, grid, squares, enlarge, picture, art",
             "frames": "Comic, cartoon, panels, speech bubbles, story, plan, story map, writing frame, beginning, middle, end",
-            "glass": "Window, church, mosaic, pieces, colouring, lead, rose window, colour by number"}
+            "glass": "Window, church, mosaic, pieces, colouring, lead, rose window, colour by number",
+            "calcudoku": "Cages, sums, logic, grid, adding, times, number puzzle, maths puzzle",
+            "column": "Column, written method, carrying, borrowing, exchanging, long multiplication, bus stop, division",
+            "charts": "Data, statistics, tally, pictogram, bar chart, graph, counting, survey, table",
+            "loopcards": "I have who has, loop, chain, game, class, cut out, times tables, quick fire"}
 
 
 def _plain(text):

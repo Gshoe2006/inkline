@@ -53,14 +53,14 @@ for _ in $(seq 1 300); do   # up to ten minutes
   taken=$((taken + 1))
   adb shell "run-as $PKG sh -c 'echo $now > $d/screens/ack'"
   last=$now
-  [ "$taken" -ge 5 ] && break   # the print dialog is the last; Inkline is paused behind it and won't say "done"
+  [ "$taken" -ge 7 ] && break   # the print dialog is the last; Inkline is paused behind it and won't say "done"
 done
 adb logcat -d > "$OUT-logcat.txt"
 demo exit
 adb shell am force-stop "$PKG"
 for d in files files/app; do adb shell "run-as $PKG rm -f $d/inkline-screens"; done
-if [ "$taken" -lt 5 ]; then
-  echo "only $taken of 5 screenshots; the end of the log:"
+if [ "$taken" -lt 7 ]; then
+  echo "only $taken of 7 screenshots; the end of the log:"
   grep -iE "python|inkline|traceback|error" "$OUT-logcat.txt" | tail -60
   exit 1
 fi

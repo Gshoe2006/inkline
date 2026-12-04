@@ -21,6 +21,7 @@ Escolha um modelo em **Criar**: na galeria, na lista **Modelo** ou em **Todos os
 - **Palavras embaralhadas**: **Letras embaralhadas** ou **Letras que faltam**.
 - **Problema de lógica**: dicas e uma grade: quem tem qual bicho, cor ou esporte.
 - **Criptograma**: um ditado, ou **Seu próprio texto**, em um **Código** de números ou símbolos.
+- **Calcudoku**: cada gaiola dá o seu número com o seu sinal; cada número uma vez por linha e coluna.
 
 ## Matemática
 
@@ -31,6 +32,8 @@ Escolha um modelo em **Criar**: na galeria, na lista **Modelo** ou em **Todos os
 - **Ver as horas**: **Relógios** para ler, ponteiros para desenhar, ou os dois.
 - **Frações e retas numéricas**: **Atividade** escolhe frações de figuras, retas numéricas ou uma tabela de multiplicação.
 - **Plano cartesiano**: marque os pontos para desenhar uma figura, ou batalha naval para dois jogadores.
+- **Contas armadas**: **Método** escolhe adição ou subtração armada, multiplicação ou divisão curta.
+- **Gráficos e dados**: **Gráfico** escolhe uma tabela de contagem, um pictograma ou um gráfico de barras, com perguntas.
 
 ## Ler e escrever
 
@@ -51,5 +54,6 @@ Escolha um modelo em **Criar**: na galeria, na lista **Modelo** ou em **Todos os
 - **Quadro de recompensas**: um quadro de adesivos ou um certificado; **Por** diz o motivo.
 - **Papel quadriculado e pautado**: quadriculado, pontilhado, isométrico, pautado, linhas de caligrafia ou pautas de música.
 - **Calendário**: um calendário do mês ou uma agenda semanal, com uma **Figura** para colorir.
+- **Cartões em cadeia**: cartões de «Eu tenho… quem tem…?» para jogar com a turma.
 
 Abaixo das opções do modelo: **Desenhar uma borda em volta do desenho**, e **Texto da página** para um **Título**, uma linha para o nome e **Mais fácil de ler**.
