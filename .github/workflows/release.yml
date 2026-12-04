@@ -30,6 +30,10 @@ on:
         description: "Test build only: build and keep the packages, publish nothing"
         type: boolean
         default: false
+      skip_flatpak:
+        description: "Publish without the .flatpak (when Flathub can't supply the runtime; 7.4.0)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -138,7 +142,8 @@ jobs:
 
   flatpak:
     needs: check
-    if: needs.check.outputs.build == 'true'
+    # skip_flatpak: chosen by hand, never automatic, so a Flatpak that fails to build always stops the release
+    if: needs.check.outputs.build == 'true' && inputs.skip_flatpak != true
     # flatpak-builder runs the machine's own appstreamcli on the metainfo; 24.04's is too old for it
     # ("file-read-error"), so build on the newest Ubuntu, nearer the tools Arch ships
     runs-on: ubuntu-26.04
@@ -798,7 +803,8 @@ jobs:
     if: >-
       !cancelled() && needs.check.outputs.publish == 'true' &&
       needs.selftest.result == 'success' && needs.run-and-arch.result == 'success' &&
-      needs.flatpak.result == 'success' && needs.deb.result == 'success' && needs.appimage.result == 'success' &&
+      (needs.flatpak.result == 'success' || (inputs.skip_flatpak == true && needs.flatpak.result == 'skipped')) &&
+      needs.deb.result == 'success' && needs.appimage.result == 'success' &&
       needs.rpm.result == 'success' && needs.rpm-opensuse.result == 'success' &&
       needs.windows.result == 'success' && needs.windows-check.result == 'success' &&
       ((needs.macos.result == 'success' && needs.macos-check.result == 'success') ||
@@ -822,6 +828,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           V: ${{ needs.check.outputs.version }}
           MACS: ${{ needs.macos.result }}
+          FLATPAK: ${{ needs.flatpak.result }}
         run: |
           python3 packaging/release_notes.py "$V" > notes.md
           WANT=14   # the packages besides the snaps
@@ -830,6 +837,11 @@ jobs:
             WANT=11
             { printf '> **No Mac disk images in this release.** GitHub had no Mac to build them on. On a Mac, keep the version you have; the next release will have them.\n\n'; cat notes.md; } > notes.tmp && mv notes.tmp notes.md
             echo "::warning::Published without the Mac disk images: GitHub couldn't give the Mac builds a machine."
+          fi
+          if [ "$FLATPAK" != success ]; then   # skip_flatpak: Flathub couldn't supply the runtime
+            WANT=$((WANT - 1))
+            { printf '> **No Flatpak in this release.** Flathub could not supply what the Flatpak is built with. If you use the Flatpak, keep the version you have for now; the next release will have it.\n\n'; cat notes.md; } > notes.tmp && mv notes.tmp notes.md
+            echo "::warning::Published without the Flatpak (skip_flatpak)."
           fi
           printf '\n## Code signing policy\n\nSee [Code signing policy](%s/%s/blob/main/README.md#code-signing-policy).\n' \
             "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" >> notes.md
