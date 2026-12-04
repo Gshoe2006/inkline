@@ -581,7 +581,7 @@ GROUP_NAMES = {"art": "Colouring and art", "puzzles": "Puzzles", "maths": "Maths
                "classroom": "Classroom"}
 GROUPS = [("art", ["mandala", "truchet", "contour", "flow", "name", "symmetry", "glass", "gridcopy"]),
           ("puzzles", ["maze", "dots", "words", "crossword", "sudoku", "kakuro", "nonogram", "spot", "scramble", "logic",
-                       "cryptogram", "calcudoku", "futoshiki", "skyscrapers"]),
+                       "cryptogram", "calcudoku", "futoshiki", "skyscrapers", "killer", "numberpath"]),
           ("maths", ["maths", "speed", "bonds", "early", "clock", "fractions", "coords", "column", "charts"]),
           ("literacy", ["trace", "spelltest", "lscwc", "phonics", "wordday", "blanks", "reading", "drawread", "ladder", "frames"]),
           ("classroom", ["bingo", "memory", "reward", "ruled", "calendar", "loopcards"])]
@@ -605,7 +605,9 @@ KEYWORDS = {"logic": "Einstein, reasoning, deduction, clues", "cryptogram": "Sec
             "charts": "Data, statistics, tally, pictogram, bar chart, graph, counting, survey, table",
             "loopcards": "I have who has, loop, chain, game, class, cut out, times tables, quick fire",
             "futoshiki": "Inequality, greater than, less than, signs, logic, grid, number puzzle",
-            "skyscrapers": "Buildings, towers, heights, seen, logic, grid, number puzzle"}
+            "skyscrapers": "Buildings, towers, heights, seen, logic, grid, number puzzle",
+            "killer": "Sudoku, cages, sums, adding, totals, logic, grid, number puzzle",
+            "numberpath": "Path, chain, counting, order, touching, neighbours, logic, grid, number puzzle"}
 
 
 def _plain(text):

@@ -214,7 +214,8 @@ def draw(ctx, box, rnd, c, settings=None, lw=1.0, dpi=300, solve=False, **_opts)
         ctx.fill_style = "#333"
         ctx.text_align, ctx.text_baseline = "center", "middle"
         ctx.set_font(min(dpi * 0.16, rule_h * 0.34), 400)
-        ctx.fill_text(tr("Write 1 to {n} once in every row and column. Each cage makes its number with its sign.")
-                      .format(n=n), box.x + box.w / 2, box.y + rule_h * 0.4, box.w)
+        text = tr("Write 1 to {n} once in every row and column. Each cage makes its number with its sign.").format(n=n)
+        from . import latin   # (latin takes calcudoku's shuffle: imported here, not at the top)
+        ctx.fill_text(latin.rule(text, settings, c), box.x + box.w / 2, box.y + rule_h * 0.4, box.w)
     ctx.restore()
     return {"n": n, "solution": sol, "cages": cl, "rules": rules}

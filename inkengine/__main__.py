@@ -41,6 +41,8 @@
     python3 -m inkengine calcudoku --complexity 8 --answers -o calcudoku.pdf
     python3 -m inkengine futoshiki --complexity 6 --answers -o futoshiki.pdf    (signs say which is bigger)
     python3 -m inkengine skyscrapers --complexity 6 --answers -o skyscrapers.pdf    (how many buildings can be seen)
+    python3 -m inkengine killer --complexity 7 --answers -o killer.pdf    (a sudoku of cages that add up)
+    python3 -m inkengine numberpath --complexity 5 --answers -o path.pdf    (each number touches the next)
     python3 -m inkengine column --method div --complexity 8 --answers -o division.pdf    (written methods)
     python3 -m inkengine charts --chart bar --answers -o bars.pdf    (tally chart, pictogram or bar chart)
     python3 -m inkengine loopcards --complexity 6 -o loop.pdf    (I have... who has...?)

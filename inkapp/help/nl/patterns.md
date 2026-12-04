@@ -22,6 +22,7 @@ Kies een soort onder **Maken**: in de galerij, de lijst **Soort** of **Alle soor
 - **Logicapuzzel**: aanwijzingen en een rooster: wie heeft welk huisdier, welke kleur of welke sport?
 - **Cryptogram**: een spreekwoord, of **Je eigen tekst**, in een **Code** van getallen of symbolen.
 - **Calcudoku**, **Futoshiki** en **Wolkenkrabbers**: elk getal één keer per rij en kolom; kooien maken hun getal met hun teken, tekens wijzen naar het kleinere getal en getallen langs de rand tellen de gebouwen die je ziet.
+- **Killer-sudoku** en **Getallenpad**: de getallen in een gestippelde kooi zijn samen zijn kleine getal; in het pad raakt elk getal het volgende.
 
 ## Rekenen
 
@@ -56,4 +57,4 @@ Kies een soort onder **Maken**: in de galerij, de lijst **Soort** of **Alle soor
 - **Kalender**: een maandkalender of weekplanner, met een **Plaatje** om in te kleuren.
 - **Kettingkaarten**: kaarten met ‘Ik heb… wie heeft…?’ om met de klas te spelen.
 
-Onder de opties van de soort: **Kader om het ontwerp tekenen**, en **Paginatekst** voor een **Titel**, een naamregel en **Makkelijker leesbaar**.
+Onder de opties van de soort: **Kader om het ontwerp tekenen**, en **Paginatekst** voor een **Titel**, een naamregel en **Makkelijker leesbaar**. **Zeggen hoe moeilijk** zet Makkelijk, Gemiddeld, Moeilijk of Expert voor de regel van een getallenpuzzel.

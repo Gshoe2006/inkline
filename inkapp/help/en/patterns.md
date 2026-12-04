@@ -21,7 +21,7 @@ Choose a pattern on **Create**, from the gallery, the **Pattern** list or **All 
 - **Unscramble**: **Mixed-up letters** or **Missing letters**.
 - **Logic puzzle**: clues and a grid: who has which pet?
 - **Cryptogram**: a saying, or **Your own text**, in a **Code** of numbers or symbols.
-- **Calcudoku**, **Futoshiki** and **Skyscrapers**: each number once a row and column; cages make their number with their sign, signs point to the smaller number, and edge numbers count the buildings seen.
+- **Calcudoku**, **Futoshiki**, **Skyscrapers**, **Killer sudoku** and **Number path**: number grids with one solution, each with its rule above.
 
 ## Maths
 
@@ -56,4 +56,4 @@ Choose a pattern on **Create**, from the gallery, the **Pattern** list or **All 
 - **Calendar**: a month or a weekly planner, with a **Picture** to colour.
 - **Loop cards**: I have… who has…? cards to play round the class.
 
-Under the pattern's options: **Draw a border around the design**, and **Page text** for a **Title**, a name line and **Easier to read**.
+Under the pattern's options: **Draw a border around the design**, and **Page text** for a **Title**, a name line and **Easier to read**. **Say how hard** puts Easy to Expert before a number puzzle's rule.

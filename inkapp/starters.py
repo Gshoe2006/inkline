@@ -16,7 +16,7 @@ FOLDER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "templates")
 
 # in the order the dialog shows them: the file's name (without .inklinetemplate), then its name and description
 ORDER = ["spelling-week", "puzzle-booklet", "maths-practice", "sticker-charts", "calendar-to-colour", "handwriting",
-         "reading-pack", "colouring-booklet", "logic-and-codes", "early-maths"]
+         "reading-pack", "colouring-booklet", "logic-and-codes", "early-maths", "number-puzzles"]
 STARTER_NAMES = {
     "spelling-week": "Spelling week",
     "puzzle-booklet": "Puzzle booklet",
@@ -28,6 +28,7 @@ STARTER_NAMES = {
     "colouring-booklet": "Rainy-day colouring booklet",
     "logic-and-codes": "Logic and code-breaking",
     "early-maths": "Early maths with pictures",
+    "number-puzzles": "Number puzzles",
 }
 STARTER_DESCRIPTIONS = {
     "spelling-week": "Five days of sight-word practice, ending with a spelling test.",
@@ -40,6 +41,7 @@ STARTER_DESCRIPTIONS = {
     "colouring-booklet": "Mandalas, woven tiles, flow lines and colour by number.",
     "logic-and-codes": "Logic grids, secret codes and word ladders, with answers.",
     "early-maths": "Ten frames, number bonds, counting and dot-to-dot.",
+    "number-puzzles": "Sudoku, calcudoku, futoshiki, skyscrapers, killer sudoku and number paths, getting harder, with answers at the back.",
 }
 
 

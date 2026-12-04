@@ -22,6 +22,7 @@ Escolha um modelo em **Criar**: na galeria, na lista **Modelo** ou em **Todos os
 - **Problema de lógica**: dicas e uma grade: quem tem qual bicho, cor ou esporte.
 - **Criptograma**: um ditado, ou **Seu próprio texto**, em um **Código** de números ou símbolos.
 - **Calcudoku**, **Futoshiki** e **Arranha-céus**: cada número uma vez por linha e coluna; as gaiolas dão o seu número com o seu sinal, os sinais apontam para o número menor e os números da borda contam os prédios que se veem.
+- **Sudoku assassino** e **Caminho de números**: os números de uma gaiola tracejada somam o seu número pequeno; no caminho, cada número toca no seguinte.
 
 ## Matemática
 
@@ -56,4 +57,4 @@ Escolha um modelo em **Criar**: na galeria, na lista **Modelo** ou em **Todos os
 - **Calendário**: um calendário do mês ou uma agenda semanal, com uma **Figura** para colorir.
 - **Cartões em cadeia**: cartões de «Eu tenho… quem tem…?» para jogar com a turma.
 
-Abaixo das opções do modelo: **Desenhar uma borda em volta do desenho**, e **Texto da página** para um **Título**, uma linha para o nome e **Mais fácil de ler**.
+Abaixo das opções do modelo: **Desenhar uma borda em volta do desenho**, e **Texto da página** para um **Título**, uma linha para o nome e **Mais fácil de ler**. **Dizer a dificuldade** põe Fácil, Médio, Difícil ou Especialista antes da regra de um passatempo de números.

@@ -1,7 +1,35 @@
 """What Futoshiki and Skyscrapers share: a random Latin square (each number 1 to n once in every row and column), and
-taking clues away while the puzzle still has exactly one solution. Each has its own solver, for its own clues."""
+taking clues away while the puzzle still has exactly one solution. Each has its own solver, for its own clues. And
+what the number puzzles share: Page text → Say how hard each puzzle is, a level before the rule."""
 
+from ..i18n import tr
 from .calcudoku import _shuffle
+
+LEVELS = ("Easy", "Medium", "Hard", "Expert")
+
+
+def level(c, guesses=0, many=None):
+    """How hard a number puzzle is: its complexity's band (the grid and the help it gives), one step harder when
+    its solver had to guess more than many times to prove it has one solution."""
+    i = 0 if c <= 3 else 1 if c <= 6 else 2 if c <= 8 else 3
+    if many is not None and guesses > many:
+        i = min(i + 1, len(LEVELS) - 1)
+    return LEVELS[i]
+
+
+def guesses(solver, *args):
+    """How many guesses solver(*args) makes proving the puzzle has one solution."""
+    stats = {}
+    solver(*args, stats=stats)
+    return stats.get("guesses", 0)
+
+
+def rule(text, settings, c, guesses=None, many=None):
+    """The puzzle's rule, with its level before it when Page text → Say how hard each puzzle is is on. guesses is
+    a function counting the solver's guesses, called only then (so pages without the level never pay for it)."""
+    if not getattr(settings, "show_level", False):
+        return text
+    return tr("{level} · {rule}").format(level=tr(level(c, guesses() if guesses else 0, many)), rule=text)
 
 
 def square(rnd, n):

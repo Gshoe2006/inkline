@@ -22,6 +22,7 @@ Välj ett mönster under **Skapa**: i galleriet, i listan **Mönster** eller med
 - **Logikpussel**: ledtrådar och ett rutnät, vem som har vilket husdjur, vilken färg eller vilken sport.
 - **Kryptogram**: ett ordspråk, eller **Din egen text**, i en **Kod** av siffror eller symboler.
 - **Calcudoku**, **Futoshiki** och **Skyskrapor**: varje tal en gång per rad och kolumn; burar ger sitt tal med sitt tecken, tecken pekar mot det mindre talet och tal vid kanten räknar husen man ser.
+- **Killersudoku** och **Sifferstig**: talen i en streckad bur blir tillsammans dess lilla tal; i stigen rör varje tal vid nästa.
 
 ## Matte
 
@@ -56,4 +57,4 @@ Välj ett mönster under **Skapa**: i galleriet, i listan **Mönster** eller med
 - **Kalender**: en månadskalender eller veckoplanering, med en **Bild** att färglägga.
 - **Kedjekort**: kort med ”Jag har… vem har…?” att spela med klassen.
 
-Under mönstrets alternativ: **Rita en ram runt mönstret**, och **Sidtext** för en **Rubrik**, en namnrad och **Lättare att läsa**.
+Under mönstrets alternativ: **Rita en ram runt mönstret**, och **Sidtext** för en **Rubrik**, en namnrad och **Lättare att läsa**. **Säg hur svårt** skriver Lätt, Medel, Svår eller Expert före regeln i ett sifferpussel.

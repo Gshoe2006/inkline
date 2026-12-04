@@ -345,17 +345,17 @@ def site(tmp_path, monkeypatch, script):
 def test_load_index_asks_with_the_etag_and_works_offline_from_the_cache(site):
     cache = gallery.Cache()
     entries, cached = gallery.load_index(cache)
-    assert not cached and len(entries) == 13
+    assert not cached and len(entries) == 14
     path, headers = site.requests[-1]
     assert path == "/gallery/index.json" and headers["User-Agent"] == "Inkline-gallery"
     assert not any(h.lower() in ("cookie", "authorization", "referer", "from") for h in headers)
     n = len(site.requests)
     entries, offline = gallery.load_index(cache)   # unchanged: a 304, the cached copy used (and not "offline")
-    assert not offline and len(entries) == 13 and site.requests[-1][1].get("If-None-Match")
+    assert not offline and len(entries) == 14 and site.requests[-1][1].get("If-None-Match")
     assert len(site.requests) == n + 1
     site.stop()
     entries, cached = gallery.load_index(cache)   # offline: the cached copy
-    assert cached and len(entries) == 13
+    assert cached and len(entries) == 14
     with pytest.raises(gallery.GalleryError):
         gallery.load_index(gallery.Cache(cache.folder + "-empty"))
 

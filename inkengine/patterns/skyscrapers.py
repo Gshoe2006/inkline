@@ -42,11 +42,12 @@ def seen(heights):
     return count
 
 
-def solve(n, clues, givens, limit=2):
+def solve(n, clues, givens, limit=2, stats=None):
     """How many ways (stopping at limit) the grid can be filled: each height once a row and column, the givens
     ({cell: height}) where they are, and each number in clues ({(side, i): number}) seeing that many buildings. Each
     row and column keeps the orders of 1 to n that its numbers allow, each square the heights still possible for it;
-    each trims the other until nothing changes, and the square with fewest heights left is guessed at next."""
+    each trims the other until nothing changes, and the square with fewest heights left is guessed at next. stats, a dict,
+    counts the guesses made ("guesses")."""
     orders = list(permutations(range(1, n + 1)))
     lines = []   # (cells, the orders its numbers allow)
     for i in range(n):
@@ -82,6 +83,8 @@ def solve(n, clues, givens, limit=2):
         if best < 0:
             found[0] += 1
             return found[0] >= limit
+        if stats is not None:
+            stats["guesses"] = stats.get("guesses", 0) + 1
         d = dom[best]
         while d:
             bit = d & -d
@@ -118,7 +121,11 @@ def make(rnd, c):
     return n, sol, givens, {k: every[k] for k in keys if k in fewest or k in extra}
 
 
+MANY = 2   # guesses past which a puzzle is a level harder than its complexity says
+
+
 def draw(ctx, box, rnd, c, settings=None, lw=1.0, dpi=300, solve=False, **_opts):
+    solve_ = globals()["solve"]   # (the solver: solve here says whether to draw the answer)
     n, sol, givens, clues = make(rnd, c)
     rule_h = 0 if solve else min(box.h * 0.1, dpi * 0.5)
     side = min(box.w, box.h - rule_h) * 0.94
@@ -156,8 +163,9 @@ def draw(ctx, box, rnd, c, settings=None, lw=1.0, dpi=300, solve=False, **_opts)
     else:
         ctx.fill_style = "#333"
         ctx.set_font(min(dpi * 0.16, rule_h * 0.34), 400)
-        ctx.fill_text(tr("Write 1 to {n} once in every row and column: the heights of buildings. A number outside "
-                         "says how many buildings can be seen from there.").format(n=n),
+        text = tr("Write 1 to {n} once in every row and column: the heights of buildings. A number outside "
+                  "says how many buildings can be seen from there.").format(n=n)
+        ctx.fill_text(latin.rule(text, settings, c, lambda: latin.guesses(solve_, n, clues, givens), MANY),
                       box.x + box.w / 2, box.y + rule_h * 0.4, box.w)
     ctx.restore()
     return {"n": n, "solution": sol, "givens": givens, "clues": {f"{s}{i}": m for (s, i), m in clues.items()}}
