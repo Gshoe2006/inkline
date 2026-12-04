@@ -308,13 +308,19 @@ jobs:
     container: opensuse/tumbleweed
     timeout-minutes: 20
     # openSUSE's download server doesn't always answer ("Failed to retrieve new repository metadata", 7.2.1's first
-    # try): each zypper step refreshes and tries again, up to 5 times over about 5 minutes, before the job fails
+    # try): each zypper step refreshes and tries again, up to 5 times over about 5 minutes, before the job fails.
+    # The repositories come from openSUSE's CDN (see Install tools)
     env:
       ZYPPER_TRIES: 5
     steps:
       - name: Install tools
         shell: bash
         run: |
+          # openSUSE's main server refused GitHub's machines (403 "Access to requested URL is forbidden", 7.3.0's
+          # first try) while answering elsewhere: its CDN serves the same repositories over HTTPS
+          REPOS="${ZYPP_REPOS:-/etc/zypp/repos.d}"
+          sed -i 's#https\?://download\.opensuse\.org#https://cdn.opensuse.org#g' "$REPOS"/*.repo
+          grep -h '^baseurl' "$REPOS"/*.repo || true
           for i in $(seq 1 "$ZYPPER_TRIES"); do
             zypper --non-interactive refresh && zypper --non-interactive install --no-recommends tar gzip poppler-tools python3 && break
             [ "$i" = "$ZYPPER_TRIES" ] && { echo "::error::openSUSE's repositories didn't answer after $ZYPPER_TRIES tries"; exit 1; }
