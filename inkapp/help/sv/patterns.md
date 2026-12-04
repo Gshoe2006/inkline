@@ -21,7 +21,7 @@ Välj ett mönster under **Skapa**: i galleriet, i listan **Mönster** eller med
 - **Ordpussel**: **Blandade bokstäver** eller **Saknade bokstäver**.
 - **Logikpussel**: ledtrådar och ett rutnät, vem som har vilket husdjur, vilken färg eller vilken sport.
 - **Kryptogram**: ett ordspråk, eller **Din egen text**, i en **Kod** av siffror eller symboler.
-- **Calcudoku**: varje bur ger sitt tal med sitt tecken; varje tal en gång per rad och kolumn.
+- **Calcudoku**, **Futoshiki** och **Skyskrapor**: varje tal en gång per rad och kolumn; burar ger sitt tal med sitt tecken, tecken pekar mot det mindre talet och tal vid kanten räknar husen man ser.
 
 ## Matte
 

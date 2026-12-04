@@ -41,6 +41,13 @@ jobs:
         with:
           ref: ${{ steps.release.outputs.version }}
 
+      # this workflow's own tools from main, beside the release's code: an older tag may not have them
+      - uses: actions/checkout@v7
+        with:
+          path: main-tools
+          sparse-checkout: packaging/apt_install.sh
+          sparse-checkout-cone-mode: false
+
       - name: Build the .snap
         id: snap
         uses: snapcore/action-build@v1
@@ -48,9 +55,7 @@ jobs:
       - name: Install it and run the self-test with it
         run: |
           sudo snap install --dangerous "${{ steps.snap.outputs.snap }}"
-          sudo grep -ls packages.microsoft.com /etc/apt/sources.list.d/* | xargs -r sudo rm -f || true   # its apt source returns 403 at times; nothing here needs it
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends poppler-utils
+          sh main-tools/packaging/apt_install.sh --no-install-recommends poppler-utils
           QT_QPA_PLATFORM=offscreen INKLINE_EXPECT_FAST=1 inkline --selftest "$HOME/snap-selftest"
           python3 packaging/check_selftest.py "$HOME/snap-selftest" --install-kind snap
 

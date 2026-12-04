@@ -1,0 +1,66 @@
+# Adds the .flatpak to a release that went out without it, because Flathub couldn't supply the runtime or its Rust
+# extension when the Release workflow ran (a run started by hand with skip_flatpak, as 7.4.0 was). Run it from the
+# Actions tab once Flathub answers again: it builds the Flatpak from the release's tag, checks that it ships the Rust
+# module and that the module works, as the Release workflow does, and adds it to that release.
+name: Add the Flatpak to a release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release to add the Flatpak to (for example 7.4.0); empty for the latest"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  flatpak:
+    # flatpak-builder runs the machine's own appstreamcli on the metainfo; 24.04's is too old for it
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    steps:
+      - name: Which release?
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WANT: ${{ inputs.version }}
+        run: |
+          V="$WANT"
+          [ -n "$V" ] || V=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)
+          gh release view "$V" --repo "$GITHUB_REPOSITORY" > /dev/null || { echo "::error::No release $V"; exit 1; }
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ steps.release.outputs.version }}
+
+      # this workflow's own tools from main, beside the release's code: an older tag may not have them
+      - uses: actions/checkout@v7
+        with:
+          path: main-tools
+          sparse-checkout: packaging/apt_install.sh
+          sparse-checkout-cone-mode: false
+
+      - name: Install Flatpak tools
+        run: sh main-tools/packaging/apt_install.sh --no-install-recommends flatpak flatpak-builder elfutils   # elfutils: eu-strip
+
+      - name: Build the .flatpak
+        run: |
+          sh packaging/flatpak/build.sh --bundle
+          test -f "dist/inkline-${{ steps.release.outputs.version }}.flatpak"
+
+      # in the build folder build.sh leaves (flatpak-builder --run needs no desktop session, unlike flatpak run)
+      - name: Check it ships the Rust module and that it works
+        run: |
+          flatpak-builder --run build-flatpak packaging/flatpak/io.github.gshoe2006.Inkline.yml python3 -c \
+            "import sys; sys.path.insert(0, '/app/lib/inkline'); from inkapp import selftest; s = selftest.fast_module_status(); print('inkline_fast:', s); sys.exit(0 if s.startswith('yes') else 1)"
+
+      - name: Add it to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          V: ${{ steps.release.outputs.version }}
+        run: |
+          gh release upload "$V" "dist/inkline-$V.flatpak" --clobber --repo "$GITHUB_REPOSITORY"
+          echo "::notice::Added inkline-$V.flatpak to Inkline $V"

@@ -107,6 +107,56 @@ def test_the_release_can_go_out_without_the_flatpak_only_when_asked():
     assert "(inputs.skip_flatpak == true && needs.flatpak.result == 'skipped')" in release
     assert "needs.flatpak.result == 'failure'" not in release
     assert "WANT=$((WANT - 1))" in release and "No Flatpak in this release." in release
+    assert "Add the Flatpak to a release" in release
+    later = _read(".github", "workflows", "flatpak-release.yml")
+    assert "workflow_dispatch" in later and "sh packaging/flatpak/build.sh --bundle" in later
+    assert "fast_module_status()" in later                                 # the same check of the Rust module
+    assert 'gh release upload "$V" "dist/inkline-$V.flatpak" --clobber' in later
+    assert "ref: ${{ steps.release.outputs.version }}" in later
+
+
+def _apt_script(tmp_path, fails):
+    """packaging/apt_install.sh run with a sudo that runs its command, an apt-get whose install fails the first
+    `fails` times, and a sleep that doesn't wait. Returns (exit code, log lines, sources left)."""
+    import subprocess
+    bins = tmp_path / "bin"
+    bins.mkdir(parents=True)
+    (bins / "sudo").write_text('#!/bin/sh\nexec env "$@"\n')   # (sudo takes VAR=value first, as env does)
+    (bins / "apt-get").write_text('#!/bin/sh\necho "apt-get $*" >> "$LOG"\ncase "$1" in update) exit 0;; esac\n'
+                                  'n=$(grep -c "apt-get install" "$LOG"); [ "$n" -gt "$FAILS" ] || exit 100\n')
+    (bins / "sleep").write_text('#!/bin/sh\necho "slept $1" >> "$LOG"\n')
+    for f in ("sudo", "apt-get", "sleep"):
+        (bins / f).chmod(0o755)
+    src = tmp_path / "sources"   # the runner's apt sources: Microsoft's is taken out, Ubuntu's kept
+    src.mkdir()
+    (src / "microsoft-prod.list").write_text("deb https://packages.microsoft.com/ubuntu/24.04/prod noble main\n")
+    (src / "ubuntu.sources").write_text("URIs: http://azure.archive.ubuntu.com/ubuntu/\n")
+    log = tmp_path / "log"
+    log.write_text("")
+    env = dict(os.environ, PATH=f"{bins}:{os.environ['PATH']}", LOG=str(log), FAILS=str(fails), APT_SOURCES=str(src))
+    r = subprocess.run(["sh", os.path.join(ROOT, "packaging", "apt_install.sh"), "--no-install-recommends", "poppler-utils"],
+                       env=env, capture_output=True, text=True)
+    return r.returncode, log.read_text().splitlines(), sorted(p.name for p in src.iterdir())
+
+
+def test_apt_installs_try_again_when_apt_fails(tmp_path):
+    """One runner's apt-get update printed nothing and then no package could be found (7.4.0's first release run):
+    every workflow installs through packaging/apt_install.sh, which updates and installs again, up to 3 times."""
+    code, log, left = _apt_script(tmp_path / "a", fails=2)
+    assert code == 0 and left == ["ubuntu.sources"]
+    assert log.count("apt-get update") == 3 and log.count("apt-get install -y --no-install-recommends poppler-utils") == 3
+    assert [l for l in log if l.startswith("slept")] == ["slept 30", "slept 60"]
+    code, log, _left = _apt_script(tmp_path / "b", fails=5)
+    assert code == 1 and log.count("apt-get update") == 3 and "slept 90" not in log   # gives up after the third
+
+
+def test_every_workflow_installs_with_the_apt_script():
+    import glob
+    for path in glob.glob(os.path.join(ROOT, ".github", "workflows", "*.yml")):
+        flow = open(path, encoding="utf-8").read()
+        assert "apt-get" not in flow, path   # (a bare apt-get would fail on the first hiccup)
+        if "apt_install.sh" in flow and "ref: ${{ steps.release.outputs.version }}" in flow:   # an older tag lacks it
+            assert "sh main-tools/packaging/apt_install.sh" in flow and "path: main-tools" in flow, path
 
 
 def test_the_opensuse_check_tries_again_when_opensuse_doesnt_answer(tmp_path):

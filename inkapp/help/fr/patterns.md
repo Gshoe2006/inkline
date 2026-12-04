@@ -21,7 +21,7 @@ Choisis un modèle dans **Créer** : dans la galerie, la liste **Modèle** ou *
 - **Lettres mélangées** : lettres en désordre ou **Lettres manquantes**.
 - **Problème de logique** : des indices et une grille : qui a quel animal, quelle couleur ou quel sport.
 - **Cryptogramme** : un proverbe, ou **Ton propre texte**, dans un **Code** de nombres ou de symboles.
-- **Calcudoku** : chaque cage donne son nombre avec son signe ; chaque nombre une fois par ligne et par colonne.
+- **Calcudoku**, **Futoshiki** et **Gratte-ciel** : chaque nombre une fois par ligne et par colonne ; les cages donnent leur nombre avec leur signe, les signes pointent vers le plus petit nombre, et les nombres du bord comptent les immeubles qu’on voit.
 
 ## Maths
 

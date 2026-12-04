@@ -203,7 +203,7 @@ def test_the_site_workflow_builds_and_deploys_with_pages():
     assert uses.index("actions/checkout") < uses.index("actions/setup-python") < uses.index("actions/configure-pages") \
         < uses.index("actions/upload-pages-artifact")
     assert "PySide6-Essentials==6.12.0" in runs and "numpy" in runs
-    assert "packages.microsoft.com" in runs and "sudo rm -f" in runs   # the apt source that fails at times
+    assert "sh packaging/apt_install.sh" in runs   # apt with tries, and without the apt source that fails at times
     site = re.search(r"translation_sheet\.py site (\S+)", runs).group(1)
     upload = [s for s in build["steps"] if s.get("uses", "").startswith("actions/upload-pages-artifact")][0]
     assert upload["with"]["path"] == site

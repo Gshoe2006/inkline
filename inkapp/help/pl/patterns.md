@@ -21,7 +21,7 @@ Wybierz wzór w sekcji **Twórz**: z galerii, z listy **Wzór** albo przez **Wsz
 - **Rozsypanka**: **Wymieszane litery** albo **Brakujące litery**.
 - **Zagadka logiczna**: wskazówki i tabela, kto ma jakie zwierzątko, kolor albo sport.
 - **Kryptogram**: powiedzenie albo **Twój własny tekst**, zapisany tajnym kodem; **Szyfr** to liczby albo symbole.
-- **Kalkudoku**: każda klatka daje swoją liczbę ze swoim znakiem; każda liczba raz w wierszu i kolumnie.
+- **Kalkudoku**, **Futoshiki** i **Wieżowce**: każda liczba raz w wierszu i kolumnie; klatki dają swoją liczbę ze swoim znakiem, znaki wskazują ostrzem mniejszą liczbę, a liczby z boku liczą budynki, które widać.
 
 ## Matematyka
 

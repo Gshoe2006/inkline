@@ -16,7 +16,7 @@ import xml.etree.ElementTree as ET
 
 PATTERNS = ["mandala", "maze", "truchet", "contour", "flow", "dots", "sudoku", "words", "nonogram", "spot", "kakuro", "maths",
             "trace", "crossword", "clock", "scramble", "spelltest", "fractions", "symmetry", "ruled", "reward", "reading", "bingo", "early",
-            "logic", "cryptogram", "ladder", "calendar", "lscwc", "speed", "drawread", "coords", "memory", "bonds", "phonics", "wordday", "blanks", "gridcopy", "frames", "glass", "calcudoku", "column", "charts", "loopcards", "mazeshape", "name",
+            "logic", "cryptogram", "ladder", "calendar", "lscwc", "speed", "drawread", "coords", "memory", "bonds", "phonics", "wordday", "blanks", "gridcopy", "frames", "glass", "calcudoku", "column", "charts", "loopcards", "futoshiki", "skyscrapers", "mazeshape", "name",
             "cbnpattern", "battleships", "nonophoto", "dotsphoto"]
 PAGE_PX = (2550, 3300)                     # Letter at 300 dpi
 PDF_PAGES = {**{n: 1 for n in PATTERNS + ["convert", "engrave", "stipple", "cbn", "testpage"]},
@@ -88,7 +88,8 @@ def main(d, install_kind=None):
             # a crossword is a few dozen squares and its clues; a spelling test, numbered lines to write on
             need = {"crossword": 40, "spelltest": 20, "ruled": 20, "reward": 20, "reading": 30, "bingo": 20, "early": 20, "cryptogram": 30, "ladder": 30,
                     "calendar": 40, "dotsphoto": 40, "drawread": 10, "lscwc": 30,
-                    "battleships": 40, "memory": 30, "wordday": 30, "blanks": 30, "frames": 20}.get(n, 60)
+                    "battleships": 40, "memory": 30, "wordday": 30, "blanks": 30, "frames": 20,
+                    "futoshiki": 30, "skyscrapers": 20}.get(n, 60)
             if commands + texts + shapes < need:
                 problems.append(f"{n}.svg draws only {commands} path segments, {shapes} shapes and {texts} labels; "
                                 "expected a full design")

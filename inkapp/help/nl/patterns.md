@@ -21,7 +21,7 @@ Kies een soort onder **Maken**: in de galerij, de lijst **Soort** of **Alle soor
 - **Husselwoorden**: **Husselletters** of **Ontbrekende letters**.
 - **Logicapuzzel**: aanwijzingen en een rooster: wie heeft welk huisdier, welke kleur of welke sport?
 - **Cryptogram**: een spreekwoord, of **Je eigen tekst**, in een **Code** van getallen of symbolen.
-- **Calcudoku**: elke kooi maakt zijn getal met zijn teken; elk getal één keer per rij en kolom.
+- **Calcudoku**, **Futoshiki** en **Wolkenkrabbers**: elk getal één keer per rij en kolom; kooien maken hun getal met hun teken, tekens wijzen naar het kleinere getal en getallen langs de rand tellen de gebouwen die je ziet.
 
 ## Rekenen
 

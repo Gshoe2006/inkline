@@ -21,7 +21,7 @@ Scegli un modello in **Crea**: dalla galleria, dall'elenco **Modello** o da **Tu
 - **Riordina**: **Lettere mescolate** o **Lettere mancanti**.
 - **Problema di logica**: indizi e una griglia: chi ha quale animale, colore o sport.
 - **Crittogramma**: un proverbio, o **Il tuo testo**, in un **Codice** di numeri o simboli.
-- **Calcudoku**: ogni gabbia dà il suo numero con il suo segno; ogni numero una volta per riga e colonna.
+- **Calcudoku**, **Futoshiki** e **Grattacieli**: ogni numero una volta per riga e colonna; le gabbie danno il loro numero con il loro segno, i segni puntano al numero più piccolo e i numeri sul bordo contano i palazzi che si vedono.
 
 ## Matematica
 

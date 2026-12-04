@@ -31,6 +31,8 @@ jobs:
           fetch-depth: 0   # the tags, for the release's commit
 
       - name: Write them
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           V=$(tr -d '[:space:]' < VERSION)
           EXTRA=""
