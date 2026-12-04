@@ -52,6 +52,23 @@ def test_the_checksums_come_from_the_release():
     assert seen == [f"https://api.github.com/repos/Gshoe2006/inkline/releases/tags/{V}", mm.tarball_url(V)]
 
 
+def test_the_release_lookup_signs_in_with_the_workflows_token(monkeypatch):
+    """Unsigned calls share GitHub's limit across the runners: 7.4.0's lookup was refused (HTTP 403)."""
+    headers = []
+
+    def opener(req, timeout=30):
+        headers.append(req.get_header("Authorization"))
+        return io.BytesIO(b'{"assets": []}')
+    monkeypatch.setenv("GH_TOKEN", "t0ken")
+    mm.release_digests(V, opener=opener)
+    monkeypatch.delenv("GH_TOKEN")
+    mm.release_digests(V, opener=opener)
+    assert headers == ["Bearer t0ken", None]
+    flow = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".github", "workflows",
+                             "stores.yml"), encoding="utf-8").read()
+    assert "GH_TOKEN: ${{ github.token }}" in flow
+
+
 def test_a_release_without_a_digest_is_refused(tmp_path):
     with pytest.raises(SystemExit):
         mm.write_all(str(tmp_path), V, "f" * 40, {}, "ef" * 32)

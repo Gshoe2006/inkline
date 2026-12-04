@@ -231,8 +231,10 @@ def flathub(version, commit, manifest=None):
 
 # --- the release's checksums -------------------------------------------------------------------------------------
 def release_digests(version, opener=urllib.request.urlopen):
-    req = urllib.request.Request(f"https://api.github.com/repos/{REPO}/releases/tags/{version}",
-                                 headers={**AGENT, "Accept": "application/vnd.github+json"})
+    headers = {**AGENT, "Accept": "application/vnd.github+json"}
+    if os.environ.get("GH_TOKEN"):   # in the workflow: without it, GitHub's limit for unsigned calls (shared by the
+        headers["Authorization"] = f"Bearer {os.environ['GH_TOKEN']}"   # runners) refused 7.4.0's (HTTP 403)
+    req = urllib.request.Request(f"https://api.github.com/repos/{REPO}/releases/tags/{version}", headers=headers)
     with opener(req, timeout=30) as r:
         data = json.loads(r.read().decode("utf-8"))
     out = {}
