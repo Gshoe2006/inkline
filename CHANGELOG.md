@@ -6,6 +6,69 @@ To release a new version, add a section headed `## <version>` (the same text as 
 pull request that bumps `VERSION`. When it merges, `.github/workflows/release.yml` builds the packages
 and publishes a GitHub Release with that section as its notes.
 
+## 7.5.0 - 2026-12-04
+
+Inkline 7.5 has two new number puzzles: Futoshiki, with signs between the squares, and Skyscrapers, with numbers round the edge.
+
+### What's new
+
+- **Futoshiki.** A square grid where every row and column has each number once, with signs between some squares, each pointing to the smaller number. **Complexity** goes from 4 × 4 with numbers given and plenty of signs to 6 × 6 with few signs.
+- **Skyscrapers.** Each number in the grid is the height of a building, and every row and column has each height once. A number outside the grid says how many buildings can be seen from there, as the taller ones hide those behind them. **Complexity** goes from 4 × 4 with heights given to 6 × 6 with few clues.
+- Every Futoshiki and Skyscrapers puzzle has exactly one answer, and the answer page fills it in. Both are in the gallery, can be searched for, follow **Age**, go in booklets and projects, and are in the user guide in every language. Inkengine is now 1.5.0 (**Help → About Inkline**, `inkline --version`).
+- Releases are sturdier: package installs on the build machines try again when a download fails, and a Flatpak that couldn't be built with a release can be added to it afterwards.
+
+### Upgrading
+
+Nothing changes in what Inkline needs. Your presets, settings, projects, recent files and printer carry over. If you have 5.6 or later, Inkline offers this update itself (**Help → Check for updates…**); otherwise, install it as below.
+
+**Windows**
+Run `inkline-7.5.0-windows-setup.exe`, or unzip `inkline-7.5.0-windows-portable.zip` and run `Inkline\Inkline.exe`.
+
+**macOS**
+Open `inkline-7.5.0-macos.dmg` and drag Inkline to Applications. It isn't signed by Apple yet, so the first time, Control-click Inkline and choose **Open**.
+
+**Debian / Ubuntu / Linux Mint / Pop!_OS / Raspberry Pi OS**
+```sh
+sudo apt install ./inkline_7.5.0-1_amd64.deb     # or _arm64.deb on ARM64
+```
+
+**Fedora / openSUSE**
+```sh
+sudo dnf install ./inkline-7.5.0-1.x86_64.rpm    # or .aarch64.rpm; openSUSE: sudo zypper install --allow-unsigned-rpm …
+```
+
+**Arch / CachyOS / Manjaro**
+```sh
+sudo pacman -U inkline-7.5.0-1-any.pkg.tar.zst
+```
+
+**Snap**
+```sh
+sudo snap install --dangerous ./inkline_7.5.0_amd64.snap   # or _arm64.snap
+```
+
+**Any distro, nothing installed**
+```sh
+chmod +x inkline-7.5.0-x86_64.AppImage && ./inkline-7.5.0-x86_64.AppImage   # or -aarch64.AppImage
+```
+
+**Any other distro**
+```sh
+sh inkline-7.5.0.run            # or --system for every user
+```
+
+**Flatpak**
+```sh
+flatpak install --user inkline-7.5.0.flatpak
+```
+
+**Android** (phones and tablets with Android 9 or later)
+Download `inkline-7.5.0-android-aarch64.apk` on the phone (`-x86_64.apk` for an emulator or a Chromebook with an Intel or AMD processor) and open it. Android asks once to allow installing apps from your browser or file manager.
+
+### Found a problem?
+
+Please open an issue saying what you did, what you expected, and what happened. Include your system (distro, Windows or macOS version), and the printer if it's about printing.
+
 ## 7.4.0 - 2026-12-04
 
 Inkline 7.4 has four new maths things to make: Calcudoku puzzles, sums set out to work on paper, charts to read, and loop cards to play as a class.
