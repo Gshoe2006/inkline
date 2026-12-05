@@ -22,6 +22,7 @@ Elige un diseño en **Crear**: en la galería, en la lista **Diseño** o en **To
 - **Problema de lógica**: pistas y una cuadrícula: quién tiene qué mascota, color o deporte.
 - **Criptograma**: un refrán, o **Tu propio texto**, en un **Código** de números o símbolos.
 - **Calcudoku**, **Futoshiki** y **Rascacielos**: cada número una vez por fila y columna; las jaulas dan su número con su signo, los signos apuntan al número menor y los números del borde cuentan los edificios que se ven.
+- **Sudoku asesino** y **Camino de números**: los números de una jaula de puntos suman su número pequeño; en el camino, cada número toca al siguiente.
 
 ## Matemáticas
 
@@ -56,4 +57,4 @@ Elige un diseño en **Crear**: en la galería, en la lista **Diseño** o en **To
 - **Calendario**: un calendario del mes o una agenda semanal, con un **Dibujo** para colorear.
 - **Tarjetas en cadena**: tarjetas de «Yo tengo… ¿quién tiene…?» para jugar en clase.
 
-Bajo las opciones del diseño: **Dibujar un borde alrededor del diseño**, y **Texto de la página** para un **Título**, una línea para el nombre y **Más fácil de leer**.
+Bajo las opciones del diseño: **Dibujar un borde alrededor del diseño**, y **Texto de la página** para un **Título**, una línea para el nombre y **Más fácil de leer**. **Decir lo difícil** pone Fácil, Medio, Difícil o Experto antes de la regla de un pasatiempo de números.

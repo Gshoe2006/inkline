@@ -22,6 +22,7 @@ Wybierz wzór w sekcji **Twórz**: z galerii, z listy **Wzór** albo przez **Wsz
 - **Zagadka logiczna**: wskazówki i tabela, kto ma jakie zwierzątko, kolor albo sport.
 - **Kryptogram**: powiedzenie albo **Twój własny tekst**, zapisany tajnym kodem; **Szyfr** to liczby albo symbole.
 - **Kalkudoku**, **Futoshiki** i **Wieżowce**: każda liczba raz w wierszu i kolumnie; klatki dają swoją liczbę ze swoim znakiem, znaki wskazują ostrzem mniejszą liczbę, a liczby z boku liczą budynki, które widać.
+- **Killer sudoku** i **Ścieżka liczb**: liczby w kropkowanej klatce dają razem jej małą liczbę; w ścieżce każda liczba dotyka następnej.
 
 ## Matematyka
 
@@ -56,4 +57,4 @@ Wybierz wzór w sekcji **Twórz**: z galerii, z listy **Wzór** albo przez **Wsz
 - **Kalendarz**: kalendarz miesięczny albo planer tygodniowy, z obrazkiem do pokolorowania (**Obrazek**).
 - **Karty łańcuszkowe**: karty „Mam… Kto ma…?” do gry z całą klasą.
 
-Pod opcjami wzoru: **Narysuj ramkę wokół wzoru** oraz **Tekst na stronie**, gdzie są **Tytuł**, linia na imię i **Łatwiejsze czytanie**.
+Pod opcjami wzoru: **Narysuj ramkę wokół wzoru** oraz **Tekst na stronie**, gdzie są **Tytuł**, linia na imię i **Łatwiejsze czytanie**. **Podaj, jak trudna** wpisuje poziom przed zasadą łamigłówki liczbowej.

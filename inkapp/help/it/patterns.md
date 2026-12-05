@@ -22,6 +22,7 @@ Scegli un modello in **Crea**: dalla galleria, dall'elenco **Modello** o da **Tu
 - **Problema di logica**: indizi e una griglia: chi ha quale animale, colore o sport.
 - **Crittogramma**: un proverbio, o **Il tuo testo**, in un **Codice** di numeri o simboli.
 - **Calcudoku**, **Futoshiki** e **Grattacieli**: ogni numero una volta per riga e colonna; le gabbie danno il loro numero con il loro segno, i segni puntano al numero più piccolo e i numeri sul bordo contano i palazzi che si vedono.
+- **Killer sudoku** e **Percorso di numeri**: i numeri di una gabbia tratteggiata fanno il suo numero piccolo; nel percorso ogni numero tocca il successivo.
 
 ## Matematica
 
@@ -56,4 +57,4 @@ Scegli un modello in **Crea**: dalla galleria, dall'elenco **Modello** o da **Tu
 - **Calendario**: un calendario del mese o un'agenda settimanale, con un'**Immagine** da colorare.
 - **Carte a catena**: carte «Io ho… chi ha…?» da giocare in classe.
 
-Sotto le opzioni del modello: **Traccia un bordo intorno al disegno**, e **Testo della pagina** per un **Titolo**, una riga per il nome e **Più facile da leggere**.
+Sotto le opzioni del modello: **Traccia un bordo intorno al disegno**, e **Testo della pagina** per un **Titolo**, una riga per il nome e **Più facile da leggere**. **Dire quanto è difficile** mette Facile, Medio, Difficile o Esperto prima della regola di un gioco di numeri.

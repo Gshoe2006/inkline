@@ -22,6 +22,7 @@ Wähle eine Art unter **Gestalten**: in der Galerie, in der Liste **Art** oder u
 - **Logikrätsel**: Hinweise und ein Raster: Wer hat welches Tier, welche Farbe, welchen Sport?
 - **Geheimschrift**: ein Spruch, oder **Dein eigener Text**, in einem **Code** aus Zahlen oder Zeichen.
 - **Calcudoku**, **Futoshiki** und **Wolkenkratzer**: jede Zahl einmal pro Zeile und Spalte; Käfige ergeben ihre Zahl mit ihrem Zeichen, Zeichen zeigen mit der Spitze auf die kleinere Zahl, und Zahlen am Rand zählen die Häuser, die man sieht.
+- **Killer-Sudoku** und **Zahlenpfad**: Zahlen in gestrichelten Käfigen ergeben deren kleine Zahl; im Pfad berührt jede Zahl die nächste.
 
 ## Mathe
 
@@ -56,4 +57,4 @@ Wähle eine Art unter **Gestalten**: in der Galerie, in der Liste **Art** oder u
 - **Kalender**: ein Monatskalender oder ein Wochenplaner, mit einem **Bild** zum Ausmalen.
 - **Kettenkarten**: „Ich habe … wer hat …?“-Karten für die ganze Klasse.
 
-Unter den Optionen der Art: **Rahmen um das Design zeichnen**, und **Seitentext** für einen **Titel**, eine Namenszeile und **Leichter lesbar**.
+Unter den Optionen der Art: **Rahmen um das Design zeichnen**, und **Seitentext** für einen **Titel**, eine Namenszeile und **Leichter lesbar**. **Sagen, wie schwer** schreibt Leicht, Mittel, Schwer oder Profi vor die Regel eines Zahlenrätsels.

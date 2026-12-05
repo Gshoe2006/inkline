@@ -60,7 +60,9 @@ GEN_OPTIONS = [("mandala", "Mandala (colouring page)"), ("maze", "Maze"), ("truc
                ("charts", "Charts and data (tally charts, pictograms, bar charts)"),
                ("loopcards", "Loop cards (I have… who has…? Cut out and play round the class)"),
                ("futoshiki", "Futoshiki (every number once a row and column, and signs saying which is bigger)"),
-               ("skyscrapers", "Skyscrapers (buildings of every height once a row and column; clues say how many can be seen)")]
+               ("skyscrapers", "Skyscrapers (buildings of every height once a row and column; clues say how many can be seen)"),
+               ("killer", "Killer sudoku (a sudoku of cages whose numbers add up to their totals)"),
+               ("numberpath", "Number path (fill the grid so each number touches the next)")]
 GRID_OPTIONS = [("2x2", "2 × 2"), ("3x3", "3 × 3"), ("4x4", "4 × 4"), ("2x1", "2 across × 1"), ("3x2", "3 across × 2"),
                 ("1x2", "1 across × 2"), ("2x3", "2 across × 3")]
 CBN_PATTERN_NOTE = "Repeated spaces share a number, and spaces side by side get different colours."
@@ -100,6 +102,8 @@ COMPLEXITY_HINTS = {
     "calcudoku": "Complexity sets the grid and the signs: 3 × 3 adding at 1, up to 6 × 6 with all four signs at 8.",
     "futoshiki": "Complexity sets the grid and the help: 4 × 4 with numbers given at 1, up to 6 × 6 with few signs at 10.",
     "skyscrapers": "Complexity sets the grid and the help: 4 × 4 with heights given at 1, up to 6 × 6 with few clues at 10.",
+    "killer": "Complexity sets the grid and the help: 6 × 6 at 1-5 and 9 × 9 at 6-10, with fewer numbers given as it goes up.",
+    "numberpath": "Complexity sets the grid and how many numbers are given: 4 × 4 at 1, up to 7 × 7 at 8.",
     "column": "Complexity sets how many digits, and from when there is carrying, long multiplication or a remainder.",
     "charts": "Complexity sets how many things, how big the numbers are and what one picture or step stands for.",
     "loopcards": "Complexity sets how many cards (8 to 20) and the facts: adding, then times tables, then sharing.",
@@ -896,6 +900,7 @@ class Sidebar(QFrame):
         sec.add(OptionRow("Title", self._text("title", "e.g. Rainy Day Mazes", 60)))
         self.name_line_check = sec.add(self._check("name_line", 'Add a "Name ______" line'))
         sec.add(self._check("easy_read", "Easier to read: a clearer font, with letters and words spaced wider"))
+        sec.add(self._check("show_level", "Say how hard each number puzzle is: Easy, Medium, Hard or Expert"))
         # Arabic only: the digits numbers are printed in (Western 123, or the Eastern Arabic ١٢٣ many schools teach)
         self.digits_row = sec.add(OptionRow("Digits", self._combo("digits", list(DIGITS.items()))))
         self.digits_row.setVisible(i18n.LANG == "ar")

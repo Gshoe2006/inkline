@@ -111,6 +111,7 @@ class Settings:
     pack_theme: str = "animals"  # worksheet pack (pack.py): a theme from pack.THEME_NAMES, or "spelling"
     pack_words: str = ""         # worksheet pack: this week's spelling words, for pack_theme "spelling"
     easy_read: bool = False      # Page text → Easier to read: Atkinson Hyperlegible Next, letters and words spaced wider
+    show_level: bool = False     # Page text → Say how hard: Easy to Expert before a number puzzle's rule
     digits: str = "western"      # Page text → Digits, in Arabic: DIGITS (western 0-9, or eastern Arabic ٠-٩)
     cream: bool = False          # Paper → Cream paper for screens and PDFs (Print always sends white)
     pack_days: str = ""          # worksheet pack: the five days' sheets ("maths,trace,..."), or "" for the usual ones

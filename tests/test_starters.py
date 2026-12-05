@@ -158,7 +158,7 @@ def test_search_finds_starters_in_this_language_or_english(win, english):
     d, _ = _dialog(win)
     assert d.filter("calendar") == 1
     assert [c.starter.key for c in d.cards if not c.isHidden()] == ["calendar-to-colour"]
-    assert d.filter("answer") == 3 and not d.empty.isVisible()
+    assert d.filter("answer") == 4 and not d.empty.isVisible()
     assert d.filter("zzzz") == 0 and d.empty.isVisible()
     d.filter("")
     assert all(not c.isHidden() for c in d.cards)

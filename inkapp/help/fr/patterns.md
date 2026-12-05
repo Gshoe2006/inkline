@@ -22,6 +22,7 @@ Choisis un modèle dans **Créer** : dans la galerie, la liste **Modèle** ou *
 - **Problème de logique** : des indices et une grille : qui a quel animal, quelle couleur ou quel sport.
 - **Cryptogramme** : un proverbe, ou **Ton propre texte**, dans un **Code** de nombres ou de symboles.
 - **Calcudoku**, **Futoshiki** et **Gratte-ciel** : chaque nombre une fois par ligne et par colonne ; les cages donnent leur nombre avec leur signe, les signes pointent vers le plus petit nombre, et les nombres du bord comptent les immeubles qu’on voit.
+- **Sudoku killer** et **Chemin de nombres** : les nombres d’une cage en pointillés font son petit nombre ; dans le chemin, chaque nombre touche le suivant.
 
 ## Maths
 
@@ -56,4 +57,4 @@ Choisis un modèle dans **Créer** : dans la galerie, la liste **Modèle** ou *
 - **Calendrier** : un calendrier du mois ou un agenda de la semaine, avec une **Image** à colorier.
 - **Cartes en chaîne** : des cartes « J'ai… Qui a… ? » pour jouer en classe.
 
-Sous les options du modèle : **Tracer une bordure autour du dessin**, et **Texte de la page** pour un **Titre**, une ligne pour le prénom et **Plus facile à lire**.
+Sous les options du modèle : **Tracer une bordure autour du dessin**, et **Texte de la page** pour un **Titre**, une ligne pour le prénom et **Plus facile à lire**. **Dire la difficulté** met Facile, Moyen, Difficile ou Expert devant la règle d’un jeu de nombres.

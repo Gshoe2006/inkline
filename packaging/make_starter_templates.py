@@ -97,6 +97,19 @@ SETTINGS = {
         {"gen": "dots", "complexity": 2},
         {"gen": "maths", "complexity": 2, "maths_kind": "add"},
         {"gen": "early", "complexity": 4, "early_kind": "placevalue"}], age="4-6", weight=5),
+    "number-puzzles": _book([   # easiest first, each kind coming back harder; the answers together at the back
+        {"gen": "sudoku", "complexity": 1},
+        {"gen": "futoshiki", "complexity": 1},
+        {"gen": "skyscrapers", "complexity": 1},
+        {"gen": "numberpath", "complexity": 2},
+        {"gen": "calcudoku", "complexity": 2},
+        {"gen": "killer", "complexity": 2},
+        {"gen": "sudoku", "complexity": 4},
+        {"gen": "futoshiki", "complexity": 5},
+        {"gen": "skyscrapers", "complexity": 5},
+        {"gen": "numberpath", "complexity": 6},
+        {"gen": "calcudoku", "complexity": 6},
+        {"gen": "killer", "complexity": 7}], age="10+"),
 }
 
 
