@@ -13,7 +13,7 @@ from PySide6.QtWidgets import (QStackedWidget, QAbstractItemView, QFrame, QHBoxL
 
 from inkengine import ages, arrange, book, cbn, i18n, pack, photo, pictures, term
 from inkengine.i18n import tr
-from inkengine.page import DIGITS, PAGE_KEYS, PANELS, SHEETS, has_answer, pattern_name, sheet_gens
+from inkengine.page import DIGITS, PAGE_KEYS, PANELS, SHEETS, Settings, has_answer, pattern_name, sheet_gens
 from inkengine.patterns import (NAMES, WRITES_NAME, blanks, bonds, bingo, clock, coords, drawread, early, crossword, cryptogram, fractions, ladder, lscwc, memory, phonics, planner,
                                 reward, ruled, maths, maze, money, name, scramble, speed, spot, trace, wordday, words,
                                 frames, glass, charts, column)
@@ -676,6 +676,16 @@ class Sidebar(QFrame):
         self.image_box_style.currentIndexChanged.connect(
             lambda _i: None if self._loading else self.arrange_text.emit("style", self.image_box_style.value()))
         il.addWidget(OptionRow("Style", self.image_box_style))
+        # its own tone: as the Photo page's Brightness and Contrast, but the box's (set in _sync_arrange, as Zoom is
+        # set for each photo in load_crop)
+        self.image_box_brightness_row, self.image_box_brightness = slider_row(
+            "Brightness", *arrange.BRIGHTNESS, 0, lambda v: f"+{v}" if v > 0 else str(v))
+        self.image_box_contrast_row, self.image_box_contrast = slider_row(
+            "Contrast", *arrange.CONTRAST, Settings.contrast, lambda v: f"{v}%")
+        for key, sl in (("brightness", self.image_box_brightness), ("contrast", self.image_box_contrast)):
+            sl.valueChanged.connect(lambda v, key=key: None if self._loading else self.arrange_text.emit(key, v))
+        il.addWidget(self.image_box_brightness_row)
+        il.addWidget(self.image_box_contrast_row)
         self.image_box_again = button("Choose another picture…", "mini", "Put another picture in this box, at its size "
                                       "and place")
         self.image_box_again.clicked.connect(self.arrange_image)
@@ -2123,6 +2133,8 @@ class Sidebar(QFrame):
                 self.picture_box_picture.set_value(item.get("picture", arrange.PICTURE))
             else:
                 self.image_box_style.set_value(item.get("style", arrange.IMAGE_STYLE))
+                self.image_box_brightness.setValue(int(item.get("brightness", Settings.brightness)))
+                self.image_box_contrast.setValue(int(item.get("contrast", Settings.contrast)))
             self._loading = was
         if text:
             was, self._loading = self._loading, True

@@ -1133,11 +1133,14 @@ class Window(QMainWindow):
         picture's picture, an image's style."""
         st = self.state
         k, items = st.layout_sel, st.layout
-        owns = {"text": ("text", "size", "align", "bold"), "picture": ("picture",), "image": ("style",)}
+        owns = {"text": ("text", "size", "align", "bold"), "picture": ("picture",),
+                "image": ("style", "brightness", "contrast")}
         if not (0 <= k < len(items)) or key not in owns.get(items[k].get("kind"), ()):
             return
         st.write_item(k, **{key: value})
-        self._step_name = tr({"text": "Text box", "picture": "Picture", "image": "Style"}[items[k]["kind"]])
+        self._step_name = tr({"text": "Text box", "picture": "Picture"}.get(items[k]["kind"]) or
+                             {"brightness": "Brightness", "contrast": "Contrast"}.get(key, "Style"))
+        self._timed = key in ("brightness", "contrast")   # a slider dragged or stepped: one undo step, as Zoom
         self._typed = self.sidebar.text_box_text if key == "text" else None
         self._sync_arranger()
         self.schedule()

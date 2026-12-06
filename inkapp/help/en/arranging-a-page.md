@@ -28,7 +28,7 @@ Use **Add** under **Design**:
 - **Line** adds a divider: across a wide box, or down a tall one.
 - **Title** and the Name line add the page's title and its "Name ______" line, if they aren't there yet. Their words come from **Page text**.
 - **Picture** adds one of Inkline's simple line pictures: a star at first. Choose it, then pick another under **Picture** (a house, a fish, a rocket and more). It's drawn as large as fits in its box, in the page's line weight, ready to colour.
-- **Your own picture…** opens a picture file (PNG, JPEG, WebP and others). It's drawn in black and white, whole inside its box, in the **Style** you choose: a dither, halftone dots, engraving lines, stippling, solid black and white, or a line drawing to colour. **Choose another picture…** puts a different one in the same box.
+- **Your own picture…** opens a picture file (PNG, JPEG, WebP and others). It's drawn in black and white, whole inside its box, in the **Style** you choose: a dither, halftone dots, engraving lines, stippling, solid black and white, or a line drawing to colour. **Brightness** and **Contrast** lighten, darken or sharpen it, as they do on the Photo page, for that picture only. **Choose another picture…** puts a different one in the same box, keeping its style and tone.
 
 A page holds up to 12 boxes, and up to 4 of your own pictures.
 

@@ -9,7 +9,8 @@ A layout is a list of items, each a dict:
     {"kind": "title", "box": [...]}           # the page's title (Page text → Title)
     {"kind": "name", "box": [...]}            # the "Name ____" line
     {"kind": "picture", "box": [...], "picture": "house"}   # one of Inkline's own line pictures (pictures.py)
-    {"kind": "image", "box": [...], "image": "<base64 JPEG>", "style": "line", "name": "dog.jpg"}   # your own picture
+    {"kind": "image", "box": [...], "image": "<base64 JPEG>", "style": "line", "name": "dog.jpg",
+     "brightness": 0, "contrast": 110}       # your own picture, with its own tone (as the Photo page's controls)
 
 The box is in shares of the printable area (inside the margins, above a booklet's page number), measured from its
 top left corner, so another paper size or orientation keeps the proportions. A design item takes the page's settings
@@ -26,7 +27,7 @@ the right in Arabic and back on the left in English; the preview's boxes show (a
 A picture (one of Inkline's) is drawn as large as fits in the middle of its box, in the page's line weight. An image
 is the teacher's own picture, kept in the layout itself (image_data(): grey, at most IMAGE_SIDE pixels across, as a
 JPEG in base64), so a project, a remembered page and undo all keep it without a file beside them; it's drawn whole in
-its box (fit inside) in one of IMAGE_STYLES, as the Photo page draws a photo. At most MAX_IMAGES a page. Templates
+its box (fit inside) in one of IMAGE_STYLES, with its own brightness and contrast, as the Photo page draws a photo. At most MAX_IMAGES a page. Templates
 leave images out, as they leave photos out (inkapp/template.py).
 
 Everything read from a file goes through clean_layout(): unknown kinds are dropped, boxes are brought inside the
@@ -61,6 +62,7 @@ IMAGE_SIDE = 1200        # pixels across the longer side, at most: 4 inches at 3
 MAX_IMAGE = 1_000_000    # characters of base64, at most (a 1200-pixel grey JPEG is usually under 300 000)
 MAX_IMAGES = 4           # images on a page
 MAX_NAME = 80
+BRIGHTNESS, CONTRAST = (-100, 100), (20, 300)   # an image's tone: the Photo page's ranges (page.RANGES)
 _B64 = re.compile(r"[A-Za-z0-9+/]*={0,2}")
 
 
@@ -121,6 +123,10 @@ def clean_item(d, types=None, choices=None, personal=()):
         out["style"] = d.get("style") if d.get("style") in IMAGE_STYLES else IMAGE_STYLE
         name = d.get("name", "")
         out["name"] = name[:MAX_NAME] if isinstance(name, str) else ""
+        from .page import Settings
+        for key, (lo, hi) in (("brightness", BRIGHTNESS), ("contrast", CONTRAST)):
+            v = _num(d.get(key, getattr(Settings, key)))
+            out[key] = int(round(max(lo, min(hi, v)))) if v is not None else getattr(Settings, key)
     return out
 
 
@@ -207,12 +213,12 @@ def image_photo(data):
 
 
 def image_settings(s, it):
-    """The settings an image is drawn with: its style, fit inside its box, the Photo page's tone controls as they start
-    (an image on a worksheet doesn't follow the photo being converted)."""
+    """The settings an image is drawn with: its style, fit inside its box, its own brightness and contrast, and the
+    Photo page's other controls as they start (an image on a worksheet doesn't follow the photo being converted)."""
     from .page import Settings
     d = Settings()
-    return replace(s, style=it.get("style", IMAGE_STYLE), fit="contain", brightness=d.brightness, contrast=d.contrast,
-                   threshold=d.threshold, dot=d.dot, invert=False)
+    return replace(s, style=it.get("style", IMAGE_STYLE), fit="contain", brightness=it.get("brightness", d.brightness),
+                   contrast=it.get("contrast", d.contrast), threshold=d.threshold, dot=d.dot, invert=False)
 
 
 def free_slot(items):
@@ -350,7 +356,9 @@ def new_item(kind, items, gen=None, box=None, image=None, name="", aspect=None):
     elif kind == "picture":
         item["picture"] = PICTURE
     elif kind == "image":
-        item.update(image=image or "", style=IMAGE_STYLE, name=(name or "")[:MAX_NAME])
+        from .page import Settings
+        item.update(image=image or "", style=IMAGE_STYLE, name=(name or "")[:MAX_NAME], brightness=Settings.brightness,
+                    contrast=Settings.contrast)
     return item
 
 

@@ -82,7 +82,11 @@ def test_pictures_are_cleaned_like_any_other_item():
         {"kind": "image", "box": [0, 0, 0.3, 0.3]}])
     assert items == [{"kind": "picture", "box": [0.0, 0.0, 0.3, 0.3], "picture": arrange.PICTURE},
                      {"kind": "image", "box": [0.0, 0.0, 0.3, 0.3], "image": data(), "style": arrange.IMAGE_STYLE,
-                      "name": ""}]
+                      "name": "", "brightness": 0, "contrast": 110}]
+    toned = arrange.clean_item({"kind": "image", "box": [0, 0, 0.3, 0.3], "image": data(), "brightness": "500",
+                                "contrast": 5.4})
+    assert (toned["brightness"], toned["contrast"]) == (100, 20)
+    assert arrange.clean_item({**toned, "brightness": "dark"})["brightness"] == 0
     many = arrange.clean_layout([{"kind": "image", "box": [0, 0, 0.2, 0.2], "image": data()}] * 6)
     assert len(many) == arrange.MAX_IMAGES
     assert arrange.has_pictures(items) and not arrange.has_pictures([{"kind": "line"}])
@@ -112,6 +116,17 @@ def test_an_image_follows_its_own_style_not_the_photo_pages():
     s = free(layout("threshold"))
     assert output.render_image(s) == output.render_image(replace(s, contrast=250, threshold=20, invert=True, style="cbn"))
     assert output.render_image(s) != output.render_image(free(layout("halftone")))
+
+
+def test_an_image_has_its_own_brightness_and_contrast():
+    plain = output.render_image(free(layout("fs")))
+    darker = [dict(it, brightness=-60) if it["kind"] == "image" else it for it in layout("fs")]
+    s = free(darker)
+    area = arrange.layout_area(geometry(s), single_page(s))
+    box = arrange.item_rect(area, [0.5, 0, 0.5, 0.3])
+    assert _ink(output.render_image(s), box) > _ink(plain, box) + 0.05
+    flat = [dict(it, contrast=20) if it["kind"] == "image" else it for it in layout("fs")]
+    assert output.render_image(free(flat)) != plain
 
 
 def test_an_unreadable_image_is_a_crossed_box_and_answers_keep_the_pictures():
@@ -228,6 +243,20 @@ def test_add_your_own_picture_change_its_style_and_put_another_in_its_place(win,
     sb.image_box_style.set_value("halftone")
     settle(win)
     assert win.state.layout[-1]["style"] == "halftone" and win.history.undoText() == "Style"
+    assert (sb.image_box_brightness.value(), sb.image_box_contrast.value()) == (0, 110)
+    steps = win.history.count()
+    for v in (10, 20, 30):   # a drag: one undo step
+        sb.image_box_brightness.setValue(v)
+    settle(win)
+    sb.image_box_contrast.setValue(150)
+    settle(win)
+    it = win.state.layout[-1]
+    assert (it["brightness"], it["contrast"]) == (30, 150) and win.history.undoText() == "Contrast"
+    assert win.history.count() <= steps + 2
+    assert sb.image_box_brightness_row.value.text() == "+30" and sb.image_box_contrast_row.value.text() == "150%"
+    win.history.undo()
+    settle(win)
+    assert win.state.layout[-1]["contrast"] == 110 and sb.image_box_contrast.value() == 110
     box = win.state.layout[-1]["box"]
     other = str(tmp_path / "other.png")
     picture_file(100, 300).save(other)
@@ -236,6 +265,7 @@ def test_add_your_own_picture_change_its_style_and_put_another_in_its_place(win,
     settle(win)
     it = win.state.layout[-1]
     assert it["name"] == "other.png" and it["box"] == box and it["style"] == "halftone" and it["image"] != DATA
+    assert it["brightness"] == 30   # the box keeps its tone
     assert win.history.undoText() == "Choose another picture"
 
 
