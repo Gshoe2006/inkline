@@ -981,7 +981,7 @@ class Window(QMainWindow):
         if not picked:
             return
         st.write_item(k, image=picked["image"], name=picked["name"][:arrange.MAX_NAME])
-        self._step_name = tr("Picture")
+        self._step_name = tr("Choose another picture")
         self._arranged()
 
     def add_box(self, kind, gen=None, image=None, name="", aspect=None):
@@ -1004,7 +1004,7 @@ class Window(QMainWindow):
             new["gen"] = gen
         self._step_name = {"design": tr("Add design"), "text": tr("Add text box"), "line": tr("Add line"),
                            "title": tr("Add title"), "name": tr("Add Name line"), "picture": tr("Add picture"),
-                           "image": tr("Add picture")}[kind]
+                           "image": tr("Add your own picture")}[kind]
         st.set_layout([*items, new])
         st.layout_sel = len(items)
         if kind == "design":
@@ -1137,7 +1137,7 @@ class Window(QMainWindow):
         if not (0 <= k < len(items)) or key not in owns.get(items[k].get("kind"), ()):
             return
         st.write_item(k, **{key: value})
-        self._step_name = tr("Text box") if items[k]["kind"] == "text" else tr("Picture")
+        self._step_name = tr({"text": "Text box", "picture": "Picture", "image": "Style"}[items[k]["kind"]])
         self._typed = self.sidebar.text_box_text if key == "text" else None
         self._sync_arranger()
         self.schedule()

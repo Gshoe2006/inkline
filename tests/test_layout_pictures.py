@@ -222,10 +222,12 @@ def test_add_your_own_picture_change_its_style_and_put_another_in_its_place(win,
     settle(win)
     it = win.state.layout[-1]
     assert it["kind"] == "image" and it["name"] == "ring.png" and it["style"] == arrange.IMAGE_STYLE
-    assert sb.shown(sb.image_box_opts) and win.history.undoText() == "Add picture"
+    assert sb.shown(sb.image_box_opts) and win.history.undoText() == "Add your own picture"
+    from inkapp.arrange import item_name
+    assert item_name(it) == "Your own picture" and item_name({"kind": "picture", "picture": "fish"}) == "Fish"
     sb.image_box_style.set_value("halftone")
     settle(win)
-    assert win.state.layout[-1]["style"] == "halftone"
+    assert win.state.layout[-1]["style"] == "halftone" and win.history.undoText() == "Style"
     box = win.state.layout[-1]["box"]
     other = str(tmp_path / "other.png")
     picture_file(100, 300).save(other)
@@ -234,7 +236,7 @@ def test_add_your_own_picture_change_its_style_and_put_another_in_its_place(win,
     settle(win)
     it = win.state.layout[-1]
     assert it["name"] == "other.png" and it["box"] == box and it["style"] == "halftone" and it["image"] != DATA
-    assert win.history.undoText() == "Picture"
+    assert win.history.undoText() == "Choose another picture"
 
 
 def test_a_file_that_isnt_a_picture_says_so(win, tmp_path, monkeypatch):

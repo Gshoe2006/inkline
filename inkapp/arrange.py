@@ -30,7 +30,7 @@ FINE = 1 / 480
 LONG_PRESS_MS = 550
 DRAG_PX = 4            # a press that moves less than this is a click, not a drag
 UNSELECTED_ALPHA = 200  # the other boxes' dashed outlines: plainly lighter than the selected one's, still 3:1 on white
-KIND_NAMES = {"text": "Text box", "line": "Line", "title": "Title", "name": "Name line", "image": "Picture"}
+KIND_NAMES = {"text": "Text box", "line": "Line", "title": "Title", "name": "Name line", "image": "Your own picture"}
 # the handles: which edges each one moves (left, top, right, bottom)
 HANDLES = {"nw": (1, 1, 0, 0), "n": (0, 1, 0, 0), "ne": (0, 1, 1, 0), "e": (0, 0, 1, 0), "se": (0, 0, 1, 1),
            "s": (0, 0, 0, 1), "sw": (1, 0, 0, 1), "w": (1, 0, 0, 0)}
