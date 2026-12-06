@@ -27,8 +27,10 @@ Usa **Añadir** en **Diseño**:
 - **Cuadro de texto** añade un cuadro con tus propias palabras. Elígelo, escribe en **Texto** y elige **Tamaño del texto**, **Alineación** y **Negrita**. El texto largo pasa a la línea siguiente dentro del cuadro, con la letra de la página (**Más fácil de leer** también se aplica).
 - **Línea** añade una separación: a lo ancho en un cuadro ancho, o hacia abajo en uno alto.
 - **Título** y la línea de nombre añaden el título de la página y su línea «Nombre ______», si aún no están. Sus palabras vienen de **Texto de la página**.
+- **Dibujo** añade uno de los dibujos de líneas de Inkline: al principio, una estrella. Elígelo y escoge otro en **Dibujo** (una casa, un pez, un cohete y más). Se dibuja tan grande como quepa en su cuadro, con el grosor de línea de la página, listo para colorear.
+- **Tu propia imagen…** abre un archivo de imagen (PNG, JPEG, WebP y otros). Se dibuja en blanco y negro, entero dentro de su cuadro, con el **Estilo** que elijas. **Brillo** y **Contraste** lo aclaran, oscurecen o resaltan, solo a esa imagen. **Elegir otra imagen…** pone otra en el mismo cuadro.
 
-Una página admite hasta 12 cuadros.
+Una página admite hasta 12 cuadros. Y como máximo 4 imágenes tuyas.
 
 ## Cambiar un solo diseño
 
@@ -41,6 +43,7 @@ Cuando eliges un diseño en la vista previa, las opciones de **Diseño** (el dis
 - El tamaño y la orientación del papel pueden cambiar cuando quieras: los cuadros conservan sus proporciones.
 - En árabe y hebreo la página se ordena desde la derecha: los cuadros se dibujan en espejo, así que el título queda a la derecha incluso en una plantilla hecha en inglés.
 - Los proyectos y las plantillas guardan la página organizada. Un proyecto con una página organizada necesita Inkline 7.0 o posterior para abrirse.
+- Un proyecto con imágenes necesita Inkline 8.0 o más reciente. Tus imágenes van dentro del proyecto; las plantillas las dejan fuera, como las fotos, y conservan los dibujos de Inkline.
 
 ## Con pantalla táctil o con el teclado
 

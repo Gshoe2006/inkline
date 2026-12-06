@@ -27,8 +27,10 @@ Använd **Lägg till** under **Mönster**:
 - **Textruta** lägger till en ruta med dina egna ord. Välj den, skriv under **Text** och välj **Textstorlek**, **Justering** och **Fet**. Lång text radbryts i rutan, med sidans typsnitt (**Lättare att läsa** gäller också).
 - **Linje** lägger till en avdelare: tvärs över en bred ruta, eller nedåt i en hög.
 - **Rubrik** och namnraden lägger till sidans rubrik och dess rad ”Namn ______”, om de inte redan finns. Deras ord kommer från **Sidtext**.
+- **Bild** lägger till en av Inklines enkla linjebilder, först en stjärna. Välj den och välj en annan under **Bild** (ett hus, en fisk, en raket med flera). Den ritas så stor som får plats i rutan, med sidans linjetjocklek, redo att färgläggas.
+- **Egen bild…** öppnar en bildfil (PNG, JPEG, WebP med flera). Den ritas i svartvitt, hel i sin ruta, i den **Stil** du väljer. **Ljusstyrka** och **Kontrast** gör den ljusare, mörkare eller skarpare, bara den bilden. **Välj en annan bild…** lägger en annan i samma ruta.
 
-En sida rymmer högst 12 rutor.
+En sida rymmer högst 12 rutor. Och högst 4 egna bilder.
 
 ## Ändra ett enda mönster
 
@@ -41,6 +43,7 @@ När du väljer ett mönster i förhandsvisningen ändrar alternativen under **M
 - Pappersstorlek och riktning kan ändras när som helst: rutorna behåller sina proportioner.
 - På arabiska och hebreiska läggs sidan ut från höger: rutorna ritas spegelvända, så titeln hamnar till höger även i en mall som gjorts på engelska.
 - Projekt och mallar behåller den ordnade sidan. Ett projekt med en ordnad sida behöver Inkline 7.0 eller senare för att öppnas.
+- Ett projekt med bilder kräver Inkline 8.0 eller nyare. Egna bilder sparas i projektet; mallar lämnar dem utanför, som foton, och behåller Inklines bilder.
 
 ## Med pekskärm eller tangentbord
 

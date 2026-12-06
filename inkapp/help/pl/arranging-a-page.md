@@ -27,8 +27,10 @@ Użyj **Dodaj** w części **Wzór**:
 - **Pole tekstowe** dodaje pole z twoimi słowami. Wybierz je, wpisz tekst w **Tekst** i wybierz **Rozmiar tekstu**, **Wyrównanie** i **Pogrubienie**. Długi tekst zawija się w polu, czcionką strony (działa też **Łatwiejsze czytanie**).
 - **Linia** dodaje kreskę oddzielającą: w poprzek szerokiego pola albo w dół wysokiego.
 - **Tytuł** i linia na imię dodają tytuł strony i jej linię „Imię ______”, jeśli jeszcze ich nie ma. Ich słowa pochodzą z sekcji **Tekst na stronie**.
+- **Obrazek** dodaje jeden z prostych rysunków Inkline, najpierw gwiazdę. Wybierz go i zmień w polu **Obrazek** (dom, ryba, rakieta i inne). Jest rysowany tak duży, jak się zmieści w polu, grubością linii strony, gotowy do kolorowania.
+- **Własny obrazek…** otwiera plik z obrazkiem (PNG, JPEG, WebP i inne). Jest rysowany na czarno-biało, cały w swoim polu, w wybranym stylu (**Styl**). **Jasność** i **Kontrast** rozjaśniają, przyciemniają lub wyostrzają tylko ten obrazek. **Wybierz inny obrazek…** wstawia inny do tego samego pola.
 
-Strona mieści najwyżej 12 pól.
+Strona mieści najwyżej 12 pól. I najwyżej 4 własne obrazki.
 
 ## Zmiana jednego wzoru
 
@@ -41,6 +43,7 @@ Gdy wybierzesz wzór na podglądzie, opcje w części **Wzór** (wzór, trudnoś
 - Rozmiar i orientację papieru możesz zmienić w każdej chwili: pola zachowują proporcje.
 - Po arabsku i hebrajsku strona układa się od prawej: pola są rysowane w lustrzanym odbiciu, więc tytuł jest po prawej nawet w szablonie zrobionym po angielsku.
 - Projekty i szablony zachowują ułożoną stronę. Projekt z ułożoną stroną otworzy się w Inkline 7.0 lub nowszym.
+- Projekt z obrazkami wymaga Inkline 8.0 lub nowszego. Własne obrazki są zapisane w projekcie; szablony je pomijają, tak jak zdjęcia, a rysunki Inkline zostawiają.
 
 ## Na ekranie dotykowym lub z klawiaturą
 

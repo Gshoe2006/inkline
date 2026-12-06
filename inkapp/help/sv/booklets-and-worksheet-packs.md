@@ -27,6 +27,17 @@ Bläddra med pilarna under alternativen, eller med ← och →. **Nytt mönster 
 
 Öppna **Arbetsbladspaket** på sidan Häfte. Välj ett **Tema**, eller **Stavningsord** och skriv veckans ord. Varje dag, måndag till fredag, har sitt eget ark: ändra vilket som helst av dem, eller tryck på **Vanliga dagar** för temats vanliga ark. **Gör en vecka med arbetsblad** gör ett häfte med fem arbetsblad, med facit, anpassade efter åldern som valts under Skapa (**Ålder**). Ångra tar tillbaka det du hade.
 
+## Arbetsblad för flera veckor
+
+Ställ **Veckor** över 1 för att planera upp till åtta veckor på en gång. Knappen gör då så många veckor (”Gör arbetsblad för 6 veckor”) i ett häfte, med samma fem dagar varje vecka och facit sist.
+
+- Varje vecka är lite svårare än den förra. Den första passar den valda **Ålder**, och i den sista är bladen halvvägs till nästa ålders nivå.
+- Med ett tema går varje vecka vidare till nästa tema (djur, mat, rymden, havet, väder, sport), så korsorden och ordletarna får nya ord.
+- Med vanliga ord har varje vecka tolv ord som inte har använts än. När alla har haft sin vecka börjar listan om i ny ordning, och de senare veckorna repeterar de tidigare.
+- Med **Stavningsord**, skriv ett **;** mellan veckornas ord, till exempel `katt, hatt, natt; sol, stol, kol`. Det blir lika många veckor som du skrev, högst **Veckor**.
+
+Ett häfte har högst 40 sidor, så det blir högst åtta veckor. Precis som med en vecka kan du sedan ändra vilken sida som helst i sidlistan.
+
 ## En vik-och-häfta-bok
 
 Under **Skriv ut → Papper** kryssar du i **Vik-och-häfta-bok (2 sidor per ark)**. Skriv ut dubbelsidigt, vänd längs kortsidan, lägg arken i ordning, vik dem på mitten och häfta längs vikningen. Tomma sidor läggs till i slutet när det behövs.

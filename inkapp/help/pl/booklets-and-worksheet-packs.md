@@ -27,6 +27,17 @@ Przewracaj strony strzałkami pod opcjami albo klawiszami ← i →. **Nowy wzó
 
 Otwórz **Pakiet kart pracy** na stronie Książeczka. Wybierz **Motyw** albo **Słowa do nauki pisowni** i wpisz słowa z tego tygodnia. Każdy dzień, od poniedziałku do piątku, ma własny arkusz: zmień dowolny z nich albo naciśnij **Zwykłe dni**, żeby wrócić do zwykłych arkuszy tematu. **Utwórz tydzień kart pracy** tworzy książeczkę z pięcioma kartami pracy, z rozwiązaniami, dopasowanymi do wieku wybranego w sekcji Twórz (**Wiek**). Cofnij przywraca to, co było.
 
+## Karty pracy na kilka tygodni
+
+Ustaw **Tygodnie** powyżej 1, żeby zaplanować do ośmiu tygodni naraz. Przycisk tworzy wtedy tyle tygodni („Utwórz karty pracy na 6 tyg.”) w jednej książeczce, z tymi samymi pięcioma dniami co tydzień i rozwiązaniami na końcu.
+
+- Każdy tydzień jest trochę trudniejszy od poprzedniego. Pierwszy jest dopasowany do wybranego pola **Wiek**, a w ostatnim karty są w połowie drogi do poziomu następnego wieku.
+- Przy temacie każdy tydzień przechodzi do następnego tematu (zwierzęta, jedzenie, kosmos, ocean, pogoda, sport), więc krzyżówki i wykreślanki mają nowe słowa.
+- Przy częstych słowach każdy tydzień ma dwanaście słów, których jeszcze nie było. Gdy wszystkie miały swój tydzień, lista zaczyna się od nowa w innej kolejności, a późniejsze tygodnie powtarzają wcześniejsze.
+- Przy polu **Słowa do nauki pisowni** wstaw **;** między słowa kolejnych tygodni, na przykład `kot, płot, młot; las, pas, czas`. Tygodni jest tyle, ile wpiszesz, najwyżej **Tygodnie**.
+
+Książeczka ma najwyżej 40 stron, więc to najwyżej osiem tygodni. Tak jak przy jednym tygodniu, potem możesz zmienić każdą stronę na liście stron.
+
 ## Książeczka do złożenia i zszycia
 
 W **Drukuj → Papier** zaznacz **Książeczka do złożenia i zszycia (2 strony na arkusz)**. Drukuj dwustronnie, z obracaniem wzdłuż krótszej krawędzi, ułóż arkusze po kolei, złóż je na pół i zszyj wzdłuż zgięcia. W razie potrzeby na końcu dodawane są puste strony.

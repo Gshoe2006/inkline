@@ -27,6 +27,17 @@ Sfoglia le pagine con le frecce sotto le opzioni, o con ← e →. **Nuovo diseg
 
 Apri **Schede della settimana** nella pagina Libretto. Scegli un **Tema**, o **Parole del dettato** e scrivi le parole di questa settimana. Ogni giorno, da lunedì a venerdì, ha la sua scheda: cambia quelle che vuoi, o premi **Giorni abituali** per le schede abituali del tema. **Crea le schede della settimana** crea un libretto di cinque schede, con soluzioni, per l'**Età** scelta in Crea. Annulla riporta quello che avevi.
 
+## Un periodo di schede
+
+Porta **Settimane** sopra 1 per preparare fino a otto settimane in una volta. Il pulsante crea allora quelle settimane ("Crea le schede di 6 settimane") in un unico fascicolo, con gli stessi cinque giorni ogni settimana e le soluzioni in fondo.
+
+- Ogni settimana è un po' più difficile della precedente. La prima è pensata per l'**Età** scelta, e nell'ultima le schede sono a metà strada verso il livello dell'età successiva.
+- Con un tema, ogni settimana passa al tema successivo (animali, cibo, spazio, oceano, tempo, sport), così cruciverba e crucipuzzle usano parole nuove.
+- Con le parole frequenti, ogni settimana ha dodici parole che il periodo non ha ancora usato. Quando tutte hanno avuto la loro settimana, l'elenco ricomincia in un altro ordine e le ultime settimane ripassano le prime.
+- Con **Parole del dettato**, metti un **;** tra le parole di ogni settimana, per esempio `gatto, matto, piatto; sole, mole, viole`. Il periodo ha tante settimane quante ne hai scritte, fino a **Settimane**.
+
+Un fascicolo ha al massimo 40 pagine, quindi un periodo ha al massimo otto settimane. Come per una settimana sola, dopo puoi cambiare qualsiasi pagina nell'elenco delle pagine.
+
 ## Un libretto da piegare e spillare
 
 In **Stampa → Carta**, spunta **Libretto da piegare e spillare (2 pagine per foglio)**. Stampa fronte e retro, girando sul lato corto, impila i fogli in ordine, piegali a metà e spillali lungo la piega. Se serve, alla fine si aggiungono pagine bianche.

@@ -29,7 +29,7 @@ Open **Worksheet pack** on the Booklet page. Choose a **Theme**, or **Spelling w
 
 ## A term of worksheets
 
-Move **Weeks** above 1 to plan up to eight weeks at once. **Make 6 weeks of worksheets** (or however many you chose) makes one booklet with the same five days every week, and the answers at the back.
+Move **Weeks** above 1 to plan up to eight weeks at once. The button then makes that many weeks ("Make 6 weeks of worksheets") as one booklet, with the same five days every week and the answers at the back.
 
 - Each week is a little harder than the one before. The first week is set for the **Age**, and by the last week the sheets are halfway to the next age's level.
 - On a theme, each week moves on to the next theme (animals, food, space, ocean, weather, sports), so the crosswords and word searches use new words.

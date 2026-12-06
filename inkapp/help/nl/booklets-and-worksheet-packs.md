@@ -27,6 +27,17 @@ Blader met de pijlen onder de opties, of met ← en →. **Nieuw ontwerp voor de
 
 Open **Werkbladpakket** op de pagina Boekje. Kies een **Thema**, of **Spellingwoorden** en typ de woorden van deze week. Elke dag, maandag tot vrijdag, heeft een eigen blad: verander welke je wilt, of druk op **Gewone dagen** voor de gewone bladen van het thema. **Een week werkbladen maken** maakt een boekje met vijf werkbladen, met antwoorden, voor de **Leeftijd** die onder Maken gekozen is. Ongedaan maken haalt terug wat je had.
 
+## Werkbladen voor een periode
+
+Zet **Weken** hoger dan 1 om tot acht weken in één keer te plannen. De knop maakt dan zoveel weken ("Werkbladen voor 6 weken maken") in één boekje, met elke week dezelfde vijf dagen en de antwoorden achterin.
+
+- Elke week is iets moeilijker dan de vorige. De eerste past bij de gekozen **Leeftijd**, en in de laatste zitten de werkbladen halverwege het niveau van de volgende leeftijd.
+- Bij een thema gaat elke week naar het volgende thema (dieren, eten, ruimte, oceaan, weer, sport), zodat kruiswoordpuzzels en woordzoekers nieuwe woorden hebben.
+- Bij hoogfrequente woorden heeft elke week twaalf woorden die nog niet aan de beurt waren. Als ze allemaal een week hebben gehad, begint de lijst opnieuw in een andere volgorde en herhalen de latere weken de eerdere.
+- Bij **Spellingwoorden** zet je een **;** tussen de woorden van de weken, bijvoorbeeld `kat, mat, pat; zon, ton, bon`. De periode heeft zoveel weken als je hebt getypt, tot **Weken**.
+
+Een boekje heeft hooguit 40 pagina's, dus een periode heeft hooguit acht weken. Net als bij één week kun je daarna elke pagina in de paginalijst wijzigen.
+
 ## Een vouwboekje
 
 Vink onder **Afdrukken → Papier** het **Vouwboekje (2 pagina's per vel)** aan. Druk dubbelzijdig af, omslaan langs de korte kant, leg de vellen op volgorde, vouw ze dubbel en niet ze in de vouw. Als het nodig is, komen er aan het eind lege pagina's bij.

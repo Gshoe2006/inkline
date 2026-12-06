@@ -27,8 +27,10 @@ Nimm **Hinzufügen** unter **Design**:
 - **Textfeld** fügt ein Feld mit deinen eigenen Worten hinzu. Wähle es, schreib unter **Text** und wähle **Textgröße**, **Ausrichtung** und **Fett**. Langer Text bricht im Feld um, in der Schrift der Seite (**Leichter lesbar** gilt auch hier).
 - **Linie** fügt eine Trennlinie hinzu: quer durch ein breites Feld oder senkrecht durch ein hohes.
 - **Titel** und die Namenszeile setzen den Titel der Seite und ihre Zeile „Name ______“ darauf, wenn sie noch fehlen. Ihre Worte kommen aus **Seitentext**.
+- **Bild** fügt eine der einfachen Strichzeichnungen von Inkline hinzu, zuerst einen Stern. Wähle sie aus und such unter **Bild** eine andere aus (ein Haus, einen Fisch, eine Rakete und mehr). Sie wird so groß wie möglich in ihr Feld gezeichnet, in der Linienstärke der Seite, zum Ausmalen.
+- **Eigenes Bild…** öffnet eine Bilddatei (PNG, JPEG, WebP und andere). Sie wird schwarz-weiß und ganz in ihr Feld gezeichnet, im gewählten **Stil**. **Helligkeit** und **Kontrast** machen sie heller, dunkler oder kräftiger, nur dieses Bild. **Anderes Bild auswählen…** setzt ein anderes in dasselbe Feld.
 
-Eine Seite fasst höchstens 12 Felder.
+Eine Seite fasst höchstens 12 Felder. Dazu höchstens 4 eigene Bilder.
 
 ## Ein einzelnes Design ändern
 
@@ -41,6 +43,7 @@ Wenn du in der Vorschau ein Design wählst, ändern die Optionen unter **Design*
 - Papierformat und Ausrichtung kannst du jederzeit ändern: Die Felder behalten ihre Proportionen.
 - Auf Arabisch und Hebräisch wird die Seite von rechts angelegt: Die Felder werden gespiegelt gezeichnet, der Titel steht also rechts, auch in einer Schablone, die auf Englisch gemacht wurde.
 - Projekte und Vorlagen behalten die angeordnete Seite. Ein Projekt mit einer angeordneten Seite braucht zum Öffnen Inkline 7.0 oder neuer.
+- Ein Projekt mit Bildern braucht Inkline 8.0 oder neuer. Eigene Bilder stecken im Projekt; Vorlagen lassen sie weg, wie Fotos, und behalten die Zeichnungen von Inkline.
 
 ## Mit Touchscreen oder Tastatur
 

@@ -27,8 +27,10 @@ Utilise **Ajouter** sous **Dessin** :
 - **Zone de texte** ajoute un cadre avec tes propres mots. Choisis-la, écris sous **Texte** et choisis la **Taille du texte**, l’**Alignement** et **Gras**. Un long texte passe à la ligne dans le cadre, avec la police de la page (**Plus facile à lire** s’applique aussi).
 - **Trait** ajoute une séparation : en travers d’un cadre large, ou vers le bas dans un cadre haut.
 - **Titre** et la ligne Prénom ajoutent le titre de la page et sa ligne « Prénom ______ », s’ils n’y sont pas encore. Leurs mots viennent de **Texte de la page**.
+- **Image** ajoute un des dessins au trait d'Inkline : d'abord une étoile. Choisis-le, puis prends-en un autre sous **Image** (une maison, un poisson, une fusée et d'autres). Il est dessiné aussi grand que possible dans son cadre, avec l'épaisseur de trait de la page, prêt à colorier.
+- **Ta propre image…** ouvre un fichier image (PNG, JPEG, WebP et d'autres). Elle est dessinée en noir et blanc, entière dans son cadre, avec le **Style** choisi. **Luminosité** et **Contraste** l'éclaircissent, l'assombrissent ou la font ressortir, pour cette image seulement. **Choisir une autre image…** met une autre image dans le même cadre.
 
-Une page contient au plus 12 cadres.
+Une page contient au plus 12 cadres. Et au plus 4 de tes propres images.
 
 ## Modifier un seul dessin
 
@@ -41,6 +43,7 @@ Quand tu choisis un dessin dans l’aperçu, les options sous **Dessin** (le mod
 - Le format et l’orientation du papier peuvent changer à tout moment : les cadres gardent leurs proportions.
 - En arabe et en hébreu, la page se lit depuis la droite : les cadres sont dessinés en miroir, donc le titre est à droite même dans un gabarit fait en anglais.
 - Les projets et les modèles gardent la page composée. Un projet avec une page composée demande Inkline 7.0 ou plus récent pour s’ouvrir.
+- Un projet avec des images demande Inkline 8.0 ou plus récent. Tes images sont gardées dans le projet ; les modèles les laissent de côté, comme les photos, et gardent les dessins d'Inkline.
 
 ## Avec un écran tactile ou le clavier
 
