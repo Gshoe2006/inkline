@@ -204,7 +204,7 @@ class Sidebar(QFrame):
     arrange_stop = Signal()       # Back to a fixed layout
     arrange_add = Signal(str)     # Add: design, text, line, title, name, picture (Inkline's) or image (your own)
     arrange_text = Signal(str, object)   # the selected box's own setting changed: a text box's text, size, align or
-                                         # bold, a picture's picture, an image's style
+                                         # bold, a picture's picture, an image's style, brightness or contrast
     arrange_image = Signal()      # the selected image: Choose another picture…
 
     def __init__(self, state, version):
@@ -679,7 +679,7 @@ class Sidebar(QFrame):
         # its own tone: as the Photo page's Brightness and Contrast, but the box's (set in _sync_arrange, as Zoom is
         # set for each photo in load_crop)
         self.image_box_brightness_row, self.image_box_brightness = slider_row(
-            "Brightness", *arrange.BRIGHTNESS, 0, lambda v: f"+{v}" if v > 0 else str(v))
+            "Brightness", *arrange.BRIGHTNESS, Settings.brightness, lambda v: f"+{v}" if v > 0 else str(v))
         self.image_box_contrast_row, self.image_box_contrast = slider_row(
             "Contrast", *arrange.CONTRAST, Settings.contrast, lambda v: f"{v}%")
         for key, sl in (("brightness", self.image_box_brightness), ("contrast", self.image_box_contrast)):

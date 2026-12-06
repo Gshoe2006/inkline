@@ -1130,7 +1130,7 @@ class Window(QMainWindow):
 
     def _arrange_text(self, key, value):
         """The selected box's own setting, from Arrange's options: a text box's text, size, alignment or boldness, a
-        picture's picture, an image's style."""
+        picture's picture, an image's style, brightness or contrast."""
         st = self.state
         k, items = st.layout_sel, st.layout
         owns = {"text": ("text", "size", "align", "bold"), "picture": ("picture",),
