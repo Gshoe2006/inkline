@@ -355,7 +355,7 @@ class Window(QMainWindow):
         sb.pages_edit.connect(self._edit_pages)
         sb.book_page_selected.connect(self._select_book_page)
         sb.book_page_added.connect(self._add_book_page)
-        sb.pack_make.connect(lambda: self._make_pack(self.sidebar.pack_btn.text()))   # the button's words: a week, or a term
+        sb.pack_make.connect(lambda: self._make_pack(None))
         sb.book_page_moved.connect(self._move_book_page)
         sb.book_page_copied.connect(self._copy_book_page)
         sb.book_page_removed.connect(self._remove_book_page)
@@ -2191,12 +2191,14 @@ class Window(QMainWindow):
 
     def _make_pack(self, step, weeks=None):
         """Booklet → Make a week of worksheets (or its preset): five pages for the age and theme chosen, one undo step.
-        With Weeks above 1 (unless weeks says otherwise), a term: that many weeks of them, getting harder (term.py)."""
-        self._step_name = step
+        With Weeks above 1 (unless weeks says otherwise), a term: that many weeks of them, getting harder (term.py).
+        step: the undo step's name, or None for the button's ("Make 4 weeks of worksheets")."""
         s = self.state.settings
         weeks = s.pack_weeks if weeks is None else weeks
+        n = term.weeks_for(s) if weeks > 1 else 1   # as the button and hint count them
+        self._step_name = step or (tr("Make a week of worksheets") if n == 1 else
+                                   tr("Make {n} weeks of worksheets").format(n=n))
         if weeks > 1:
-            n = term.weeks_for(s)
             self.state.update(**term.term(s, [new_seed() for _ in range(5 * n)]))
         else:
             self.state.update(**pack.week(s, [new_seed() for _ in pack.DAYS]))
@@ -2208,8 +2210,9 @@ class Window(QMainWindow):
         s = self.state.settings
         age = tr(ages.AGES_IN_TEXT[s.age if s.age in ages.EXTRAS else pack.DEFAULT_AGE])
         theme = tr(pack.THEME_NAMES[s.pack_theme])   # as written: German nouns keep their capitals
-        if weeks > 1:
-            self._msg(tr("Made {n} weeks of worksheets for {age}: {theme}. Change any page in the page list.").format(n=len(s.page_list) // 5, age=age, theme=theme))
+        if n > 1:
+            self._msg(tr("Made {n} weeks of worksheets for {age}: {theme}. Change any page in the page list.").format(
+                n=n, age=age, theme=theme))
         else:
             self._msg(tr("Made a week of worksheets for {age}: {theme}. Change any page in the page list.").format(
                 age=age, theme=theme))
