@@ -30,12 +30,14 @@ from dataclasses import fields, field
 
 from inkengine import engine
 from inkengine.arrange import ALIGNS, ITEM_KINDS, MAX_ITEMS, MAX_SLOT, MIN_SIZE, TEXT_SIZES
+from inkengine.pictures import PICTURES
 from inkengine.page import LENGTHS, PAGE_KEYS, PAGE_ONLY, RANGES, Settings, _choices
 
 EXT = "inklinetemplate"
 FILTER = "Inkline templates (*.inklinetemplate)"
-FORMAT = 2               # bumped only if an older Inkline would read a newer template wrongly: 2, pages arranged
-                         # by hand (written only by templates that have one: project.file_format)
+FORMAT = 3               # bumped only if an older Inkline would read a newer template wrongly: 2, pages arranged
+                         # by hand; 3, one of Inkline's pictures on one (each written only by templates that have
+                         # one: project.file_format)
 MAX_BYTES = 512 * 1024   # a booklet of 40 pages with every word list full is about 200 KB
 MAX_NAME = 40            # as a preset's name
 MAX_DESCRIPTION = 200
@@ -97,8 +99,9 @@ def settings_of(s):
 
 
 def _layout_out(items):
-    """A page arranged by hand, as a template keeps it: a design's name or word for a name page left out."""
-    return [{k: v for k, v in it.items() if k not in PERSONAL_KEYS} for it in items[:MAX_ITEMS]]
+    """A page arranged by hand, as a template keeps it: a design's name or word for a name page left out, and the
+    teacher's own pictures (images), as photos are."""
+    return [{k: v for k, v in it.items() if k not in PERSONAL_KEYS} for it in items[:MAX_ITEMS] if it.get("kind") != "image"]
 
 
 def clean_text(text, most):
@@ -109,8 +112,13 @@ def clean_text(text, most):
 
 def to_json(s, name, description="", version="dev"):
     t = Template(clean_text(name, MAX_NAME), clean_text(description, MAX_DESCRIPTION), settings_of(s))
+    from inkengine.arrange import has_pictures
     from .project import file_format
-    return {"app": "Inkline", "kind": "template", "format": file_format(s), "version": version,
+    fmt = file_format(s)
+    kept = t.settings.get("layout", []), *(p.get("layout", []) for p in t.settings.get("page_list", []))
+    if fmt == 3 and not any(has_pictures(items) for items in kept):   # its only pictures were images, left out
+        fmt = 2
+    return {"app": "Inkline", "kind": "template", "format": fmt, "version": version,
             "name": t.name, "description": t.description, "what": t.what, "settings": t.settings}
 
 
@@ -185,8 +193,8 @@ def _layout(v, types, choices):
         raise _bad("layout")
     out = []
     for it in v:
-        if not isinstance(it, dict) or it.get("kind") not in ITEM_KINDS:
-            raise _bad("layout")
+        if not isinstance(it, dict) or it.get("kind") not in ITEM_KINDS or it.get("kind") == "image":
+            raise _bad("layout")   # (a template never holds the teacher's own pictures)
         box = it.get("box")
         if not isinstance(box, list) or len(box) != 4 or not all(_real(n) for n in box):
             raise _bad("layout")
@@ -206,6 +214,10 @@ def _layout(v, types, choices):
                     or not TEXT_SIZES[0] <= size <= TEXT_SIZES[1] or align not in ALIGNS or not isinstance(bold, bool):
                 raise _bad("layout")
             item.update(text=text, size=size, align=align, bold=bold)
+        elif it["kind"] == "picture":
+            if it.get("picture") not in PICTURES:
+                raise _bad("layout")
+            item["picture"] = it["picture"]
         out.append(item)
     return out
 

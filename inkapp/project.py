@@ -23,10 +23,12 @@ from inkengine.photo import Photo
 
 EXT = "inkline"
 FILTER = "Inkline projects (*.inkline)"
-FORMAT = 2          # bumped only if an older Inkline would read a newer file wrongly
+FORMAT = 3          # bumped only if an older Inkline would read a newer file wrongly
 # Format 2 (7.0): a class set's names can carry each child's own level ("Ava (4-6), Ben"), or a page is arranged by
 # hand; an older Inkline would print the level as part of the name, or open the page as something else. Only such a
 # file is written as format 2; any other is still format 1, so an older Inkline keeps opening it.
+# Format 3 (8.0): a page arranged by hand has a picture (one of Inkline's, or the teacher's own), which a 7.x Inkline
+# would leave out, losing it if the project were saved again there. Only such a file is format 3.
 
 
 class ProjectError(Exception):
@@ -91,14 +93,20 @@ def uses_layouts(s):
     return bool(s.layout) or any(p.get("layout") for p in s.page_list or [])
 
 
+def uses_pictures(s):
+    """Whether a page arranged by hand has a picture or an image (arrange.py): what an Inkline before 8.0 can't read."""
+    from inkengine.arrange import has_pictures
+    return has_pictures(s.layout) or any(has_pictures(p.get("layout")) for p in s.page_list or [])
+
+
 def file_format(s, extra=None):
     """The format a file is written in: 1 (what every Inkline reads) unless a page is arranged by hand or the class
     set (extra) gives a child their own level, which an older Inkline would read as something else; then 2, which it
-    refuses with a reason."""
+    refuses with a reason; 3 when an arranged page has a picture, which a 7.x Inkline refuses the same way."""
     from .classset import has_levels
     cs = (extra or {}).get("classSet")
     levels = isinstance(cs, dict) and has_levels(cs.get("names", ""))
-    return FORMAT if uses_layouts(s) or levels else 1
+    return 3 if uses_pictures(s) else 2 if uses_layouts(s) or levels else 1
 
 
 def save(path, state, version="dev", extra=None):

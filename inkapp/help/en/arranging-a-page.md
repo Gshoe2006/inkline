@@ -19,7 +19,7 @@ Choosing another layout under **On the sheet** goes back to a fixed sheet. **Edi
 - Right-click a box for its menu: **Duplicate**, **Delete**, **Bring to front** and **Send to back**. Boxes may overlap; the one in front is drawn last.
 - Each drag is one step for **Edit → Undo**.
 
-## Add designs, text and lines
+## Add designs, text, lines and pictures
 
 Use **Add** under **Design**:
 
@@ -27,8 +27,10 @@ Use **Add** under **Design**:
 - **Text box** adds a box of your own words. Choose it, then type under **Text** and pick a **Text size**, an **Alignment** and **Bold**. Long text wraps inside the box, in the page's font (**Easier to read** applies too).
 - **Line** adds a divider: across a wide box, or down a tall one.
 - **Title** and the Name line add the page's title and its "Name ______" line, if they aren't there yet. Their words come from **Page text**.
+- **Picture** adds one of Inkline's simple line pictures: a star at first. Choose it, then pick another under **Picture** (a house, a fish, a rocket and more). It's drawn as large as fits in its box, in the page's line weight, ready to colour.
+- **Your own picture…** opens a picture file (PNG, JPEG, WebP and others). It's drawn in black and white, whole inside its box, in the **Style** you choose: a dither, halftone dots, engraving lines, stippling, solid black and white, or a line drawing to colour. **Choose another picture…** puts a different one in the same box.
 
-A page holds up to 12 boxes.
+A page holds up to 12 boxes, and up to 4 of your own pictures.
 
 ## Change one design
 
@@ -37,10 +39,11 @@ When you choose a design on the preview, the options under **Design** (pattern, 
 ## Booklets, answers and saving
 
 - In a booklet built with **Edit pages one by one**, open a page with **Change this page** and use **Arrange the page**. **Back to a fixed layout** makes it one design again.
-- Answer pages show each puzzle's answer in the same box it has on the page, with your text and lines.
+- Answer pages show each puzzle's answer in the same box it has on the page, with your text, lines and pictures.
 - Paper size and orientation can change at any time: the boxes keep their proportions.
 - In Arabic and Hebrew the page is laid out from the right: the boxes are drawn mirrored, so the title is on the right even in a template made in English.
-- Projects and templates keep the arranged page. A project with an arranged page needs Inkline 7.0 or newer to open.
+- Projects and templates keep the arranged page. A project with an arranged page needs Inkline 7.0 or newer to open, and one with pictures needs Inkline 8.0 or newer.
+- Your own pictures are kept inside the project, so it opens on another computer. Templates leave them out, as they leave out photos, so a template is safe to share; Inkline's own pictures stay in.
 
 ## Using a touch screen or the keyboard
 

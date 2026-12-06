@@ -11,7 +11,7 @@ from PySide6.QtGui import QAction, QIntValidator, QKeySequence, QPixmap, QShortc
 from PySide6.QtWidgets import (QStackedWidget, QAbstractItemView, QFrame, QHBoxLayout, QLabel, QListWidget, QListWidgetItem,
                                QProgressBar, QScrollArea, QVBoxLayout, QWidget)
 
-from inkengine import ages, arrange, book, cbn, i18n, pack, photo, term
+from inkengine import ages, arrange, book, cbn, i18n, pack, photo, pictures, term
 from inkengine.i18n import tr
 from inkengine.page import DIGITS, PAGE_KEYS, PANELS, SHEETS, has_answer, pattern_name, sheet_gens
 from inkengine.patterns import (NAMES, WRITES_NAME, blanks, bonds, bingo, clock, coords, drawread, early, crossword, cryptogram, fractions, ladder, lscwc, memory, phonics, planner,
@@ -202,8 +202,10 @@ class Sidebar(QFrame):
     panel_built = Signal(str)     # a pattern's own options were built (build_panel)
     arrange_start = Signal(str)   # Arrange the page (""), or Start again from one of arrange.STARTS
     arrange_stop = Signal()       # Back to a fixed layout
-    arrange_add = Signal(str)     # Add: design, text, line, title or name
-    arrange_text = Signal(str, object)   # the selected text box's text, size, align or bold changed
+    arrange_add = Signal(str)     # Add: design, text, line, title, name, picture (Inkline's) or image (your own)
+    arrange_text = Signal(str, object)   # the selected box's own setting changed: a text box's text, size, align or
+                                         # bold, a picture's picture, an image's style
+    arrange_image = Signal()      # the selected image: Choose another picture…
 
     def __init__(self, state, version):
         super().__init__()
@@ -613,11 +615,13 @@ class Sidebar(QFrame):
         self.arrange_btn.clicked.connect(lambda: self.arrange_start.emit(""))
         self.arrange_row = sec.add(_tools(self.arrange_btn))
         self.arrange_opts = SubOptions()
-        self.arrange_add_btn = MenuPushButton("Add", "mini", "Add a design, a text box or a line to the page")
+        self.arrange_add_btn = MenuPushButton("Add", "mini", "Add a design, text, a line or a picture to the page")
         add_menu = self.arrange_add_btn.menu()
+        add_menu.setToolTipsVisible(True)   # a greyed-out entry says why (your own pictures: at most MAX_IMAGES)
         self.arrange_add_actions = {}
         for kind, text in (("design", tr("Design…")), ("text", tr("Text box")), ("line", tr("Line")),
-                           ("title", tr("Title")), ("name", tr('The "Name ______" line'))):
+                           ("title", tr("Title")), ("name", tr('The "Name ______" line')), ("picture", tr("Picture")),
+                           ("image", tr("Your own picture…"))):
             a = add_menu.addAction(text)
             a.triggered.connect(lambda _c=False, k=kind: self.arrange_add.emit(k))
             self.arrange_add_actions[kind] = a
@@ -651,6 +655,32 @@ class Sidebar(QFrame):
         self.text_box_bold.toggled.connect(lambda on: None if self._loading else self.arrange_text.emit("bold", on))
         tl.addWidget(self.text_box_bold)
         self.arrange_opts.add(self.text_box_opts)
+        # the selected picture: which of Inkline's (named in the language shown: _sync_arrange)
+        self.picture_box_opts = QWidget()
+        pl = QVBoxLayout(self.picture_box_opts)
+        pl.setContentsMargins(0, 0, 0, 0)
+        pl.setSpacing(theme.ROW_GAP)
+        self.picture_box_picture = combo([])
+        for name in pictures.PICTURES:
+            self.picture_box_picture.addItem(name, name)   # (its word: _sync_arrange)
+        self.picture_box_picture.currentIndexChanged.connect(
+            lambda _i: None if self._loading else self.arrange_text.emit("picture", self.picture_box_picture.value()))
+        pl.addWidget(OptionRow("Picture", self.picture_box_picture))
+        self.arrange_opts.add(self.picture_box_opts)
+        # the selected image (the teacher's own picture): how it's drawn, or another picture in its place
+        self.image_box_opts = QWidget()
+        il = QVBoxLayout(self.image_box_opts)
+        il.setContentsMargins(0, 0, 0, 0)
+        il.setSpacing(theme.ROW_GAP)
+        self.image_box_style = combo([(k, photo.STYLE_NAMES[k]) for k in arrange.IMAGE_STYLES], key="style")
+        self.image_box_style.currentIndexChanged.connect(
+            lambda _i: None if self._loading else self.arrange_text.emit("style", self.image_box_style.value()))
+        il.addWidget(OptionRow("Style", self.image_box_style))
+        self.image_box_again = button("Choose another picture…", "mini", "Put another picture in this box, at its size "
+                                      "and place")
+        self.image_box_again.clicked.connect(self.arrange_image)
+        il.addWidget(_tools(self.image_box_again))
+        self.arrange_opts.add(self.image_box_opts)
         self.arrange_hint = self.arrange_opts.add(Hint(
             "Click a box on the preview to choose it, then drag it, or drag its handles to resize it; it lines up with "
             "the grid and the other boxes (hold Shift to place it freely). Arrow keys nudge it, Delete removes it, "
@@ -2081,6 +2111,19 @@ class Sidebar(QFrame):
         item = items[k] if 0 <= k < len(items) else None
         text = item is not None and item.get("kind") == "text"
         self.text_box_opts.setVisible(text)
+        kind = item.get("kind") if item is not None else None
+        self.picture_box_opts.setVisible(kind == "picture")
+        self.image_box_opts.setVisible(kind == "image")
+        if kind in ("picture", "image"):
+            was, self._loading = self._loading, True
+            for i in range(self.picture_box_picture.count()):   # the pictures' names, in the language shown
+                word = pictures.word(self.picture_box_picture.itemData(i), i18n.LANG)
+                self.picture_box_picture.setItemText(i, word[:1].upper() + word[1:])
+            if kind == "picture":
+                self.picture_box_picture.set_value(item.get("picture", arrange.PICTURE))
+            else:
+                self.image_box_style.set_value(item.get("style", arrange.IMAGE_STYLE))
+            self._loading = was
         if text:
             was, self._loading = self._loading, True
             if self.text_box_text.text() != item.get("text", ""):
@@ -2091,10 +2134,13 @@ class Sidebar(QFrame):
             self._loading = was
         full = len(items) >= arrange.MAX_ITEMS
         kinds = {it.get("kind") for it in items}
+        many = len(arrange.images(items)) >= arrange.MAX_IMAGES
         for kind, a in self.arrange_add_actions.items():
-            a.setEnabled(not full and not (kind in ("title", "name") and kind in kinds))
+            a.setEnabled(not full and not (kind in ("title", "name") and kind in kinds) and not (kind == "image" and many))
+        self.arrange_add_actions["image"].setToolTip(
+            tr("A page holds up to {n} of your own pictures.").format(n=arrange.MAX_IMAGES) if many else "")
         self.arrange_add_btn.setToolTip(tr("A page holds up to {n} boxes.").format(n=arrange.MAX_ITEMS) if full else
-                                        tr("Add a design, a text box or a line to the page"))
+                                        tr("Add a design, text, a line or a picture to the page"))
         rtl = arrange.rtl()   # Left and Right as they are on the page: a text box's start is its right in Arabic
         for i, value in enumerate(("start", "center", "end")):
             self.text_box_align.setItemText(i, tr({"start": "Right" if rtl else "Left", "center": "Centre",

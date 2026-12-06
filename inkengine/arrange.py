@@ -8,6 +8,8 @@ A layout is a list of items, each a dict:
     {"kind": "line", "box": [...]}            # a divider along the box's longer side
     {"kind": "title", "box": [...]}           # the page's title (Page text → Title)
     {"kind": "name", "box": [...]}            # the "Name ____" line
+    {"kind": "picture", "box": [...], "picture": "house"}   # one of Inkline's own line pictures (pictures.py)
+    {"kind": "image", "box": [...], "image": "<base64 JPEG>", "style": "line", "name": "dog.jpg"}   # your own picture
 
 The box is in shares of the printable area (inside the margins, above a booklet's page number), measured from its
 top left corner, so another paper size or orientation keeps the proportions. A design item takes the page's settings
@@ -21,16 +23,27 @@ layouts (the title on the right, the first design of a sheet on the right): each
 its contents the right way round. The layout itself is kept as it is, so a template made in English puts its title on
 the right in Arabic and back on the left in English; the preview's boxes show (and are dragged) where they're drawn.
 
+A picture (one of Inkline's) is drawn as large as fits in the middle of its box, in the page's line weight. An image
+is the teacher's own picture, kept in the layout itself (image_data(): grey, at most IMAGE_SIDE pixels across, as a
+JPEG in base64), so a project, a remembered page and undo all keep it without a file beside them; it's drawn whole in
+its box (fit inside) in one of IMAGE_STYLES, as the Photo page draws a photo. At most MAX_IMAGES a page. Templates
+leave images out, as they leave photos out (inkapp/template.py).
+
 Everything read from a file goes through clean_layout(): unknown kinds are dropped, boxes are brought inside the
 page, numbers into their range and text to its length; at most MAX_ITEMS items. Overlapping boxes are allowed.
 """
 
+import base64
+import binascii
+import hashlib
 import math
+import re
 from dataclasses import replace
 
 from .box import Box
 
-ITEM_KINDS = ("design", "text", "line", "title", "name")
+ITEM_KINDS = ("design", "text", "line", "title", "name", "picture", "image")
+PICTURE_KINDS = ("picture", "image")   # what a file needs format 3 for: an older Inkline would drop them
 MAX_ITEMS = 12
 MIN_SIZE = 0.03          # the smallest box, as a share of the area each way
 MAX_TEXT = 600
@@ -39,6 +52,16 @@ TEXT_SIZE = 16
 ALIGNS = ("start", "center", "end")
 MAX_SLOT = 999
 SEED_STEP = 7919         # as page.panel_specs: a sheet laid out the same way keeps its designs
+PICTURE = "star"         # a new picture box's picture
+# the photo styles an image can be drawn in: those that are a picture by themselves (colour by number, a nonogram and
+# a dot-to-dot are puzzles with keys and answers of their own, on the Photo page)
+IMAGE_STYLES = ("fs", "atkinson", "bayer", "halftone", "engrave", "stipple", "threshold", "line")
+IMAGE_STYLE = "fs"       # as the Photo page starts
+IMAGE_SIDE = 1200        # pixels across the longer side, at most: 4 inches at 300 dpi
+MAX_IMAGE = 1_000_000    # characters of base64, at most (a 1200-pixel grey JPEG is usually under 300 000)
+MAX_IMAGES = 4           # images on a page
+MAX_NAME = 80
+_B64 = re.compile(r"[A-Za-z0-9+/]*={0,2}")
 
 
 def _num(v):
@@ -87,6 +110,17 @@ def clean_item(d, types=None, choices=None, personal=()):
         out["size"] = int(max(TEXT_SIZES[0], min(TEXT_SIZES[1], size))) if size is not None else TEXT_SIZE
         out["align"] = d.get("align") if d.get("align") in ALIGNS else "start"
         out["bold"] = d.get("bold") is True or str(d.get("bold")).lower() == "true"
+    elif kind == "picture":
+        from .pictures import PICTURES
+        out["picture"] = d.get("picture") if d.get("picture") in PICTURES else PICTURE
+    elif kind == "image":
+        data = d.get("image")
+        if not isinstance(data, str) or not data or len(data) > MAX_IMAGE or len(data) % 4 or not _B64.fullmatch(data):
+            return None   # nothing to draw
+        out["image"] = data
+        out["style"] = d.get("style") if d.get("style") in IMAGE_STYLES else IMAGE_STYLE
+        name = d.get("name", "")
+        out["name"] = name[:MAX_NAME] if isinstance(name, str) else ""
     return out
 
 
@@ -94,12 +128,91 @@ def clean_layout(v, types=None, choices=None, personal=()):
     """A layout as read from a file: [] for anything that isn't a list; items that can't be drawn left out."""
     if not isinstance(v, list):
         return []
-    out = []
+    out, images = [], 0
     for d in v[:MAX_ITEMS * 2]:
         item = clean_item(d, types, choices, personal)
+        if item is not None and item["kind"] == "image":
+            images += 1
+            if images > MAX_IMAGES:
+                continue
         if item is not None:
             out.append(item)
     return out[:MAX_ITEMS]
+
+
+def has_pictures(items):
+    """Whether a layout has a picture or an image, which an Inkline before 8.0 would leave out."""
+    return any(it.get("kind") in PICTURE_KINDS for it in items or [])
+
+
+def images(items):
+    return [it for it in items if it.get("kind") == "image"]
+
+
+# --- images: the teacher's own pictures, kept in the layout ---------------------------------------------------
+def image_data(img):
+    """A QImage as an image item keeps it: grey, at most IMAGE_SIDE pixels across, a JPEG (a PNG where this Qt can't
+    write JPEG) in base64. None for an empty picture."""
+    from PySide6.QtCore import QBuffer, QByteArray, QIODevice, Qt
+    from PySide6.QtGui import QColor, QImage, QPainter
+    from .qt import ensure_app
+    ensure_app()
+    if img is None or img.isNull():
+        return None
+    if max(img.width(), img.height()) > IMAGE_SIDE:
+        img = img.scaled(IMAGE_SIDE, IMAGE_SIDE, Qt.AspectRatioMode.KeepAspectRatio,
+                         Qt.TransformationMode.SmoothTransformation)
+    flat = QImage(img.size(), QImage.Format.Format_RGB32)   # transparent parts on white paper
+    flat.fill(QColor("white"))
+    p = QPainter(flat)
+    p.drawImage(0, 0, img)
+    p.end()
+    grey = flat.convertToFormat(QImage.Format.Format_Grayscale8)
+    for fmt, quality in (("JPEG", 88), ("PNG", -1)):
+        buf = QByteArray()
+        dev = QBuffer(buf)
+        dev.open(QIODevice.OpenModeFlag.WriteOnly)
+        if grey.save(dev, fmt, quality):
+            dev.close()
+            data = base64.b64encode(bytes(buf.data())).decode("ascii")
+            return data if len(data) <= MAX_IMAGE else None
+    return None
+
+
+_photos = {}   # an image's data (its digest) -> its photo.Photo, so the Photo page's conversion cache keeps it
+
+
+def image_photo(data):
+    """The photo.Photo an image item is drawn from, or None when its data isn't a picture."""
+    from PySide6.QtCore import QByteArray
+    from PySide6.QtGui import QImage
+    from .photo import Photo
+    from .qt import ensure_app
+    key = hashlib.sha1(data.encode("ascii", "replace")).hexdigest()
+    if key in _photos:
+        return _photos[key]
+    ensure_app()
+    img = QImage()
+    try:
+        raw = base64.b64decode(data, validate=True)
+    except (binascii.Error, ValueError):
+        raw = b""
+    ph = None
+    if raw and img.loadFromData(QByteArray(raw)):
+        ph = Photo(img.convertToFormat(QImage.Format.Format_ARGB32), name="image")
+    if len(_photos) >= 16:   # a few pages' worth
+        _photos.pop(next(iter(_photos)))
+    _photos[key] = ph
+    return ph
+
+
+def image_settings(s, it):
+    """The settings an image is drawn with: its style, fit inside its box, the Photo page's tone controls as they start
+    (an image on a worksheet doesn't follow the photo being converted)."""
+    from .page import Settings
+    d = Settings()
+    return replace(s, style=it.get("style", IMAGE_STYLE), fit="contain", brightness=d.brightness, contrast=d.contrast,
+                   threshold=d.threshold, dot=d.dot, invert=False)
 
 
 def free_slot(items):
@@ -217,10 +330,15 @@ def free_place(items, w, h, steps=24):
     return best[1]
 
 
-def new_item(kind, items, gen=None, box=None):
-    """A new item of a kind, in a free place near the middle (a design: gen)."""
-    sizes = {"design": (0.5, 0.4), "text": (0.6, 0.08), "line": (0.8, 0.02), "title": (0.55, 0.06), "name": (0.4, 0.06)}
+def new_item(kind, items, gen=None, box=None, image=None, name="", aspect=None):
+    """A new item of a kind, in a free place near the middle (a design: gen; an image: its data from image_data(), the
+    file's name, and aspect, its width over its height as a share of the area each way, for a box its shape)."""
+    sizes = {"design": (0.5, 0.4), "text": (0.6, 0.08), "line": (0.8, 0.02), "title": (0.55, 0.06), "name": (0.4, 0.06),
+             "picture": (0.3, 0.22), "image": (0.45, 0.34)}
     w, h = sizes[kind]
+    if kind == "image" and aspect:   # the picture's own shape, about as big
+        w, h = (min(0.6, 0.39 * math.sqrt(aspect)), 0) if aspect >= 1 else (0, min(0.5, 0.39 / math.sqrt(aspect)))
+        w, h = (w, w / aspect) if w else (h * aspect, h)
     if box is None:
         box = free_place(items, w, h)
     item = {"kind": kind, "box": clean_box(box)}
@@ -229,6 +347,10 @@ def new_item(kind, items, gen=None, box=None):
     elif kind == "text":
         from .i18n import tr
         item.update(text=tr("Your text"), size=TEXT_SIZE, align="start", bold=False)
+    elif kind == "picture":
+        item["picture"] = PICTURE
+    elif kind == "image":
+        item.update(image=image or "", style=IMAGE_STYLE, name=(name or "")[:MAX_NAME])
     return item
 
 
@@ -345,6 +467,28 @@ def draw_name(ctx, g, b, filled=""):
     name_line(ctx, g, b.x, b.y + fs, b.x + b.w, fs, filled)
 
 
+def draw_picture(ctx, g, b, it, s, lw):
+    """A picture box: one of Inkline's pictures as large as fits in the middle, or the teacher's image drawn whole in
+    its style. An image whose data can't be read is a crossed box, so it can be seen and replaced."""
+    if it["kind"] == "picture":
+        from . import pictures
+        side = min(b.w, b.h)
+        pictures.draw(ctx, it.get("picture", PICTURE), b.x + (b.w - side) / 2, b.y + (b.h - side) / 2, side, lw)
+        return
+    from . import photo
+    ph = image_photo(it.get("image", ""))
+    if ph is None:
+        ctx.line_width = max(1, lw * 0.5)
+        ctx.stroke_rect(b.x, b.y, b.w, b.h)
+        for x0, y0, x1, y1 in ((b.x, b.y, b.x + b.w, b.y + b.h), (b.x + b.w, b.y, b.x, b.y + b.h)):
+            ctx.begin_path()
+            ctx.move_to(x0, y0)
+            ctx.line_to(x1, y1)
+            ctx.stroke()
+        return
+    photo.convert(ctx, b, g.dpi, image_settings(s, it), ph)
+
+
 def draw_layout(ctx, g, spec, s, lw):
     """Every item of a page laid out by hand, in order (later items over earlier ones). Returns {"panels": [...]}
     with what each design's generator reported."""
@@ -379,6 +523,8 @@ def draw_layout(ctx, g, spec, s, lw):
             draw_title(ctx, b, spec.title)
         elif kind == "name" and spec.name:   # (Page text → Add a "Name ______" line turns it on and off)
             draw_name(ctx, g, b, spec.filled_name)
+        elif kind in PICTURE_KINDS:
+            draw_picture(ctx, g, b, it, s, lw)
         ctx.restore()
     return {"panels": out}
 
@@ -415,5 +561,7 @@ def draw_layout_answers(ctx, g, spec, s, lw):
             draw_line(ctx, b, lw)
         elif it["kind"] == "title":
             draw_title(ctx, b, heading)
+        elif it["kind"] in PICTURE_KINDS:   # the page's pictures stay, as its text does
+            draw_picture(ctx, g, b, it, s, lw)
         ctx.restore()
     return None

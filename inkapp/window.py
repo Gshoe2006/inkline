@@ -369,6 +369,7 @@ class Window(QMainWindow):
         sb.arrange_stop.connect(self._arrange_stop)
         sb.arrange_add.connect(self._arrange_add)
         sb.arrange_text.connect(self._arrange_text)
+        sb.arrange_image.connect(self._replace_image)
         ar = pv.page.arranger
         ar.selected.connect(self._layout_selected)
         ar.changed.connect(self._layout_changed)
@@ -943,11 +944,49 @@ class Window(QMainWindow):
                                   lambda gen: self.add_box("design", gen))
             self._add_patterns = d
             d.open()
+        elif kind == "image":   # which picture: the system's file chooser
+            picked = self._pick_image()
+            if picked:
+                self.add_box("image", **picked)
         else:
             self.add_box(kind)
 
-    def add_box(self, kind, gen=None):
-        """Add a box to the page being arranged (a design: of the pattern gen, with the options Create shows)."""
+    def _pick_image(self):
+        """A picture file chosen with the system's file chooser, as an image box keeps it: {"image", "name", "aspect"}
+        (aspect: its width over its height as shares of the arranged area), or None (cancelled, or not a picture)."""
+        f = chosen.ask_open(self, tr("Choose a picture"), self.last_dir, tr(IMAGE_FILTER))
+        if not f:
+            return None
+        self.last_dir = chosen.folder(f, self.last_dir)
+        from PySide6.QtGui import QImage
+        try:
+            with chosen.reading(f) as local:   # (Android: a copy of what its file chooser gave)
+                img = QImage(str(local))
+        except OSError:
+            img = QImage()
+        data = arrange.image_data(img)
+        if not data:
+            self._msg(tr("Couldn't read {files} as an image. Try PNG, JPEG or WebP.").format(files=chosen.name(f)))
+            return None
+        g = geometry(self.state.settings, PREVIEW_DPI)
+        return {"image": data, "name": chosen.name(f), "aspect": (img.width() / img.height()) / (g.box.w / g.box.h)}
+
+    def _replace_image(self):
+        """The selected image box → Choose another picture…: the new one in its place and at its size."""
+        st = self.state
+        k, items = st.layout_sel, st.layout
+        if not (0 <= k < len(items)) or items[k].get("kind") != "image":
+            return
+        picked = self._pick_image()
+        if not picked:
+            return
+        st.write_item(k, image=picked["image"], name=picked["name"][:arrange.MAX_NAME])
+        self._step_name = tr("Picture")
+        self._arranged()
+
+    def add_box(self, kind, gen=None, image=None, name="", aspect=None):
+        """Add a box to the page being arranged (a design: of the pattern gen, with the options Create shows; an
+        image: its data, the file's name and its shape, from _pick_image)."""
         st = self.state
         items = st.layout
         if not st.arranging:
@@ -955,12 +994,17 @@ class Window(QMainWindow):
         if len(items) >= arrange.MAX_ITEMS:
             self._msg(tr("A page holds up to {n} boxes.").format(n=arrange.MAX_ITEMS))
             return
-        new = arrange.new_item(kind, items, gen=gen, box=self._top_box(kind) if kind in ("title", "name") else None)
+        if kind == "image" and len(arrange.images(items)) >= arrange.MAX_IMAGES:
+            self._msg(tr("A page holds up to {n} of your own pictures.").format(n=arrange.MAX_IMAGES))
+            return
+        new = arrange.new_item(kind, items, gen=gen, box=self._top_box(kind) if kind in ("title", "name") else None,
+                               image=image, name=name, aspect=aspect)
         if kind == "design":
             new = arrange.with_page_keys([new], st.settings)[0]
             new["gen"] = gen
         self._step_name = {"design": tr("Add design"), "text": tr("Add text box"), "line": tr("Add line"),
-                           "title": tr("Add title"), "name": tr("Add Name line")}[kind]
+                           "title": tr("Add title"), "name": tr("Add Name line"), "picture": tr("Add picture"),
+                           "image": tr("Add picture")}[kind]
         st.set_layout([*items, new])
         st.layout_sel = len(items)
         if kind == "design":
@@ -1017,6 +1061,9 @@ class Window(QMainWindow):
             return
         if len(items) >= arrange.MAX_ITEMS:
             self._msg(tr("A page holds up to {n} boxes.").format(n=arrange.MAX_ITEMS))
+            return
+        if items[k].get("kind") == "image" and len(arrange.images(items)) >= arrange.MAX_IMAGES:
+            self._msg(tr("A page holds up to {n} of your own pictures.").format(n=arrange.MAX_IMAGES))
             return
         x, y, w, h = items[k]["box"]
         copy = {key: v for key, v in items[k].items() if key != "seed"}
@@ -1082,13 +1129,15 @@ class Window(QMainWindow):
         ar.resize_by(dx, dy)
 
     def _arrange_text(self, key, value):
-        """The selected text box's text, size, alignment or boldness (from Arrange's options)."""
+        """The selected box's own setting, from Arrange's options: a text box's text, size, alignment or boldness, a
+        picture's picture, an image's style."""
         st = self.state
         k, items = st.layout_sel, st.layout
-        if not (0 <= k < len(items)) or items[k].get("kind") != "text":
+        owns = {"text": ("text", "size", "align", "bold"), "picture": ("picture",), "image": ("style",)}
+        if not (0 <= k < len(items)) or key not in owns.get(items[k].get("kind"), ()):
             return
         st.write_item(k, **{key: value})
-        self._step_name = tr("Text box")
+        self._step_name = tr("Text box") if items[k]["kind"] == "text" else tr("Picture")
         self._typed = self.sidebar.text_box_text if key == "text" else None
         self._sync_arranger()
         self.schedule()
