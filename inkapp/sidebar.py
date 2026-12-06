@@ -11,7 +11,7 @@ from PySide6.QtGui import QAction, QIntValidator, QKeySequence, QPixmap, QShortc
 from PySide6.QtWidgets import (QStackedWidget, QAbstractItemView, QFrame, QHBoxLayout, QLabel, QListWidget, QListWidgetItem,
                                QProgressBar, QScrollArea, QVBoxLayout, QWidget)
 
-from inkengine import ages, arrange, book, cbn, i18n, pack, photo
+from inkengine import ages, arrange, book, cbn, i18n, pack, photo, term
 from inkengine.i18n import tr
 from inkengine.page import DIGITS, PAGE_KEYS, PANELS, SHEETS, has_answer, pattern_name, sheet_gens
 from inkengine.patterns import (NAMES, WRITES_NAME, blanks, bonds, bingo, clock, coords, drawread, early, crossword, cryptogram, fractions, ladder, lscwc, memory, phonics, planner,
@@ -700,7 +700,9 @@ class Sidebar(QFrame):
         # a week of worksheets in one go: the theme (or this week's spelling words), then Make
         self.pack_theme = self._combo("pack_theme", list(pack.THEME_NAMES.items()))
         sec.add(OptionRow("Theme", self.pack_theme))
-        self.pack_words = self._text("pack_words", "e.g. because, friend, said, which", 600)
+        # 1 for this week's pack; 2..8 for a term (inkengine/term.py), a week's sheets each, getting harder
+        sec.add(self._slider("pack_weeks", "Weeks", 1, term.MAX_WEEKS))
+        self.pack_words = self._text("pack_words", "e.g. because, friend, said, which", 1200)
         self.pack_words_row = sec.add(OptionRow("Spelling words", self.pack_words))
         self._word_lists_button(self.pack_words_row, "pack_words")
         # the week's five sheets: the usual ones for the theme, or the teacher's choice (pack_days)
@@ -1867,8 +1869,27 @@ class Sidebar(QFrame):
         if pack.chosen_days(s.pack_days):   # the teacher's own week: say which sheets, in order
             what = tr("This week: {days}, for {age}.").replace("{days}", ", ".join(
                 tr(pack.day_name(g, self._pack_spelling(s))) for g in pack.chosen_days(s.pack_days)))   # as written (German nouns keep capitals)
-        self.pack_hint.setText(what.format(age=tr(ages.AGES_IN_TEXT[s.age if s.age in ages.EXTRAS else pack.DEFAULT_AGE]))
-                               if ready else tr("Type this week's spelling words to make the pack."))
+        age = tr(ages.AGES_IN_TEXT[s.age if s.age in ages.EXTRAS else pack.DEFAULT_AGE])
+        hint = what.format(age=age) if ready else tr("Type this week's spelling words to make the pack.")
+        weeks = term.weeks_for(s) if s.pack_weeks > 1 else 1
+        if s.pack_weeks > 1:   # a term: the weeks, each a little harder, then what's in a week
+            self.pack_words.setPlaceholderText(tr("e.g. cat, hat, mat; sun, fun, run (a ; between weeks)"))
+            if ready:
+                hint = (tr("{n} weeks, each a little harder than the last, with new words every week.").format(n=weeks)
+                        + " " + hint)
+                if spelling and weeks < s.pack_weeks:
+                    hint += " " + tr("Put a ; between the weeks' words for more weeks.")
+            else:
+                hint = tr("Type each week's spelling words, with a ; between the weeks.")
+        else:
+            self.pack_words.setPlaceholderText(tr("e.g. because, friend, said, which"))
+        self.pack_hint.setText(hint)
+        self.pack_btn.setText(tr("Make a week of worksheets") if weeks == 1 else
+                              tr("Make {n} weeks of worksheets").format(n=weeks))
+        self.pack_btn.setToolTip(tr("Five worksheets with answers, set for the age under Age (Undo brings back what you had)")
+                                 if weeks == 1 else
+                                 tr("Five worksheets a week with answers, getting harder week by week, in one booklet "
+                                    "(Undo brings back what you had)"))
         self.pack_btn.setEnabled(ready)
         cbn_ok = s.gen in cbn.CBN_GENS or mix_book   # the patterns colour by number works on
         self.cbn_check.setVisible(cbn_ok)

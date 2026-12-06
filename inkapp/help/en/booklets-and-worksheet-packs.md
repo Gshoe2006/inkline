@@ -27,6 +27,17 @@ Turn the pages with the arrows under the options, or ← and →. **New design f
 
 Open **Worksheet pack** on the Booklet page. Choose a **Theme**, or **Spelling words** and type this week's words. Each day, Monday to Friday, has its own sheet: change any of them, or press **Usual days** for the theme's usual sheets. **Make a week of worksheets** makes a booklet of five worksheets, with answers, set for the **Age** chosen on Create. Undo brings back what you had.
 
+## A term of worksheets
+
+Move **Weeks** above 1 to plan up to eight weeks at once. **Make 6 weeks of worksheets** (or however many you chose) makes one booklet with the same five days every week, and the answers at the back.
+
+- Each week is a little harder than the one before. The first week is set for the **Age**, and by the last week the sheets are halfway to the next age's level.
+- On a theme, each week moves on to the next theme (animals, food, space, ocean, weather, sports), so the crosswords and word searches use new words.
+- On sight words, each week has twelve words the term hasn't used yet. Once every word has had a week, the list starts again in a new order, so later weeks go over earlier words.
+- On **Spelling words**, put a **;** between the weeks' words, for example `cat, hat, mat; sun, fun, run`. The term has as many weeks as you typed, up to **Weeks**.
+
+A booklet holds at most 40 pages, so a term is at most eight weeks. As with a single week, any page can be changed in the page list afterwards.
+
 ## A fold-and-staple book
 
 Under **Print → Paper**, tick **Fold-and-staple book (2 pages per sheet)**. Print double-sided, flipping on the short edge, stack the sheets in order, fold them in half and staple along the fold. Blank pages are added at the end when needed.

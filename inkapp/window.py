@@ -25,7 +25,7 @@ from PySide6.QtWidgets import (QAbstractItemView, QAbstractSlider, QAbstractSpin
                                QStackedWidget, QUndoView, QVBoxLayout, QWidget)
 from PySide6.QtGui import QPdfWriter
 
-from inkengine import ages, arrange, book, pack, photo
+from inkengine import ages, arrange, book, pack, photo, term
 from inkengine import i18n
 from inkengine.i18n import tr
 from inkengine.engine import CURRENT as ENGINE
@@ -355,7 +355,7 @@ class Window(QMainWindow):
         sb.pages_edit.connect(self._edit_pages)
         sb.book_page_selected.connect(self._select_book_page)
         sb.book_page_added.connect(self._add_book_page)
-        sb.pack_make.connect(lambda: self._make_pack(tr("Make a week of worksheets")))
+        sb.pack_make.connect(lambda: self._make_pack(self.sidebar.pack_btn.text()))   # the button's words: a week, or a term
         sb.book_page_moved.connect(self._move_book_page)
         sb.book_page_copied.connect(self._copy_book_page)
         sb.book_page_removed.connect(self._remove_book_page)
@@ -2175,7 +2175,7 @@ class Window(QMainWindow):
             return
         self._step_name = tr("“{name}”").format(name=tr(name) if group == "b" else name)   # Edit → Undo “Maze booklet with answers”
         if p.get("pack"):   # a worksheet pack: its pages are made for the age and theme chosen now
-            self._make_pack(self._step_name)
+            self._make_pack(self._step_name, weeks=1)   # the preset is "a week", whatever Weeks says
             return
         self.state.apply_preset(p)
         self.state.mirror()
@@ -2189,19 +2189,30 @@ class Window(QMainWindow):
         self.schedule()
         self.remember_soon()
 
-    def _make_pack(self, step):
-        """Booklet → Make a week of worksheets (or its preset): five pages for the age and theme chosen, one undo step."""
+    def _make_pack(self, step, weeks=None):
+        """Booklet → Make a week of worksheets (or its preset): five pages for the age and theme chosen, one undo step.
+        With Weeks above 1 (unless weeks says otherwise), a term: that many weeks of them, getting harder (term.py)."""
         self._step_name = step
-        self.state.update(**pack.week(self.state.settings, [new_seed() for _ in pack.DAYS]))
+        s = self.state.settings
+        weeks = s.pack_weeks if weeks is None else weeks
+        if weeks > 1:
+            n = term.weeks_for(s)
+            self.state.update(**term.term(s, [new_seed() for _ in range(5 * n)]))
+        else:
+            self.state.update(**pack.week(s, [new_seed() for _ in pack.DAYS]))
         self.state.page = self.state.book_sel = 0
         self.state.mirror()
         self.sidebar.only_pages.clear()
         self.sidebar.load()
         self.sidebar.fill_pages()
         s = self.state.settings
-        self._msg(tr("Made a week of worksheets for {age}: {theme}. Change any page in the page list.").format(
-            age=tr(ages.AGES_IN_TEXT[s.age if s.age in ages.EXTRAS else pack.DEFAULT_AGE]),
-            theme=tr(pack.THEME_NAMES[s.pack_theme])))   # as written: German nouns keep their capitals
+        age = tr(ages.AGES_IN_TEXT[s.age if s.age in ages.EXTRAS else pack.DEFAULT_AGE])
+        theme = tr(pack.THEME_NAMES[s.pack_theme])   # as written: German nouns keep their capitals
+        if weeks > 1:
+            self._msg(tr("Made {n} weeks of worksheets for {age}: {theme}. Change any page in the page list.").format(n=len(s.page_list) // 5, age=age, theme=theme))
+        else:
+            self._msg(tr("Made a week of worksheets for {age}: {theme}. Change any page in the page list.").format(
+                age=age, theme=theme))
         self.schedule()
         self.remember_soon()
 
