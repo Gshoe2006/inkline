@@ -9,6 +9,9 @@ everything with Qt and Python.
     python3 inkline.py FILE.inklinetemplate   the app, asking to import that template
     python3 inkline.py --selftest DIR      headless check: writes every kind of output into DIR
     python3 inkline.py --version           prints the version
+    python3 inkline.py make PATTERN -o OUT.pdf [--age 7-9 --copies 30 --answers ...]   no window: makes a PDF, as
+                                           Save PDF does (inkapp/cli.py; inkline make --help)
+    python3 inkline.py list patterns|templates|settings   what make can make
     python3 inkline.py --benchmark [OUT.json] [--runs N]   no window: times start-up, every pattern, photo styles and a
                                            booklet; prints a table, slowest first (docs/performance.md)
     python3 inkline.py --check-updates     no window: looks for a new version and says so in a notification
@@ -55,13 +58,34 @@ def window_icon(QIcon, svg):
     return icon
 
 
+def attach_console():
+    """Windows: the console of the Command Prompt (or PowerShell) the app was started from, for sys.stdout and
+    sys.stderr, if there is one. The installed app is built without a console of its own (it's a window), so this is
+    how `Inkline.exe make ...` can say what it wrote, and why it couldn't."""
+    if os.name != "nt":
+        return
+    try:
+        import ctypes
+        if not ctypes.windll.kernel32.AttachConsole(-1):   # ATTACH_PARENT_PROCESS: none when double-clicked
+            return
+        sys.stdout = open("CONOUT$", "w", encoding="utf-8", errors="replace")
+        sys.stderr = open("CONOUT$", "w", encoding="utf-8", errors="replace")
+    except (AttributeError, OSError):
+        pass
+
+
 def main():
+    if sys.stdout is None and len(sys.argv) > 1 and sys.argv[1] in ("make", "list"):
+        attach_console()   # the Windows app run from a Command Prompt: inkline make's messages go to it
     if sys.stdout is None:   # the Windows app has no console: messages (the self-test's) go nowhere, not to a crash
         sys.stdout = sys.stderr = open(os.devnull, "w", encoding="utf-8")
     if len(sys.argv) > 1 and sys.argv[1] == "--version":   # what this copy is, and that it finds its own files
         from inkengine import __version__ as engine
         print(f"Inkline {app_version()} (Inkengine {engine})")
         return
+    if len(sys.argv) > 1 and sys.argv[1] in ("make", "list"):   # no window: inkline make ... (inkapp/cli.py)
+        from inkapp import cli
+        sys.exit(cli.main(sys.argv[1:]))
     if len(sys.argv) > 1 and sys.argv[1] == "--benchmark":   # before anything imports Qt, so start-up is timed fresh
         from inkapp import benchmark
         sys.exit(benchmark.main(sys.argv[2:]))

@@ -253,7 +253,24 @@ How fast it is: `python3 inkline.py --benchmark` times start-up, every pattern a
 [docs/manual-tests.md](docs/manual-tests.md) lists what CI can't check (a real desktop, notifications, the update timer, a printer), to run on a release candidate; `inkline --check-updates --demo` shows the update notification at once.
 ## Command line
 
-Everything the window makes can also be made from the command line, with the same engine:
+`inkline make` makes what the window's **Save PDF** makes, from the same settings and the same code, without opening
+the window: a page, a booklet, a worksheet pack or term, or a class set with a name and level on each copy. It's for
+scripts, such as a set of sheets for every class each week. [docs/command-line.md](docs/command-line.md) has the
+details.
+
+```sh
+inkline make sudoku --age 7-9 --copies 30 --answers -o sudoku.pdf
+inkline make maths --names-file class.txt --set maths_kind=times --goal england -o times.pdf
+inkline make --template spelling-week --words "because, friend, said" -o week.pdf
+inkline make --pack spelling --words "cat, hat; sun, run" --weeks 2 --age 4-6 -o term.pdf
+inkline make --project "Year 2.inkline" -o year2.pdf
+inkline list patterns
+```
+
+From a source checkout, run `python3 inkline.py make ...`. With Flatpak, run `flatpak run io.github.gshoe2006.Inkline make ...`.
+On Windows, run `Inkline.exe make ...` from a Command Prompt. On macOS, run `/Applications/Inkline.app/Contents/MacOS/Inkline make ...`.
+
+The engine has its own, older command line for one pattern at a time, with an option for each of its settings:
 
 ```sh
 python3 -m inkengine maze -o maze.pdf

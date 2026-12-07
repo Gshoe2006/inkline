@@ -1,4 +1,7 @@
-"""Command line for the 3.0 engine (a preview of what's ported so far).
+"""Command line for the engine: one pattern at a time, with an option for each of its settings.
+
+For what the window's Save PDF makes (class sets, templates, projects, worksheet packs), use `inkline make`
+(inkapp/cli.py, docs/command-line.md).
 
     python3 -m inkengine maze -o maze.pdf
     python3 -m inkengine maze --shape heart --complexity 7 --seed 42 -o heart.svg
