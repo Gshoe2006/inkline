@@ -27,6 +27,7 @@
   "easy_read": false,
   "show_level": false,
   "digits": "western",
+  "curriculum": "",
   "cream": false,
   "pack_days": "",
   "pack_weeks": 1,

@@ -29,6 +29,12 @@ Toda mudança pode ser desfeita: **Editar → Desfazer** (Ctrl+Z), ou **Editar �
 
 Prefere começar com algo pronto? **Arquivo → Moldes para começar…** tem livretos como uma **Semana de ortografia** e um **Livreto de passatempos**.
 
+## Objetivos de aprendizagem
+
+**Texto da página → Objetivo de aprendizagem** imprime em letra pequena, sob o desenho, o objetivo que a página pratica segundo **Inglaterra (National Curriculum)** ou **EUA (Common Core)**: o ano, ou a série e a norma, e o objetivo na redação publicada, em inglês. Acompanha a página: contas até 20 são de Year 1, até 1000 de Year 3. A linha sob a lista mostra o objetivo da página. A maioria dos passatempos e desenhos para colorir não tem.
+
+A pesquisa de **Todos os modelos…** também encontra objetivos (em inglês): tente "year 2 fractions", "grade 3 time" or "3.OA".
+
 ## Olhar de perto
 
 Faça o gesto de pinça na visualização, use Ctrl e a roda do mouse, ou **Exibir → Ampliar** e **Reduzir**. Arraste para olhar em volta; **Exibir → Ver a página inteira** (Ctrl+0) mostra a página toda de novo. O zoom só muda a visualização: a página impressa continua igual.

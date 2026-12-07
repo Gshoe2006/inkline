@@ -11,9 +11,9 @@ from PySide6.QtGui import QAction, QIntValidator, QKeySequence, QPixmap, QShortc
 from PySide6.QtWidgets import (QStackedWidget, QAbstractItemView, QFrame, QHBoxLayout, QLabel, QListWidget, QListWidgetItem,
                                QProgressBar, QScrollArea, QVBoxLayout, QWidget)
 
-from inkengine import ages, arrange, book, cbn, i18n, pack, photo, pictures, term
+from inkengine import ages, arrange, book, cbn, curriculum, i18n, pack, photo, pictures, term
 from inkengine.i18n import tr
-from inkengine.page import DIGITS, PAGE_KEYS, PANELS, SHEETS, Settings, has_answer, pattern_name, sheet_gens
+from inkengine.page import DIGITS, PAGE_KEYS, PANELS, SHEETS, Settings, has_answer, pattern_name, sheet_gens, single_page
 from inkengine.patterns import (NAMES, WRITES_NAME, blanks, bonds, bingo, clock, coords, drawread, early, crossword, cryptogram, fractions, ladder, lscwc, memory, phonics, planner,
                                 reward, ruled, maths, maze, money, name, scramble, speed, spot, trace, wordday, words,
                                 frames, glass, charts, column)
@@ -943,6 +943,9 @@ class Sidebar(QFrame):
         self.name_line_check = sec.add(self._check("name_line", 'Add a "Name ______" line'))
         sec.add(self._check("easy_read", "Easier to read: a clearer font, with letters and words spaced wider"))
         sec.add(self._check("show_level", "Say how hard each number puzzle is: Easy, Medium, Hard or Expert"))
+        # the curriculum goal the page practises, printed small under it (curriculum.py); the hint shows which
+        self.goal_row = sec.add(OptionRow("Learning goal", self._combo("curriculum", list(curriculum.FRAMEWORKS.items()))))
+        self.goal_hint = sec.add(Hint())
         # Arabic only: the digits numbers are printed in (Western 123, or the Eastern Arabic ١٢٣ many schools teach)
         self.digits_row = sec.add(OptionRow("Digits", self._combo("digits", list(DIGITS.items()))))
         self.digits_row.setVisible(i18n.LANG == "ar")
@@ -1983,6 +1986,10 @@ class Sidebar(QFrame):
             row.setVisible(s.style in PHOTO_SLIDERS[key])
         self.invert_check.setVisible(s.style != "cbn")   # colour by number reads the photo's colours, not its tones
         self._place_text_section(make)
+        self.goal_row.setVisible(make)   # a photo has no learning goal
+        self.goal_hint.setVisible(make and bool(s.curriculum))
+        if make and s.curriculum:
+            self.goal_hint.setText(curriculum.goal_hint(single_page(s), s))
         self.poster_opts.setVisible(s.poster)
         if s.poster:
             from inkengine.poster import size_note

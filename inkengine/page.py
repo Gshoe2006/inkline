@@ -48,7 +48,7 @@ LENGTHS = {"title": 80, "pack_words": 1200, "pack_days": 200, "reward_text": 60,
 
 
 def _choices():
-    from . import pack, poster, vertical
+    from . import curriculum, pack, poster, vertical
     from .patterns import (blanks, bonds, bingo, charts, clock, column, coords, drawread, early, crossword, cryptogram, fractions, frames, glass, ladder, maths, memory, money, phonics, planner,
                            reward, ruled, name, scramble, speed, spot, trace, wordday, words)
     try:
@@ -67,6 +67,7 @@ def _choices():
             "bonds_count": set(dict(bonds.COUNTS)), "phonics_stage": set(phonics.STAGES_NAMES),
             "phonics_task": set(phonics.TASKS), "wotd_boxes": set(wordday.BOXES), "blanks_source": set(blanks.SOURCES),
             "blanks_count": set(dict(blanks.COUNTS)), "digits": set(DIGITS),
+            "curriculum": set(curriculum.FRAMEWORKS),
             "grid": set(poster.GRIDS), "mode": {"make", "convert"}, "fit": {"contain", "cover"},
             **({"style": set(STYLES)} if STYLES else {})}
 
@@ -113,6 +114,7 @@ class Settings:
     easy_read: bool = False      # Page text → Easier to read: Atkinson Hyperlegible Next, letters and words spaced wider
     show_level: bool = False     # Page text → Say how hard: Easy to Expert before a number puzzle's rule
     digits: str = "western"      # Page text → Digits, in Arabic: DIGITS (western 0-9, or eastern Arabic ٠-٩)
+    curriculum: str = ""         # Page text → Learning goal: curriculum.FRAMEWORKS ("" none, england, us), printed small
     cream: bool = False          # Paper → Cream paper for screens and PDFs (Print always sends white)
     pack_days: str = ""          # worksheet pack: the five days' sheets ("maths,trace,..."), or "" for the usual ones
     pack_weeks: int = 1          # worksheet pack: 1 for a week, 2..8 for a term (term.py): a week's pages each, getting harder
@@ -482,8 +484,8 @@ def name_line(ctx, g, lx, y, right, fs, filled=""):
         ctx.fill_text(filled, nx, y - fs * 0.05, room)
 
 
-def draw_bands(ctx, g, spec):
-    """Title, "Name ____" line, small label and page number."""
+def draw_bands(ctx, g, spec, goal=""):
+    """Title, "Name ____" line, small label and page number; goal: the learning goal, under the design."""
     b, fs = g.box, g.dpi * 0.22 * g.scale
     ctx.save()
     if i18n.is_rtl():   # right to left: the title on the right, "Name ____" on the left, the stamp at the left
@@ -508,6 +510,11 @@ def draw_bands(ctx, g, spec):
         ctx.set_font(g.dpi * 0.09, 400)
         ctx.fill_style, ctx.text_align = "#333", "right"
         ctx.fill_text(spec.stamp, b.x + b.w, b.y + b.h + g.dpi * 0.12)
+    if goal:   # Page text → Learning goal: in the same margin, from the other side (the stamp keeps its room)
+        ctx.set_font(g.dpi * 0.08, 400)
+        ctx.fill_style, ctx.text_align = "#555", "left"
+        y = min(b.y + b.h + g.dpi * 0.12, g.H - g.dpi * 0.04)   # on the paper, however narrow the margin
+        ctx.fill_text(goal, b.x, y, b.w * (0.75 if spec.stamp else 1))
     ctx.restore()
 
 
@@ -594,7 +601,9 @@ def draw_page(ctx, g, spec, s, keep=False):
         box = (Box(front.x, g.H - front.y - front.h, front.w, front.h) if landscape else
                Box(g.W - front.x - front.w, front.y, front.w, front.h))
         return draw_design(ctx, g, box, spec.gen, spec.seed, spec.c, s, lw, backs=True, flip="rows" if landscape else "cols")
-    draw_bands(ctx, g, spec)
+    from .curriculum import page_goal
+    goal = page_goal(spec, page_settings(s, spec)) if spec.kind == "design" else None
+    draw_bands(ctx, g, spec, goal.line() if goal else "")
     if spec.kind == "design" and spec.layout:   # arranged by hand: each item in its box
         from .arrange import draw_layout
         return draw_layout(ctx, g, spec, s, lw)

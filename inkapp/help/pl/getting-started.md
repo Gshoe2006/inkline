@@ -29,6 +29,12 @@ Każdą zmianę można cofnąć: **Edycja → Cofnij** (Ctrl+Z) albo **Edycja �
 
 Wolisz zacząć od czegoś gotowego? **Plik → Szablony startowe…** ma książeczki takie jak **Tydzień ortografii** i **Książeczka łamigłówek**.
 
+## Cele nauczania
+
+**Tekst na stronie → Cel nauczania** drukuje małym pismem pod wzorem cel, który ćwiczy strona, według **Anglia (National Curriculum)** lub **USA (Common Core)**: rok lub klasę i standard oraz cel w opublikowanym brzmieniu, po angielsku. Zmienia się razem ze stroną: działania do 20 to Year 1, do 1000 to Year 3. Wiersz pod listą pokazuje cel strony. Większość łamigłówek i kolorowanek go nie ma.
+
+Wyszukiwarka w **Wszystkie wzory…** też znajduje cele (po angielsku): spróbuj "year 2 fractions", "grade 3 time" or "3.OA".
+
 ## Z bliska
 
 Zsuń palce na podglądzie, użyj Ctrl i kółka myszy albo **Widok → Powiększ** i **Pomniejsz**. Przeciągnij, żeby się rozejrzeć; **Widok → Cała strona** (Ctrl+0) znów pokazuje całość. Powiększenie zmienia tylko widok: wydrukowana strona zostaje taka sama.

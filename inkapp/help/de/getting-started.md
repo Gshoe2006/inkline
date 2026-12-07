@@ -29,6 +29,12 @@ Jede Änderung lässt sich rückgängig machen: **Bearbeiten → Rückgängig** 
 
 Lieber mit etwas Fertigem anfangen? **Datei → Startschablonen…** hat Hefte wie eine **Rechtschreibwoche** und ein **Rätselheft**.
 
+## Lernziele
+
+**Seitentext → Lernziel** druckt klein unter das Bild das Lernziel, das die Seite übt, nach **England (National Curriculum)** oder **USA (Common Core)**: Jahrgang oder Klassenstufe und Standard und das Ziel im veröffentlichten englischen Wortlaut. Es richtet sich nach der Seite: Aufgaben bis 20 sind Year 1, bis 1000 Year 3. Die Zeile unter der Liste zeigt das Ziel der Seite. Die meisten Rätsel und Ausmalbilder haben keins.
+
+Die Suche in **Alle Arten…** findet auch Lernziele (auf Englisch): versuche "year 2 fractions", "grade 3 time" or "3.OA".
+
 ## Genauer hinsehen
 
 Zieh die Vorschau mit zwei Fingern auf, nimm Strg und das Mausrad, oder **Ansicht → Vergrößern** und **Verkleinern**. Ziehe, um dich umzusehen; **Ansicht → Ganze Seite zeigen** (Ctrl+0) zeigt wieder alles. Der Zoom ändert nur die Ansicht: Die gedruckte Seite bleibt gleich.

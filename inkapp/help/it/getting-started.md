@@ -29,6 +29,12 @@ Ogni modifica si può annullare: **Modifica → Annulla** (Ctrl+Z), o **Modifica
 
 Preferisci partire da qualcosa di già pronto? **File → Schemi pronti…** ha libretti come una **Settimana di ortografia** e un **Libretto di giochi**.
 
+## Obiettivi di apprendimento
+
+**Testo della pagina → Obiettivo di apprendimento** stampa in piccolo, sotto il disegno, l’obiettivo che la pagina esercita secondo **Inghilterra (National Curriculum)** o **USA (Common Core)**: l’anno, o la classe e lo standard, e l’obiettivo nella formulazione pubblicata, in inglese. Segue la pagina: i calcoli fino a 20 sono Year 1, fino a 1000 Year 3. La riga sotto l’elenco mostra l’obiettivo della pagina. La maggior parte dei giochi e dei disegni da colorare non ne ha.
+
+Anche la ricerca di **Tutti i modelli…** trova gli obiettivi (in inglese): prova "year 2 fractions", "grade 3 time" or "3.OA".
+
 ## Guardare da vicino
 
 Allarga l'anteprima con due dita, usa Ctrl e la rotellina del mouse, o **Visualizza → Ingrandisci** e **Riduci**. Trascina per guardarti intorno; **Visualizza → Vedi la pagina intera** (Ctrl+0) mostra di nuovo tutta la pagina. Lo zoom cambia solo la vista: la pagina stampata resta uguale.

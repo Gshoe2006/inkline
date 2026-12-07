@@ -622,7 +622,31 @@ def matches(gen, query, names, descriptions, group=""):
     if not q:
         return True
     texts = [names.get(gen, gen), descriptions.get(gen, ""), gen, group, KEYWORDS.get(gen, "")]
-    return any(q in _plain(t) or q in _plain(tr(t)) for t in texts if t)
+    if any(q in _plain(t) or q in _plain(tr(t)) for t in texts if t):
+        return True
+    # a curriculum search ("year 2 fractions", "3.oa"): every word in the pattern's words and one of its learning
+    # goals together (curriculum.search_texts), a number only as a whole number (so "year 2" isn't "12 × 12")
+    from inkengine.curriculum import search_texts
+    base = " ".join(_plain(t) + " " + _plain(tr(t)) for t in texts if t)
+    return any(_every_word(q, base + " " + _plain(g)) for g in search_texts(gen))
+
+
+def _every_word(query, text):
+    """Whether every word of query is in text: "year 2" or "grade 3" as those words together, any other number only
+    as a number on its own (not in 12, 2-D or 3/4), anything else anywhere."""
+    import re
+    query = re.sub(r"\b(year|grade) (\d+)\b", r"\1_\2", query)   # one word: "year_2"
+    for w in query.split():
+        if "_" in w:
+            stage, n = w.split("_", 1)
+            ok = re.search(rf"\b{stage} {n}(?!\d)", text)
+        elif w.isdigit():
+            ok = re.search(rf"(?<![\d./-]){w}(?![\d/-])", text)
+        else:
+            ok = w in text
+        if not ok:
+            return False
+    return True
 
 
 class AllPatterns(QWidget):

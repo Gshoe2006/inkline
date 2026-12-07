@@ -29,6 +29,12 @@ Elke wijziging kun je ongedaan maken: **Bewerken → Ongedaan maken** (Ctrl+Z), 
 
 Liever beginnen met iets kant-en-klaars? **Bestand → Startsjablonen…** heeft boekjes zoals een **Spellingweek** en een **Puzzelboekje**.
 
+## Leerdoelen
+
+**Paginatekst → Leerdoel** drukt klein onder het ontwerp het leerdoel dat de pagina oefent, volgens **Engeland (National Curriculum)** of **VS (Common Core)**: het jaar, of de groep en de standaard, en het doel in de gepubliceerde Engelse tekst. Het volgt de pagina: sommen tot 20 zijn Year 1, tot 1000 Year 3. De regel onder de lijst toont het doel van de pagina. De meeste puzzels en kleurplaten hebben er geen.
+
+Het zoekvak in **Alle soorten…** vindt ook leerdoelen (in het Engels): probeer "year 2 fractions", "grade 3 time" or "3.OA".
+
 ## Van dichtbij kijken
 
 Knijp in het voorbeeld, gebruik Ctrl en het muiswiel, of **Beeld → Inzoomen** en **Uitzoomen**. Sleep om rond te kijken; **Beeld → Hele pagina** (Ctrl+0) toont weer alles. Zoomen verandert alleen de weergave: de afgedrukte pagina blijft hetzelfde.
