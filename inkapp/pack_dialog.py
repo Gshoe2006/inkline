@@ -82,7 +82,9 @@ class PackPreview(QDialog):
         self.setObjectName("packPreview")
         lay = QVBoxLayout(self)
         lay.setContentsMargins(theme.PAD_X, theme.PAD_X, theme.PAD_X, theme.PAD_X)
-        lay.addWidget(Hint(window.sidebar.pack_hint.text()))   # what's in it, as the Worksheet pack fold says
+        what = Hint()
+        what.setText(window.sidebar.pack_hint.text())   # what's in it, as the Worksheet pack fold says (translated)
+        lay.addWidget(what)
         lay.addWidget(Hint("It replaces the design and the booklet's pages. Your photos, class names and paper stay "
                            "as they are, and Undo takes it back."))
         self.scroll = QScrollArea()
@@ -97,7 +99,8 @@ class PackPreview(QDialog):
         close.clicked.connect(self.reject)
         self.again_btn = button("New design", tip="Draw every sheet again, with new puzzles and pictures")
         self.again_btn.clicked.connect(self.redraw)
-        self.make_btn = button(window.sidebar.pack_btn.text(), "primary")   # "Make 4 weeks of worksheets", as written
+        self.make_btn = button("", "primary")
+        self.make_btn.setText(window.sidebar.pack_btn.text())   # "Make 4 weeks of worksheets", already translated
         self.make_btn.setDefault(True)
         self.make_btn.clicked.connect(self.make)
         for b in (close, self.again_btn):
