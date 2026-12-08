@@ -46,6 +46,7 @@ class Canvas:
     """The shared part: state stack and the current path. Back ends draw finished paths."""
 
     easy_read = False   # Page text → Easier to read: the clearer font, spaced wider (draw_page sets it)
+    text_scale = 1.0    # Page text → Large print: the page's title, Name line and page number bigger (draw_page sets it)
     eastern_digits = False   # Arabic with Page text → Digits on eastern: 0-9 printed as ٠-٩ (draw_page sets it)
     raster = False   # drawing into pixels (the preview, a PNG), where many small shapes fill faster than a few big ones
 

@@ -27,6 +27,7 @@ Chaque bouton, liste, curseur et case à cocher a un nom dans ta langue, et l'ap
 ## Des pages plus faciles à lire
 
 - **Plus facile à lire**, dans **Texte de la page**, imprime le texte de la page en Atkinson Hyperlegible Next (conçue pour les personnes malvoyantes, et recommandée pour la dyslexie), avec des lettres et des mots plus espacés.
+- **Gros caractères**, aussi dans **Texte de la page**, agrandit le texte de la page de moitié et épaissit ses traits. Un motif dont les mots ou les nombres sont dans de petites cases, comme une longue fiche de calcul ou une grande grille de mots mêlés, en a moins et de plus grandes, pour que son texte reste vers 16 points, la taille que demandent les recommandations sur les gros caractères.
 - **Papier crème**, dans **Imprimer → Papier**, teinte la page à l'écran et dans les PDF ; l'impression reste sur papier blanc.
 
 Voir aussi : [Écrans tactiles et tablettes](touch-screens-and-tablets.md).

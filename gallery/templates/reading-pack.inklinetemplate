@@ -25,6 +25,7 @@
   "pack_theme": "animals",
   "pack_words": "",
   "easy_read": false,
+  "large_print": false,
   "show_level": false,
   "digits": "western",
   "curriculum": "",

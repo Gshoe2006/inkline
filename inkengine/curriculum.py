@@ -332,7 +332,8 @@ def page_goal(spec, s):
     if s.sheet == "free" and spec.layout:
         from .arrange import first_gen
         gen = first_gen(spec.layout, spec.gen)
-    return goal(gen, s, spec.c, framework)
+    from .page import drawn_level
+    return goal(gen, s, drawn_level(gen, spec.c, s), framework)   # as drawn: Large print may draw fewer, easier items
 
 
 def pattern_goals(gen):

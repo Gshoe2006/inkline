@@ -122,13 +122,14 @@ def draw(ctx, box, rnd, c, settings=None, lw=1.0, dpi=300, solve=False, **_opts)
     items = make_items(rnd, c, kind)
     cols, rows = GRID[kind]
     cw, ch = box.w / cols, box.h / rows
+    big = bool(getattr(settings, "large_print", False))
     ctx.save()
     ctx.fill_style = ctx.stroke_style = "#000"
     for k, (answer, d) in enumerate(items):
         cx0, cy0 = box.x + (k % cols) * cw, box.y + (k // cols) * ch
         pad = min(cw, ch) * 0.08
         x, y, w, h = cx0 + pad, cy0 + pad, cw - 2 * pad, ch - 2 * pad
-        ctx.set_font(min(w, h) * 0.09, 400)
+        ctx.set_font(min(w, h) * (0.13 if big else 0.09), 400)   # the item's number; Large print: bigger
         ctx.fill_style = "#666"
         ctx.text_align, ctx.text_baseline = "left", "top"
         ctx.fill_text(f"{k + 1}.", x, y)

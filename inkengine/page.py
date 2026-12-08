@@ -112,6 +112,7 @@ class Settings:
     pack_theme: str = "animals"  # worksheet pack (pack.py): a theme from pack.THEME_NAMES, or "spelling"
     pack_words: str = ""         # worksheet pack: this week's spelling words, for pack_theme "spelling"
     easy_read: bool = False      # Page text → Easier to read: Atkinson Hyperlegible Next, letters and words spaced wider
+    large_print: bool = False    # Page text → Large print: bigger text, bolder lines, fewer and bigger items (LARGE)
     show_level: bool = False     # Page text → Say how hard: Easy to Expert before a number puzzle's rule
     digits: str = "western"      # Page text → Digits, in Arabic: DIGITS (western 0-9, or eastern Arabic ٠-٩)
     curriculum: str = ""         # Page text → Learning goal: curriculum.FRAMEWORKS ("" none, england, us), printed small
@@ -445,21 +446,46 @@ def item_box(g, d, s):
     return d.panel_box if d.panel_box is not None else design_box(g, d, s)
 
 
+# Page text → Large print. Text a pattern sizes from the page's resolution (instructions, word lists, clues, reading)
+# is drawn as if the paper had LARGE times as many dots to the inch, so it comes out LARGE times bigger, and the
+# pattern's own fitting keeps it on the page (tests/test_large_print.py checks that); the title, Name line and page
+# number grow as much; lines are LARGE_LINES times bolder. A pattern whose text is sized by its cells or cards gets
+# fewer, bigger ones: at most LARGE_LEVEL's complexity, where its text is still about 16 pt (RNIB's large print).
+LARGE = 1.5
+LARGE_LINES = 1.3
+LARGE_LEVEL = {"charts": 3, "column": 5, "scramble": 5, "dots": 6, "loopcards": 6, "logic": 7, "reading": 7,
+               "reward": 7, "maths": 8, "words": 8}
+
+
+def large(s):
+    return bool(getattr(s, "large_print", False))
+
+
+def text_scale(s):
+    """How much bigger the page's own text is: LARGE with Large print, else 1."""
+    return LARGE if large(s) else 1.0
+
+
+def drawn_level(gen, c, s):
+    """The complexity a design is drawn at: c, or with Large print at most LARGE_LEVEL's for its pattern."""
+    return min(c, LARGE_LEVEL[gen]) if large(s) and gen in LARGE_LEVEL else c
+
+
 def line_width(s, g):
-    return s.weight * g.dpi / 150 * g.scale
+    return s.weight * g.dpi / 150 * g.scale * (LARGE_LINES if large(s) else 1.0)
 
 
 def design_box(g, spec, s, frame=None):
     """Where the design goes once the header and footer bands are taken out."""
     frame = s.frame if frame is None else frame
-    band = g.dpi * 0.5 * g.scale
+    band = g.dpi * 0.5 * g.scale * text_scale(s)
     x, y, w, h = g.box
     if spec.header:
         y, h = y + band, h - band
     if spec.page_no:
         h -= band * 0.6
     b = Box(x, y, w, h)
-    return b.inset(s.weight * g.dpi / 150 * 7.6 * g.scale) if frame else b
+    return b.inset(line_width(s, g) * 7.6) if frame else b
 
 
 def name_line(ctx, g, lx, y, right, fs, filled=""):
@@ -486,7 +512,7 @@ def name_line(ctx, g, lx, y, right, fs, filled=""):
 
 def draw_bands(ctx, g, spec, goal=""):
     """Title, "Name ____" line, small label and page number; goal: the learning goal, under the design."""
-    b, fs = g.box, g.dpi * 0.22 * g.scale
+    b, fs = g.box, g.dpi * 0.22 * g.scale * ctx.text_scale
     ctx.save()
     if i18n.is_rtl():   # right to left: the title on the right, "Name ____" on the left, the stamp at the left
         ctx.mirror(b.x + b.w / 2)
@@ -507,11 +533,11 @@ def draw_bands(ctx, g, spec, goal=""):
         ctx.fill_style, ctx.text_align = "#333", "center"
         ctx.fill_text(str(spec.page_no), b.x + b.w / 2, b.y + b.h - fs * 0.1)
     if spec.stamp:   # under the design, in the margin (a quarter inch at least), so the design keeps its size
-        ctx.set_font(g.dpi * 0.09, 400)
+        ctx.set_font(g.dpi * 0.09 * ctx.text_scale, 400)
         ctx.fill_style, ctx.text_align = "#333", "right"
         ctx.fill_text(spec.stamp, b.x + b.w, b.y + b.h + g.dpi * 0.12)
     if goal:   # Page text → Learning goal: in the same margin, from the other side (the stamp keeps its room)
-        ctx.set_font(g.dpi * 0.08, 400)
+        ctx.set_font(g.dpi * 0.08 * ctx.text_scale, 400)
         ctx.fill_style, ctx.text_align = "#555", "left"
         y = min(b.y + b.h + g.dpi * 0.12, g.H - g.dpi * 0.04)   # on the paper, however narrow the margin
         ctx.fill_text(goal, b.x, y, b.w * (0.75 if spec.stamp else 1))
@@ -521,6 +547,8 @@ def draw_bands(ctx, g, spec, goal=""):
 def draw_design(ctx, g, box, gen, seed, c, s, lw, **opts):
     if gen not in GENERATORS:
         raise ValueError(f"{gen!r} isn't ported to the Python engine yet (have: {', '.join(GENERATORS)})")
+    if large(s):   # Large print: text sized from the resolution comes out LARGE times bigger, and fewer items
+        g, c = replace(g, dpi=round(g.dpi * LARGE)), drawn_level(gen, c, s)
     if gen in RTL_MIRRORED and i18n.is_rtl():   # lines of text, laid out from the right (text itself isn't mirrored)
         ctx.save()
         ctx.mirror(box.x + box.w / 2)
@@ -565,6 +593,7 @@ def draw_page(ctx, g, spec, s, keep=False):
     """Draw one page on a white sheet. Returns what the generator reports (e.g. a maze's grid).
     keep=True draws onto what's there (a poster sheet's window onto the whole poster)."""
     ctx.easy_read = bool(getattr(s, "easy_read", False))
+    ctx.text_scale = text_scale(s)   # Large print: the title, Name line and page number bigger too
     # Arabic pages in the digits Page text → Digits chose (western 0-9 unless it says eastern ٠-٩)
     ctx.eastern_digits = i18n.LANG == "ar" and getattr(s, "digits", "western") == "eastern"
     if not keep:   # white paper, or cream for screens and PDFs (Print sends white: jobs.for_printer)

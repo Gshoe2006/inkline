@@ -942,6 +942,8 @@ class Sidebar(QFrame):
         sec.add(OptionRow("Title", self._text("title", "e.g. Rainy Day Mazes", 60)))
         self.name_line_check = sec.add(self._check("name_line", 'Add a "Name ______" line'))
         sec.add(self._check("easy_read", "Easier to read: a clearer font, with letters and words spaced wider"))
+        sec.add(self._check("large_print", "Large print: bigger text and bolder lines, with fewer things on a page "
+                                           "where they'd be small"))
         sec.add(self._check("show_level", "Say how hard each number puzzle is: Easy, Medium, Hard or Expert"))
         # the curriculum goal the page practises, printed small under it (curriculum.py); the hint shows which
         self.goal_row = sec.add(OptionRow("Learning goal", self._combo("curriculum", list(curriculum.FRAMEWORKS.items()))))

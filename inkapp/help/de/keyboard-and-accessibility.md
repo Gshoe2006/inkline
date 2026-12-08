@@ -27,6 +27,7 @@ Jeder Knopf, jede Liste, jeder Regler und jedes Kästchen hat einen Namen in dei
 ## Leichter lesbare Seiten
 
 - **Leichter lesbar** unter **Seitentext** druckt den Text der Seite in Atkinson Hyperlegible Next (gemacht für Menschen mit Sehschwäche und empfohlen bei Legasthenie), mit weiter gesetzten Buchstaben und Wörtern.
+- **Großdruck**, ebenfalls unter **Seitentext**, macht die Schrift der Seite um die Hälfte größer und ihre Linien kräftiger. Ein Muster, dessen Wörter oder Zahlen in kleinen Kästchen stehen, etwa ein langes Rechenblatt oder ein großes Suchsel, bekommt weniger und größere, damit seine Schrift bei etwa 16 Punkt bleibt, der Größe, die Empfehlungen für Großdruck nennen.
 - **Cremefarbenes Papier** unter **Drucken → Papier** tönt die Seite am Bildschirm und in PDFs; beim Drucken bleibt das Papier weiß.
 
 Siehe auch: [Touchscreens und Tablets](touch-screens-and-tablets.md).

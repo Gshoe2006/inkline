@@ -27,6 +27,7 @@ Ogni pulsante, elenco, cursore e casella ha un nome nella tua lingua, e l'antepr
 ## Pagine più facili da leggere
 
 - **Più facile da leggere**, in **Testo della pagina**, stampa il testo della pagina in Atkinson Hyperlegible Next (pensato per chi vede poco e consigliato per la dislessia), con lettere e parole più distanziate.
+- **Caratteri grandi**, sempre in **Testo della pagina**, rende il testo della pagina più grande della metà e le linee più spesse. Uno schema le cui parole o i cui numeri stanno in caselle piccole, come una lunga scheda di calcolo o un grande crucipuzzle, ne ha meno e più grandi, così il testo resta sui 16 punti, la misura chiesta dalle linee guida per i caratteri grandi.
 - **Carta color crema**, in **Stampa → Carta**, colora la pagina sullo schermo e nei PDF; la stampa usa comunque carta bianca.
 
 Vedi anche: [Schermi touch e tablet](touch-screens-and-tablets.md).

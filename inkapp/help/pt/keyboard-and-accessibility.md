@@ -27,6 +27,7 @@ Todo botão, lista, controle deslizante e caixa de seleção tem um nome no seu 
 ## Páginas mais fáceis de ler
 
 - **Mais fácil de ler**, em **Texto da página**, imprime o texto da página em Atkinson Hyperlegible Next (feita para pessoas com baixa visão e recomendada para dislexia), com letras e palavras mais espaçadas.
+- **Letra grande**, também em **Texto da página**, deixa o texto da página metade maior e as linhas mais grossas. Um padrão cujas palavras ou números ficam em caixinhas, como uma folha longa de contas ou um caça-palavras grande, ganha menos caixas e maiores, para o texto ficar em cerca de 16 pontos, o tamanho que os guias de letra grande pedem.
 - **Papel creme**, em **Imprimir → Papel**, tinge a página na tela e nos PDFs; a impressão continua em papel branco.
 
 Veja também: [Telas sensíveis ao toque e tablets](touch-screens-and-tablets.md).
