@@ -1617,7 +1617,6 @@ class Sidebar(QFrame):
         "sentences", "blanks" (words and sentences with [the word] in brackets), "clues" (word: clue) or "words"."""
         self._reading_hints = getattr(self, "_reading_hints", {})
         hint = Hint()
-        hint.setObjectName("readingLevel")
         hint.hide()
         if panel is not None:
             panel.add(hint)
@@ -2516,7 +2515,7 @@ def reading_note(text, kind, age):
                 shown = tr("{words} and {n} more").format(words=shown, n=len(hard) - READING_HARD_SHOWN)
             parts.append(tr("Words that may be hard for {age}: {words}.").format(age=tr(ages.AGES_IN_TEXT[age]),
                                                                               words=shown))
-    return " ".join(parts)
+    return ("" if i18n.LANG in ("ja", "zh") else " ").join(parts)   # Japanese and Chinese put no space between sentences
 
 
 READING_HARD_SHOWN = 5   # hard words a note names, at most
