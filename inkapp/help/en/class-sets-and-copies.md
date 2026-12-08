@@ -16,6 +16,10 @@ Type the children's names in **Names**, separated by commas: Inkline makes one c
 
 Look through the copies with the arrows under the options: the preview shows each copy's design and name.
 
+## Names from your school's system
+
+Choose **Import names…** to take the names from a class list your school's system exports: a spreadsheet (Excel, LibreOffice or CSV) or a text file with a name on each line. Inkline finds the column of first names (a preferred name, where the list has one) and the surnames, and shows the names before anything changes; if it chose the wrong column, choose another under **Names** or **Surnames (optional)**. **Write each child as** gives first names, with a surname's initial where two children share one, first names and initials, or full names. **Use these names** puts them in **Names**, in place of any names typed there. The file stays where it is, and only the names are kept.
+
 ## A level for each child
 
 Each child can have their own age level. Type it after the name, such as Ava (4-6), Ben (7-9), or choose **Names and levels…** to pick a **Level** for each name in a table. That child's copy, or whole booklet, is made at that level: the same page, easier or harder. Names without one use the page as it's set (**Page's level**). The answers follow each copy, saved lists keep the levels, and the arrows show each copy at its level.

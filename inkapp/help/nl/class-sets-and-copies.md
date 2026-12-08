@@ -16,6 +16,10 @@ Typ de namen van de kinderen bij **Namen**, gescheiden door komma's: Inkline maa
 
 Blader met de pijlen onder de opties door de exemplaren: het voorbeeld toont het ontwerp en de naam van elk exemplaar.
 
+## Namen uit het systeem van de school
+
+Kies **Namen importeren…** om de namen over te nemen uit een klassenlijst die het systeem van de school exporteert: een spreadsheet (Excel, LibreOffice of CSV) of een tekstbestand met een naam per regel. Inkline vindt de kolom met voornamen (de roepnaam, als de lijst die heeft) en de achternamen, en laat de namen zien voordat er iets verandert; is de verkeerde kolom gekozen, kies dan een andere bij **Namen** of **Achternamen (optioneel)**. **Elk kind schrijven als** geeft voornamen, met de eerste letter van de achternaam waar twee kinderen hetzelfde heten, voornamen met voorletter, of volledige namen. **Deze namen gebruiken** zet ze bij **Namen**, in plaats van de namen die daar staan. Het bestand blijft waar het is, en alleen de namen worden overgenomen.
+
 ## Een niveau voor elk kind
 
 Elk kind kan een eigen leeftijdsniveau hebben. Typ het achter de naam, zoals Ava (4-6), Ben (7-9), of kies **Namen en niveaus…** om in een tabel voor elke naam een **Niveau** te kiezen. Het exemplaar van dat kind, of zijn hele boekje, wordt op dat niveau gemaakt: dezelfde pagina, makkelijker of moeilijker. Namen zonder niveau nemen de pagina zoals hij is ingesteld (**Niveau van de pagina**). De antwoorden volgen elk exemplaar, opgeslagen lijsten houden de niveaus, en de pijlen tonen elk exemplaar op zijn niveau.

@@ -16,6 +16,10 @@ Wpisz imiona dzieci w polu **Imiona**, oddzielone przecinkami: Inkline robi jedn
 
 Przeglądaj kopie strzałkami pod opcjami: podgląd pokazuje wzór i imię każdej kopii.
 
+## Imiona z systemu szkoły
+
+Wybierz **Importuj imiona…**, aby wziąć imiona z listy klasy wyeksportowanej z systemu szkoły: arkusza kalkulacyjnego (Excel, LibreOffice lub CSV) albo pliku tekstowego z jednym imieniem w wierszu. Inkline znajduje kolumnę imion (imienia używanego na co dzień, jeśli lista je ma) i nazwisk i pokazuje imiona, zanim cokolwiek się zmieni; jeśli wybrał złą kolumnę, wybierz inną w **Imiona** lub **Nazwiska (opcjonalnie)**. **Zapisz każde dziecko jako** daje imiona, z inicjałem nazwiska, gdy dwoje dzieci ma to samo imię, imiona z inicjałami albo pełne imiona i nazwiska. **Użyj tych imion** wpisuje je w **Imiona** zamiast wpisanych tam imion. Plik zostaje tam, gdzie jest, a brane są tylko imiona.
+
 ## Poziom dla każdego dziecka
 
 Każde dziecko może mieć własny poziom wiekowy. Wpisz go po imieniu, np. Ava (4-6), Ben (7-9), albo wybierz **Imiona i poziomy…**, aby w tabeli ustawić **Poziom** dla każdego imienia. Kopia tego dziecka, albo cała jego książeczka, powstaje na tym poziomie: ta sama strona, łatwiejsza lub trudniejsza. Imiona bez poziomu biorą stronę tak, jak jest ustawiona (**Poziom strony**). Rozwiązania idą za każdą kopią, zapisane listy zachowują poziomy, a strzałki pokazują każdą kopię na jej poziomie.

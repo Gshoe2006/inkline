@@ -174,6 +174,7 @@ class Sidebar(QFrame):
     preset_share = Signal(str)          # a saved preset, to export as a template
     class_list_save = Signal(str)     # Paper → Names: save the names as a list (the one chosen, to update it)
     class_list_delete = Signal(str)
+    class_list_import = Signal()      # Paper → Names: Import names… from a class list file (roster.py)
     class_set_changed = Signal()      # Copies, Names or their switches changed (a project keeps them)
     class_levels_wanted = Signal()    # Paper → Names → Names and levels…: the table of names and their levels
     copy_step = Signal(int)           # the class set's copy pager: -1 / +1
@@ -1021,6 +1022,16 @@ class Sidebar(QFrame):
         srow.addStretch(1)
         srow.addWidget(self.class_list_save_btn)
         sec.add(self.class_list_save_row)
+        # names from the school's system (roster.py): on a line of its own under Save…, as wide as its words need
+        self.class_list_import_btn = button("Import names…", tip="Names from a class list your school's system "
+                                            "exports: a spreadsheet (Excel, CSV) or a text file")
+        self.class_list_import_btn.clicked.connect(lambda: self.class_list_import.emit())
+        self.class_list_import_row = QWidget()
+        irow = QHBoxLayout(self.class_list_import_row)
+        irow.setContentsMargins(0, 0, 0, 0)
+        irow.addStretch(1)
+        irow.addWidget(self.class_list_import_btn)
+        sec.add(self.class_list_import_row)
         self.copies_vary = check("A new design on each copy")
         self.copies_vary.setChecked(True)
         self.copies_vary.toggled.connect(lambda _on: (self.sync(), self.class_set_changed.emit()))
@@ -2026,7 +2037,8 @@ class Sidebar(QFrame):
         names = self.copies_names_list() if shown else []
         typed_names = jobs.parse_names(self.copies_names.text()) if shown else []
         n = len(names) if names else self.copies_count() if shown else 1
-        for row in (self.copies_row, self.copies_names_row, self.class_list_row, self.class_list_save_row):
+        for row in (self.copies_row, self.copies_names_row, self.class_list_row, self.class_list_save_row,
+                    self.class_list_import_row):
             row.setVisible(shown)
         levels = self.copies_levels_list() if names else []
         levelled = any(levels)

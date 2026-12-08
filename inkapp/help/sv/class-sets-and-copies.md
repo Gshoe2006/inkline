@@ -16,6 +16,10 @@ Skriv barnens namn i **Namn**, åtskilda med kommatecken: Inkline gör en kopia 
 
 Bläddra bland kopiorna med pilarna under alternativen: förhandsvisningen visar varje kopias mönster och namn.
 
+## Namn från skolans system
+
+Välj **Importera namn…** för att hämta namnen från en klasslista som skolans system exporterar: ett kalkylblad (Excel, LibreOffice eller CSV) eller en textfil med ett namn per rad. Inkline hittar kolumnen med förnamn (tilltalsnamnet, om listan har ett) och efternamnen och visar namnen innan något ändras; om fel kolumn valdes, välj en annan under **Namn** eller **Efternamn (valfritt)**. **Skriv varje barn som** ger förnamn, med efternamnets initial där två barn heter samma sak, förnamn och initial eller hela namn. **Använd de här namnen** lägger dem i **Namn**, i stället för namnen som står där. Filen ligger kvar där den är, och bara namnen tas med.
+
 ## En nivå för varje barn
 
 Varje barn kan ha en egen åldersnivå. Skriv den efter namnet, till exempel Ava (4-6), Ben (7-9), eller välj **Namn och nivåer…** för att välja en **Nivå** för varje namn i en tabell. Barnets kopia, eller hela häftet, görs på den nivån: samma sida, lättare eller svårare. Namn utan nivå får sidan som den är inställd (**Sidans nivå**). Facit följer varje kopia, sparade listor behåller nivåerna och pilarna visar varje kopia på sin nivå.

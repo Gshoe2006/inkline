@@ -345,6 +345,7 @@ class Window(QMainWindow):
         sb.preset_share.connect(lambda name: self.export_template(preset=name))
         sb.class_list_save.connect(self._save_class_list)
         sb.class_list_delete.connect(self._delete_class_list)
+        sb.class_list_import.connect(self.import_names)
         sb.class_levels_wanted.connect(self.edit_class_levels)
         sb.word_list_insert.connect(self.insert_word_list)
         sb.word_list_save.connect(self.save_word_list)
@@ -2359,6 +2360,46 @@ class Window(QMainWindow):
         self.class_lists = nxt
         self.sidebar.fill_class_lists(nxt, name)
         self._msg((tr("Updated the list “{name}”.") if existed else tr("Saved the list “{name}”.")).format(name=name))
+
+    def import_names(self, path=None):
+        """Paper → Names → Import names…: a class list file from the school's system (roster.py), its names checked in
+        a dialog, then put in the Names field. True when they were."""
+        from . import roster
+        if path is None:
+            path = chosen.ask_open(self, tr("Import names"), self.last_dir, tr(roster.FILTER))
+            if not path:
+                return False
+        name = chosen.name(path)
+        if not chosen.exists(path):
+            self._msg(tr("Couldn't find {name}. It may have been moved or deleted.").format(name=name))
+            return False
+        try:
+            with chosen.reading(path) as local:
+                rows = roster.read(local)
+        except roster.RosterError as why:
+            self._msg(tr("Couldn't import {name}: it {why}.").format(name=name, why=why.text()))
+            return False
+        except OSError:
+            self._msg(tr("Couldn't open {name}. Check that you're allowed to read it.").format(name=name))
+            return False
+        self.last_dir = chosen.folder(path, self.last_dir)
+        d = self._import_names_dialog(rows, name, len(jobs.parse_names(self.sidebar.copies_names.text(), None)))
+        try:
+            if d.exec() != QDialog.DialogCode.Accepted or not d.names:
+                return False
+            n = len(d.names)
+            self.sidebar.copies_names.setText(d.text())
+        finally:
+            d.deleteLater()
+        self.sidebar.reveal(self.sidebar.copies_names)
+        self._msg((tr("Put 1 name from {file} in Names.") if n == 1 else
+                   tr("Put {n} names from {file} in Names.")).format(n=n, file=name) + " " +
+                  tr("Save names as a list… keeps them for next time."))
+        return True
+
+    def _import_names_dialog(self, rows, name, typed):
+        from .class_dialog import ImportNamesDialog
+        return ImportNamesDialog(self, rows, name, typed)
 
     def edit_class_levels(self):
         """Paper → Names → Names and levels…: the names typed as a table, each with its own level; what's chosen goes
