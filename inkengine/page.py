@@ -454,7 +454,7 @@ def item_box(g, d, s):
 LARGE = 1.5
 LARGE_LINES = 1.3
 LARGE_LEVEL = {"charts": 3, "column": 5, "scramble": 5, "dots": 6, "loopcards": 6, "logic": 7, "reading": 7,
-               "reward": 7, "maths": 8, "words": 8}
+               "reward": 7, "maths": 7, "words": 8}
 
 
 def large(s):
