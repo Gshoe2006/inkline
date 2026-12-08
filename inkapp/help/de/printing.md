@@ -29,6 +29,10 @@ Inkline bittet den Drucker um beidseitigen Druck, wenn eine Seite es braucht:
 
 Kann dein Drucker nicht beidseitig drucken, drucke die ungeraden Blätter, leg den Stapel wieder ein und drucke die geraden.
 
+## Mehrere Blätter auf einmal drucken
+
+Um die Blätter der Woche zusammen zu drucken, mach jedes einzeln und wähle dann **Datei → Zur Druckwarteschlange hinzufügen** (Strg+Umschalt+P). Die Warteschlange behält jedes Blatt so, wie es beim Hinzufügen war, mit seinem Papier, seinen Exemplaren und Namen, und sie ist auch beim nächsten Öffnen von Inkline noch da. **Datei → Druckwarteschlange…** zeigt sie: Bring sie mit **Nach oben** und **Nach unten** in die richtige Reihenfolge, nimm eines mit **Entfernen** heraus und wähle dann **Drucken…** oder **PDF speichern…** für alle auf einmal. Beim Drucken geht jedes Blatt als eigener Auftrag an den Drucker, deshalb wird ein Falt-und-Heft-Heft weiterhin beidseitig gedruckt. Gespeichert ergeben sie ein PDF. Nimm das Häkchen bei **Warteschlange leeren, wenn sie gedruckt oder gespeichert ist** weg, um sie für ein anderes Mal zu behalten.
+
 ## Die Drucker-Testseite
 
 **Ansicht → Drucker-Testseite** zeigt eine Seite mit Quadraten und Linealen in echter Größe, Randmarken, allen Rasterstilen und Punktgrößen, und allen Linienstärken. Drucke sie mit 100 % („Tatsächliche Größe“) und miss die Quadrate mit einem Lineal nach: Stimmt die Größe nicht, schalte „An Seite anpassen“ oder „Skalieren“ im Druckdialog aus. Wähle sie noch einmal, um zu deinem Design zurückzukehren.

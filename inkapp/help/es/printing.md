@@ -29,6 +29,10 @@ Inkline pide a la impresora que imprima a doble cara cuando una página lo neces
 
 Si tu impresora no imprime por las dos caras, imprime las hojas impares, vuelve a meter el montón e imprime las pares.
 
+## Imprimir varias hojas a la vez
+
+Para imprimir juntas las hojas de la semana, haz cada una y elige **Archivo → Añadir a la cola de impresión** (Ctrl+Shift+P). La cola guarda cada hoja tal como estaba al añadirla, con su papel, sus copias y sus nombres, y sigue ahí la próxima vez que abras Inkline. **Archivo → Cola de impresión…** las muestra: ordénalas con **Subir** y **Bajar**, quita una con **Quitar** y elige **Imprimir…** o **Guardar PDF…** para todas a la vez. Al imprimir, cada hoja va a la impresora como un trabajo aparte, así que un cuadernillo para doblar y grapar se sigue imprimiendo a doble cara. Al guardar, forman un solo PDF. Desmarca **Vaciar la cola cuando se imprima o se guarde** para conservarlas para otra vez.
+
 ## La página de prueba de la impresora
 
 **Ver → Página de prueba de la impresora** muestra una página con cuadrados y reglas a tamaño real, marcas de los márgenes, todos los estilos de tramado y tamaños de punto, y todos los grosores de línea. Imprímela al 100 % («Tamaño real») y mide los cuadrados con una regla: si no miden lo que deben, desactiva «Ajustar a la página» o «Escala» en el cuadro de impresión. Elígela otra vez para volver a tu diseño.

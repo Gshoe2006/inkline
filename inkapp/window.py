@@ -33,7 +33,7 @@ from inkengine.page import PAGE_KEYS, Settings, clean_page, design_box, geometry
 from inkengine.patterns import NAMES
 
 from . import files as chosen
-from . import (android_print, classset, config, ios_print, jobs, project, recovery, settings, template, theme,
+from . import (android_print, classset, config, ios_print, jobs, printqueue, project, recovery, settings, template, theme,
                update_ui, whatsnew, wordlists)
 from .layout import BottomBar, MenuButton
 from .preview import ZOOM_STEP, Preview
@@ -197,6 +197,10 @@ class Window(QMainWindow):
         self.class_lists = classset.read_class_lists(config.read("class-lists.json"))   # their levels too
         self.word_lists = wordlists.read_store(config.read(wordlists.FILE))   # My word lists: {name: [(word, clue)]}
         self._saved_class_set = project.class_set({})   # what the open project's file holds
+        # File → Add to print queue: sheets to print or save together, kept in print-queue.json until they are
+        self.print_queue, skipped = printqueue.load() if remember else ([], 0)
+        if skipped:
+            print(f"inkline: left {skipped} damaged sheet(s) out of the print queue")
         # the printer last chosen in the Print dialog ("" is the system's default): its dead edges are shown
         printers = config.read("printer.json") if remember else {}
         self.printer_name = printers.get("name", "")   # the printer last printed to: its edges show on the preview
@@ -429,6 +433,8 @@ class Window(QMainWindow):
         self.act_svg = act(f, "Save &SVG…", lambda: self.save("svg"))
         f.addSeparator()
         act(f, "&Print…", self.print_, "Ctrl+P")
+        act(f, "A&dd to print queue", self.add_to_queue, "Ctrl+Shift+P")
+        act(f, "Print queu&e…", self.show_print_queue)
         f.addSeparator()
         act(f, "&Quit", self.close, "Ctrl+Q")
         e = mb.addMenu(tr("&Edit"))
@@ -2567,19 +2573,25 @@ class Window(QMainWindow):
         self._busy(True, tr("Rendering page {i} of {n}…").format(i=1, n=1))
         self.worker.submit(work)
 
+    def _job_args(self):
+        """jobs.job's arguments from the Paper section: its choice of pages, the copies, names and switches."""
+        sb = self.sidebar
+        names = sb.copies_names_list() if sb.shown(sb.copies_row) else []
+        # a switch that isn't shown doesn't count (one copy has no answer pages)
+        return {"only": sb.only_pages.text() if sb.shown(sb.only_row) else "",
+                "copies": sb.copies_count() if sb.shown(sb.copies_row) else 1,
+                "vary": sb.copies_vary.isChecked(), "names": names,
+                "answers": sb.shown(sb.copies_answers) and sb.copies_answers.isChecked(),
+                "answer_book": sb.shown(sb.copies_answer_book) and sb.copies_answer_book.isChecked(),
+                "levels": sb.copies_levels_list() if names else []}
+
     def _job(self, snap):
         """What Print and Save PDF produce, with the Paper section's choice of pages; None (and why, in the status
         line) when that choice doesn't make sense."""
-        sb = self.sidebar
-        only = sb.only_pages.text() if sb.shown(sb.only_row) else ""
-        copies = sb.copies_count() if sb.shown(sb.copies_row) else 1
         try:
-            names = sb.copies_names_list() if sb.shown(sb.copies_row) else []
-            # a switch that isn't shown doesn't count (one copy has no answer pages)
-            answers = sb.shown(sb.copies_answers) and sb.copies_answers.isChecked()
-            book = sb.shown(sb.copies_answer_book) and sb.copies_answer_book.isChecked()
-            levels = sb.copies_levels_list() if names else []
-            return jobs.job(snap, only, copies, sb.copies_vary.isChecked(), answers, names, book, levels)
+            a = self._job_args()
+            return jobs.job(snap, a["only"], a["copies"], a["vary"], a["answers"], a["names"], a["answer_book"],
+                            a["levels"])
         except ValueError as why:
             self._msg(tr("{why} Fix the pages under Print → Paper → Print or save only, or clear it to use every page.").format(
                 why=why))
@@ -2670,6 +2682,125 @@ class Window(QMainWindow):
         self._start(j, dev, tr("Opening the print dialog…"),
                     tr("Couldn't write {path}. Check the folder permissions.").format(path=path),
                     stopped=tr("Printing cancelled: nothing was sent to the printer."), path=path, then=opened)
+
+    # --- File → Add to print queue / Print queue… (printqueue.py) -------------------------------------
+    def add_to_queue(self):
+        """The work open now, and what Print would make of it, added to the print queue as it is now."""
+        if len(self.print_queue) >= printqueue.MAX_ENTRIES:
+            self._msg(tr("The print queue is full ({n} sheets). Print it, or take some sheets out of it first.").format(n=printqueue.MAX_ENTRIES))
+            return False
+        st = self.state
+        snap = State(st.settings, [replace(p) for p in st.photos], st.sel, st.page)
+        if self.state.settings.testpage:
+            self._msg(tr("The printer test page can't go in the print queue. Print it on its own."))
+            return False
+        j = self._job(snap)   # (says what's wrong with the pages chosen)
+        if j is None:
+            return False
+        name = printqueue.sheet_name(snap, project.title(self.project_path) if self.project_path else "")
+        e = printqueue.entry(snap, self._job_args(), name, self.version)
+        q = [*self.print_queue, e]
+        n = len(q)
+        return self.set_print_queue(q, (tr("Added {name} to the print queue. 1 sheet is waiting: File → Print queue… "
+                                           "prints it.") if n == 1 else
+                                        tr("Added {name} to the print queue. {n} sheets are waiting: File → Print "
+                                           "queue… prints them.")).format(name=name, n=n))
+
+    def set_print_queue(self, entries, what=None):
+        """Keep the print queue as it is now (print-queue.json). True when kept; with what, the status line says so."""
+        if self.remember:
+            err = printqueue.save(entries)
+            if err:
+                self._msg(err)
+                return False
+        self.print_queue = list(entries)
+        if what:
+            self._msg(what)
+        return True
+
+    def show_print_queue(self):
+        """File → Print queue…: the queue, to put in order and take out of, then print or save."""
+        d = self._queue_dialog()
+        try:
+            if d.exec() != QDialog.DialogCode.Accepted or not d.action:
+                return None
+            return self.run_print_queue(d.action, d.empty_after.isChecked())
+        finally:
+            d.deleteLater()
+
+    def _queue_dialog(self):
+        from .queue_dialog import QueueDialog
+        return QueueDialog(self)
+
+    def run_print_queue(self, action, empty_after=True):
+        """Print the whole queue ("print": each sheet its own print job, through one print dialog) or save it as one
+        PDF ("pdf"). With empty_after, the queue is emptied once that's done."""
+        if self._busy_saving or not self.print_queue:
+            return False
+        try:   # a printer gets white paper, as Print gives it
+            q = printqueue.Queue(self.print_queue, cream=action != "print")
+        except (ValueError, project.ProjectError):
+            self._msg(tr("A sheet in the print queue can't be made now: take it out of the queue first."))
+            return False
+        entries = list(self.print_queue)
+        then = (lambda: self.set_print_queue([e for e in self.print_queue if e not in entries])) if empty_after else None
+        first_s = q.parts[0][1]
+        if action == "pdf" or android_print.available() or ios_print.available():
+            if action == "pdf":
+                path = self._ask_path(tr("Save PDF of {what}").format(what=q.amount()), q.name, "pdf",
+                                      "PDF document (*.pdf)")
+                if not path:
+                    self._msg(tr("Save cancelled."))
+                    return False
+                scratch = chosen.scratch_for(path)
+                self._job_deliver = (scratch, path)
+                done = tr("Saved {what} as {name}").format(what=q.amount(), name=chosen.name(path))
+                stopped = tr("Save cancelled: the PDF wasn't kept.")
+            else:   # Android, iPhone and iPad: a PDF, for the system's own print dialog
+                printer = android_print if android_print.available() else ios_print
+                scratch = printer.job_path(q.name)
+
+                def opened(after=then, printer=printer, path=scratch):
+                    try:
+                        printer.print_pdf(path, q.name)
+                    except OSError as e:
+                        self._msg(tr("The print dialog didn't open ({why}). Save a PDF and print it from another "
+                                     "app.").format(why=e))
+                        return
+                    self._msg(tr("Choose a printer in the print dialog."))
+                    if after:
+                        after()
+                then = opened
+                done, stopped = tr("Opening the print dialog…"), tr("Printing cancelled: nothing was sent to the printer.")
+            dev = QPdfWriter(scratch)
+            dev.setResolution(q.geometry.dpi)
+            dev.setTitle(tr("Print queue"))
+            dev.setCreator("Inkline")
+            self._start(q, dev, done, tr("Couldn't write {path}. Check the folder permissions.").format(
+                path=chosen.name(scratch)), stopped=stopped, path=scratch, then=then)
+            return True
+        first = q.parts[0][0]
+        printer = QPrinter(QPrinter.PrinterMode.HighResolution)
+        printer.setPageLayout(jobs.page_layout(first_s, first.orient))
+        printer.setFullPage(True)
+        printer.setDocName(tr("Print queue"))
+        printer.setColorMode(QPrinter.ColorMode.GrayScale)
+        if self.print_with and self.print_with in settings.printers():
+            printer.setPrinterName(self.print_with)
+        self._msg(tr("Opening the print dialog…"))
+        dialog = QPrintDialog(printer, self)
+        dialog.setOption(QAbstractPrintDialog.PrintDialogOption.PrintPageRange, False)
+        if dialog.exec() != QPrintDialog.DialogCode.Accepted:
+            self._msg(tr("Print cancelled."))
+            return False
+        self._remember_printer(printer.printerName())
+        times = printer.copyCount()   # the dialog's own Copies prints each sheet that many times
+        done = (tr("Sent {what} to the printer, {times} times over (Copies in the print dialog).") if times > 1 else
+                tr("Sent {what} to the printer.")).format(what=q.amount(), times=times)
+        self._start(q, printer, done,
+                    tr("The printer didn't accept the job. Check that it's connected."),
+                    stopped=tr("Printing cancelled: nothing was sent to the printer."), then=then)
+        return True
 
     # --- Edit → Settings ------------------------------------------------------------------------------
     def show_settings(self):

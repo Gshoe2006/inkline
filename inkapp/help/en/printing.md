@@ -29,6 +29,10 @@ Inkline asks the printer for double-sided printing when a page needs it:
 
 If your printer can't print both sides, print the odd sheets, put the stack back in, and print the even ones.
 
+## Printing several sheets at once
+
+To print the week's sheets together, make each one, then choose **File → Add to print queue** (Ctrl+Shift+P). The queue keeps each sheet as it was when you added it, with its own paper, copies and names, and it's still there the next time you open Inkline. **File → Print queue…** lists them: put them in order with **Move up** and **Move down**, take one out with **Remove**, then choose **Print…** or **Save PDF…** for all of them at once. Printed, each sheet goes to the printer as its own job, so a fold-and-staple book still prints on both sides. Saved, they make one PDF. Untick **Empty the queue once it's printed or saved** to keep them for another time.
+
 ## The printer test page
 
 **View → Printer test page** shows a page of true-size squares and rulers, edge-margin marks, every dither style and dot size, and every line weight. Print it at 100% ("Actual size"), then check the squares with a ruler: if they're the wrong size, turn off "Fit to page" or "Scale" in the print dialog. Choose it again to go back to your design.

@@ -29,6 +29,10 @@ Inkline prosi drukarkę o druk dwustronny, gdy strona tego potrzebuje:
 
 Jeśli twoja drukarka nie drukuje dwustronnie, wydrukuj arkusze nieparzyste, włóż stos z powrotem i wydrukuj parzyste.
 
+## Drukowanie kilku arkuszy naraz
+
+Aby wydrukować razem arkusze na cały tydzień, zrób każdy z nich, a potem wybierz **Plik → Dodaj do kolejki wydruku** (Ctrl+Shift+P). Kolejka zachowuje każdy arkusz takim, jaki był w chwili dodania, z jego papierem, kopiami i imionami, i jest tam nadal przy następnym otwarciu Inkline. **Plik → Kolejka wydruku…** pokazuje je: ułóż je w kolejności przyciskami **Przesuń w górę** i **Przesuń w dół**, usuń jeden przyciskiem **Usuń**, a potem wybierz **Drukuj…** albo **Zapisz PDF…** dla wszystkich naraz. Przy drukowaniu każdy arkusz trafia do drukarki jako osobne zadanie, więc książeczka do złożenia i zszycia nadal drukuje się dwustronnie. Zapisane tworzą jeden PDF. Odznacz **Opróżnij kolejkę po wydrukowaniu lub zapisaniu**, aby zachować je na inny raz.
+
 ## Strona testowa drukarki
 
 **Widok → Strona testowa drukarki** pokazuje stronę z kwadratami i linijkami w prawdziwym rozmiarze, znacznikami marginesów, każdym stylem ditheringu i rozmiarem kropki oraz każdą grubością linii. Wydrukuj ją w skali 100% („Rzeczywisty rozmiar”), a potem sprawdź kwadraty linijką: jeśli mają zły rozmiar, wyłącz w oknie drukowania „Dopasuj do strony” albo „Skalowanie”. Wybierz ją ponownie, żeby wrócić do swojego wzoru.
