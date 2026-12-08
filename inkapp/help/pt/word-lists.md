@@ -16,4 +16,8 @@ Digite as palavras, escolha **Salvar estas palavras como lista…** no mesmo bot
 
 **Exportar…** salva uma lista como um arquivo pequeno (.inklinewords) para enviar a um colega. **Importar…** adiciona uma lista de um arquivo assim; abrir o arquivo, ou soltá-lo na janela do Inkline, faz o mesmo. Uma lista com um nome que você já tem é adicionada ao lado, como “Semana 3 (2)”.
 
+## Nível de leitura
+
+Abaixo de um campo onde você digita frases ou palavras suas para a página, uma nota diz o quão difíceis elas são de ler. A partir de algumas frases, ela dá o nível de leitura nas idades do Inkline, medido pelos textos de leitura do próprio Inkline, e diz se é mais difícil ou mais fácil do que a idade escolhida em **Idade**. Com uma idade escolhida, ela também cita palavras que podem ser difíceis para essa idade: palavras longas que não estão entre as palavras frequentes, os temas do caça-palavras ou os textos de leitura dessa idade. Os nomes ficam de fora. É uma orientação, não uma regra: uma lista de ortografia pode ser mais difícil de propósito.
+
 Veja também: [Modelos](patterns.md), [Projetos e predefinições](projects-and-presets.md).

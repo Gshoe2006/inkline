@@ -16,4 +16,8 @@ Tape les mots, puis choisis **Enregistrer ces mots en liste…** dans le même b
 
 **Exporter…** enregistre une liste dans un petit fichier (.inklinewords) à envoyer à un collègue. **Importer…** ajoute une liste depuis un tel fichier ; ouvrir le fichier, ou le déposer sur la fenêtre d'Inkline, fait de même. Une liste dont tu as déjà le nom est ajoutée à côté, comme « Semaine 3 (2) ».
 
+## Niveau de lecture
+
+Sous un champ où vous tapez vos propres phrases ou mots pour la page, une note dit à quel point ils sont difficiles à lire. À partir de quelques phrases, elle donne leur niveau de lecture selon les âges d'Inkline, mesuré sur les textes de lecture d'Inkline, et dit s'il est plus difficile ou plus facile que l'âge choisi dans **Âge**. Si un âge est choisi, elle cite aussi les mots qui pourraient être difficiles à cet âge : des mots longs qui ne sont ni parmi les mots outils, ni dans les thèmes des mots mêlés, ni dans les textes de lecture de cet âge. Les noms propres sont laissés de côté. C'est un repère, pas une règle : une liste d'orthographe peut être plus difficile exprès.
+
 Voir aussi : [Modèles](patterns.md), [Projets et préréglages](projects-and-presets.md).

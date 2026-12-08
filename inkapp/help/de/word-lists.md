@@ -16,4 +16,8 @@ Tippe die Wörter, wähle dann im selben Knopf **Diese Wörter als Liste speiche
 
 **Exportieren…** speichert eine Liste als kleine Datei (.inklinewords), die du einer Kollegin oder einem Kollegen schicken kannst. **Importieren…** fügt eine Liste aus so einer Datei hinzu; die Datei öffnen oder auf Inklines Fenster ziehen tut dasselbe. Eine Liste mit einem Namen, den du schon hast, kommt daneben dazu, als „Woche 3 (2)“.
 
+## Lesestufe
+
+Unter einem Feld, in das du eigene Sätze oder Wörter für die Seite tippst, steht, wie schwer sie zu lesen sind. Ab ein paar Sätzen nennt der Hinweis ihre Lesestufe in Inklines Altersstufen, gemessen an Inklines eigenen Lesetexten, und sagt, ob sie schwerer oder leichter ist als das unter **Alter** gewählte Alter. Ist ein Alter gewählt, nennt er auch Wörter, die für dieses Alter schwer sein könnten: lange Wörter, die nicht unter den Grundwörtern, den Themen der Suchsel oder den Lesetexten für dieses Alter sind. Namen werden ausgelassen. Der Hinweis ist eine Hilfe, keine Regel: Eine Rechtschreibliste darf absichtlich schwerer sein.
+
 Siehe auch: [Arten](patterns.md), [Projekte und Vorlagen](projects-and-presets.md).

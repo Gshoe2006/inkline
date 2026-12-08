@@ -6,6 +6,8 @@ defaults are 2.x's. The sections, in 2.x's order: Presets, then Design and Bookl
 Photo ("Convert a photo"), then Page text, Poster and Paper.
 """
 
+import re
+
 from PySide6.QtCore import QEvent, QPoint, QSize, Qt, QTimer, Signal
 from PySide6.QtGui import QAction, QIntValidator, QKeySequence, QPixmap, QShortcut
 from PySide6.QtWidgets import (QStackedWidget, QAbstractItemView, QFrame, QHBoxLayout, QLabel, QListWidget, QListWidgetItem,
@@ -641,7 +643,11 @@ class Sidebar(QFrame):
         tl.setSpacing(theme.ROW_GAP)
         self.text_box_text = line_edit(placeholder="e.g. Colour the shapes", max_length=arrange.MAX_TEXT)
         self.text_box_text.textEdited.connect(lambda v: self.arrange_text.emit("text", v))
-        tl.addWidget(OptionRow("Text", self.text_box_text))
+        self.text_box_row = OptionRow("Text", self.text_box_text)
+        tl.addWidget(self.text_box_row)
+        self._reading_hint("text_box_text", self.text_box_row, None, "sentences")
+        tl.addWidget(self._reading_hints["text_box_text"][0])
+        self.text_box_text.textEdited.connect(lambda _v: self.update_reading())
         self.text_box_size = combo([])
         for n in TEXT_SIZES:   # points: the same in every language (nothing to translate)
             self.text_box_size.addItem(f"{n} pt", n)
@@ -747,6 +753,7 @@ class Sidebar(QFrame):
         self.pack_words = self._text("pack_words", "e.g. because, friend, said, which", 1200)
         self.pack_words_row = sec.add(OptionRow("Spelling words", self.pack_words))
         self._word_lists_button(self.pack_words_row, "pack_words")
+        self._reading_hint("pack_words", self.pack_words_row, sec, "words")
         # the week's five sheets: the usual ones for the theme, or the teacher's choice (pack_days)
         self.pack_day_combos = []
         for d in range(5):
@@ -1079,6 +1086,7 @@ class Sidebar(QFrame):
         self.ws_words = self._text("ws_words", "e.g. mum, dad, grandma, pizza", 300)
         self.ws_words_row = self.words_opts.add(OptionRow("Your words", self.ws_words))
         self._word_lists_button(self.ws_words_row, "ws_words")
+        self._reading_hint("ws_words", self.ws_words_row, self.words_opts, "words")
         self.ws_note = self.words_opts.add(Hint())
 
     def _panel_maze(self):
@@ -1159,6 +1167,7 @@ class Sidebar(QFrame):
         self.bingo_words = self._text("bingo_words", "e.g. cat, dog, sun, hat, pen", 600)
         self.bingo_words_row = self.bingo_opts.add(OptionRow("Your words", self.bingo_words))
         self._word_lists_button(self.bingo_words_row, "bingo_words")
+        self._reading_hint("bingo_words", self.bingo_words_row, self.bingo_opts, "words")
         self.bingo_note = self.bingo_opts.add(Hint())
         self.bingo_opts.add(Hint("With copies or names under Print → Copies and names, every card is different; "
                                  "Answer pages adds the caller's sheet."))
@@ -1171,6 +1180,7 @@ class Sidebar(QFrame):
         self.crypto_opts.add(OptionRow("Put in code", self.crypto_source))
         self.crypto_text = self._text("crypto_text", "e.g. Happy birthday, Grandma!", cryptogram.MAX_TEXT)
         self.crypto_text_row = self.crypto_opts.add(OptionRow("Your text", self.crypto_text))
+        self._reading_hint("crypto_text", self.crypto_text_row, self.crypto_opts, "sentences")
         self.crypto_note = self.crypto_opts.add(Hint())
 
     def _panel_ladder(self):
@@ -1217,6 +1227,7 @@ class Sidebar(QFrame):
         self.draw_opts.add(OptionRow("Sentences", self.draw_source))
         self.draw_text = self._text("draw_text", "e.g. A red car; A dog in the rain", drawread.MAX_TEXT)
         self.draw_text_row = self.draw_opts.add(OptionRow("Your sentences", self.draw_text))
+        self._reading_hint("draw_text", self.draw_text_row, self.draw_opts, "sentences")
         self.draw_note = self.draw_opts.add(Hint())
 
     def _panel_coord(self):
@@ -1273,6 +1284,7 @@ class Sidebar(QFrame):
         self.blanks_text = self._text("blanks_text", "e.g. jump, happy; The [dog] barked.", blanks.MAX_TEXT)
         self.blanks_text_row = self.blanks_opts.add(OptionRow("Your words", self.blanks_text))
         self._word_lists_button(self.blanks_text_row, "blanks_text")
+        self._reading_hint("blanks_text", self.blanks_text_row, self.blanks_opts, "blanks")
         self.blanks_count_row = self.blanks_opts.add(OptionRow("How many", self.blanks_count))
         self.blanks_bank_check = self.blanks_opts.add(self._check("blanks_bank", "A word bank to choose from"))
         self.blanks_note = self.blanks_opts.add(Hint())
@@ -1304,6 +1316,7 @@ class Sidebar(QFrame):
         self.trace_text = self._text("trace_text", "e.g. cat, dog, sun, my name", 300)
         self.trace_text_row = self.trace_opts.add(OptionRow("Your words", self.trace_text))
         self._word_lists_button(self.trace_text_row, "trace_text")
+        self._reading_hint("trace_text", self.trace_text_row, self.trace_opts, "words")
         self.trace_hint = self.trace_opts.add(Hint())
 
     def _panel_cross(self):
@@ -1313,6 +1326,7 @@ class Sidebar(QFrame):
         self.cross_words = self._text("cross_words", "e.g. cat: Says miaow; sun: Our nearest star", 2000)
         self.cross_words_row = self.cross_opts.add(OptionRow("Your words and clues", self.cross_words))
         self._word_lists_button(self.cross_words_row, "cross_words")
+        self._reading_hint("cross_words", self.cross_words_row, self.cross_opts, "clues")
         self.cross_words_hint = self.cross_opts.add(Hint("Each as word: clue, separated by ; (a word without a clue gets ?)."))
         self.cross_note = self.cross_opts.add(Hint())
 
@@ -1596,6 +1610,26 @@ class Sidebar(QFrame):
             return
         self.state.update(panel_gens=",".join(c.value() for _row, c in self.panel_combos))
         self.changed.emit("panel_gens")
+
+    # --- Reading level: under each field where a page's own words or sentences are typed (readability.py) ----------
+    def _reading_hint(self, key, row, panel, kind):
+        """A note under a field, saying how hard its text is to read for the age chosen (update_reading). kind:
+        "sentences", "blanks" (words and sentences with [the word] in brackets), "clues" (word: clue) or "words"."""
+        self._reading_hints = getattr(self, "_reading_hints", {})
+        hint = Hint()
+        hint.setObjectName("readingLevel")
+        hint.hide()
+        if panel is not None:
+            panel.add(hint)
+        self._reading_hints[key] = (hint, row, kind)
+        return hint
+
+    def update_reading(self):
+        for key, (hint, row, kind) in getattr(self, "_reading_hints", {}).items():
+            control = self.text_box_text if key == "text_box_text" else self._binds[key][0]
+            note = reading_note(control.text(), kind, self.state.settings.age) if not row.isHidden() else ""
+            hint.setText(note)
+            hint.setVisible(bool(note))
 
     def _bind(self, key, control, read, write, signal):
         self._binds = getattr(self, "_binds", {})
@@ -2137,6 +2171,7 @@ class Sidebar(QFrame):
         vector = not make and s.style in photo.VECTOR_STYLES
         self.svg_btn.setEnabled((make or vector) and not s.testpage and not fold)
         self.save_tips(s)
+        self.update_reading()
         self.synced.emit()
 
     def _sync_arrange(self, s):
@@ -2439,6 +2474,52 @@ def _fit_rows(lst, row_h, most):
     for i in range(lst.count()):
         lst.item(i).setSizeHint(QSize(0, h))
     lst.setFixedHeight(min(most, max(1, lst.count()) * (h + 4) + 4 + 2 * lst.frameWidth()))
+
+
+def reading_text(text, kind):
+    """The text children will read, from what's typed in a field of that kind (Sidebar._reading_hint)."""
+    if kind == "blanks":   # "jump, happy; The [dog] barked.": the sentences, the word in its place
+        return "; ".join(p.replace("[", "").replace("]", "").strip() for p in re.split(r"[;\n]", text) if "[" in p)
+    if kind == "clues":    # "cat: Says miaow; sun: Our nearest star": the clues
+        return "; ".join(p.partition(":")[2].strip() for p in re.split(r"[;\n]", text) if ":" in p)
+    return text
+
+
+def reading_note(text, kind, age):
+    """What the reading level note under a field says, or "": the age its sentences read at (when there are enough to
+    judge), and its words that may be hard for the age chosen under Age."""
+    from inkengine import readability
+    text = (text or "").strip()
+    if not text:
+        return ""
+    words = re.split(r"\s*[,;\n]\s*", text) if kind in ("words", "blanks") else None
+    read = reading_text(text, kind)
+    parts = []
+    if kind != "words":
+        at = readability.level(read)
+        if at is not None:
+            band = tr(ages.AGES_IN_TEXT[readability.age_for(at)])
+            mine = readability.AGE_LEVEL.get(age)
+            got = readability.AGE_LEVEL[readability.age_for(at)]
+            parts.append(tr("Reading level: about {band}.").format(band=band) if mine is None else
+                         tr("Reading level: about {band}, the age chosen.").format(band=band) if got == mine else
+                         tr("Reading level: about {band}, harder than {age}.").format(band=band, age=tr(ages.AGES_IN_TEXT[age]))
+                         if got > mine else
+                         tr("Reading level: about {band}, easier than {age}.").format(band=band, age=tr(ages.AGES_IN_TEXT[age])))
+    if age in readability.AGE_LEVEL:
+        source = read + " ; " + " ; ".join(w for w in words or [] if "[" not in w) if kind == "blanks" else \
+            "; ".join(words) if words else read
+        hard = readability.hard_words(source, age)
+        if hard:
+            shown = i18n.join_list(hard[:READING_HARD_SHOWN])
+            if len(hard) > READING_HARD_SHOWN:
+                shown = tr("{words} and {n} more").format(words=shown, n=len(hard) - READING_HARD_SHOWN)
+            parts.append(tr("Words that may be hard for {age}: {words}.").format(age=tr(ages.AGES_IN_TEXT[age]),
+                                                                              words=shown))
+    return " ".join(parts)
+
+
+READING_HARD_SHOWN = 5   # hard words a note names, at most
 
 
 def _tools(*buttons):

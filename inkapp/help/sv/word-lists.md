@@ -16,4 +16,8 @@ Skriv orden, välj sedan **Spara de här orden som en lista…** i samma knapp o
 
 **Exportera…** sparar en lista som en liten fil (.inklinewords) att skicka till en kollega. **Importera…** lägger till en lista från en sådan fil; att öppna filen, eller släppa den på Inklines fönster, gör samma sak. En lista med ett namn du redan har läggs till bredvid, som ”Vecka 3 (2)”.
 
+## Läsnivå
+
+Under ett fält där du skriver sidans egna meningar eller ord står det hur svåra de är att läsa. Från ett par meningar ger anteckningen deras läsnivå i Inklines åldrar, mätt mot Inklines egna lästexter, och säger om den är svårare eller lättare än åldern som valts under **Ålder**. Med en ålder vald nämner den också ord som kan vara svåra för den åldern: långa ord som inte finns bland högfrekventa ord, ordjaktens teman eller lästexterna för den åldern. Namn hoppas över. Det är en vägledning, inte en regel: en stavningslista kan vara svårare med flit.
+
 Se också: [Mönster](patterns.md), [Projekt och förinställningar](projects-and-presets.md).
