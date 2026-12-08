@@ -27,6 +27,8 @@ Turn the pages with the arrows under the options, or ← and →. **New design f
 
 Open **Worksheet pack** on the Booklet page. Choose a **Theme**, or **Spelling words** and type this week's words. Each day, Monday to Friday, has its own sheet: change any of them, or press **Usual days** for the theme's usual sheets. **Make a week of worksheets** makes a booklet of five worksheets, with answers, set for the **Age** chosen on Create. Undo brings back what you had.
 
+**Preview…** beside it shows the sheets first, without changing anything. **New design** draws them again with new puzzles, and the button at the bottom makes exactly the sheets shown. For a term, each week is shown under its theme or its words.
+
 ## A term of worksheets
 
 Move **Weeks** above 1 to plan up to eight weeks at once. The button then makes that many weeks ("Make 6 weeks of worksheets") as one booklet, with the same five days every week and the answers at the back.

@@ -27,6 +27,8 @@ Blader met de pijlen onder de opties, of met ← en →. **Nieuw ontwerp voor de
 
 Open **Werkbladpakket** op de pagina Boekje. Kies een **Thema**, of **Spellingwoorden** en typ de woorden van deze week. Elke dag, maandag tot vrijdag, heeft een eigen blad: verander welke je wilt, of druk op **Gewone dagen** voor de gewone bladen van het thema. **Een week werkbladen maken** maakt een boekje met vijf werkbladen, met antwoorden, voor de **Leeftijd** die onder Maken gekozen is. Ongedaan maken haalt terug wat je had.
 
+**Voorbeeld…** ernaast laat de werkbladen eerst zien, zonder iets te veranderen. **Nieuw ontwerp** tekent ze opnieuw met nieuwe puzzels, en de knop onderaan maakt precies de getoonde werkbladen. Bij meer weken staat elke week onder zijn thema of zijn woorden.
+
 ## Werkbladen voor een periode
 
 Zet **Weken** hoger dan 1 om tot acht weken in één keer te plannen. De knop maakt dan zoveel weken ("Werkbladen voor 6 weken maken") in één boekje, met elke week dezelfde vijf dagen en de antwoorden achterin.

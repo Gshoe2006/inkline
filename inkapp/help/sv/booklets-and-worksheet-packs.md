@@ -27,6 +27,8 @@ Bläddra med pilarna under alternativen, eller med ← och →. **Nytt mönster 
 
 Öppna **Arbetsbladspaket** på sidan Häfte. Välj ett **Tema**, eller **Stavningsord** och skriv veckans ord. Varje dag, måndag till fredag, har sitt eget ark: ändra vilket som helst av dem, eller tryck på **Vanliga dagar** för temats vanliga ark. **Gör en vecka med arbetsblad** gör ett häfte med fem arbetsblad, med facit, anpassade efter åldern som valts under Skapa (**Ålder**). Ångra tar tillbaka det du hade.
 
+**Förhandsvisa…** bredvid visar bladen först, utan att ändra något. **Nytt mönster** ritar dem igen med nya pussel, och knappen längst ner skapar precis de blad som visas. Med flera veckor visas varje vecka under sitt tema eller sina ord.
+
 ## Arbetsblad för flera veckor
 
 Ställ **Veckor** över 1 för att planera upp till åtta veckor på en gång. Knappen gör då så många veckor (”Gör arbetsblad för 6 veckor”) i ett häfte, med samma fem dagar varje vecka och facit sist.

@@ -27,6 +27,8 @@ Przewracaj strony strzałkami pod opcjami albo klawiszami ← i →. **Nowy wzó
 
 Otwórz **Pakiet kart pracy** na stronie Książeczka. Wybierz **Motyw** albo **Słowa do nauki pisowni** i wpisz słowa z tego tygodnia. Każdy dzień, od poniedziałku do piątku, ma własny arkusz: zmień dowolny z nich albo naciśnij **Zwykłe dni**, żeby wrócić do zwykłych arkuszy tematu. **Utwórz tydzień kart pracy** tworzy książeczkę z pięcioma kartami pracy, z rozwiązaniami, dopasowanymi do wieku wybranego w sekcji Twórz (**Wiek**). Cofnij przywraca to, co było.
 
+**Podgląd…** obok najpierw pokazuje karty, niczego nie zmieniając. **Nowy wzór** rysuje je od nowa z nowymi zagadkami, a przycisk na dole tworzy dokładnie pokazane karty. Przy kilku tygodniach każdy tydzień jest pod swoim tematem lub swoimi słowami.
+
 ## Karty pracy na kilka tygodni
 
 Ustaw **Tygodnie** powyżej 1, żeby zaplanować do ośmiu tygodni naraz. Przycisk tworzy wtedy tyle tygodni („Utwórz karty pracy na 6 tyg.”) w jednej książeczce, z tymi samymi pięcioma dniami co tydzień i rozwiązaniami na końcu.

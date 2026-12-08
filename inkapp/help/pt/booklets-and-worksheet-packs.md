@@ -27,6 +27,8 @@ Passe as páginas com as setas abaixo das opções, ou com ← e →. **Novo des
 
 Abra **Atividades da semana** na página Livreto. Escolha um **Tema**, ou **Palavras do ditado** e digite as palavras desta semana. Cada dia, de segunda a sexta, tem a própria atividade: mude a que quiser, ou aperte **Dias de sempre** para as atividades de sempre do tema. **Criar atividades da semana** faz um livreto de cinco atividades, com respostas, para a **Idade** escolhida em Criar. Desfazer traz de volta o que você tinha.
 
+**Visualizar…**, ao lado, mostra primeiro as fichas sem mudar nada. **Novo desenho** desenha-as de novo com passatempos novos, e o botão em baixo cria exatamente as fichas mostradas. Com várias semanas, cada semana aparece sob o seu tema ou as suas palavras.
+
 ## Um bimestre de atividades
 
 Coloque **Semanas** acima de 1 para planejar até oito semanas de uma vez. O botão então cria essas semanas ("Criar atividades de 6 semanas") em um só caderno, com os mesmos cinco dias toda semana e as respostas no final.

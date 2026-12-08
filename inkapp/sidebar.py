@@ -185,6 +185,7 @@ class Sidebar(QFrame):
     photo_moved = Signal(int, int)
     photo_removed = Signal(int)
     pack_make = Signal()          # Booklet → Make a week of worksheets
+    pack_preview = Signal()       # Booklet → Worksheet pack → Preview…: the sheets, before they're made
     pages_edit = Signal(bool)     # Edit pages one by one (True) / Back to quick booklet (False)
     book_page_selected = Signal(int)
     book_page_added = Signal()
@@ -760,7 +761,9 @@ class Sidebar(QFrame):
         self.pack_btn = button("Make a week of worksheets", "mini",
                                "Five worksheets with answers, set for the age under Age (Undo brings back what you had)")
         self.pack_btn.clicked.connect(self.pack_make)
-        sec.add(_tools(self.pack_btn))
+        self.pack_preview_btn = button("Preview…", "mini", "See the sheets before they're made")
+        self.pack_preview_btn.clicked.connect(self.pack_preview)
+        sec.add(_tools(self.pack_btn, self.pack_preview_btn))
         self.pack_hint = sec.add(Hint())
         book_fold = sec = Fold("Booklet", open_=True, guide=("booklets-and-worksheet-packs", ""))
         sec.add(self._check("booklet", "Make a multi-page booklet"))
@@ -1936,6 +1939,7 @@ class Sidebar(QFrame):
                                  tr("Five worksheets a week with answers, getting harder week by week, in one booklet "
                                     "(Undo brings back what you had)"))
         self.pack_btn.setEnabled(ready)
+        self.pack_preview_btn.setEnabled(ready)
         cbn_ok = s.gen in cbn.CBN_GENS or mix_book   # the patterns colour by number works on
         self.cbn_check.setVisible(cbn_ok)
         self.cbn_opts.setVisible(s.cbn and cbn_ok)

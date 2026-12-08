@@ -360,6 +360,7 @@ class Window(QMainWindow):
         sb.book_page_selected.connect(self._select_book_page)
         sb.book_page_added.connect(self._add_book_page)
         sb.pack_make.connect(lambda: self._make_pack(None))
+        sb.pack_preview.connect(self.preview_pack)
         sb.book_page_moved.connect(self._move_book_page)
         sb.book_page_copied.connect(self._copy_book_page)
         sb.book_page_removed.connect(self._remove_book_page)
@@ -2276,19 +2277,18 @@ class Window(QMainWindow):
         self.schedule()
         self.remember_soon()
 
-    def _make_pack(self, step, weeks=None):
+    def _make_pack(self, step, weeks=None, seeds=None):
         """Booklet → Make a week of worksheets (or its preset): five pages for the age and theme chosen, one undo step.
         With Weeks above 1 (unless weeks says otherwise), a term: that many weeks of them, getting harder (term.py).
-        step: the undo step's name, or None for the button's ("Make 4 weeks of worksheets")."""
+        step: the undo step's name, or None for the button's ("Make 4 weeks of worksheets"). seeds: the pages' seeds
+        (the preview's, so it makes what was shown), or None for new ones."""
         s = self.state.settings
         weeks = s.pack_weeks if weeks is None else weeks
         n = term.weeks_for(s) if weeks > 1 else 1   # as the button and hint count them
         self._step_name = step or (tr("Make a week of worksheets") if n == 1 else
                                    tr("Make {n} weeks of worksheets").format(n=n))
-        if weeks > 1:
-            self.state.update(**term.term(s, [new_seed() for _ in range(5 * n)]))
-        else:
-            self.state.update(**pack.week(s, [new_seed() for _ in pack.DAYS]))
+        seeds = list(seeds) if seeds else [new_seed() for _ in range(term.pages_needed(s, weeks))]
+        self.state.update(**term.plan(s, seeds, weeks))
         self.state.page = self.state.book_sel = 0
         self.state.mirror()
         self.sidebar.only_pages.clear()
@@ -2305,6 +2305,17 @@ class Window(QMainWindow):
                 age=age, theme=theme))
         self.schedule()
         self.remember_soon()
+
+    def preview_pack(self):
+        """Booklet → Worksheet pack → Preview…: the sheets Make would put in the booklet; its Make makes those."""
+        d = self._pack_dialog()
+        d.exec()
+        d.deleteLater()
+        return d.result() == QDialog.DialogCode.Accepted
+
+    def _pack_dialog(self):
+        from .pack_dialog import PackPreview
+        return PackPreview(self, self.state.settings.pack_weeks)
 
     def _save_preset(self, name):
         if not name:

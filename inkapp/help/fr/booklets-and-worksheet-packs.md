@@ -27,6 +27,8 @@ Tourne les pages avec les flèches sous les options, ou ← et →. **Nouveau de
 
 Ouvre **Fiches de la semaine** sur la page Livret. Choisis un **Thème**, ou **Mots de dictée** et tape les mots de la semaine. Chaque jour, du lundi au vendredi, a sa fiche : change celles que tu veux, ou appuie sur **Jours habituels** pour les fiches habituelles du thème. **Créer les fiches de la semaine** crée un livret de cinq fiches, avec solutions, pour l'**Âge** choisi dans Créer. Annuler ramène ce que tu avais.
 
+**Aperçu…**, à côté, montre d'abord les fiches sans rien changer. **Nouveau dessin** les redessine avec de nouveaux jeux, et le bouton du bas crée exactement les fiches affichées. Sur plusieurs semaines, chaque semaine apparaît sous son thème ou ses mots.
+
 ## Une période de fiches
 
 Mets **Semaines** au-dessus de 1 pour préparer jusqu'à huit semaines d'un coup. Le bouton crée alors ces semaines (« Créer les fiches de 6 semaines ») dans un seul livret, avec les cinq mêmes jours chaque semaine et les solutions à la fin.

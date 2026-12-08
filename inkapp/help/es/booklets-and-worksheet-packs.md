@@ -27,6 +27,8 @@ Pasa las páginas con las flechas bajo las opciones, o con ← y →. **Nuevo di
 
 Abre **Fichas de la semana** en la página Cuadernillo. Elige un **Tema**, o **Palabras de ortografía** y escribe las palabras de esta semana. Cada día, de lunes a viernes, tiene su ficha: cambia la que quieras, o pulsa **Días habituales** para las fichas habituales del tema. **Hacer fichas para una semana** hace un cuadernillo de cinco fichas, con soluciones, para la **Edad** elegida en Crear. Deshacer recupera lo que tenías.
 
+**Vista previa…**, a su lado, muestra antes las hojas sin cambiar nada. **Nuevo diseño** las vuelve a dibujar con pasatiempos nuevos, y el botón de abajo crea exactamente las hojas que se ven. Con varias semanas, cada semana aparece bajo su tema o sus palabras.
+
 ## Un trimestre de fichas
 
 Sube **Semanas** por encima de 1 para planificar hasta ocho semanas de una vez. El botón hace entonces esas semanas («Hacer fichas para 6 semanas») en un solo cuadernillo, con los mismos cinco días cada semana y las soluciones al final.

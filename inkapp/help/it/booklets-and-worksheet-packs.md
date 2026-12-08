@@ -27,6 +27,8 @@ Sfoglia le pagine con le frecce sotto le opzioni, o con ← e →. **Nuovo diseg
 
 Apri **Schede della settimana** nella pagina Libretto. Scegli un **Tema**, o **Parole del dettato** e scrivi le parole di questa settimana. Ogni giorno, da lunedì a venerdì, ha la sua scheda: cambia quelle che vuoi, o premi **Giorni abituali** per le schede abituali del tema. **Crea le schede della settimana** crea un libretto di cinque schede, con soluzioni, per l'**Età** scelta in Crea. Annulla riporta quello che avevi.
 
+**Anteprima…**, accanto, mostra prima le schede senza cambiare nulla. **Nuovo disegno** le ridisegna con nuovi giochi, e il pulsante in basso crea esattamente le schede mostrate. Con più settimane, ogni settimana compare sotto il suo tema o le sue parole.
+
 ## Un periodo di schede
 
 Porta **Settimane** sopra 1 per preparare fino a otto settimane in una volta. Il pulsante crea allora quelle settimane ("Crea le schede di 6 settimane") in un unico fascicolo, con gli stessi cinque giorni ogni settimana e le soluzioni in fondo.

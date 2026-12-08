@@ -27,6 +27,8 @@ Blättere mit den Pfeilen unter den Optionen, oder mit ← und →. **Neues Desi
 
 Öffne **Übungspaket** auf der Seite Heft. Wähle ein **Thema**, oder **Lernwörter** und tippe die Wörter dieser Woche ein. Jeder Tag, Montag bis Freitag, hat sein eigenes Blatt: Ändere jedes davon, oder drücke **Übliche Tage** für die üblichen Blätter des Themas. **Eine Woche Arbeitsblätter** macht ein Heft mit fünf Arbeitsblättern, mit Lösungen, für das unter Gestalten gewählte **Alter**. Rückgängig holt zurück, was du vorher hattest.
 
+**Vorschau…** daneben zeigt die Blätter zuerst, ohne etwas zu ändern. **Neues Design** zeichnet sie mit neuen Rätseln neu, und die Schaltfläche unten erstellt genau die gezeigten Blätter. Bei mehreren Wochen steht jede Woche unter ihrem Thema oder ihren Wörtern.
+
 ## Arbeitsblätter für mehrere Wochen
 
 Stelle **Wochen** über 1, um bis zu acht Wochen auf einmal zu planen. Der Knopf erstellt dann so viele Wochen („Arbeitsblätter für 6 Wochen“) in einem Heft, mit denselben fünf Tagen in jeder Woche und den Lösungen am Ende.

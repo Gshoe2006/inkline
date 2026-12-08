@@ -117,3 +117,14 @@ def term(s, seeds):
     first = pages[0]
     return {**out, "page_list": pages, "pages": len(pages), "pack_theme": chosen,
             **{k: v for k, v in first.items() if k != "seed"}}
+
+
+def pages_needed(s, weeks):
+    """How many seeds a pack takes: five for a week (weeks 1), five a week for a term."""
+    return 5 * (weeks_for(s) if weeks > 1 else 1)
+
+
+def plan(s, seeds, weeks):
+    """The settings Make a week (weeks 1) or Make a term would give: {setting: value}. seeds: pages_needed(s, weeks)
+    of them. The preview draws these before anything changes; Make uses the same seeds, so it makes what was shown."""
+    return term(s, seeds) if weeks > 1 else pack.week(s, list(seeds[:5]))
