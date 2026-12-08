@@ -512,7 +512,9 @@ def name_line(ctx, g, lx, y, right, fs, filled=""):
 
 def draw_bands(ctx, g, spec, goal=""):
     """Title, "Name ____" line, small label and page number; goal: the learning goal, under the design."""
-    b, fs = g.box, g.dpi * 0.22 * g.scale * ctx.text_scale
+    ts = getattr(ctx, "text_scale", 1.0)
+    ts = ts if isinstance(ts, (int, float)) else 1.0   # a canvas that doesn't know Large print
+    b, fs = g.box, g.dpi * 0.22 * g.scale * ts
     ctx.save()
     if i18n.is_rtl():   # right to left: the title on the right, "Name ____" on the left, the stamp at the left
         ctx.mirror(b.x + b.w / 2)
@@ -533,11 +535,11 @@ def draw_bands(ctx, g, spec, goal=""):
         ctx.fill_style, ctx.text_align = "#333", "center"
         ctx.fill_text(str(spec.page_no), b.x + b.w / 2, b.y + b.h - fs * 0.1)
     if spec.stamp:   # under the design, in the margin (a quarter inch at least), so the design keeps its size
-        ctx.set_font(g.dpi * 0.09 * ctx.text_scale, 400)
+        ctx.set_font(g.dpi * 0.09 * ts, 400)
         ctx.fill_style, ctx.text_align = "#333", "right"
         ctx.fill_text(spec.stamp, b.x + b.w, b.y + b.h + g.dpi * 0.12)
     if goal:   # Page text → Learning goal: in the same margin, from the other side (the stamp keeps its room)
-        ctx.set_font(g.dpi * 0.08 * ctx.text_scale, 400)
+        ctx.set_font(g.dpi * 0.08 * ts, 400)
         ctx.fill_style, ctx.text_align = "#555", "left"
         y = min(b.y + b.h + g.dpi * 0.12, g.H - g.dpi * 0.04)   # on the paper, however narrow the margin
         ctx.fill_text(goal, b.x, y, b.w * (0.75 if spec.stamp else 1))
