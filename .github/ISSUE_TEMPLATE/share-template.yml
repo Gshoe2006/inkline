@@ -6,8 +6,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thank you for sharing! Make the template with **File → Export template…** in Inkline, then attach it below
-        (zip it first if GitHub won't take the file). It's reviewed before it's added to the
+        Thank you for sharing! The easiest way is **File → Share in the gallery…** in Inkline: it checks the template
+        and fills in this form for you, the template included. Otherwise, make it with **File → Export template…**
+        and attach it below (zip it first if GitHub won't take the file). It's reviewed before it's added to the
         [gallery](https://gshoe2006.github.io/inkline/gallery/); how it's checked:
         [docs/gallery.md](https://github.com/Gshoe2006/inkline/blob/main/docs/gallery.md).
 
@@ -15,12 +16,16 @@ body:
         pages, but check its title and word lists too: no child's or school's name, no email address, web address
         or phone number. Don't put your email in this form.
   - type: textarea
+    id: template_json
+    attributes:
+      label: The template (filled in by Inkline)
+      description: File → Share in the gallery… puts the template here. If it was too long for the link, Inkline copied it, so paste it here.
+      render: json
+  - type: textarea
     id: file
     attributes:
       label: The template
-      description: Drag the .inklinetemplate file (or a .zip of it) here.
-    validations:
-      required: true
+      description: Or drag the .inklinetemplate file (or a .zip of it) here, if it isn't in the box above.
   - type: input
     id: name
     attributes:
@@ -46,6 +51,12 @@ body:
         - Polski (Polish)
         - Svenska (Swedish)
         - 日本語 (Japanese)
+        - Українська (Ukrainian)
+        - Русский (Russian)
+        - 简体中文 (Simplified Chinese)
+        - 한국어 (Korean)
+        - العربية (Arabic)
+        - עברית (Hebrew)
     validations:
       required: true
   - type: dropdown

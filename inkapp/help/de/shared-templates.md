@@ -14,6 +14,6 @@ Nichts über dich oder deine Arbeit wird gesendet. Inkline lädt nur die Liste, 
 
 ## Eigene teilen
 
-Um eine eigene zu teilen, speichere sie mit **Datei → Schablonendatei exportieren…** und hänge sie an ein Issue „Share a template“ auf Inklines GitHub-Seite. Jede Schablone wird geprüft, bevor sie aufgenommen wird: Sie darf keine Namen, Fotos oder Kontaktdaten enthalten.
+Wähle **Datei → In der Galerie teilen…**. Gib ihr einen Namen, sag, für welche Altersstufen und Sprachen sie passt, und, wenn du magst, einen Autorennamen zum Anzeigen (einen Anzeigenamen wie Frau Jo). Setze die beiden Häkchen und wähle **Formular öffnen…**: Inkline prüft, dass sie keine Namen, Fotos oder Kontaktdaten enthält, und öffnet dann das Formular der Galerie auf GitHub im Browser, schon ausgefüllt. Du brauchst ein GitHub-Konto. Nichts wird gesendet, bis du dort auf Submit drückst. Eine lange Schablone kommt stattdessen in die Zwischenablage: Füge sie ins Formular ein. Jede Schablone wird vor dem Aufnehmen noch einmal geprüft.
 
 Siehe auch: [Projekte und Vorlagen](projects-and-presets.md).

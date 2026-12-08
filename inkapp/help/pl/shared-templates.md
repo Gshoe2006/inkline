@@ -14,6 +14,6 @@ Nic o tobie ani twojej pracy nie jest wysyłane. Inkline pobiera tylko listę, o
 
 ## Udostępnianie własnych
 
-Aby udostępnić własny szablon, zapisz go przez **Plik → Eksportuj szablon…** i dołącz do zgłoszenia „Share a template” na stronie Inkline w serwisie GitHub. Każdy szablon jest sprawdzany przed dodaniem: nie może zawierać imion, zdjęć ani danych kontaktowych.
+Wybierz **Plik → Udostępnij w galerii…**. Nadaj mu nazwę, wskaż, dla jakiego wieku i w jakich językach się nadaje, a jeśli chcesz, podaj imię autora do pokazania (wyświetlaną nazwę, np. Pani Jo). Zaznacz oba pola i wybierz **Otwórz formularz…**: Inkline sprawdza, czy nie ma w nim imion, zdjęć ani danych kontaktowych, a potem otwiera w przeglądarce formularz galerii na GitHubie, już wypełniony. Potrzebne jest konto GitHub. Nic nie zostanie wysłane, dopóki nie naciśniesz tam Submit. Długi szablon trafia do schowka: wklej go do formularza. Każdy szablon jest sprawdzany jeszcze raz przed dodaniem.
 
 Zobacz też: [Projekty i zestawy](projects-and-presets.md).

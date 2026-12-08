@@ -14,6 +14,6 @@ Er wordt niets over jou of je werk verstuurd. Inkline downloadt alleen de lijst,
 
 ## Je eigen sjablonen delen
 
-Om een eigen sjabloon te delen, sla je het op met **Bestand → Sjabloonbestand exporteren…** en voeg je het toe aan een issue "Share a template" op de GitHub-pagina van Inkline. Elk sjabloon wordt gecontroleerd voordat het wordt toegevoegd: er mogen geen namen, foto's of contactgegevens in staan.
+Kies **Bestand → Delen in de galerij…**. Geef hem een naam, zeg voor welke leeftijden en talen hij past en, als je wilt, een makersnaam om te tonen (een weergavenaam, zoals juf Jo). Vink de twee vakjes aan en kies **Formulier openen…**: Inkline controleert dat er geen namen, foto's of contactgegevens in staan en opent dan het formulier van de galerij op GitHub in je browser, al ingevuld. Je hebt een GitHub-account nodig. Er wordt niets verstuurd tot je daar op Submit drukt. Een lange sjabloon gaat in plaats daarvan naar het klembord: plak hem in het formulier. Elke sjabloon wordt opnieuw gecontroleerd voordat hij wordt toegevoegd.
 
 Zie ook: [Projecten en voorinstellingen](projects-and-presets.md).

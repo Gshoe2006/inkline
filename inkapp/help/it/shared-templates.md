@@ -14,6 +14,6 @@ Non viene inviato nulla su di te o sul tuo lavoro. Inkline scarica solo l'elenco
 
 ## Condividere i tuoi
 
-Per condividere uno dei tuoi, salvalo con **File → Esporta schema…** e allegalo a una segnalazione "Share a template" sulla pagina GitHub di Inkline. Ogni schema viene controllato prima di essere aggiunto: non deve contenere nomi, foto né recapiti.
+Scegli **File → Condividi nella galleria…**. Dagli un nome, indica per quali età e lingue va bene e, se vuoi, un nome dell'autore da mostrare (un nome da mostrare, come Maestra Jo). Spunta le due caselle e scegli **Apri il modulo…**: Inkline controlla che non contenga nomi, foto o recapiti, poi apre nel browser il modulo della galleria su GitHub, già compilato. Serve un account GitHub. Non viene inviato nulla finché non premi Submit. Uno schema lungo va negli appunti: incollalo nel modulo. Ogni schema viene ricontrollato prima di essere aggiunto.
 
 Vedi anche: [Progetti e preimpostazioni](projects-and-presets.md).

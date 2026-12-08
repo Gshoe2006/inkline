@@ -417,6 +417,7 @@ class Window(QMainWindow):
         act(f, "Starter temp&lates…", self.show_starters)   # the templates that come with Inkline
         act(f, "&Import template…", lambda: self.import_template())
         act(f, "Export te&mplate…", lambda: self.export_template())
+        act(f, "S&hare in the gallery…", lambda: self.share_template())   # GitHub's form, filled in (share.py)
         f.addSeparator()
         act(f, "&Open image…", lambda: self.open_images(self.state.settings.photobook), "Ctrl+O")
         self.recent_menu = f.addMenu(tr("Open &recent image"))
@@ -1696,6 +1697,34 @@ class Window(QMainWindow):
             return False
         self._msg(tr("Exported the template {name}. Photos and names aren't in it.").format(name=chosen.name(path)))
         return True
+
+    def share_template(self):
+        """File → Share in the gallery…: the design open now, checked as the gallery takes templates, then GitHub's
+        Share a template form opened in the browser, filled in. Nothing is sent until the person presses Submit
+        there. A template too long for a link goes on the clipboard, to paste into the form."""
+        from . import share
+        name = project.title(self.project_path) if self.project_path else ""
+        d = self._share_dialog(self.state.settings, name)
+        if d.exec() != QDialog.DialogCode.Accepted:
+            return False
+        raw, languages, age, author = d.values()
+        url, whole = share.issue_url(raw, languages, age, author)
+        if not whole:
+            QGuiApplication.clipboard().setText(share.compact(raw))
+        if not QDesktopServices.openUrl(QUrl.fromEncoded(url.encode("ascii"))):
+            QGuiApplication.clipboard().setText(url)
+            self._msg(tr("Couldn't open your browser. The form's link is on the clipboard: paste it into your browser."))
+            return False
+        if whole:
+            self._msg(tr("The gallery's form is open in your browser, filled in. Read it, then press Submit."))
+        else:
+            self._msg(tr("The gallery's form is open in your browser. The template is too long for the link, so it's "
+                         "on the clipboard: paste it into the form, then press Submit."))
+        return True
+
+    def _share_dialog(self, s, name):
+        from .template_dialog import ShareDialog
+        return ShareDialog(self, s, name, self.version)
 
     def _export_dialog(self, name):
         from .template_dialog import ExportDialog

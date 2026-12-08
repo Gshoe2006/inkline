@@ -6,6 +6,9 @@ which Inkline downloads (File → Starter templates… → Gallery (online); ink
     python3 packaging/gallery.py check              only check (exit 1 if a template is refused or index.json is stale)
     python3 packaging/gallery.py add FILE --id ID --age AGE --languages fr,en [--tags a,b] [--author NAME]
                                                     take in a shared template (checked first), then build
+    python3 packaging/gallery.py add --issue N --id ID [--tags a,b]
+                                                    the same, from a Share a template issue (File → Share in the
+                                                    gallery… fills it in): its template, languages, ages and author
     python3 packaging/gallery.py publish FOLDER     check, then copy the gallery into FOLDER (the Pages site's gallery/)
 
 gallery/ holds, for each template, an id (lowercase letters, digits and hyphens):
@@ -40,40 +43,14 @@ from inkapp import gallery, starters, template  # noqa: E402
 FOLDER = os.path.join(ROOT, "gallery")
 PREVIEW_HEIGHT = 192          # px: twice the card's picture, sharp on a high-density screen
 META_KEYS = {"author", "languages", "age", "tags", "starter"}
-TOP_KEYS = {"app", "kind", "format", "version", "name", "description", "what", "settings"}
-# what personal data looks like, in any text of a template or its .json
-PERSONAL = [
-    ("an email address", re.compile(r"[\w.+-]+@[\w-]+(\.[\w-]+)+")),
-    ("a web address", re.compile(r"(https?://|www\.)\S+|\b[\w-]+\.(com|org|net|edu|gov|io|co|uk|fr|de|es|it|nl|pl|se"
-                                 r"|jp|pt|br|info|me)\b", re.I)),
-    ("a phone number", re.compile(r"\+?\(?\d[\d ().-]{7,}\d")),
-    ("an @handle", re.compile(r"(?<![\w.])@\w{2,}")),
-]
+# what a template may hold, and what personal data looks like: Inkline's own (inkapp/share.py), so what File → Share
+# in the gallery… checks before it opens the form is what's checked here
+from inkapp.share import PERSONAL, TOP_KEYS, ShareError, personal_data  # noqa: E402,F401
+from inkapp.share import strings as _strings  # noqa: E402
 
 
 class Refused(Exception):
     """A template the gallery can't take: the message says which and why."""
-
-
-def personal_data(text):
-    """What personal data text seems to hold ("an email address"...), or ""."""
-    for what, pattern in PERSONAL:
-        m = pattern.search(text)
-        if m and (what != "a phone number" or sum(c.isdigit() for c in m.group(0)) >= 9):
-            return what
-    return ""
-
-
-def _strings(value):
-    if isinstance(value, str):
-        yield value
-    elif isinstance(value, dict):
-        for k, v in value.items():
-            yield str(k)
-            yield from _strings(v)
-    elif isinstance(value, list):
-        for v in value:
-            yield from _strings(v)
 
 
 def paths(entry_id, folder=FOLDER):
@@ -120,35 +97,14 @@ def check_meta(meta, entry_id):
 
 
 def check_template(raw, entry_id):
-    """A template file's bytes, checked as the gallery takes them: the Template."""
+    """A template file's bytes, checked as the gallery takes them (inkapp/share.check): the Template."""
     if not gallery.ID.match(entry_id):
         raise Refused(f"{entry_id}: an id is lowercase letters, digits and hyphens")
+    from inkapp import share
     try:
-        t = template.loads(raw, entry_id)
-    except template.TemplateError as e:
-        raise Refused(f"{entry_id}: it {e.text()}") from None
-    data = json.loads(raw.decode("utf-8"))
-    extra = set(data) - TOP_KEYS
-    if extra:
-        raise Refused(f"{entry_id}: it has fields a template doesn't: {', '.join(sorted(extra))}")
-    settings = data["settings"]
-    for k in settings:
-        if k in template.LEFT_OUT:
-            raise Refused(f"{entry_id}: it holds {k}, which a template leaves out (paper, names or the test page)")
-    for p in settings.get("page_list") or []:
-        for k in p:
-            if k in template.PERSONAL_KEYS:
-                raise Refused(f"{entry_id}: a page holds {k} (a name typed on a page), which a template leaves out")
-    if template.check_settings(settings) != settings:
-        raise Refused(f"{entry_id}: it holds settings this Inkline doesn't know, or can't use")
-    for text in _strings({"name": data.get("name", ""), "description": data.get("description", ""),
-                          "settings": settings}):
-        what = personal_data(text)
-        if what:
-            raise Refused(f"{entry_id}: it seems to hold personal data ({what}); the gallery doesn't take any")
-    if not t.name:
-        raise Refused(f"{entry_id}: it has no name")
-    return t
+        return share.check(raw)
+    except ShareError as e:
+        raise Refused(f"{entry_id}: {e}") from None
 
 
 def sha256(data):
@@ -271,6 +227,38 @@ def stale(folder=FOLDER):
     return out
 
 
+def read_issue(number):
+    """A Share a template issue's text, read with the gh command (it must be signed in to GitHub)."""
+    import subprocess
+    try:
+        r = subprocess.run(["gh", "api", f"repos/Gshoe2006/inkline/issues/{int(number)}", "--jq", ".body"],
+                           capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        raise Refused(f"issue {number}: couldn't run gh ({e})") from None
+    if r.returncode:
+        raise Refused(f"issue {number}: gh couldn't read it: {r.stderr.strip()}")
+    return r.stdout
+
+
+def from_issue(number, body=None, folder=None):
+    """{"path": the template written to a scratch file, "languages", "age", "author"} from a Share a template issue
+    (body: its text, if already read). Refused when it holds no template to take (an attachment only: download it and
+    give the file)."""
+    import tempfile
+    from inkapp import share
+    try:
+        offered = share.parse_issue(read_issue(number) if body is None else body)
+    except ShareError as e:
+        raise Refused(f"issue {number}: {e}") from None
+    if offered["raw"] is None:
+        where = f" ({offered['file']})" if offered["file"] else ""
+        raise Refused(f"issue {number}: the template is only attached{where}: download it and run add FILE --id ...")
+    fd, path = tempfile.mkstemp(suffix="." + template.EXT, dir=folder)
+    with os.fdopen(fd, "wb") as f:
+        f.write(offered["raw"])
+    return {**offered, "path": path}
+
+
 def add(path, entry_id, age, languages, tags=(), author="", folder=FOLDER):
     """Take in a shared template: checked, then copied in with its .json, and the gallery built again."""
     with open(path, "rb") as f:
@@ -336,12 +324,14 @@ def main(argv):
     sub.add_parser("build")
     sub.add_parser("check")
     a = sub.add_parser("add")
-    a.add_argument("file")
+    a.add_argument("file", nargs="?", help="the template file (or --issue)")
+    a.add_argument("--issue", type=int, help="take the template, its languages, ages and author from a Share a template "
+                                             "issue (read with gh); --age, --languages and --author then override it")
     a.add_argument("--id", required=True)
-    a.add_argument("--age", required=True, choices=gallery.AGE_KEYS)
-    a.add_argument("--languages", required=True, help="comma-separated codes, e.g. fr or en,es")
+    a.add_argument("--age", choices=gallery.AGE_KEYS)
+    a.add_argument("--languages", help="comma-separated codes, e.g. fr or en,es")
     a.add_argument("--tags", default="")
-    a.add_argument("--author", default="")
+    a.add_argument("--author")
     p = sub.add_parser("publish")
     p.add_argument("folder")
     args = ap.parse_args(argv)
@@ -356,9 +346,22 @@ def main(argv):
             print("\n".join(bad) if bad else f"Gallery up to date: {len(ids())} templates.")
             return 1 if bad else 0
         elif args.command == "add":
-            split = [x.strip() for x in args.languages.split(",") if x.strip()]
+            if bool(args.file) == bool(args.issue):
+                ap.error("add: give the template FILE or --issue N")
+            offered = from_issue(args.issue) if args.issue else {}
+            path = offered.get("path") or args.file
+            split = ([x.strip() for x in args.languages.split(",") if x.strip()] if args.languages
+                     else offered.get("languages"))
+            age = args.age or offered.get("age")
+            if not split or not age:
+                ap.error("add: --age and --languages (or an --issue that says them)")
             tags = [x.strip() for x in args.tags.split(",") if x.strip()]
-            add(args.file, args.id, args.age, split, tags, args.author)
+            author = args.author if args.author is not None else offered.get("author", "")
+            try:
+                add(path, args.id, age, split, tags, author)
+            finally:
+                if offered:
+                    os.remove(path)   # the issue's template, written to a scratch file
             print(f"added {args.id}; review the preview in gallery/previews/{args.id}.png, then commit gallery/")
         elif args.command == "publish":
             data = publish(args.folder)

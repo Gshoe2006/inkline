@@ -14,6 +14,6 @@ Nothing about you or your work is sent. Inkline only downloads the list, the pic
 
 ## Sharing yours
 
-To share one of yours, save it with **File → Export template…** and attach it to a "Share a template" issue on Inkline's GitHub page. Every template is checked before it's added: it must have no names, photos or contact details in it.
+Choose **File → Share in the gallery…**. Give it a name, say which ages and languages it suits and, if you like, an author name to show (a display name, such as Ms Jo). Tick the two boxes and choose **Open the form…**: Inkline checks that it has no names, photos or contact details in it, then opens the gallery's form on GitHub in your browser, filled in. You need a GitHub account. Nothing is sent until you press Submit there. A long template goes on the clipboard instead: paste it into the form. Every template is checked again before it's added.
 
 See also: [Projects and presets](projects-and-presets.md).

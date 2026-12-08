@@ -14,6 +14,6 @@ No se envía nada sobre ti ni sobre tu trabajo. Inkline solo descarga la lista, 
 
 ## Compartir las tuyas
 
-Para compartir una tuya, guárdala con **Archivo → Exportar plantilla…** y adjúntala a una incidencia «Share a template» en la página de Inkline en GitHub. Cada plantilla se revisa antes de añadirla: no puede llevar nombres, fotos ni datos de contacto.
+Elige **Archivo → Compartir en la galería…**. Ponle un nombre, di para qué edades e idiomas sirve y, si quieres, un nombre de autor para mostrar (un nombre visible, como Sra. Jo). Marca las dos casillas y elige **Abrir el formulario…**: Inkline comprueba que no contiene nombres, fotos ni datos de contacto y luego abre en el navegador el formulario de la galería en GitHub, ya rellenado. Necesitas una cuenta de GitHub. No se envía nada hasta que pulses Submit allí. Una plantilla larga va al portapapeles: pégala en el formulario. Cada plantilla se revisa otra vez antes de añadirla.
 
 Ver también: [Proyectos y ajustes guardados](projects-and-presets.md).
