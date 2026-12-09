@@ -185,8 +185,8 @@ def _box(ctx, key, word, x, y, w, h, lw, fs):
     pad = fs * 0.5
     ctx.fill_style = "#000"
     ctx.text_align, ctx.text_baseline = "left", "alphabetic"
-    _fit(ctx, tr(HEADINGS[key]), fs, (w - 2 * pad) * 0.96, 700)
-    ctx.fill_text(tr(HEADINGS[key]), x + pad, y + pad + fs * 0.8)
+    _fit(ctx, tr(HEADINGS[key]), fs, (w - 2 * pad) * 0.96, 700)   # (in large print, kept from shrinking: squeezed)
+    ctx.fill_text(tr(HEADINGS[key]), x + pad, y + pad + fs * 0.8, (w - 2 * pad) * 0.96)
     ix, iy, iw, ih = x + pad, y + pad + fs * 1.3, w - 2 * pad, h - 2 * pad - fs * 1.3
     if ih <= 0:
         return
@@ -228,8 +228,11 @@ def _box(ctx, key, word, x, y, w, h, lw, fs):
             ctx.text_baseline = "alphabetic"
             for k, text in ((0, tr("New to me")), (3, tr("I can use it"))):
                 _fit(ctx, text, small, step * 1.6, 400)
+                base = cy + r + small * 1.2
+                if ctx.st.font_size > small:   # large print kept it from shrinking: below the circles, in the box
+                    base = min(cy + r + ctx.st.font_size * 1.05, y + h - pad * 0.4)
                 ctx.text_align = "left" if k == 0 else "right"
-                ctx.fill_text(text, ix if k == 0 else ix + iw, cy + r + small * 1.2)
+                ctx.fill_text(text, ix if k == 0 else ix + iw, base, step * 1.6)
     # draw: an empty box
 
 

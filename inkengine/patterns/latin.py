@@ -3,6 +3,7 @@ taking clues away while the puzzle still has exactly one solution. Each has its 
 what the number puzzles share: Page text → Say how hard each puzzle is, a level before the rule."""
 
 from ..i18n import tr
+from ..linebreak import wrap
 from .calcudoku import _shuffle
 
 LEVELS = ("Easy", "Medium", "Hard", "Expert")
@@ -30,6 +31,23 @@ def rule(text, settings, c, guesses=None, many=None):
     if not getattr(settings, "show_level", False):
         return text
     return tr("{level} · {rule}").format(level=tr(level(c, guesses() if guesses else 0, many)), rule=text)
+
+
+def draw_rule(ctx, text, box, rule_h):
+    """The rule above a number puzzle, on one line squeezed to the width as it always was. In large print (where the
+    canvas keeps text from shrinking, ctx.min_font) a rule that would be squeezed under SQUEEZE of its width goes on
+    two or more lines instead, spread over the rule's space."""
+    x, w = box.x + box.w / 2, box.w
+    if not getattr(ctx, "min_font", 0) or ctx.measure_text(text) * SQUEEZE <= w:
+        ctx.fill_text(text, x, box.y + rule_h * 0.4, w)
+        return
+    lines = wrap(ctx.measure_text, text, w)
+    step = min(ctx.st.font_size * 1.15, rule_h * 0.9 / len(lines))
+    for i, line in enumerate(lines):
+        ctx.fill_text(line, x, box.y + rule_h * 0.4 + (i - (len(lines) - 1) / 2) * step, w)
+
+
+SQUEEZE = 0.85
 
 
 def square(rnd, n):

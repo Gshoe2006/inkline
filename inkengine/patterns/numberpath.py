@@ -179,7 +179,7 @@ def draw(ctx, box, rnd, c, settings=None, lw=1.0, dpi=300, solve=False, **_opts)
         ctx.set_font(min(dpi * 0.16, rule_h * 0.34), 400)
         text = tr("Write the numbers from 1 to {n} so that each one touches the next, side by side or corner to "
                   "corner.").format(n=n * n)
-        ctx.fill_text(latin.rule(text, settings, c, lambda: latin.guesses(solve_, n, givens), MANY),
-                      box.x + box.w / 2, box.y + rule_h * 0.4, box.w)
+        rule = latin.rule(text, settings, c, lambda: latin.guesses(solve_, n, givens), MANY)
+        latin.draw_rule(ctx, rule, box, rule_h)
     ctx.restore()
     return {"n": n, "order": order, "givens": givens}

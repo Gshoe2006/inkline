@@ -48,6 +48,7 @@ class Canvas:
     easy_read = False   # Page text → Easier to read: the clearer font, spaced wider (draw_page sets it)
     text_scale = 1.0    # Page text → Large print: the page's title, Name line and page number bigger (draw_page sets it)
     eastern_digits = False   # Arabic with Page text → Digits on eastern: 0-9 printed as ٠-٩ (draw_page sets it)
+    min_font = 0.0   # Page text → Large print: no design text smaller than this (draw_design sets it, in canvas units)
     raster = False   # drawing into pixels (the preview, a PNG), where many small shapes fill faster than a few big ones
 
     def __init__(self, width, height):
@@ -64,7 +65,7 @@ class Canvas:
     # a million times for one engraving)
 
     def set_font(self, size, weight=400, family=""):
-        self.st.font_size, self.st.font_weight, self.st.font_family = size, weight, family
+        self.st.font_size, self.st.font_weight, self.st.font_family = max(size, self.min_font), weight, family
 
     def save(self):
         self._stack.append(self.st)

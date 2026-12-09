@@ -74,7 +74,34 @@ def test_large_print_keeps_every_patterns_text_on_the_page_and_apart(gen):
 def test_patterns_sized_by_their_cells_get_fewer_bigger_ones(gen):
     """At the most a pattern takes in large print, its main text is about 16 pt (RNIB's large print)."""
     ctx, _g = _draw(gen, 10, True)
-    assert _median_pt(ctx) >= 15, (gen, _median_pt(ctx))
+    least = page.LARGE_MIN_PT if gen in AT_THE_FLOOR else 15
+    assert _median_pt(ctx) >= least, (gen, _median_pt(ctx))
+
+
+AT_THE_FLOOR = {"nonogram"}   # capped so its clues' digits stay at the floor and apart (most of its text)
+
+
+@pytest.mark.parametrize("gen", sorted(GENERATORS))
+def test_no_text_in_a_large_print_design_is_smaller_than_its_floor(gen):
+    """A question's number, a puzzle's caption, a clue's digit: none of a design's text under LARGE_MIN_PT."""
+    for c in (1, 5, 10):
+        ctx, _g = _draw(gen, c, True)
+        small = [(round(fs, 1), text) for *_, fs, text in ctx.texts if fs < page.LARGE_MIN_PT - 0.01]
+        assert not small, (gen, c, small[:3])
+    ctx, _g = _draw(gen, 5, False)   # and the floor goes with the design: the same page in normal print keeps it
+    assert ctx.min_font == 0
+
+
+@pytest.mark.parametrize("gen", ["calcudoku", "futoshiki", "killer", "numberpath", "skyscrapers"])
+def test_a_number_puzzles_rule_goes_on_more_lines_rather_than_being_squeezed(gen):
+    def rule_lines(large_print):
+        ctx, _g = _draw(gen, 8, large_print)
+        first = next(t for t in ctx.texts if t[5].startswith("Write"))
+        return [t for t in ctx.texts if abs(t[4] - first[4]) < 0.01 and 0 <= t[1] - first[1] < first[4] * 3]
+
+    big = rule_lines(True)
+    assert len(big) >= 2, (gen, big)
+    assert len(rule_lines(False)) == 1   # normal print: one line, as it always was
 
 
 def test_text_from_the_resolution_grows_and_the_page_text_too():
