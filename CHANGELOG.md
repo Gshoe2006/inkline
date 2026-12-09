@@ -6,6 +6,70 @@ To release a new version, add a section headed `## <version>` (the same text as 
 pull request that bumps `VERSION`. When it merges, `.github/workflows/release.yml` builds the packages
 and publishes a GitHub Release with that section as its notes.
 
+## 8.1.0 - 2026-12-09
+
+Inkline 8.1 gives vocabulary sheets their own words for every age, puts spelling bee words in order of how hard they are to spell, and makes large print larger where it still fell short.
+
+### What's new
+
+- **Inkline's words for vocabulary sheets.** Vocabulary now starts with its own words to learn: describing, doing and feeling words, each with a plain meaning a child of that age can read. **Complexity** picks how hard they are, from words for ages 5–6 (enormous, giggle, timid) to words for 11 and up (meticulous, resilient, tenacious). Each language has its own words for the same ideas, not word-for-word translations, and Chinese shows pinyin for the youngest. The themes and your own words are still under **Words from**, and pages you saved keep the words they had.
+- **Spelling bee rounds get harder as words get harder to spell.** Words used to be ordered by length alone, so *rhythm* came before *planet*. Now silent letters, double letters, accents and letters that sound alike count too, with rules for each language (Japanese, Korean and Chinese still go by length).
+- **Large print, larger.** No text in a large-print design is smaller than 14 pt now, including question numbers on maths drills, captions under puzzles and the numbers in crossword and killer sudoku squares. The rules above Calcudoku, Futoshiki, Killer sudoku, Number path and Skyscrapers go on two lines instead of being squeezed, word of the day's labels stay in their boxes, and crosswords and nonograms in large print stop where their numbers still fit their squares.
+
+Pages in normal print are drawn exactly as before. Large-print pages and spelling bees come out a little differently, so Inkengine is now 2.0.0 (**Help → About Inkline**, `inkline --version`).
+
+### Upgrading
+
+Nothing changes in what Inkline needs. Your presets, settings, projects, recent files and printer carry over. If you have 5.6 or later, Inkline offers this update itself (**Help → Check for updates…**); otherwise, install it as below.
+
+**Windows**
+Run `inkline-8.1.0-windows-setup.exe`, or unzip `inkline-8.1.0-windows-portable.zip` and run `Inkline\Inkline.exe`.
+
+**macOS**
+Open `inkline-8.1.0-macos.dmg` and drag Inkline to Applications. It isn't signed by Apple yet, so the first time, Control-click Inkline and choose **Open**.
+
+**Debian / Ubuntu / Linux Mint / Pop!_OS / Raspberry Pi OS**
+```sh
+sudo apt install ./inkline_8.1.0-1_amd64.deb     # or _arm64.deb on ARM64
+```
+
+**Fedora / openSUSE**
+```sh
+sudo dnf install ./inkline-8.1.0-1.x86_64.rpm    # or .aarch64.rpm; openSUSE: sudo zypper install --allow-unsigned-rpm …
+```
+
+**Arch / CachyOS / Manjaro**
+```sh
+sudo pacman -U inkline-8.1.0-1-any.pkg.tar.zst
+```
+
+**Snap**
+```sh
+sudo snap install --dangerous ./inkline_8.1.0_amd64.snap   # or _arm64.snap
+```
+
+**Any distro, nothing installed**
+```sh
+chmod +x inkline-8.1.0-x86_64.AppImage && ./inkline-8.1.0-x86_64.AppImage   # or -aarch64.AppImage
+```
+
+**Any other distro**
+```sh
+sh inkline-8.1.0.run            # or --system for every user
+```
+
+**Flatpak**
+```sh
+flatpak install --user inkline-8.1.0.flatpak
+```
+
+**Android** (phones and tablets with Android 9 or later)
+Download `inkline-8.1.0-android-aarch64.apk` on the phone (`-x86_64.apk` for an emulator or a Chromebook with an Intel or AMD processor) and open it. Android asks once to allow installing apps from your browser or file manager.
+
+### Found a problem?
+
+Please open an issue saying what you did, what you expected, and what happened. Include your system (distro, Windows or macOS version), and the printer if it's about printing.
+
 ## 8.0.0 - 2026-12-09
 
 Inkline 8.0 plans a whole term of worksheet packs, gathers a week's printing into one queue, and adds large print, learning goals, a reading level check, vocabulary sheets, spelling bees and pictures in free layout.

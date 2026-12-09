@@ -2,7 +2,7 @@
  "app": "Inkline",
  "kind": "template",
  "format": 1,
- "version": "8.0.0",
+ "version": "8.1.0",
  "name": "Rainy-day colouring booklet",
  "description": "Mandalas, woven tiles, flow lines and colour by number.",
  "what": "booklet",

@@ -2,7 +2,7 @@
  "app": "Inkline",
  "kind": "template",
  "format": 1,
- "version": "8.0.0",
+ "version": "8.1.0",
  "name": "Calendar to colour",
  "description": "A year of months from next month, each with a mandala to colour.",
  "what": "design",
