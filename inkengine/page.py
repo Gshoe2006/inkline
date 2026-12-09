@@ -65,7 +65,7 @@ def _choices():
             "memory_kind": set(memory.KINDS),
             "bonds_to": set(bonds.RANGES), "bonds_missing": set(bonds.MISSING), "bonds_style": set(bonds.DRAWN),
             "bonds_count": set(dict(bonds.COUNTS)), "phonics_stage": set(phonics.STAGES_NAMES),
-            "phonics_task": set(phonics.TASKS), "wotd_boxes": set(wordday.BOXES), "vocab_kind": set(vocab.KINDS), "spell_kind": set(spelltest.MODES), "vocab_theme": set(vocab.SOURCES), "blanks_source": set(blanks.SOURCES),
+            "phonics_task": set(phonics.TASKS), "wotd_boxes": set(wordday.BOXES), "vocab_kind": set(vocab.KINDS), "spell_kind": set(spelltest.MODES), "bee_from": set(spelltest.BEE_FROM), "vocab_theme": set(vocab.SOURCES), "blanks_source": set(blanks.SOURCES),
             "blanks_count": set(dict(blanks.COUNTS)), "digits": set(DIGITS),
             "curriculum": set(curriculum.FRAMEWORKS),
             "grid": set(poster.GRIDS), "mode": {"make", "convert"}, "fit": {"contain", "cover"},
@@ -163,6 +163,7 @@ class Settings:
     wotd_boxes: str = "auto"     # word of the day: which boxes (patterns.wordday.BOXES)
     vocab_kind: str = "auto"     # vocabulary: which sections (patterns.vocab.KINDS)
     spell_kind: str = "test"     # spelling test: a test, or a spelling bee's caller sheet (patterns.spelltest.MODES)
+    bee_from: str = "theme"      # spelling bee: Words from's words, or Inkline's words with meanings (BEE_FROM)
     vocab_theme: str = "words"   # vocabulary: its words to learn, a crossword theme, or "custom" for vocab_words
     vocab_words: str = ""        # vocabulary: your own "word: meaning" lines
     blanks_source: str = "sentences"  # fill in the blanks: Inkline's sentences, or "custom" for blanks_text
@@ -261,7 +262,7 @@ PAGE_KEYS = ("gen", "seed", "complexity", "cbn", "cbn_colours", "cbn_maths", "ma
              "speed_order", "speed_op", "speed_chart", "draw_source", "draw_text", "coord_kind", "coord_answer", "memory_kind", "memory_words", "bonds_to", "bonds_missing", "bonds_style", "bonds_count",
              "phonics_stage", "phonics_task", "wotd_word", "wotd_boxes", "blanks_source", "blanks_text", "blanks_count",
              "blanks_bank", "clock_task", "trace_source", "trace_style", "trace_hand", "trace_text", "trace_dir", "read_dir",
-             "cross_theme", "cross_words", "vocab_kind", "vocab_theme", "vocab_words", "spell_kind")
+             "cross_theme", "cross_words", "vocab_kind", "vocab_theme", "vocab_words", "spell_kind", "bee_from")
 
 
 # Page-only keys: not settings of their own (nothing at the top level mirrors them). "answer": False leaves

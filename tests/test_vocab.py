@@ -195,3 +195,15 @@ def test_every_language_has_its_own_words_to_learn(lang):
         assert len(out["words"]) == vocab.count_for(c)
         for text, left, right, _y, _f in ctx.texts:
             assert -2 <= left and right <= 2402, (lang, text)
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_inklines_meanings_read_at_or_below_their_step(lang):
+    """Inkline's reading level check (readability.py) on each step's meanings, read as sentences: at most about the
+    level of the step's age (1 for ages 4-6, 2 for 7-9, 3 for 10+), so a child can read what a word means."""
+    from inkengine import readability
+    most = {1: 1.5, 2: 2.0, 3: 2.5, 4: 3.0}
+    for step, text in vocab.WORDS[lang].items():
+        meanings = ". ".join(m.split("|")[0].strip() for _w, m in vocab.parse(text)) + "."
+        lvl = readability.level(meanings, lang)
+        assert lvl is None or lvl <= most[step], (lang, step, round(lvl, 2))

@@ -1089,7 +1089,7 @@ class Sidebar(QFrame):
     def _panel_words(self):
         self.words_opts = SubOptions()
         self.ws_theme = self._combo("ws_theme", list(words.THEME_NAMES.items()))
-        self.words_opts.add(OptionRow("Words from", self.ws_theme))
+        self.ws_theme_row = self.words_opts.add(OptionRow("Words from", self.ws_theme))
         self.ws_words = self._text("ws_words", "e.g. mum, dad, grandma, pizza", 300)
         self.ws_words_row = self.words_opts.add(OptionRow("Your words", self.ws_words))
         self._word_lists_button(self.ws_words_row, "ws_words")
@@ -1100,10 +1100,13 @@ class Sidebar(QFrame):
         self.spell_opts = SubOptions()
         self.spell_kind = self._combo("spell_kind", list(spelltest.MODES.items()))
         self.spell_opts.add(OptionRow("Mode", self.spell_kind))
+        self.bee_from = self._combo("bee_from", list(spelltest.BEE_FROM.items()))
+        self.bee_from_row = self.spell_opts.add(OptionRow("Bee words", self.bee_from))
         self.spell_note = self.spell_opts.add(Hint("The caller's sheet: the words in rounds, spare words and a table of spellers."))
 
     def _sync_spell(self, s):
         self.spell_note.setVisible(s.spell_kind == "bee")
+        self.bee_from_row.setVisible(s.spell_kind == "bee")
 
     def _panel_maze(self):
         self.maze_opts = SubOptions()
@@ -1422,7 +1425,9 @@ class Sidebar(QFrame):
                     getattr(self, f"_sync_{key}")(s)
 
     def _sync_words(self, s):
-        self.ws_words_row.setVisible(s.ws_theme == "custom")
+        inklines = s.gen == "spelltest" and s.spell_kind == "bee" and s.bee_from == "words"   # a bee of Inkline's words
+        self.ws_theme_row.setVisible(not inklines)
+        self.ws_words_row.setVisible(s.ws_theme == "custom" and not inklines)
         self.ws_note.setVisible(bool(self.ws_note.text()) and s.gen == "words")
 
     def _sync_maze(self, s):
@@ -2470,7 +2475,7 @@ WORD_GENS = ("words", "scramble", "spelltest", "lscwc")   # the patterns whose w
 # (Sidebar.build_panel). tests/test_lazy_panels.py checks this table against what each _panel_ method makes.
 PATTERN_PANELS = {
     "words": (WORD_GENS, "words_opts ws_note ws_theme ws_words ws_words_row"),
-    "spell": (("spelltest",), "spell_kind spell_note spell_opts"),
+    "spell": (("spelltest",), "bee_from bee_from_row spell_kind spell_note spell_opts"),
     "maze": (("maze",), "maze_opts maze_shape maze_word maze_word_row"),
     "name": (("name",), "name_bg name_opts name_text"),
     "spot": (("spot",), "spot_base spot_opts"),
