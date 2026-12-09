@@ -16,6 +16,9 @@ MAX_OWN = 20
 KINDS = {"mixed": "Mixed-up letters", "missing": "Missing letters"}
 
 
+STACK = 1.3   # the answer line goes under the boxes when that makes the letters this much bigger
+
+
 def shuffle_letters(rnd, word, avoid=()):
     """The word's letters in another order: not the word itself (unless every letter is the same), nor a word in
     avoid."""
@@ -110,8 +113,13 @@ def draw(ctx, box, rnd, c, settings=None, lw=1.0, dpi=300, solve=False, **_opts)
     rows = math.ceil(len(items) / cols)
     cw, rh = box.w / cols, box.h / max(rows, 6)
     longest = max(len(s) for _w, s in items)
-    # one box per letter, then a line as long as the letters: both inside the column
+    # one box per letter, then a line as long as the letters: both inside the column. Where that would make the
+    # letters small (two columns of long words), the line goes under the boxes instead (STACK).
     cell = min(rh * 0.55, (cw * 0.9 - rh * 0.5) / (longest * 2.15 + 1.5), dpi * 0.4)
+    under = min(rh * 0.3, cw * 0.9 / (longest * 1.08 + 1.5), dpi * 0.4)
+    stacked = under > cell * STACK
+    if stacked:
+        cell = under
     ctx.save()
     ctx.fill_style = ctx.stroke_style = "#000"
     ctx.text_baseline = "middle"
@@ -119,6 +127,8 @@ def draw(ctx, box, rnd, c, settings=None, lw=1.0, dpi=300, solve=False, **_opts)
         col, row = k // rows, k % rows
         x = box.x + col * cw + cw * 0.03
         y = box.y + row * rh + rh * 0.5
+        if stacked:
+            y -= rh * 0.16
         ctx.set_font(cell * 0.5, 400)
         ctx.fill_style = "#666"
         ctx.text_align = "left"
@@ -132,18 +142,21 @@ def draw(ctx, box, rnd, c, settings=None, lw=1.0, dpi=300, solve=False, **_opts)
             bx = x + i * cell * 1.08
             ctx.stroke_rect(bx, y - cell / 2, cell, cell)
             ctx.fill_text(ch, bx + cell / 2, y + cell * 0.04)
-        lx = x + longest * cell * 1.08 + cell * 0.8   # every line starts in the same place
-        line = longest * cell * 1.0 + cell
+        if stacked:   # under the boxes, as long as they are
+            lx, ly, line = x, y + rh * 0.36, longest * cell * 1.08
+        else:
+            lx = x + longest * cell * 1.08 + cell * 0.8   # every line starts in the same place
+            ly, line = y + cell * 0.45, longest * cell * 1.0 + cell
         ctx.line_width = max(1.0, lw * 0.6)
         ctx.begin_path()
-        ctx.move_to(lx, y + cell * 0.45)
-        ctx.line_to(lx + line, y + cell * 0.45)
+        ctx.move_to(lx, ly)
+        ctx.line_to(lx + line, ly)
         ctx.stroke()
         if solve:
             ctx.fill_style = "#666"
             ctx.text_align = "left"
             ctx.set_font(cell * 0.6, 600)
-            ctx.fill_text(word, lx + cell * 0.2, y + cell * 0.08)
+            ctx.fill_text(word, lx + cell * 0.2, ly - cell * 0.37)
             ctx.fill_style = "#000"
     ctx.restore()
     return {"words": items}

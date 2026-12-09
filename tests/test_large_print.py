@@ -147,3 +147,12 @@ def test_a_file_reads_it_as_the_other_switches():
     for v in ("yes", "false", 0, True, None):
         assert Settings.from_dict({"large_print": v}).large_print == Settings.from_dict({"easy_read": v}).easy_read
     assert Settings.from_dict({}).large_print is False
+
+
+def test_unscrambles_letters_stay_big_with_two_columns_of_words():
+    """From complexity 6 the words go in two columns; their answer lines go under the letters there, so the letters
+    stay as big as with one column (they were about 7 pt with the lines beside them)."""
+    for c in range(1, 11):
+        ctx, _g = _draw("scramble", c, False)
+        letters = [fs for *_, fs, text in ctx.texts if len(text) == 1 and text.isalpha()]
+        assert min(letters) >= 15, (c, min(letters))
