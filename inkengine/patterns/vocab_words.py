@@ -1,4 +1,4 @@
-"""Vocabulary's own words (Words to learn): 16 words for each of four steps, each with a plain meaning a child of that
+"""Vocabulary's own words (Inkline's words): 16 words for each of four steps, each with a plain meaning a child of that
 age can read, in every language. Complexity picks the step (vocab.step_for): 1 at 1-3 (about ages 5-6), 2 at 4-5
 (7-8), 3 at 6-7 (9-10) and 4 at 8-10 (11 and up), and a seeded few of its words.
 

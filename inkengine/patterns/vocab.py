@@ -24,7 +24,7 @@ from .crossword import THEME_NAMES, THEMES, THEMES_BY_LANGUAGE, with_pinyin
 from .vocab_words import WORDS
 
 KINDS = {"auto": "Automatic", "match": "Match", "write": "Match and write", "all": "Every section"}
-SOURCES = {"words": "Words to learn",   # vocab_words.py: harder words as complexity goes up
+SOURCES = {"words": "Inkline's words",   # vocab_words.py: harder words as complexity goes up
            **{k: v for k, v in THEME_NAMES.items() if k != "custom"},   # the crossword's themes
            "custom": "Your own words and meanings"}
 MAX_TEXT = 2000

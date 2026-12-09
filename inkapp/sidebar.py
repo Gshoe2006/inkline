@@ -98,8 +98,7 @@ COMPLEXITY_HINTS = {
     "phonics": "Complexity sets how many sounds (2 to 4) and words; with Sounds on Automatic, the stage too.",
     "wordday": "Complexity sets Inkline's word for the age and, with Boxes on Automatic, the boxes.",
     "vocab": "Complexity sets how many words (4 to 8) and, with Sections on Automatic, the sections.",
-    "vocab/words": "Complexity sets how hard the words are, how many (4 to 8) and, with Sections on Automatic, the "
-                   "sections.",
+    "vocab/words": "Complexity sets how hard the words are, how many (4 to 8) and, with Sections on Automatic, the sections.",
     "spelltest/bee": "Complexity sets the rounds (2 to 4) and how hard the words are to spell: easiest first.",
     "vocab/custom": "Your words are all used, up to 10; with Sections on Automatic, Complexity sets the sections.",
     "blanks": "Complexity sets the sentences: shorter ones up to 3; from 7 the word bank has two words too many.",
