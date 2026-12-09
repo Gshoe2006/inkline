@@ -163,7 +163,7 @@ class Settings:
     wotd_boxes: str = "auto"     # word of the day: which boxes (patterns.wordday.BOXES)
     vocab_kind: str = "auto"     # vocabulary: which sections (patterns.vocab.KINDS)
     spell_kind: str = "test"     # spelling test: a test, or a spelling bee's caller sheet (patterns.spelltest.MODES)
-    vocab_theme: str = "animals" # vocabulary: a crossword theme, or "custom" for vocab_words
+    vocab_theme: str = "words"   # vocabulary: its words to learn, a crossword theme, or "custom" for vocab_words
     vocab_words: str = ""        # vocabulary: your own "word: meaning" lines
     blanks_source: str = "sentences"  # fill in the blanks: Inkline's sentences, or "custom" for blanks_text
     blanks_text: str = ""        # fill in the blanks: your words, or sentences with the word in [brackets]
@@ -459,7 +459,9 @@ def item_box(g, d, s):
 # fewer, bigger ones: at most LARGE_LEVEL's complexity, where its text is still about 16 pt (RNIB's large print).
 LARGE = 1.5
 LARGE_LINES = 1.3
-LARGE_LEVEL = {"charts": 3, "column": 5, "scramble": 5, "dots": 6, "loopcards": 6, "logic": 7, "reading": 7,
+LARGE_MIN_PT = 14   # the smallest text a large-print design has (its main text is about 16 pt)
+LARGE_LEVEL = {"charts": 3, "column": 5, "crossword": 5, "scramble": 5, "dots": 6, "loopcards": 6, "logic": 7,
+               "nonogram": 7, "reading": 7,
                "reward": 7, "maths": 7, "words": 8}
 
 
@@ -555,16 +557,22 @@ def draw_bands(ctx, g, spec, goal=""):
 def draw_design(ctx, g, box, gen, seed, c, s, lw, **opts):
     if gen not in GENERATORS:
         raise ValueError(f"{gen!r} isn't ported to the Python engine yet (have: {', '.join(GENERATORS)})")
-    if large(s):   # Large print: text sized from the resolution comes out LARGE times bigger, and fewer items
+    floor = getattr(ctx, "min_font", 0.0)
+    if large(s):   # Large print: text sized from the resolution comes out LARGE times bigger, and fewer items, and
+        # none of the design's text (a question's number, a puzzle's caption) smaller than LARGE_MIN_PT
+        ctx.min_font = g.dpi / 72 * LARGE_MIN_PT
         g, c = replace(g, dpi=round(g.dpi * LARGE)), drawn_level(gen, c, s)
-    if gen in RTL_MIRRORED and i18n.is_rtl():   # lines of text, laid out from the right (text itself isn't mirrored)
-        ctx.save()
-        ctx.mirror(box.x + box.w / 2)
-        try:
-            return GENERATORS[gen](ctx, box, mulberry32(seed), c, s, lw=lw, seed=seed, dpi=g.dpi, **opts)
-        finally:
-            ctx.restore()
-    return GENERATORS[gen](ctx, box, mulberry32(seed), c, s, lw=lw, seed=seed, dpi=g.dpi, **opts)
+    try:
+        if gen in RTL_MIRRORED and i18n.is_rtl():   # lines of text, laid out from the right (not mirrored itself)
+            ctx.save()
+            ctx.mirror(box.x + box.w / 2)
+            try:
+                return GENERATORS[gen](ctx, box, mulberry32(seed), c, s, lw=lw, seed=seed, dpi=g.dpi, **opts)
+            finally:
+                ctx.restore()
+        return GENERATORS[gen](ctx, box, mulberry32(seed), c, s, lw=lw, seed=seed, dpi=g.dpi, **opts)
+    finally:
+        ctx.min_font = floor
 
 
 def draw_answer(ctx, g, slot, d, sd, lw):

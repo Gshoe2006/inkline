@@ -1,8 +1,9 @@
 """Vocabulary: a set of words and what they mean, and three ways to learn them: match each word to its meaning
 with a line, write the word for each meaning (from a word bank), and use some of them in sentences.
 
-The words come from one of the crossword's themes, in each language (animals, food, space...: a word and a clue
-that says what it is), or your own: "word: what it means" lines, or separated by ";", typed or from My word lists.
+The words come from Inkline's words to learn (vocab_words.py: describing, doing and feeling words with plain
+meanings, in four steps that complexity picks), one of the crossword's themes, in each language (animals, food,
+space...: a word and a clue that says what it is), or your own: "word: what it means" lines, or separated by ";", typed or from My word lists.
 Complexity sets how many of Inkline's words (4 at 1-2, up to 8 at 9-10); your own are all used, up to 10.
 
 Sections: matching only, matching and "Which word?", or every section (with "Use it"), chosen, or as complexity
@@ -20,9 +21,12 @@ from .. import i18n, linebreak
 from ..i18n import tr
 from ..rng import pick
 from .crossword import THEME_NAMES, THEMES, THEMES_BY_LANGUAGE, with_pinyin
+from .vocab_words import WORDS
 
 KINDS = {"auto": "Automatic", "match": "Match", "write": "Match and write", "all": "Every section"}
-SOURCES = {**{k: v for k, v in THEME_NAMES.items() if k != "custom"}, "custom": "Your own words and meanings"}   # the crossword's themes
+SOURCES = {"words": "Inkline's words",   # vocab_words.py: harder words as complexity goes up
+           **{k: v for k, v in THEME_NAMES.items() if k != "custom"},   # the crossword's themes
+           "custom": "Your own words and meanings"}
 MAX_TEXT = 2000
 MAX_WORD = 30
 MAX_MEANING = 90
@@ -50,6 +54,11 @@ def parse(text, young=False):
     return out
 
 
+def step_for(c):
+    """Which of vocab_words.py's steps complexity c takes its words from: 1 at 1-3, 2 at 4-5, 3 at 6-7, 4 at 8-10."""
+    return 1 if c <= 3 else 2 if c <= 5 else 3 if c <= 7 else 4
+
+
 def count_for(c):
     return min(8, 4 + (max(1, c) - 1) // 2)
 
@@ -67,7 +76,7 @@ def own_words(settings):
 
 def note(settings):
     """What the sidebar says about your words, or ""."""
-    if getattr(settings, "vocab_theme", "animals") != "custom":
+    if getattr(settings, "vocab_theme", "words") != "custom":
         return ""
     mine = own_words(settings)
     if len(mine) < 2:
@@ -99,13 +108,16 @@ def make_sheet(rnd, c, settings=None):
     """{"words": [(word, meaning)], "kind": ..., "meanings": the meanings mixed up for matching, "asked": the
     meanings in another order for "Which word?", "bank": the words mixed up, "use": words to write sentences with}."""
     young = c <= 4
-    mine = own_words(settings) if getattr(settings, "vocab_theme", "animals") == "custom" else []
+    mine = own_words(settings) if getattr(settings, "vocab_theme", "words") == "custom" else []
     if len(mine) >= 2:
         chosen = mine[:MAX_OWN]
     else:
-        themes = THEMES_BY_LANGUAGE.get(i18n.LANG, THEMES)
-        theme = getattr(settings, "vocab_theme", "animals")
-        pool = parse(themes.get(theme, themes["animals"]), young)
+        theme = getattr(settings, "vocab_theme", "words")
+        if theme == "words":
+            pool = parse(WORDS.get(i18n.LANG, WORDS["en"])[step_for(c)], young)
+        else:
+            themes = THEMES_BY_LANGUAGE.get(i18n.LANG, THEMES)
+            pool = parse(themes.get(theme, themes["animals"]), young)
         # the shorter meanings for the youngest, so a line of text is a line to read
         if c <= 3:
             pool = sorted(pool, key=lambda e: len(e[1]))[:max(count_for(c), len(pool) * 2 // 3)]

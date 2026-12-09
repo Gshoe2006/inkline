@@ -26,4 +26,4 @@ __all__ = ["rng", "canvas", "page", "output", "__version__"]
 #   patch  a fix or speed-up that leaves every page as it was
 # The "puzzle engine" setting (1 or 2, page.Settings) is separate: it picks how kakuro puzzles are made, and old
 # saves keep engine 1. CHANGELOG.md names the Inkengine version a release ships.
-__version__ = "1.7.0"
+__version__ = "2.0.0"

@@ -281,7 +281,7 @@ def draw(ctx, box, rnd, c, settings=None, lw=1.0, dpi=300, solve=False, **_opts)
         ctx.set_font(min(dpi * 0.16, rule_h * 0.34), 400)
         text = tr("Write 1 to {n} once in every row, column and box. The numbers in a dashed cage add up to its "
                   "small number, none of them twice.").format(n=n)
-        ctx.fill_text(latin.rule(text, settings, c, lambda: latin.guesses(solve_, n, br, bc, cl, totals, givens), MANY),
-                      box.x + box.w / 2, box.y + rule_h * 0.4, box.w)
+        rule = latin.rule(text, settings, c, lambda: latin.guesses(solve_, n, br, bc, cl, totals, givens), MANY)
+        latin.draw_rule(ctx, rule, box, rule_h)
     ctx.restore()
     return {"n": n, "solution": sol, "cages": cl, "totals": totals, "givens": givens}

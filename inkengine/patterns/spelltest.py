@@ -5,9 +5,9 @@ it, up to 20) or a theme (a seeded pick, as many as Complexity sets: 6 at 1, 15 
 the numbers and the lines, never the words; the teacher reads them in the order of the answer page.
 
 Spelling bee (Mode): the caller's sheet for a spelling bee played aloud. The words in rounds that get harder
-(shorter words first), a box to tick beside each word once it's spelled, spare words for a tie, and a table of
+(easier words first: spelling.py scores each by its length, silent letters, double letters and the like), a box to tick beside each word once it's spelled, spare words for a tie, and a table of
 spellers with a box for each round. Complexity sets the rounds (2 up to 3, 3 up to 7, 4 from 8) and which of the
-theme's words: its shortest for the youngest, its longest from 8. Your own list is all used (up to 40), shortest
+theme's words: its easiest for the youngest, its hardest from 8. Your own list is all used (up to 40), easiest
 first. The words are printed as written (with their accents), for the caller to read; there's no answer page.
 """
 
@@ -17,6 +17,7 @@ import unicodedata
 from .. import i18n
 from ..i18n import tr
 from ..rng import pick
+from .spelling import difficulty
 from .words import THEMES, THEMES_BY_LANGUAGE, word_pool
 
 MAX_OWN = 20
@@ -96,6 +97,11 @@ def _letters(word):
     return sum(1 for ch in word if ch.isalpha())
 
 
+def _harder(word):
+    """Where word goes among the bee's words, easier first: how hard it is to spell (spelling.py), then its length."""
+    return difficulty(word, i18n.LANG), _letters(word)
+
+
 def bee_words(rnd, c, theme="animals", own=""):
     """{"rounds": [[words]], "spare": [words]}: the words as written, easier rounds first."""
     mine = []
@@ -110,7 +116,7 @@ def bee_words(rnd, c, theme="animals", own=""):
         for i in range(len(pool) - 1, 0, -1):
             j = pick(rnd, i + 1)
             pool[i], pool[j] = pool[j], pool[i]
-        pool.sort(key=_letters)
+        pool.sort(key=_harder)
         spare = BEE_SPARE if len(pool) >= rounds * 2 + BEE_SPARE else 0
         main, extra = pool[:len(pool) - spare], pool[len(pool) - spare:]
     else:
@@ -123,7 +129,7 @@ def bee_words(rnd, c, theme="animals", own=""):
         for i in range(len(pool) - 1, 0, -1):
             j = pick(rnd, i + 1)
             pool[i], pool[j] = pool[j], pool[i]
-        pool.sort(key=_letters)
+        pool.sort(key=_harder)
         per = max(1, min(BEE_PER_ROUND, (len(pool) - BEE_SPARE) // rounds))
         need = min(len(pool), per * rounds + BEE_SPARE)
         start = 0 if c <= 3 else len(pool) - need if c >= 8 else (len(pool) - need) // 2

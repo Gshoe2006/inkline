@@ -98,7 +98,8 @@ COMPLEXITY_HINTS = {
     "phonics": "Complexity sets how many sounds (2 to 4) and words; with Sounds on Automatic, the stage too.",
     "wordday": "Complexity sets Inkline's word for the age and, with Boxes on Automatic, the boxes.",
     "vocab": "Complexity sets how many words (4 to 8) and, with Sections on Automatic, the sections.",
-    "spelltest/bee": "Complexity sets the rounds (2 to 4) and how long the words are: shortest first.",
+    "vocab/words": "Complexity sets how hard the words are, how many (4 to 8) and, with Sections on Automatic, the sections.",
+    "spelltest/bee": "Complexity sets the rounds (2 to 4) and how hard the words are to spell: easiest first.",
     "vocab/custom": "Your words are all used, up to 10; with Sections on Automatic, Complexity sets the sections.",
     "blanks": "Complexity sets the sentences: shorter ones up to 3; from 7 the word bank has two words too many.",
     "clock": "Complexity goes from o'clock and half past to quarters, five minutes and any minute.",
@@ -145,7 +146,7 @@ def complexity_hint(s):
     """What Complexity does for the pattern chosen, in English (for tr), or "" when there's nothing to say."""
     kind = {"cryptogram": s.crypto_source == "custom" and "custom", "drawread": s.draw_source == "custom" and "custom",
             "coords": s.coord_kind == "battle" and "battle", "memory": s.memory_kind == "custom" and "custom",
-            "vocab": s.vocab_theme == "custom" and "custom",
+            "vocab": s.vocab_theme in ("custom", "words") and s.vocab_theme,
             "spelltest": s.spell_kind == "bee" and "bee"}.get(s.gen)
     if kind:
         return COMPLEXITY_HINTS.get(f"{s.gen}/{kind}", "")
@@ -2364,7 +2365,7 @@ def _page_detail(gen, p):
     if gen == "wordday":
         return wordday.clean_word(p.get("wotd_word", ""))
     if gen == "vocab":
-        theme = p.get("vocab_theme", "animals")
+        theme = p.get("vocab_theme", "words")
         return tr("Your words") if theme == "custom" else tr(vocab.SOURCES.get(theme, ""))
     if gen == "blanks":
         return tr("Your words") if p.get("blanks_source") == "custom" else ""

@@ -159,3 +159,39 @@ def test_chinese_meanings_give_pinyin_only_to_the_youngest():
     old = vocab.make_sheet(mulberry32(2), 9, Settings())
     assert all("（" in m for _w, m in young["words"]) and not any("|" in m for _w, m in young["words"] + old["words"])
     assert not any("（" in m for _w, m in old["words"])
+
+
+def test_words_to_learn_are_the_default_and_get_harder_with_complexity():
+    assert Settings().vocab_theme == "words" and next(iter(vocab.SOURCES)) == "words"
+    steps = [vocab.step_for(c) for c in range(1, 11)]
+    assert steps == [1, 1, 1, 2, 2, 3, 3, 4, 4, 4]
+    for c in (1, 4, 6, 9):
+        _ctx, out = _draw(c)
+        step = {w for w, _m in vocab.parse(vocab.WORDS["en"][vocab.step_for(c)])}
+        assert set(out["words"]) <= step and len(out["words"]) == vocab.count_for(c)
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_every_language_has_its_own_words_to_learn(lang):
+    sets = vocab.WORDS[lang]
+    assert sorted(sets) == [1, 2, 3, 4]
+    words, meanings = [], []
+    for step, text in sets.items():
+        pairs = vocab.parse(text)
+        assert len(pairs) == 16 and len(text.split(";")) == 16, (lang, step, len(pairs))
+        for w, m in pairs:
+            assert len(w) <= vocab.MAX_WORD and len(m) <= vocab.MAX_MEANING and w.lower() not in m.lower(), (lang, w)
+        words += [w.lower() for w, _m in pairs]
+        meanings += [m.lower() for _w, m in pairs]
+    assert len(set(words)) == 64 and len(set(meanings)) == 64, lang
+    if lang == "zh":
+        assert all("|" in part for part in "; ".join(sets.values()).split(";"))
+    if lang not in ("ja", "ko", "zh", "ar", "he"):   # older children's words are longer, on the whole
+        first, last = (sum(map(len, (w for w, _m in vocab.parse(sets[s])))) for s in (1, 4))
+        assert last > first, lang
+    i18n.set_language(lang)
+    for c in (2, 9):
+        ctx, out = _draw(c)
+        assert len(out["words"]) == vocab.count_for(c)
+        for text, left, right, _y, _f in ctx.texts:
+            assert -2 <= left and right <= 2402, (lang, text)
