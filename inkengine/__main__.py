@@ -124,8 +124,8 @@ def main(argv=None):
     ws.add_argument("--day-word", default="", help="word of the day: the word (default: one of Inkline's for the age)")
     ws.add_argument("--boxes", default="auto", choices=sorted(wordday.BOXES), help="word of the day: which boxes")
     ws.add_argument("--bee", action="store_true", help="spelling test: a spelling bee's caller sheet instead")
-    ws.add_argument("--vocab-from", default="animals", choices=sorted(t for t in vocab.SOURCES if t != "custom"),
-                    help="vocabulary: the theme its words come from")
+    ws.add_argument("--vocab-from", default="words", choices=sorted(t for t in vocab.SOURCES if t != "custom"),
+                    help="vocabulary: where its words come from (words: words to learn, harder as complexity goes up)")
     ws.add_argument("--meanings", default="", help='vocabulary: your own words, e.g. "enormous: very big; fragile: easily broken"')
     ws.add_argument("--sections", default="auto", choices=sorted(vocab.KINDS), help="vocabulary: match, match and write, or all")
     ws.add_argument("--blank-words", default="", help='fill in the blanks: your words, or sentences with the word in [brackets]')

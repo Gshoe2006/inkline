@@ -163,7 +163,7 @@ class Settings:
     wotd_boxes: str = "auto"     # word of the day: which boxes (patterns.wordday.BOXES)
     vocab_kind: str = "auto"     # vocabulary: which sections (patterns.vocab.KINDS)
     spell_kind: str = "test"     # spelling test: a test, or a spelling bee's caller sheet (patterns.spelltest.MODES)
-    vocab_theme: str = "animals" # vocabulary: a crossword theme, or "custom" for vocab_words
+    vocab_theme: str = "words"   # vocabulary: its words to learn, a crossword theme, or "custom" for vocab_words
     vocab_words: str = ""        # vocabulary: your own "word: meaning" lines
     blanks_source: str = "sentences"  # fill in the blanks: Inkline's sentences, or "custom" for blanks_text
     blanks_text: str = ""        # fill in the blanks: your words, or sentences with the word in [brackets]
