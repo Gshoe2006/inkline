@@ -309,7 +309,7 @@
  "Complexity sets the passage: short and simple, then longer, then harder.": "복잡도에 따라 글이 정해져요: 짧고 쉬운 글, 더 긴 글, 더 어려운 글.",
  "Complexity sets the picture: fewer points, then more, then four quadrants with negative numbers.": "복잡도에 따라 그림이 정해져요: 점이 적은 그림, 많은 그림, 음수가 있는 네 사분면.",
  "Complexity sets the picture: simpler ones up to 3, numbered squares from 4, and from 7 a bigger copy.": "복잡도에 따라 그림이 달라집니다: 3까지는 쉬운 그림, 4부터 칸에 번호, 7부터는 더 크게 옮겨 그립니다.",
- "Complexity sets the rounds (2 to 4) and how long the words are: shortest first.": "복잡도로 라운드 수(2~4)와 낱말 길이를 정합니다. 짧은 낱말부터 나옵니다.",
+ "Complexity sets the rounds (2 to 4) and how hard the words are to spell: easiest first.": "복잡도로 라운드 수(2~4)와 낱말 철자의 어려움을 정합니다. 쉬운 낱말부터 나옵니다.",
  "Complexity sets the sentences: a few words, then a sentence, then two.": "복잡도에 따라 문장이 정해져요: 낱말 몇 개, 문장 하나, 문장 둘.",
  "Complexity sets the sentences: shorter ones up to 3; from 7 the word bank has two words too many.": "복잡도에 따라 문장이 정해져요: 3단계까지는 짧은 문장, 7단계부터는 낱말 상자에 낱말이 두 개 더 있어요.",
  "Complexity sets the spacing: an inch apart at 1, down to 5 mm at 10.": "복잡도에 따라 간격이 정해져요: 1단계 1인치, 10단계 5mm.",

@@ -309,7 +309,7 @@
  "Complexity sets the passage: short and simple, then longer, then harder.": "复杂度决定短文：先是短而简单的，然后更长，再更难。",
  "Complexity sets the picture: fewer points, then more, then four quadrants with negative numbers.": "复杂度决定图画：点少一些，再多一些，然后是有负数的四个象限。",
  "Complexity sets the picture: simpler ones up to 3, numbered squares from 4, and from 7 a bigger copy.": "复杂度决定图画：3 以下较简单，4 起方格带编号，7 起画得更大。",
- "Complexity sets the rounds (2 to 4) and how long the words are: shortest first.": "复杂度决定轮数（2 到 4 轮）和词语的长短：短的在前。",
+ "Complexity sets the rounds (2 to 4) and how hard the words are to spell: easiest first.": "复杂度决定轮数（2 到 4 轮）和词语拼写的难度：容易的在前。",
  "Complexity sets the sentences: a few words, then a sentence, then two.": "复杂度决定句子：先是几个词，然后一句话，再两句话。",
  "Complexity sets the sentences: shorter ones up to 3; from 7 the word bank has two words too many.": "复杂度决定句子：3 级以内句子较短；从 7 级起，词语库多两个词。",
  "Complexity sets the spacing: an inch apart at 1, down to 5 mm at 10.": "复杂度决定间距：1 级相隔一英寸，10 级只有 5 毫米。",

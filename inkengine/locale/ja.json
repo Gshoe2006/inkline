@@ -309,7 +309,7 @@
  "Complexity sets the passage: short and simple, then longer, then harder.": "難しさで、文章が決まります：短くてやさしい文、次に長い文、次に難しい文。",
  "Complexity sets the picture: fewer points, then more, then four quadrants with negative numbers.": "難しさで、絵が決まります：点が少ない絵、次に多い絵、次にマイナスの数を使う4つの象限。",
  "Complexity sets the picture: simpler ones up to 3, numbered squares from 4, and from 7 a bigger copy.": "複雑さで絵が変わります：3までは簡単な絵、4からマスに番号、7からは大きく写します。",
- "Complexity sets the rounds (2 to 4) and how long the words are: shortest first.": "むずかしさで回戦の数（2〜4）と言葉の長さが決まります。短い言葉から始まります。",
+ "Complexity sets the rounds (2 to 4) and how hard the words are to spell: easiest first.": "むずかしさで回戦の数（2〜4）と、つづりのむずかしさが決まります。やさしい言葉から始まります。",
  "Complexity sets the sentences: a few words, then a sentence, then two.": "難しさで、文が決まります：いくつかの言葉、次に1つの文、次に2つの文。",
  "Complexity sets the sentences: shorter ones up to 3; from 7 the word bank has two words too many.": "難しさで、文が決まります：3までは短い文。7からは言葉のリストに2つ多く言葉が入ります。",
  "Complexity sets the spacing: an inch apart at 1, down to 5 mm at 10.": "難しさで、間隔が決まります：1では1インチ、10では5 mmまで狭くなります。",

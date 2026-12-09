@@ -8,6 +8,7 @@ from inkengine import i18n
 from inkengine.canvas import RecordingCanvas
 from inkengine.page import Settings, design_box, geometry, has_answer, single_page
 from inkengine.patterns import GENERATORS, spelltest
+from inkengine.patterns.spelling import difficulty, tricks
 from inkengine.patterns.words import THEMES
 from inkengine.rng import mulberry32
 
@@ -52,11 +53,30 @@ def test_complexity_sets_the_rounds():
 def test_rounds_get_harder_and_spare_words_are_the_hardest():
     for theme in ("animals", "space", "ocean"):
         sheet = _sheet(6, theme=theme)
-        lengths = [len(w) for r in sheet["rounds"] for w in r] + [len(w) for w in sheet["spare"]]
-        assert lengths == sorted(lengths)
+        scores = [difficulty(w) for r in sheet["rounds"] for w in r] + [difficulty(w) for w in sheet["spare"]]
+        assert scores == sorted(scores)
         assert len(sheet["spare"]) == spelltest.BEE_SPARE
         words = [w for r in sheet["rounds"] for w in r] + sheet["spare"]
         assert len(words) == len(set(words)) and set(words) <= set(THEMES[theme].split())
+
+
+def test_a_short_word_hard_to_spell_comes_after_a_longer_easy_one():
+    assert difficulty("rhythm") > difficulty("planet") and difficulty("knight") > difficulty("parrot")
+    assert difficulty("giraffe") > difficulty("penguin")   # the same length near enough: ff and a silent e
+    sheet = _sheet(5, theme="custom", own="rhythm, planet, cat, knight, garden, sun")
+    words = [w for r in sheet["rounds"] for w in r]
+    assert words.index("rhythm") > words.index("planet") and words.index("knight") > words.index("garden")
+    assert words[:2] in (["cat", "sun"], ["sun", "cat"])
+
+
+@pytest.mark.parametrize("lang, easy, hard", [
+    ("fr", "chat", "oiseau"), ("de", "Hund", "Fahrrad"), ("es", "gato", "hormiga"), ("it", "cane", "coniglio"),
+    ("pt", "gato", "coelho"), ("nl", "kat", "trein"), ("sv", "katt", "hjort"), ("pl", "kot", "żyrafa"),
+    ("ru", "кот", "лестница"), ("uk", "кіт", "сьогодні"), ("ar", "قط", "أرنب"), ("he", "דג", "צבע"),
+])
+def test_each_language_has_its_own_spots(lang, easy, hard):
+    assert difficulty(hard, lang) > difficulty(easy, lang) and tricks(hard, lang)
+    assert difficulty("猫", "zh") == 1 and difficulty("ねこ", "ja") == 2   # no rules: its length
 
 
 def test_the_youngest_get_the_shortest_words_and_the_oldest_the_longest():
