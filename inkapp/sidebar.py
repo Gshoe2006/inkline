@@ -17,7 +17,7 @@ from inkengine import ages, arrange, book, cbn, curriculum, i18n, pack, photo, p
 from inkengine.i18n import tr
 from inkengine.page import DIGITS, PAGE_KEYS, PANELS, SHEETS, Settings, has_answer, pattern_name, sheet_gens, single_page
 from inkengine.patterns import (NAMES, WRITES_NAME, blanks, bonds, bingo, clock, coords, drawread, early, crossword, cryptogram, fractions, ladder, lscwc, memory, phonics, planner,
-                                reward, ruled, maths, maze, money, name, scramble, speed, spot, trace, vocab, wordday, words,
+                                reward, ruled, maths, maze, money, name, scramble, speed, spelltest, spot, trace, vocab, wordday, words,
                                 frames, glass, charts, column)
 
 from . import jobs, theme, thumbs
@@ -34,7 +34,7 @@ GEN_OPTIONS = [("mandala", "Mandala (colouring page)"), ("maze", "Maze"), ("truc
                ("trace", "Handwriting (letters and words to trace)"), ("crossword", "Crossword"),
                ("clock", "Telling the time (clock faces)"),
                ("scramble", "Unscramble (mixed-up words)"),
-               ("spelltest", "Spelling test (lines to write words read aloud)"),
+               ("spelltest", "Spelling test (lines to write words read aloud, or a spelling bee)"),
                ("fractions", "Fractions, number lines and times grids"),
                ("symmetry", "Symmetry (shade the mirror half)"),
                ("ruled", "Graph and lined paper"), ("reward", "Reward charts and certificates"),
@@ -98,6 +98,7 @@ COMPLEXITY_HINTS = {
     "phonics": "Complexity sets how many sounds (2 to 4) and words; with Sounds on Automatic, the stage too.",
     "wordday": "Complexity sets Inkline's word for the age and, with Boxes on Automatic, the boxes.",
     "vocab": "Complexity sets how many words (4 to 8) and, with Sections on Automatic, the sections.",
+    "spelltest/bee": "Complexity sets the rounds (2 to 4) and how long the words are: shortest first.",
     "vocab/custom": "Your words are all used, up to 10; with Sections on Automatic, Complexity sets the sections.",
     "blanks": "Complexity sets the sentences: shorter ones up to 3; from 7 the word bank has two words too many.",
     "clock": "Complexity goes from o'clock and half past to quarters, five minutes and any minute.",
@@ -144,7 +145,8 @@ def complexity_hint(s):
     """What Complexity does for the pattern chosen, in English (for tr), or "" when there's nothing to say."""
     kind = {"cryptogram": s.crypto_source == "custom" and "custom", "drawread": s.draw_source == "custom" and "custom",
             "coords": s.coord_kind == "battle" and "battle", "memory": s.memory_kind == "custom" and "custom",
-            "vocab": s.vocab_theme == "custom" and "custom"}.get(s.gen)
+            "vocab": s.vocab_theme == "custom" and "custom",
+            "spelltest": s.spell_kind == "bee" and "bee"}.get(s.gen)
     if kind:
         return COMPLEXITY_HINTS.get(f"{s.gen}/{kind}", "")
     return COMPLEXITY_HINTS.get(s.gen, "")
@@ -1092,6 +1094,15 @@ class Sidebar(QFrame):
         self._word_lists_button(self.ws_words_row, "ws_words")
         self._reading_hint("ws_words", self.ws_words_row, self.words_opts, "words")
         self.ws_note = self.words_opts.add(Hint())
+
+    def _panel_spell(self):
+        self.spell_opts = SubOptions()
+        self.spell_kind = self._combo("spell_kind", list(spelltest.MODES.items()))
+        self.spell_opts.add(OptionRow("Mode", self.spell_kind))
+        self.spell_note = self.spell_opts.add(Hint("The caller's sheet: the words in rounds, spare words and a table of spellers."))
+
+    def _sync_spell(self, s):
+        self.spell_note.setVisible(s.spell_kind == "bee")
 
     def _panel_maze(self):
         self.maze_opts = SubOptions()
@@ -2348,6 +2359,8 @@ def _page_detail(gen, p):
     if gen == "phonics":
         stage = p.get("phonics_stage", "auto")
         return tr(phonics.STAGES_NAMES[stage]) if stage in ("1", "2", "3") else ""
+    if gen == "spelltest":
+        return tr(spelltest.MODES["bee"]) if p.get("spell_kind") == "bee" else ""
     if gen == "wordday":
         return wordday.clean_word(p.get("wotd_word", ""))
     if gen == "vocab":
@@ -2456,6 +2469,7 @@ WORD_GENS = ("words", "scramble", "spelltest", "lscwc")   # the patterns whose w
 # (Sidebar.build_panel). tests/test_lazy_panels.py checks this table against what each _panel_ method makes.
 PATTERN_PANELS = {
     "words": (WORD_GENS, "words_opts ws_note ws_theme ws_words ws_words_row"),
+    "spell": (("spelltest",), "spell_kind spell_note spell_opts"),
     "maze": (("maze",), "maze_opts maze_shape maze_word maze_word_row"),
     "name": (("name",), "name_bg name_opts name_text"),
     "spot": (("spot",), "spot_base spot_opts"),

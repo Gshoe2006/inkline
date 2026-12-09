@@ -39,7 +39,7 @@ Wybierz wzór w sekcji **Twórz**: z galerii, z listy **Wzór** albo przez **Wsz
 ## Czytanie i pisanie
 
 - **Pisanie**: **Obrysuj** litery, liczby, swoje słowa albo imię, literami drukowanymi lub pismem łączonym, w szkolnym stylu twojego kraju (**Styl**).
-- **Dyktando** i **Popatrz, powiedz, zakryj, napisz, sprawdź**: linie na słowa do nauki pisowni; złóż kartkę wzdłuż przerywanej linii, żeby je zakryć.
+- **Dyktando** i **Popatrz, powiedz, zakryj, napisz, sprawdź**: linie na słowa do nauki pisowni; złóż kartkę wzdłuż przerywanej linii, żeby je zakryć. **Tryb** tworzy kartkę na konkurs literowania.
 - **Czytanie ze zrozumieniem**: tekst dopasowany do wieku, z pytaniami.
 - **Narysuj, co czytasz**: **Zdania** z ramką do rysowania.
 - **Drabinka słów**: zmieniaj po jednej literze; **Wskazówka** może zaznaczać literę, która się zmienia.

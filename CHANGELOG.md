@@ -6,6 +6,86 @@ To release a new version, add a section headed `## <version>` (the same text as 
 pull request that bumps `VERSION`. When it merges, `.github/workflows/release.yml` builds the packages
 and publishes a GitHub Release with that section as its notes.
 
+## 8.0.0 - 2026-12-09
+
+Inkline 8.0 plans a whole term of worksheet packs, gathers a week's printing into one queue, and adds large print, learning goals, a reading level check, vocabulary sheets, spelling bees and pictures in free layout.
+
+### What's new
+
+**Planning and printing**
+- **A term of worksheet packs.** Move **Weeks** (Booklet → Worksheet pack) above 1 to plan a term: up to eight weeks in one booklet, each a little harder than the last. Every week gets a new theme, new sight words or your next week's spelling words (put a `;` between weeks).
+- **Preview a worksheet pack.** **Preview…** beside the Make button shows the sheets before they're made, without changing anything. **New design** draws them again with new puzzles, and the button at the bottom makes exactly the sheets shown.
+- **Print queue.** **File → Add to print queue** (Ctrl+Shift+P) gathers the week's sheets as you make them, each with its own paper, copies and names. **File → Print queue…** prints them all through one print dialog or saves them as one PDF. The queue is kept until it's printed.
+- **Import names.** **Import names…** (Print → Copies and names) takes a class list from your school's system: Excel, LibreOffice, CSV or a text file. Inkline finds the first names (preferred names where the list has them) and the surnames, adds a surname's initial where two children share a first name, and shows the names before they go in. The file never leaves your computer.
+- **Learning goals.** **Page text → Learning goal** prints, in small type under the design, the goal a page practises, from England's National Curriculum or the US Common Core, in its published wording. It follows the page: sums up to 20 are Year 1, sums up to 1000 Year 3. You can also find patterns by year, grade or standard.
+
+**New sheets**
+- **Vocabulary.** A theme's words or your own (`word: meaning`), each with what it means. Children match each word to its meaning with a line, write the word for each meaning from a word bank, and use some of the words in sentences. **Complexity** sets how many words (4 to 8) and, with **Sections** on Automatic, which sections. The answer page draws the lines and writes the words in.
+- **Spelling bee.** **Mode** on the Spelling test makes the caller's sheet for a spelling bee played aloud: the words in rounds that get harder, a box to tick beside each one, spare words for a tie, and a table of spellers with a box for each round. **Complexity** sets the rounds (2 to 4) and how long the words are; your own spelling words work too.
+- **Pictures in free layout.** **Add** now puts in pictures as well as designs and text: Inkline's own line pictures, or your own photo or drawing in black and white, with its own **Style**, **Brightness** and **Contrast**.
+
+**Reading and access**
+- **Large print.** **Page text → Large print** makes the page text half as big again and the lines bolder. Where a pattern's words or numbers would be small, it has fewer, bigger boxes (about 16 pt, as large-print guidance asks).
+- **Reading level.** A note under every field where you type a page's own sentences or words says how hard they are to read in Inkline's ages, and names words that may be hard for the age chosen. It measures them against Inkline's own reading passages, in each of its languages.
+
+**Sharing and scripts**
+- **Share in the gallery.** **File → Share in the gallery…** offers your design to the shared gallery. It asks for a name, the ages and languages it suits and an optional author name, and checks there's nothing personal in it. It then opens the gallery's form on GitHub, filled in. Nothing is sent until you press Submit there.
+- **`inkline make`** makes what the window's **Save PDF** makes, without opening the window: a page, a booklet, a worksheet pack or term, or a class set with a name and level on each copy. It's for scripts, such as sheets for every class each week. See docs/command-line.md.
+
+Every new sheet and option is in the user guide and works in all of Inkline's languages, including right to left in Arabic and Hebrew. The pages you already make are drawn exactly as before. Inkengine is now 1.7.0 (**Help → About Inkline**, `inkline --version`).
+
+### Upgrading
+
+Nothing changes in what Inkline needs. Your presets, settings, projects, recent files and printer carry over. If you have 5.6 or later, Inkline offers this update itself (**Help → Check for updates…**); otherwise, install it as below.
+
+**Windows**
+Run `inkline-8.0.0-windows-setup.exe`, or unzip `inkline-8.0.0-windows-portable.zip` and run `Inkline\Inkline.exe`.
+
+**macOS**
+Open `inkline-8.0.0-macos.dmg` and drag Inkline to Applications. It isn't signed by Apple yet, so the first time, Control-click Inkline and choose **Open**.
+
+**Debian / Ubuntu / Linux Mint / Pop!_OS / Raspberry Pi OS**
+```sh
+sudo apt install ./inkline_8.0.0-1_amd64.deb     # or _arm64.deb on ARM64
+```
+
+**Fedora / openSUSE**
+```sh
+sudo dnf install ./inkline-8.0.0-1.x86_64.rpm    # or .aarch64.rpm; openSUSE: sudo zypper install --allow-unsigned-rpm …
+```
+
+**Arch / CachyOS / Manjaro**
+```sh
+sudo pacman -U inkline-8.0.0-1-any.pkg.tar.zst
+```
+
+**Snap**
+```sh
+sudo snap install --dangerous ./inkline_8.0.0_amd64.snap   # or _arm64.snap
+```
+
+**Any distro, nothing installed**
+```sh
+chmod +x inkline-8.0.0-x86_64.AppImage && ./inkline-8.0.0-x86_64.AppImage   # or -aarch64.AppImage
+```
+
+**Any other distro**
+```sh
+sh inkline-8.0.0.run            # or --system for every user
+```
+
+**Flatpak**
+```sh
+flatpak install --user inkline-8.0.0.flatpak
+```
+
+**Android** (phones and tablets with Android 9 or later)
+Download `inkline-8.0.0-android-aarch64.apk` on the phone (`-x86_64.apk` for an emulator or a Chromebook with an Intel or AMD processor) and open it. Android asks once to allow installing apps from your browser or file manager.
+
+### Found a problem?
+
+Please open an issue saying what you did, what you expected, and what happened. Include your system (distro, Windows or macOS version), and the printer if it's about printing.
+
 ## 7.6.0 - 2026-12-04
 
 Inkline 7.6 has two more number puzzles, Killer sudoku and Number path, a ready-made booklet of number puzzles, and a way to say how hard each puzzle is.

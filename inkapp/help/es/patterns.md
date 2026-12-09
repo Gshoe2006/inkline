@@ -39,7 +39,7 @@ Elige un diseño en **Crear**: en la galería, en la lista **Diseño** o en **To
 ## Leer y escribir
 
 - **Caligrafía**: **Repasar** letras, números, tus palabras o un nombre, en letra de imprenta o ligada, con el **Estilo** escolar de tu país.
-- **Dictado** y **Mira, di, tapa, escribe y comprueba**: líneas para las palabras de ortografía; dobla por la línea discontinua para taparlas.
+- **Dictado** y **Mira, di, tapa, escribe y comprueba**: líneas para las palabras de ortografía; dobla por la línea discontinua para taparlas. **Modo** prepara una hoja para un concurso de deletreo.
 - **Comprensión lectora**: un texto para la edad, con preguntas.
 - **Dibuja lo que lees**: **Frases** con un recuadro para dibujar.
 - **Escalera de palabras**: cambia una letra cada vez; **Pista** puede marcar la letra que cambia.

@@ -39,7 +39,7 @@ Välj ett mönster under **Skapa**: i galleriet, i listan **Mönster** eller med
 ## Läsa och skriva
 
 - **Skrivning**: **Spåra** bokstäver, siffror, dina ord eller ett namn, med tryckbokstäver eller skrivstil, i ditt lands skolstil (**Stil**).
-- **Stavningsprov** och **Titta, säg, täck över, skriv, kontrollera**: linjer för stavningsord; vik längs den streckade linjen för att täcka över dem.
+- **Stavningsprov** och **Titta, säg, täck över, skriv, kontrollera**: linjer för stavningsord; vik längs den streckade linjen för att täcka över dem. **Läge** gör ett blad för en stavningstävling.
 - **Läsförståelse**: en text för åldern, med frågor.
 - **Rita det du läser**: **Meningar** med en ruta att rita i.
 - **Ordstege**: byt en bokstav i taget; **Ledtråd** kan markera bokstaven som ändras.

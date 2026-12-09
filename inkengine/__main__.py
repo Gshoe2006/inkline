@@ -54,6 +54,7 @@ For what the window's Save PDF makes (class sets, templates, projects, worksheet
     python3 -m inkengine bonds --bonds-to 20 --bonds-style bar --answers -o bonds.pdf    (number bonds)
     python3 -m inkengine phonics --sounds 2 --cut --answers -o sounds.pdf    (phonics sound sort)
     python3 -m inkengine wordday --day-word enormous -o word.pdf    (word of the day)
+    python3 -m inkengine spelltest --bee --theme space -o bee.pdf    (a spelling bee's caller sheet)
     python3 -m inkengine vocab --vocab-from space --sections all --answers -o vocab.pdf    (vocabulary)
     python3 -m inkengine vocab --meanings "enormous: very big; fragile: easily broken" -o mywords.pdf
     python3 -m inkengine blanks --blank-words "jump, happy; The [dog] barked." --answers -o gaps.pdf
@@ -122,6 +123,7 @@ def main(argv=None):
     ws.add_argument("--cut", action="store_true", help="sound sort: cut out the words and stick them in")
     ws.add_argument("--day-word", default="", help="word of the day: the word (default: one of Inkline's for the age)")
     ws.add_argument("--boxes", default="auto", choices=sorted(wordday.BOXES), help="word of the day: which boxes")
+    ws.add_argument("--bee", action="store_true", help="spelling test: a spelling bee's caller sheet instead")
     ws.add_argument("--vocab-from", default="animals", choices=sorted(t for t in vocab.SOURCES if t != "custom"),
                     help="vocabulary: the theme its words come from")
     ws.add_argument("--meanings", default="", help='vocabulary: your own words, e.g. "enormous: very big; fragile: easily broken"')
@@ -205,7 +207,7 @@ def main(argv=None):
                  phonics_stage=a.sounds, phonics_task="cut" if a.cut else "write",
                  wotd_word=wordday.clean_word(a.day_word), wotd_boxes=a.boxes,
                  vocab_theme="custom" if a.meanings.strip() else a.vocab_from, vocab_words=a.meanings[:vocab.MAX_TEXT],
-                 vocab_kind=a.sections,
+                 vocab_kind=a.sections, spell_kind="bee" if a.bee else "test",
                  blanks_source="custom" if a.blank_words.strip() else "sentences", blanks_text=a.blank_words[:blanks.MAX_TEXT],
                  blanks_bank=not a.no_word_bank, read_dir="down" if a.down else "across",
                  trace_dir="down" if a.down else "across", trace_source="strokes" if a.stroke_order else "upper",

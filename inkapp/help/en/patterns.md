@@ -31,14 +31,14 @@ Choose a pattern on **Create**, from the gallery, the **Pattern** list or **All 
 - **Early maths**: **Pictures** chooses ten frames, number bonds, tens and ones, or counting, for ages 4–6.
 - **Telling the time**: **Clocks** to read, hands to draw, or both.
 - **Fractions and number lines**: **Worksheet** chooses fractions of shapes, number lines or a times grid.
-- **Coordinate grid**: plot points to draw a picture, or Battleships for two.
+- **Coordinate grid**: plot points for a picture, or Battleships for two.
 - **Written methods**: **Method** chooses column adding, taking away, multiplication or short division.
 - **Charts and data**: **Chart** chooses a tally chart, pictogram or bar chart, with questions.
 
 ## Reading and writing
 
 - **Handwriting**: **Trace** letters, numbers, your words or a name, in print or joined-up letters, in your country's school **Style**. In Japanese and Chinese, **Stroke order** numbers each kanji or hanzi's strokes and builds it up stroke by stroke.
-- **Spelling test** and **Look, say, cover, write, check**: lines for spelling words; fold along the dashed line to cover them.
+- **Spelling test** and **Look, say, cover, write, check**: lines for spelling words, folded to cover them. **Mode** makes a spelling bee sheet.
 - **Reading comprehension**: a passage for the age, with questions; in Japanese and Chinese, **Writing direction** can set it in columns.
 - **Draw what you read**: **Sentences** with a box to draw in.
 - **Word ladder**: change one letter at a time; **Clue** can mark the letter that changes.

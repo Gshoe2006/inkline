@@ -39,7 +39,7 @@ Escolha um modelo em **Criar**: na galeria, na lista **Modelo** ou em **Todos os
 ## Ler e escrever
 
 - **Caligrafia**: **Cobrir** letras, números, as suas palavras ou um nome, em letra de forma ou cursiva, no **Estilo** escolar do seu país.
-- **Ditado** e **Olhe, diga, cubra, escreva, confira**: linhas para as palavras do ditado; dobre na linha tracejada para cobri-las.
+- **Ditado** e **Olhe, diga, cubra, escreva, confira**: linhas para as palavras do ditado; dobre na linha tracejada para cobri-las. **Modo** prepara uma folha para um concurso de soletrar.
 - **Interpretação de texto**: um texto para a idade, com perguntas.
 - **Desenhe o que você lê**: **Frases** com um quadro para desenhar.
 - **Escada de palavras**: troque uma letra por vez; **Dica** pode marcar a letra que muda.

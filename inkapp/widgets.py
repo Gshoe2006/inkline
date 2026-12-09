@@ -42,6 +42,8 @@ OPTION_TIPS = {("sheet", "halves"): "Two, one above the other", ("sheet", "sides
                ("phonics_task", "cut"): "Cut out the words and stick them in",
                ("wotd_boxes", "young"): "Write, spell, clap, draw and a sentence",
                ("wotd_boxes", "vocab"): "What it means, same and opposite, a sentence",
+               ("spell_kind", "test"): "Numbered lines to write the words you read aloud",
+               ("spell_kind", "bee"): "Your sheet for a spelling bee: rounds of words, spare words, the spellers",
                ("vocab_kind", "auto"): "As Complexity sets it",
                ("vocab_kind", "match"): "Draw a line from each word to its meaning",
                ("vocab_kind", "write"): "Match them, then write the word for each meaning",
