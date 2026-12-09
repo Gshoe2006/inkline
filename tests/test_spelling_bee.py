@@ -175,3 +175,31 @@ def test_a_bee_with_meanings_fits_the_page_in_each_language(lang, orient):
         assert out["meanings"]
         for text, left, right, y in ctx.texts:
             assert box.x - 2 <= left and right <= box.x + box.w + 2 and box.y <= y <= box.y + box.h + 2, (lang, c, text)
+
+
+def test_the_sidebar_offers_bee_words_only_for_a_bee_and_hides_words_from_for_inklines(tmp_path, monkeypatch):
+    monkeypatch.setenv("INKLINE_CONFIG_DIR", str(tmp_path))
+    from inkapp.window import Window
+    from helpers import settle_layouts
+    w = Window("8.1.0", remember=False)
+    w.show()
+    try:
+        sb = w.sidebar
+
+        def pick(combo, value):
+            combo.set_value(value)
+            settle_layouts()
+
+        pick(sb.gen, "spelltest")
+        assert not sb.shown(sb.bee_from_row) and sb.shown(sb.ws_theme_row)
+        pick(sb.spell_kind, "bee")
+        assert sb.shown(sb.bee_from_row) and sb.shown(sb.ws_theme_row)
+        pick(sb.bee_from, "words")
+        assert w.state.settings.bee_from == "words" and not sb.shown(sb.ws_theme_row)
+        pick(sb.spell_kind, "test")   # back to a test: its words from Words from again
+        assert not sb.shown(sb.bee_from_row) and sb.shown(sb.ws_theme_row)
+        pick(sb.gen, "words")   # another pattern sharing Words from: there as ever
+        assert sb.shown(sb.ws_theme_row)
+    finally:
+        w.close()
+        w.deleteLater()

@@ -24,7 +24,7 @@ from .words import THEMES, THEMES_BY_LANGUAGE, word_pool
 
 MAX_OWN = 20
 MODES = {"test": "Spelling test", "bee": "Spelling bee"}
-BEE_FROM = {"theme": "Words from: a theme or your own", "words": "Inkline's words, with what they mean"}
+BEE_FROM = {"theme": "A theme or your own words", "words": "Inkline's words (with meanings)"}
 BEE_PER_ROUND_MEANINGS = 5   # a word and its meaning take a line each: fewer to a round
 BEE_MAX_OWN = 40
 BEE_PER_ROUND = 6

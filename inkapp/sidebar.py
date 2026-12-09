@@ -2474,7 +2474,7 @@ WORD_GENS = ("words", "scramble", "spelltest", "lscwc")   # the patterns whose w
 # choose: each panel is built the first time its pattern is chosen, or one of its attributes is read
 # (Sidebar.build_panel). tests/test_lazy_panels.py checks this table against what each _panel_ method makes.
 PATTERN_PANELS = {
-    "words": (WORD_GENS, "words_opts ws_note ws_theme ws_words ws_words_row"),
+    "words": (WORD_GENS, "words_opts ws_note ws_theme ws_theme_row ws_words ws_words_row"),
     "spell": (("spelltest",), "bee_from bee_from_row spell_kind spell_note spell_opts"),
     "maze": (("maze",), "maze_opts maze_shape maze_word maze_word_row"),
     "name": (("name",), "name_bg name_opts name_text"),
