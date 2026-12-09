@@ -76,6 +76,7 @@
   "wotd_boxes": "auto",
   "vocab_kind": "auto",
   "spell_kind": "test",
+  "bee_from": "theme",
   "vocab_theme": "words",
   "vocab_words": "",
   "blanks_source": "sentences",
