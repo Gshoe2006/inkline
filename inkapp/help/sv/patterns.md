@@ -45,6 +45,7 @@ Välj ett mönster under **Skapa**: i galleriet, i listan **Mönster** eller med
 - **Ordstege**: byt en bokstav i taget; **Ledtråd** kan markera bokstaven som ändras.
 - **Ljudsortering**: ord att sortera i kolumner efter sina ljud; **Ljud** väljer steget och **Uppgift** om orden skrivs in eller klipps ut och klistras in (**Klippa ut**).
 - **Dagens ord**: skriv ett **Ord**, eller lämna tomt för ett ord för åldern; **Rutor** väljer vad som finns på bladet.
+- **Ordförråd**: para ihop ord med betydelser, skriv dem och använd dem.
 - **Fyll i luckorna**: **Meningar** från Inkline, eller **Dina ord**: ord, eller meningar med det saknade ordet inom [hakparenteser].
 - **Serier och berättelseplaner**: **Mall** väljer en serie, en berättelsekarta (början, mitten och slutet, eller personer, miljö, problem, vad som händer och hur det slutar) eller en skrivmall.
 

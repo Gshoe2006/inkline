@@ -45,6 +45,7 @@ Elige un diseño en **Crear**: en la galería, en la lista **Diseño** o en **To
 - **Escalera de palabras**: cambia una letra cada vez; **Pista** puede marcar la letra que cambia.
 - **Clasificar sonidos**: palabras para clasificar en columnas por sus sonidos; **Sonidos** elige la etapa y **Tarea** si se escriben o se recortan y pegan (**Recortar**).
 - **Palabra del día**: escribe una **Palabra** o déjala vacía para que Inkline elija una para la edad; **Recuadros** elige lo que sale en la hoja.
+- **Vocabulario**: une palabras con su significado, escríbelas y úsalas.
 - **Completa los huecos**: las **Frases** de Inkline o **Tus palabras**: palabras, o frases con la palabra que falta entre [corchetes].
 - **Viñetas y planificador de cuentos**: **Plantilla** elige una tira cómica, un mapa del cuento (inicio, nudo y desenlace, o personajes, lugar, problema, qué pasa y cómo termina) o una plantilla de escritura.
 

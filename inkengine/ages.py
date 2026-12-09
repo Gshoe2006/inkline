@@ -61,6 +61,7 @@ COMPLEXITY = {
     "bonds":     {"4-6": 2, "7-9": 5, "10+": 8},
     "phonics":   {"4-6": 2, "7-9": 5, "10+": 8},
     "wordday":   {"4-6": 2, "7-9": 5, "10+": 9},
+    "vocab":     {"4-6": 2, "7-9": 5, "10+": 9},
     "blanks":    {"4-6": 2, "7-9": 5, "10+": 8},
 }
 # what else an age sets, whatever the pattern

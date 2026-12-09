@@ -45,6 +45,7 @@ Kies een soort onder **Maken**: in de galerij, de lijst **Soort** of **Alle soor
 - **Woordladder**: verander telkens één letter; **Hint** kan de letter markeren die verandert.
 - **Klanken sorteren**: woorden in kolommen sorteren op hun klanken; **Klanken** kiest de fase en **Opdracht** of ze worden geschreven of geknipt en geplakt (**Knippen**).
 - **Woord van de dag**: typ een **Woord**, of laat het leeg voor een woord voor de leeftijd; **Vakken** kiest wat er op het blad staat.
+- **Woordenschat**: woorden aan hun betekenis koppelen, schrijven en gebruiken.
 - **Invuloefening**: **Zinnen** van Inkline, of **Jouw woorden**: woorden, of zinnen met het ontbrekende woord tussen [haken].
 - **Strips en verhaalplannen**: **Kaders** kiest een stripverhaal, een verhaalplan (begin, midden en einde, of personages, plaats, probleem, wat er gebeurt en hoe het afloopt) of een schrijfkader.
 

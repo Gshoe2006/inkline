@@ -1,6 +1,6 @@
 # Patterns
 
-Choose a pattern on **Create**, from the gallery, the **Pattern** list or **All patterns…**. Every pattern has **Complexity** and **Line weight**; the hint under Complexity says what it changes for that pattern. **Age** sets them to suit a child. Most puzzles get an answer page (see [Booklets](booklets-and-worksheet-packs.md) and [Class sets](class-sets-and-copies.md)).
+Choose a pattern on **Create**, from the gallery, the **Pattern** list or **All patterns…**. Every pattern has **Complexity** and **Line weight**; Complexity's hint says what it changes. **Age** sets them to suit a child. Most puzzles get an answer page (see [Booklets](booklets-and-worksheet-packs.md) and [Class sets](class-sets-and-copies.md)).
 
 **On the sheet** puts two to four designs on one page; they share Complexity and the options.
 
@@ -15,7 +15,7 @@ Choose a pattern on **Create**, from the gallery, the **Pattern** list or **All 
 ## Puzzles
 
 - **Maze**: **Maze shape** can be a heart, star, fish, house or **A word or name**.
-- **Dot-to-dot**, **Sudoku**, **Kakuro** and **Nonogram**: every sudoku, kakuro and nonogram has exactly one solution.
+- **Dot-to-dot**, **Sudoku**, **Kakuro** and **Nonogram**: each has exactly one solution.
 - **Word search** and **Crossword**: **Words from** a theme, sight words or **Your own list**.
 - **Spot the difference**: **Picture** chooses the drawing.
 - **Unscramble**: **Mixed-up letters** or **Missing letters**.
@@ -44,6 +44,7 @@ Choose a pattern on **Create**, from the gallery, the **Pattern** list or **All 
 - **Word ladder**: change one letter at a time; **Clue** can mark the letter that changes.
 - **Sound sort**: words to sort by their sounds, written in or cut out and stuck.
 - **Word of the day**: type a **Word**, or none for one for the age; **Boxes** chooses what's on the sheet.
+- **Vocabulary**: match words to meanings, write and use them.
 - **Fill in the blanks**: Inkline's **Sentences**, or **Your words**: words, or sentences with the missing word in [brackets].
 - **Comic and story frames**: **Frames** chooses a comic strip, a story map or a writing frame.
 

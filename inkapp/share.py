@@ -46,7 +46,7 @@ PERSONAL = [
 ]
 # settings in which a teacher types their own words: a template with any is for that language
 TYPED = ("ws_words", "pack_words", "bingo_words", "memory_words", "crypto_text", "draw_text", "blanks_text",
-         "trace_text", "cross_words", "wotd_word", "reward_text")
+         "trace_text", "cross_words", "vocab_words", "wotd_word", "reward_text")
 
 
 class ShareError(Exception):

@@ -45,6 +45,7 @@ Wybierz wzór w sekcji **Twórz**: z galerii, z listy **Wzór** albo przez **Wsz
 - **Drabinka słów**: zmieniaj po jednej literze; **Wskazówka** może zaznaczać literę, która się zmienia.
 - **Sortowanie głosek**: słowa do posortowania w kolumnach według głosek; **Głoski** wybiera etap, a **Zadanie**, czy słowa się wpisuje, czy wycina i wkleja (**Wytnij**).
 - **Słowo dnia**: wpisz **Słowo** albo zostaw puste, a Inkline wybierze słowo dla wieku; **Pola** wybiera, co jest na kartce.
+- **Słownictwo**: połącz słowa ze znaczeniami, napisz je i użyj ich.
 - **Uzupełnij luki**: **Zdania** Inkline albo **Twoje słowa**: słowa lub zdania z brakującym słowem w [nawiasach].
 - **Komiksy i plany opowiadań**: **Szablon** wybiera komiks, plan opowiadania (początek, rozwinięcie i zakończenie albo postacie, miejsce akcji, problem, co się dzieje i jak się kończy) lub szablon do pisania.
 

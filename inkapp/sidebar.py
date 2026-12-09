@@ -17,7 +17,7 @@ from inkengine import ages, arrange, book, cbn, curriculum, i18n, pack, photo, p
 from inkengine.i18n import tr
 from inkengine.page import DIGITS, PAGE_KEYS, PANELS, SHEETS, Settings, has_answer, pattern_name, sheet_gens, single_page
 from inkengine.patterns import (NAMES, WRITES_NAME, blanks, bonds, bingo, clock, coords, drawread, early, crossword, cryptogram, fractions, ladder, lscwc, memory, phonics, planner,
-                                reward, ruled, maths, maze, money, name, scramble, speed, spot, trace, wordday, words,
+                                reward, ruled, maths, maze, money, name, scramble, speed, spot, trace, vocab, wordday, words,
                                 frames, glass, charts, column)
 
 from . import jobs, theme, thumbs
@@ -54,6 +54,7 @@ GEN_OPTIONS = [("mandala", "Mandala (colouring page)"), ("maze", "Maze"), ("truc
                ("phonics", "Sound sort (sort words into columns by their sounds)"),
                ("wordday", "Word of the day (write it, draw it, say what it means)"),
                ("blanks", "Fill in the blanks (sentences with a word missing, and a word bank)"),
+               ("vocab", "Vocabulary (match words to their meanings, write them and use them)"),
                ("gridcopy", "Copy the grid (copy a picture square by square)"),
                ("frames", "Comic strips and story frames (panels, story maps, writing frames)"),
                ("glass", "Stained glass (a window of pieces to colour)"),
@@ -96,6 +97,8 @@ COMPLEXITY_HINTS = {
     "bonds": "With Numbers on Automatic: up to 10 at 1, 20 at 4 and 100 at 7 (in tens below 8).",
     "phonics": "Complexity sets how many sounds (2 to 4) and words; with Sounds on Automatic, the stage too.",
     "wordday": "Complexity sets Inkline's word for the age and, with Boxes on Automatic, the boxes.",
+    "vocab": "Complexity sets how many words (4 to 8) and, with Sections on Automatic, the sections.",
+    "vocab/custom": "Your words are all used, up to 10; with Sections on Automatic, Complexity sets the sections.",
     "blanks": "Complexity sets the sentences: shorter ones up to 3; from 7 the word bank has two words too many.",
     "clock": "Complexity goes from o'clock and half past to quarters, five minutes and any minute.",
     "gridcopy": "Complexity sets the picture: simpler ones up to 3, numbered squares from 4, and from 7 a bigger copy.",
@@ -140,7 +143,8 @@ TEXT_SIZES = (10, 12, 14, 16, 18, 24, 32, 48, 72)   # Arrange: a text box's size
 def complexity_hint(s):
     """What Complexity does for the pattern chosen, in English (for tr), or "" when there's nothing to say."""
     kind = {"cryptogram": s.crypto_source == "custom" and "custom", "drawread": s.draw_source == "custom" and "custom",
-            "coords": s.coord_kind == "battle" and "battle", "memory": s.memory_kind == "custom" and "custom"}.get(s.gen)
+            "coords": s.coord_kind == "battle" and "battle", "memory": s.memory_kind == "custom" and "custom",
+            "vocab": s.vocab_theme == "custom" and "custom"}.get(s.gen)
     if kind:
         return COMPLEXITY_HINTS.get(f"{s.gen}/{kind}", "")
     return COMPLEXITY_HINTS.get(s.gen, "")
@@ -1289,6 +1293,19 @@ class Sidebar(QFrame):
         self.blanks_bank_check = self.blanks_opts.add(self._check("blanks_bank", "A word bank to choose from"))
         self.blanks_note = self.blanks_opts.add(Hint())
 
+    def _panel_vocab(self):
+        self.vocab_opts = SubOptions()
+        self.vocab_theme = self._combo("vocab_theme", list(vocab.SOURCES.items()))
+        self.vocab_kind = self._combo("vocab_kind", list(vocab.KINDS.items()))
+        self.vocab_opts.add(OptionRow("Words from", self.vocab_theme))
+        self.vocab_opts.add(OptionRow("Sections", self.vocab_kind))
+        self.vocab_words = self._text("vocab_words", "e.g. enormous: very big; fragile: easily broken", vocab.MAX_TEXT)
+        self.vocab_words_row = self.vocab_opts.add(OptionRow("Your words and meanings", self.vocab_words))
+        self._word_lists_button(self.vocab_words_row, "vocab_words")
+        self._reading_hint("vocab_words", self.vocab_words_row, self.vocab_opts, "clues")
+        self.vocab_words_hint = self.vocab_opts.add(Hint("Each as word: meaning, separated by ;"))
+        self.vocab_note = self.vocab_opts.add(Hint())
+
     def _panel_clock(self):
         self.clock_opts = SubOptions()
         self.clock_task = self._combo("clock_task", list(clock.TASKS.items()))
@@ -1461,6 +1478,12 @@ class Sidebar(QFrame):
         self.blanks_text_row.setVisible(s.blanks_source == "custom")
         self.blanks_note.setText(blanks.note(s))
         self.blanks_note.setVisible(bool(self.blanks_note.text()))
+
+    def _sync_vocab(self, s):
+        self.vocab_words_row.setVisible(s.vocab_theme == "custom")
+        self.vocab_words_hint.setVisible(s.vocab_theme == "custom")
+        self.vocab_note.setText(vocab.note(s))
+        self.vocab_note.setVisible(bool(self.vocab_note.text()))
 
     def _sync_cross(self, s):
         self.cross_words_row.setVisible(s.cross_theme == "custom")
@@ -2327,6 +2350,9 @@ def _page_detail(gen, p):
         return tr(phonics.STAGES_NAMES[stage]) if stage in ("1", "2", "3") else ""
     if gen == "wordday":
         return wordday.clean_word(p.get("wotd_word", ""))
+    if gen == "vocab":
+        theme = p.get("vocab_theme", "animals")
+        return tr("Your words") if theme == "custom" else tr(vocab.SOURCES.get(theme, ""))
     if gen == "blanks":
         return tr("Your words") if p.get("blanks_source") == "custom" else ""
     if gen == "maze" and p.get("maze_shape") == "word":
@@ -2456,6 +2482,7 @@ PATTERN_PANELS = {
     "phonics": (("phonics",), "phonics_note phonics_opts phonics_stage phonics_task"),
     "wordday": (("wordday",), "wordday_opts wotd_boxes wotd_note wotd_word"),
     "blanks": (("blanks",), "blanks_bank_check blanks_count blanks_count_row blanks_note blanks_opts blanks_source blanks_text blanks_text_row"),
+    "vocab": (("vocab",), "vocab_kind vocab_note vocab_opts vocab_theme vocab_words vocab_words_hint vocab_words_row"),
     "clock": (("clock",), "clock_opts clock_task"),
     "read": (("reading",), "read_dir read_opts"),
     "trace": (("trace",), "trace_dir trace_dir_row trace_hand trace_hand_row trace_hint trace_opts trace_source trace_style trace_text trace_text_row"),

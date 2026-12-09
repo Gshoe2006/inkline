@@ -45,6 +45,7 @@ Choisis un modèle dans **Créer** : dans la galerie, la liste **Modèle** ou *
 - **Échelle de mots** : change une lettre à la fois ; **Indice** peut marquer la lettre qui change.
 - **Tri de sons** : des mots à ranger en colonnes selon leurs sons ; **Sons** choisit l'étape et **Consigne** s'ils sont écrits ou découpés et collés (**Découper**).
 - **Mot du jour** : tape un **Mot**, ou laisse vide pour un mot adapté à l'âge ; **Cases** choisit ce qu'il y a sur la feuille.
+- **Vocabulaire** : relie des mots à leur sens, écris-les et emploie-les.
 - **Texte à trous** : les **Phrases** d'Inkline, ou **Tes mots** : des mots, ou des phrases avec le mot manquant entre [crochets].
 - **Bandes dessinées et plans d'histoire** : **Cadres** choisit une bande dessinée, un plan de l'histoire (début, milieu et fin, ou personnages, lieu, problème, ce qui se passe et comment ça finit) ou un cadre d'écriture.
 

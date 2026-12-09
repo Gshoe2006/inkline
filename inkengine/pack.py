@@ -25,7 +25,7 @@ DAYS = ("maths", "trace", "crossword", "words", "maze")
 SPELLING_DAYS = ("lscwc", "words", "scramble", "crossword", "spelltest")   # Wednesday's unscramble: missing letters
 # what a day can be, when the teacher chooses the week's sheets (Booklet → Worksheet pack → the days)
 DAY_CHOICES = ("maths", "early", "trace", "crossword", "words", "maze", "clock", "scramble", "spelltest", "lscwc", "speed",
-               "bonds", "phonics", "wordday", "blanks", "fractions", "symmetry", "reading", "drawread", "coords", "bingo", "logic", "cryptogram", "ladder", "dots",
+               "bonds", "phonics", "wordday", "vocab", "blanks", "fractions", "symmetry", "reading", "drawread", "coords", "bingo", "logic", "cryptogram", "ladder", "dots",
                "sudoku", "kakuro")
 THEMES = tuple(t for t in crossword.THEME_NAMES if t != "custom")   # themes the crossword and word search share
 SIGHT = ("sight1", "sight2", "sight3")   # sight words: a week of them, picked from the word search's lists

@@ -44,13 +44,13 @@ RANGES = {"seed": (0, 4294967295), "complexity": (1, 10), "engine": (1, puzzle_e
           "pages": (2, 40), "overlap": (0, 1), "brightness": (-100, 100), "contrast": (20, 300), "threshold": (1, 254),
           "dot": (1, 8), "pnono_size": (10, 30), "pcbn_colours": (4, 16), "cbn_colours": (3, 12),
           "cal_month": (0, 12), "cal_year": (0, 2100), "pdots_n": (20, 150), "pack_weeks": (1, 8)}
-LENGTHS = {"title": 80, "pack_words": 1200, "pack_days": 200, "reward_text": 60, "bingo_words": 600, "crypto_text": 120, "speed_tables": 40, "draw_text": 600, "memory_words": 600, "wotd_word": 30, "blanks_text": 600, "maze_word": 12, "ws_words": 300, "name_text": 40, "trace_text": 300, "cross_words": 2000, "panel_gens": 200}
+LENGTHS = {"title": 80, "pack_words": 1200, "pack_days": 200, "reward_text": 60, "bingo_words": 600, "crypto_text": 120, "speed_tables": 40, "draw_text": 600, "memory_words": 600, "wotd_word": 30, "vocab_words": 2000, "blanks_text": 600, "maze_word": 12, "ws_words": 300, "name_text": 40, "trace_text": 300, "cross_words": 2000, "panel_gens": 200}
 
 
 def _choices():
     from . import curriculum, pack, poster, vertical
     from .patterns import (blanks, bonds, bingo, charts, clock, column, coords, drawread, early, crossword, cryptogram, fractions, frames, glass, ladder, maths, memory, money, phonics, planner,
-                           reward, ruled, name, scramble, speed, spot, trace, wordday, words)
+                           reward, ruled, name, scramble, speed, spot, trace, vocab, wordday, words)
     try:
         from .photo import STYLES
     except ImportError:      # the engine without Qt: no photo styles to check against
@@ -65,7 +65,7 @@ def _choices():
             "memory_kind": set(memory.KINDS),
             "bonds_to": set(bonds.RANGES), "bonds_missing": set(bonds.MISSING), "bonds_style": set(bonds.DRAWN),
             "bonds_count": set(dict(bonds.COUNTS)), "phonics_stage": set(phonics.STAGES_NAMES),
-            "phonics_task": set(phonics.TASKS), "wotd_boxes": set(wordday.BOXES), "blanks_source": set(blanks.SOURCES),
+            "phonics_task": set(phonics.TASKS), "wotd_boxes": set(wordday.BOXES), "vocab_kind": set(vocab.KINDS), "vocab_theme": set(vocab.SOURCES), "blanks_source": set(blanks.SOURCES),
             "blanks_count": set(dict(blanks.COUNTS)), "digits": set(DIGITS),
             "curriculum": set(curriculum.FRAMEWORKS),
             "grid": set(poster.GRIDS), "mode": {"make", "convert"}, "fit": {"contain", "cover"},
@@ -161,6 +161,9 @@ class Settings:
     phonics_task: str = "write"  # sound sort: write the words in, or cut and stick (patterns.phonics.TASKS)
     wotd_word: str = ""          # word of the day: the word, or "" for one of Inkline's for the age
     wotd_boxes: str = "auto"     # word of the day: which boxes (patterns.wordday.BOXES)
+    vocab_kind: str = "auto"     # vocabulary: which sections (patterns.vocab.KINDS)
+    vocab_theme: str = "animals" # vocabulary: a crossword theme, or "custom" for vocab_words
+    vocab_words: str = ""        # vocabulary: your own "word: meaning" lines
     blanks_source: str = "sentences"  # fill in the blanks: Inkline's sentences, or "custom" for blanks_text
     blanks_text: str = ""        # fill in the blanks: your words, or sentences with the word in [brackets]
     blanks_count: int = 8        # fill in the blanks: how many sentences (patterns.blanks.COUNTS)
@@ -257,7 +260,7 @@ PAGE_KEYS = ("gen", "seed", "complexity", "cbn", "cbn_colours", "cbn_maths", "ma
              "speed_order", "speed_op", "speed_chart", "draw_source", "draw_text", "coord_kind", "coord_answer", "memory_kind", "memory_words", "bonds_to", "bonds_missing", "bonds_style", "bonds_count",
              "phonics_stage", "phonics_task", "wotd_word", "wotd_boxes", "blanks_source", "blanks_text", "blanks_count",
              "blanks_bank", "clock_task", "trace_source", "trace_style", "trace_hand", "trace_text", "trace_dir", "read_dir",
-             "cross_theme", "cross_words")
+             "cross_theme", "cross_words", "vocab_kind", "vocab_theme", "vocab_words")
 
 
 # Page-only keys: not settings of their own (nothing at the top level mirrors them). "answer": False leaves

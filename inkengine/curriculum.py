@@ -240,6 +240,7 @@ PATTERN_KEYS = {
     "blanks": ["sense"],
     "reading": ["questions_early", "questions", "questions_late"],
     "wordday": ["vocabulary"],
+    "vocab": ["vocabulary"],
     "frames": ["planning"],
 }
 

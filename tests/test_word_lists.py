@@ -93,7 +93,8 @@ def test_each_field_gets_the_words_as_its_pattern_reads_them():
     assert wordlists.text_for(WORDS, "blanks_text") == ("because; cat; ice cream", 0)
     assert wordlists.text_for(WORDS, "ws_words", 12) == ("because, cat", 1)   # whole words only, to fit
     assert set(wordlists.FIELDS) == {"ws_words", "pack_words", "bingo_words", "trace_text", "blanks_text", "cross_words",
-                                     "memory_words"}
+                                     "vocab_words", "memory_words"}
+    assert wordlists.text_for(WORDS, "vocab_words") == wordlists.text_for(WORDS, "cross_words")
 
 
 def test_a_fields_words_become_a_list():

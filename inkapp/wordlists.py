@@ -38,10 +38,10 @@ MAX_LISTS = 200
 # the settings that take words, and how each writes a list: "words" (separated by commas), "lines" (separated by
 # semicolons, so a sentence with commas stays whole) or "clues" (word: clue; word: clue)
 FIELDS = {"ws_words": "words", "pack_words": "words", "bingo_words": "words", "trace_text": "words",
-          "blanks_text": "lines", "cross_words": "clues", "memory_words": "clues"}
+          "blanks_text": "lines", "cross_words": "clues", "vocab_words": "clues", "memory_words": "clues"}
 # how each setting's own text splits into words, as its pattern reads it
 _SPLIT = {"ws_words": r"[\s,;]+", "pack_words": r"[\s,;]+", "bingo_words": r"[\n,;]+", "trace_text": r"[,;\n]+",
-          "blanks_text": r"[;\n]+", "cross_words": r"[;\n]+", "memory_words": r"[;\n]+"}
+          "blanks_text": r"[;\n]+", "cross_words": r"[;\n]+", "vocab_words": r"[;\n]+", "memory_words": r"[;\n]+"}
 
 
 class WordListError(Exception):
