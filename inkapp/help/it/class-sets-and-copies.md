@@ -16,6 +16,10 @@ Scrivi i nomi dei bambini in **Nomi**, separati da virgole: Inkline crea una cop
 
 Sfoglia le copie con le frecce sotto le opzioni: l'anteprima mostra il disegno e il nome di ogni copia.
 
+## Nomi dal sistema della scuola
+
+Scegli **Importa nomi…** per prendere i nomi da un elenco della classe esportato dal sistema della scuola: un foglio di calcolo (Excel, LibreOffice o CSV) o un file di testo con un nome per riga. Inkline trova la colonna dei nomi (quello d'uso, se l'elenco lo ha) e quella dei cognomi, e mostra i nomi prima di cambiare qualcosa; se ha scelto la colonna sbagliata, scegline un'altra in **Nomi** o **Cognomi (facoltativo)**. **Scrivi ogni bambino come** dà i nomi, con l'iniziale del cognome dove due bambini si chiamano uguale, nomi e iniziali, o nomi completi. **Usa questi nomi** li mette in **Nomi**, al posto dei nomi scritti lì. Il file resta dov'è, e si prendono solo i nomi.
+
 ## Un livello per ogni bambino
 
 Ogni bambino può avere il suo livello di età. Scrivilo dopo il nome, come Ava (4-6), Ben (7-9), oppure scegli **Nomi e livelli…** per indicare un **Livello** per ogni nome in una tabella. La copia di quel bambino, o il suo intero libretto, è fatta a quel livello: la stessa pagina, più facile o più difficile. I nomi senza livello usano la pagina così com'è impostata (**Livello della pagina**). Le soluzioni seguono ogni copia, gli elenchi salvati conservano i livelli e le frecce mostrano ogni copia al suo livello.

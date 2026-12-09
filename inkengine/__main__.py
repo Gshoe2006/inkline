@@ -1,4 +1,7 @@
-"""Command line for the 3.0 engine (a preview of what's ported so far).
+"""Command line for the engine: one pattern at a time, with an option for each of its settings.
+
+For what the window's Save PDF makes (class sets, templates, projects, worksheet packs), use `inkline make`
+(inkapp/cli.py, docs/command-line.md).
 
     python3 -m inkengine maze -o maze.pdf
     python3 -m inkengine maze --shape heart --complexity 7 --seed 42 -o heart.svg
@@ -51,6 +54,9 @@
     python3 -m inkengine bonds --bonds-to 20 --bonds-style bar --answers -o bonds.pdf    (number bonds)
     python3 -m inkengine phonics --sounds 2 --cut --answers -o sounds.pdf    (phonics sound sort)
     python3 -m inkengine wordday --day-word enormous -o word.pdf    (word of the day)
+    python3 -m inkengine spelltest --bee --theme space -o bee.pdf    (a spelling bee's caller sheet)
+    python3 -m inkengine vocab --vocab-from space --sections all --answers -o vocab.pdf    (vocabulary)
+    python3 -m inkengine vocab --meanings "enormous: very big; fragile: easily broken" -o mywords.pdf
     python3 -m inkengine blanks --blank-words "jump, happy; The [dog] barked." --answers -o gaps.pdf
     python3 -m inkengine testpage -o test.pdf    (printer test page)
     python3 -m inkengine crossword --lang pl --answers -o krzyzowka.pdf    (in Polish: --lang es, fr, pt, de, it, nl, pl, sv, ja, uk, ru)
@@ -62,7 +68,7 @@ import sys
 
 from .page import PageSpec, Settings, answer_page, backs_page, has_answer, pattern_name, single_page
 from . import i18n, photo, poster
-from .patterns import (GENERATORS, blanks, bonds, charts, column, frames, glass, phonics, wordday, coords, cryptogram, drawread, maze, memory, name, planner, scramble, speed, spot,
+from .patterns import (GENERATORS, blanks, bonds, charts, column, frames, glass, phonics, vocab, wordday, coords, cryptogram, drawread, maze, memory, name, planner, scramble, speed, spot,
                        words)
 
 
@@ -107,7 +113,7 @@ def main(argv=None):
     mc.add_argument("--pairs", default="", help='your own pairs, e.g. "cat: chat; dog: chien" (sets --cards custom)')
     mc.add_argument("--card-backs", action="store_true",
                     help="PDF only: a second page of card backs (print double-sided, flipping on the long edge)")
-    ws = ap.add_argument_group("number bonds, sound sorts, word of the day, fill in the blanks")
+    ws = ap.add_argument_group("number bonds, sound sorts, word of the day, vocabulary, fill in the blanks")
     ws.add_argument("--bonds-to", default="auto", choices=sorted(bonds.RANGES), help="number bonds: up to 10, 20 or 100")
     ws.add_argument("--bonds-missing", default="mixed", choices=sorted(bonds.MISSING), help="number bonds: which is missing")
     ws.add_argument("--bonds-style", default="circles", choices=sorted(bonds.DRAWN), help="number bonds: circles or bar model")
@@ -117,6 +123,11 @@ def main(argv=None):
     ws.add_argument("--cut", action="store_true", help="sound sort: cut out the words and stick them in")
     ws.add_argument("--day-word", default="", help="word of the day: the word (default: one of Inkline's for the age)")
     ws.add_argument("--boxes", default="auto", choices=sorted(wordday.BOXES), help="word of the day: which boxes")
+    ws.add_argument("--bee", action="store_true", help="spelling test: a spelling bee's caller sheet instead")
+    ws.add_argument("--vocab-from", default="animals", choices=sorted(t for t in vocab.SOURCES if t != "custom"),
+                    help="vocabulary: the theme its words come from")
+    ws.add_argument("--meanings", default="", help='vocabulary: your own words, e.g. "enormous: very big; fragile: easily broken"')
+    ws.add_argument("--sections", default="auto", choices=sorted(vocab.KINDS), help="vocabulary: match, match and write, or all")
     ws.add_argument("--blank-words", default="", help='fill in the blanks: your words, or sentences with the word in [brackets]')
     ws.add_argument("--no-word-bank", action="store_true", help="fill in the blanks: leave out the word bank")
     ws.add_argument("--down", action="store_true",
@@ -195,6 +206,8 @@ def main(argv=None):
                  blanks_count=a.how_many if a.how_many in dict(blanks.COUNTS) else 8,
                  phonics_stage=a.sounds, phonics_task="cut" if a.cut else "write",
                  wotd_word=wordday.clean_word(a.day_word), wotd_boxes=a.boxes,
+                 vocab_theme="custom" if a.meanings.strip() else a.vocab_from, vocab_words=a.meanings[:vocab.MAX_TEXT],
+                 vocab_kind=a.sections, spell_kind="bee" if a.bee else "test",
                  blanks_source="custom" if a.blank_words.strip() else "sentences", blanks_text=a.blank_words[:blanks.MAX_TEXT],
                  blanks_bank=not a.no_word_bank, read_dir="down" if a.down else "across",
                  trace_dir="down" if a.down else "across", trace_source="strokes" if a.stroke_order else "upper",

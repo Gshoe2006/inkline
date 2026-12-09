@@ -27,6 +27,7 @@ Every button, list, slider and check box has a name in your language, and the pr
 ## Easier-to-read pages
 
 - **Easier to read**, under **Page text**, prints the page's text in Atkinson Hyperlegible Next (made for readers with low vision, and recommended for dyslexia), with letters and words spaced wider.
+- **Large print**, also under **Page text**, makes the page's text half as big again and its lines bolder. A pattern whose words or numbers sit in small boxes, such as a long maths sheet or a big word search, gets fewer, bigger ones, so its text stays at about 16 points, the size large-print guidance asks for.
 - **Cream paper**, under **Print → Paper**, tints the page on screen and in PDFs; Print still uses white paper.
 
 See also: [Touch screens and tablets](touch-screens-and-tablets.md).

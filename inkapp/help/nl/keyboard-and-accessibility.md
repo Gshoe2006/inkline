@@ -27,6 +27,7 @@ Elke knop, lijst, schuifregelaar en elk selectievakje heeft een naam in jouw taa
 ## Makkelijker leesbare pagina's
 
 - **Makkelijker leesbaar**, bij **Paginatekst**, drukt de tekst van de pagina af in Atkinson Hyperlegible Next (gemaakt voor slechtzienden en aanbevolen bij dyslexie), met letters en woorden verder uit elkaar.
+- **Grote letters**, ook onder **Paginatekst**, maakt de tekst op de pagina anderhalf keer zo groot en de lijnen dikker. Een patroon waarvan de woorden of getallen in kleine vakjes staan, zoals een lang rekenblad of een grote woordzoeker, krijgt er minder en grotere, zodat de tekst rond 16 punt blijft, de grootte die richtlijnen voor grote letters vragen.
 - **Crèmekleurig papier**, bij **Afdrukken → Papier**, kleurt de pagina op het scherm en in PDF's; afdrukken blijft op wit papier.
 
 Zie ook: [Aanraakschermen en tablets](touch-screens-and-tablets.md).

@@ -16,6 +16,10 @@ Tippe die Namen der Kinder unter **Namen** ein, durch Kommas getrennt: Inkline m
 
 Blättere mit den Pfeilen unter den Optionen durch die Exemplare: Die Vorschau zeigt das Design und den Namen jedes Exemplars.
 
+## Namen aus dem Schulsystem
+
+Mit **Namen importieren…** übernimmst du die Namen aus einer Klassenliste, die das Schulsystem exportiert: eine Tabelle (Excel, LibreOffice oder CSV) oder eine Textdatei mit einem Namen pro Zeile. Inkline findet die Spalte mit den Vornamen (dem Rufnamen, wenn die Liste einen hat) und die Nachnamen und zeigt die Namen, bevor sich etwas ändert; wurde die falsche Spalte gewählt, wähle unter **Namen** oder **Nachnamen (optional)** eine andere. **Jedes Kind schreiben als** ergibt Vornamen, mit dem Anfangsbuchstaben des Nachnamens, wo zwei Kinder gleich heißen, Vornamen mit Anfangsbuchstaben oder vollständige Namen. **Diese Namen nehmen** setzt sie unter **Namen** ein, anstelle der dort getippten Namen. Die Datei bleibt, wo sie ist, und nur die Namen werden übernommen.
+
 ## Eine Stufe für jedes Kind
 
 Jedes Kind kann seine eigene Altersstufe haben. Tippe sie hinter den Namen, etwa Ava (4-6), Ben (7-9), oder wähle **Namen und Stufen…**, um in einer Tabelle für jeden Namen eine **Stufe** auszusuchen. Das Exemplar dieses Kindes, oder sein ganzes Heft, wird in dieser Stufe gemacht: dieselbe Seite, leichter oder schwerer. Namen ohne Stufe nehmen die Seite, wie sie eingestellt ist (**Stufe der Seite**). Die Lösungen folgen jedem Exemplar, gespeicherte Listen behalten die Stufen, und die Pfeile zeigen jedes Exemplar in seiner Stufe.

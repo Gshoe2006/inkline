@@ -29,6 +29,10 @@ Inkline demande le recto verso à l'imprimante quand une page en a besoin :
 
 Si ton imprimante n'imprime pas des deux côtés, imprime les feuilles impaires, remets la pile, puis imprime les paires.
 
+## Imprimer plusieurs feuilles à la fois
+
+Pour imprimer ensemble les feuilles de la semaine, faites-les une à une, puis choisissez **Fichier → Ajouter à la file d'impression** (Ctrl+Maj+P). La file garde chaque feuille telle qu'elle était quand vous l'avez ajoutée, avec son papier, ses exemplaires et ses prénoms, et elle est toujours là la prochaine fois que vous ouvrez Inkline. **Fichier → File d'impression…** les liste : mettez-les dans l'ordre avec **Monter** et **Descendre**, retirez-en une avec **Retirer**, puis choisissez **Imprimer…** ou **Enregistrer le PDF…** pour toutes à la fois. À l'impression, chaque feuille part vers l'imprimante comme une tâche à part : un livret à plier et agrafer s'imprime donc toujours recto verso. Enregistrées, elles forment un seul PDF. Décochez **Vider la file une fois imprimée ou enregistrée** pour les garder pour une autre fois.
+
 ## La page de test de l'imprimante
 
 **Affichage → Page de test de l'imprimante** montre une page de carrés et de règles en taille réelle, des repères de marge, tous les styles de tramage et tailles de points, et toutes les épaisseurs de trait. Imprime-la à 100 % (« Taille réelle »), puis mesure les carrés avec une règle : s'ils n'ont pas la bonne taille, désactive « Ajuster à la page » ou « Mise à l'échelle » dans la boîte d'impression. Choisis-la à nouveau pour revenir à ton dessin.

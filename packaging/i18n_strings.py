@@ -23,11 +23,11 @@ FOLDERS = ("inkapp", "inkengine")
 HELPERS = {"label": ([0], []), "button": ([0, 2], ["tip"]), "check": ([0], []), "Hint": ([0], []), "Fold": ([0], []), "Popup": ([0], []),
            "OptionRow": ([0], []), "Section": ([0], []), "slider_row": ([0], []), "_check": ([1], []),
            "_slider": ([1], []), "_text": ([1], []), "act": ([1], []), "line_edit": ([1], ["placeholder"]), "tr": ([0], []),
-           "TemplateError": ([0], []), "WordListError": ([0], [])}
+           "TemplateError": ([0], []), "WordListError": ([0], []), "RosterError": ([0], [])}
 # module-level tables whose texts are shown: their values (dicts), or each tuple's second item (lists of pairs)
 TABLES = {"NAMES", "THEME_NAMES", "KINDS", "TASKS", "CURRENCIES", "LETTERS", "HANDS", "SOURCES", "AGES", "AGES_IN_TEXT", "SHEETS", "STYLE_NAMES", "BACKGROUNDS", "SHAPE_NAMES",
           "BASES", "STEP_NAMES", "GEN_OPTIONS", "GRID_OPTIONS", "MARGINS", "PATTERN_COLOURS", "CRAYONS",
-          "BUILTIN_PRESETS", "RAIL", "DAY_NAMES", "TOUR_TITLES", "TOUR_TEXTS", "TOUCH_TEXTS", "GROUP_NAMES", "SCHEDULES", "FORMATS", "PRINTER_DEFAULT", "INSTRUCTIONS", "CBN_PATTERN_NOTE", "IMAGE_FILTER", "FILTER", "MESSAGES",
+          "BUILTIN_PRESETS", "RAIL", "DAY_NAMES", "TOUR_TITLES", "TOUR_TEXTS", "TOUCH_TEXTS", "GROUP_NAMES", "SCHEDULES", "FORMATS", "PRINTER_DEFAULT", "INSTRUCTIONS", "CBN_PATTERN_NOTE", "IMAGE_FILTER", "FILTER", "MESSAGES", "PERSONAL_WORDS",
           "SENTENCES", "NOT_SENTENCES", "WHO_PHRASES", "HEADINGS", "MONTHS", "WEEKDAYS", "SHORT_DAYS", "WEEK_STARTS", "AUTO_DATES", "KEYWORDS",
           "ORDERS", "OPS", "GRID_NAMES", "SHIP_NAMES", "MEMORY_NO_BACKS", "COMPLEXITY_HINTS", "TOUCH_HINTS",
           "SHORTCUT_EXTRAS", "KEY_NAMES", "OPTION_TIPS", "STARTER_NAMES", "STARTER_DESCRIPTIONS", "RANGES", "MISSING",

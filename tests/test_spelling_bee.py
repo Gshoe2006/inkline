@@ -1,0 +1,122 @@
+"""Spelling test → Mode → Spelling bee (inkengine/patterns/spelltest.py): the caller's sheet."""
+import re
+
+import pytest
+from PySide6.QtWidgets import QApplication
+
+from inkengine import i18n
+from inkengine.canvas import RecordingCanvas
+from inkengine.page import Settings, design_box, geometry, has_answer, single_page
+from inkengine.patterns import GENERATORS, spelltest
+from inkengine.patterns.words import THEMES
+from inkengine.rng import mulberry32
+
+LANGS = ["en", "es", "fr", "pt", "de", "it", "nl", "pl", "sv", "ja", "uk", "ru", "zh", "ko", "ar", "he"]
+OWN = "because, friend, said, would, could, people, beautiful, enough, though, thought, through, separate, café"
+
+
+@pytest.fixture(autouse=True)
+def app():
+    QApplication.instance() or QApplication([])
+    yield
+    i18n.set_language("en")
+
+
+class Texts(RecordingCanvas):
+    def __init__(self, *a):
+        super().__init__(*a)
+        self.texts = []
+
+    def fill_text(self, text, x, y, max_width=None):
+        super().fill_text(text, x, y, max_width)
+        w = self.measure_text(text)
+        left = {"center": x - w / 2, "right": x - w, "end": x - w}.get(self.st.text_align, x)
+        self.texts.append((text, left, left + w, y))
+
+
+def _sheet(c=5, seed=1, **kw):
+    return spelltest.bee_words(mulberry32(seed), c, kw.get("theme", "animals"), kw.get("own", ""))
+
+
+def test_a_bee_has_no_answer_page_and_a_test_still_does():
+    assert not has_answer("spelltest", Settings(gen="spelltest", spell_kind="bee"))
+    assert has_answer("spelltest", Settings(gen="spelltest"))
+
+
+def test_complexity_sets_the_rounds():
+    assert [spelltest.bee_rounds(c) for c in (1, 3, 4, 7, 8, 10)] == [2, 2, 3, 3, 4, 4]
+    for c in (1, 5, 9):
+        assert len(_sheet(c)["rounds"]) == spelltest.bee_rounds(c)
+
+
+def test_rounds_get_harder_and_spare_words_are_the_hardest():
+    for theme in ("animals", "space", "ocean"):
+        sheet = _sheet(6, theme=theme)
+        lengths = [len(w) for r in sheet["rounds"] for w in r] + [len(w) for w in sheet["spare"]]
+        assert lengths == sorted(lengths)
+        assert len(sheet["spare"]) == spelltest.BEE_SPARE
+        words = [w for r in sheet["rounds"] for w in r] + sheet["spare"]
+        assert len(words) == len(set(words)) and set(words) <= set(THEMES[theme].split())
+
+
+def test_the_youngest_get_the_shortest_words_and_the_oldest_the_longest():
+    young = [w for r in _sheet(1)["rounds"] for w in r]
+    old = [w for r in _sheet(10)["rounds"] for w in r]
+    assert sum(map(len, young)) / len(young) < sum(map(len, old)) / len(old)
+    assert min(map(len, young)) <= min(map(len, old))
+
+
+def test_your_own_words_are_all_used_as_written():
+    sheet = _sheet(1, theme="custom", own=OWN + ", Said")
+    words = [w for r in sheet["rounds"] for w in r] + sheet["spare"]
+    assert sorted(words) == sorted(OWN.split(", "))   # "Said" again is a repeat; café keeps its accent
+    few = _sheet(5, theme="custom", own="cat, dog")
+    assert few["spare"] == [] and [w for r in few["rounds"] for w in r] in (["cat", "dog"], ["dog", "cat"])
+    many = ", ".join(f"word{chr(97 + a)}{chr(97 + b)}" for a in range(7) for b in range(7))
+    capped = _sheet(5, theme="custom", own=many)
+    assert sum(map(len, capped["rounds"])) + len(capped["spare"]) == spelltest.BEE_MAX_OWN
+
+
+def test_the_same_seed_gives_the_same_bee():
+    assert _sheet(seed=4) == _sheet(seed=4)
+
+
+@pytest.mark.parametrize("orient", ["portrait", "landscape"])
+def test_the_sheet_fits_the_page(orient):
+    for c in (1, 5, 10):
+        for own in ("", OWN, ", ".join(["extraordinarily"] * 1) + ", " + ", ".join(f"w{k}abc" for k in range(39))):
+            s = Settings(gen="spelltest", spell_kind="bee", complexity=c, orient=orient, dpi=100, title="Bee",
+                         ws_theme="custom" if own else "space", ws_words=own)
+            g = geometry(s)
+            box = design_box(g, single_page(s), s)
+            ctx = Texts()
+            out = GENERATORS["spelltest"](ctx, box, mulberry32(c), c, s, lw=2, dpi=g.dpi)
+            assert out["rounds"]
+            for text, left, right, y in ctx.texts:
+                assert box.x - 2 <= left and right <= box.x + box.w + 2 and box.y <= y <= box.y + box.h + 2, (c, text)
+            for op in ctx.ops:
+                if op[0] == "stroke_rect":
+                    x, y, w, h = op[1:5]
+                    assert box.x - 2 <= x and x + w <= box.x + box.w + 2 and y + h <= box.y + box.h + 2
+
+
+def test_every_word_and_round_is_on_the_sheet():
+    ctx = Texts()
+    s = Settings(gen="spelltest", spell_kind="bee", complexity=8)
+    out = GENERATORS["spelltest"](ctx, design_box(geometry(s), single_page(s), s), mulberry32(2), 8, s, dpi=300)
+    texts = [t[0] for t in ctx.texts]
+    for word in [w for r in out["rounds"] for w in r] + out["spare"]:
+        assert word in texts
+    assert texts.count("Round 1") == 2   # its heading, and its column in the table of spellers
+    assert "Spellers" in texts and "Spare words, for a tie" in texts
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_it_is_written_in_each_language(lang):
+    i18n.set_language(lang)
+    i18n.MISSING.clear()
+    s = Settings(gen="spelltest", spell_kind="bee", complexity=6, dpi=60)
+    ctx = Texts()
+    out = GENERATORS["spelltest"](ctx, design_box(geometry(s), single_page(s), s), mulberry32(3), 6, s, dpi=60)
+    assert sum(map(len, out["rounds"])) >= 6
+    assert sorted(m for m in i18n.MISSING if re.search(r"[A-Za-z]{2}", m)) == []

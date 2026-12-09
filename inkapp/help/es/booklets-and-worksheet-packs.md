@@ -27,6 +27,19 @@ Pasa las páginas con las flechas bajo las opciones, o con ← y →. **Nuevo di
 
 Abre **Fichas de la semana** en la página Cuadernillo. Elige un **Tema**, o **Palabras de ortografía** y escribe las palabras de esta semana. Cada día, de lunes a viernes, tiene su ficha: cambia la que quieras, o pulsa **Días habituales** para las fichas habituales del tema. **Hacer fichas para una semana** hace un cuadernillo de cinco fichas, con soluciones, para la **Edad** elegida en Crear. Deshacer recupera lo que tenías.
 
+**Vista previa…**, a su lado, muestra antes las hojas sin cambiar nada. **Nuevo diseño** las vuelve a dibujar con pasatiempos nuevos, y el botón de abajo crea exactamente las hojas que se ven. Con varias semanas, cada semana aparece bajo su tema o sus palabras.
+
+## Un trimestre de fichas
+
+Sube **Semanas** por encima de 1 para planificar hasta ocho semanas de una vez. El botón hace entonces esas semanas («Hacer fichas para 6 semanas») en un solo cuadernillo, con los mismos cinco días cada semana y las soluciones al final.
+
+- Cada semana es un poco más difícil que la anterior. La primera está pensada para la **Edad** elegida, y en la última las fichas van por la mitad del camino hacia el nivel de la edad siguiente.
+- Con un tema, cada semana pasa al tema siguiente (animales, comida, espacio, océano, tiempo, deportes), así que los crucigramas y las sopas de letras usan palabras nuevas.
+- Con palabras frecuentes, cada semana trae doce palabras que el trimestre aún no ha usado. Cuando todas han tenido su semana, la lista vuelve a empezar en otro orden, y las últimas semanas repasan las primeras.
+- Con **Palabras de ortografía**, pon un **;** entre las palabras de cada semana, por ejemplo `sol, col, gol; mar, par, bar`. El trimestre tiene tantas semanas como hayas escrito, hasta **Semanas**.
+
+Un cuadernillo tiene como máximo 40 páginas, así que un trimestre tiene como máximo ocho semanas. Como con una sola semana, después puedes cambiar cualquier página en la lista de páginas.
+
 ## Un libro para doblar y grapar
 
 En **Imprimir → Papel**, marca **Libro para doblar y grapar (2 páginas por hoja)**. Imprime a doble cara, girando por el borde corto, apila las hojas en orden, dóblalas por la mitad y grápalas por el pliegue. Si hace falta, se añaden páginas en blanco al final.

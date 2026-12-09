@@ -14,6 +14,6 @@ Rien sur toi ni sur ton travail n'est envoyé. Inkline télécharge seulement la
 
 ## Partager les tiens
 
-Pour partager un des tiens, enregistre-le avec **Fichier → Exporter un gabarit…** et joins-le à un ticket « Share a template » sur la page GitHub d'Inkline. Chaque gabarit est vérifié avant d'être ajouté : il ne doit contenir ni noms, ni photos, ni coordonnées.
+Choisissez **Fichier → Partager dans la galerie…**. Donnez-lui un nom, indiquez les âges et les langues qui lui conviennent et, si vous voulez, un nom d'auteur à afficher (un nom d'affichage, comme Mme Jo). Cochez les deux cases et choisissez **Ouvrir le formulaire…** : Inkline vérifie qu'il ne contient ni noms, ni photos, ni coordonnées, puis ouvre dans le navigateur le formulaire de la galerie sur GitHub, déjà rempli. Il faut un compte GitHub. Rien n'est envoyé avant que vous appuyiez sur Submit. Un long gabarit va dans le presse-papiers : collez-le dans le formulaire. Chaque gabarit est vérifié à nouveau avant d'être ajouté.
 
 Voir aussi : [Projets et préréglages](projects-and-presets.md).

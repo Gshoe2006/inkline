@@ -27,6 +27,19 @@ Blättere mit den Pfeilen unter den Optionen, oder mit ← und →. **Neues Desi
 
 Öffne **Übungspaket** auf der Seite Heft. Wähle ein **Thema**, oder **Lernwörter** und tippe die Wörter dieser Woche ein. Jeder Tag, Montag bis Freitag, hat sein eigenes Blatt: Ändere jedes davon, oder drücke **Übliche Tage** für die üblichen Blätter des Themas. **Eine Woche Arbeitsblätter** macht ein Heft mit fünf Arbeitsblättern, mit Lösungen, für das unter Gestalten gewählte **Alter**. Rückgängig holt zurück, was du vorher hattest.
 
+**Vorschau…** daneben zeigt die Blätter zuerst, ohne etwas zu ändern. **Neues Design** zeichnet sie mit neuen Rätseln neu, und die Schaltfläche unten erstellt genau die gezeigten Blätter. Bei mehreren Wochen steht jede Woche unter ihrem Thema oder ihren Wörtern.
+
+## Arbeitsblätter für mehrere Wochen
+
+Stelle **Wochen** über 1, um bis zu acht Wochen auf einmal zu planen. Der Knopf erstellt dann so viele Wochen („Arbeitsblätter für 6 Wochen“) in einem Heft, mit denselben fünf Tagen in jeder Woche und den Lösungen am Ende.
+
+- Jede Woche ist etwas schwieriger als die vorige. Die erste passt zum gewählten **Alter**, und in der letzten sind die Blätter auf halbem Weg zum Niveau des nächsten Alters.
+- Bei einem Thema kommt jede Woche das nächste Thema dran (Tiere, Essen, Weltraum, Meer, Wetter, Sport), so haben Kreuzworträtsel und Suchsel neue Wörter.
+- Bei Grundwörtern hat jede Woche zwölf Wörter, die noch nicht dran waren. Wenn alle eine Woche hatten, beginnt die Liste in neuer Reihenfolge, und die späteren Wochen wiederholen die früheren.
+- Bei **Lernwörter** setze ein **;** zwischen die Wörter der Wochen, zum Beispiel `Haus, Maus, raus; Hund, rund, bunt`. Es gibt so viele Wochen, wie du eingetippt hast, höchstens **Wochen**.
+
+Ein Heft hat höchstens 40 Seiten, also sind es höchstens acht Wochen. Wie bei einer einzelnen Woche lässt sich danach jede Seite in der Seitenliste ändern.
+
 ## Ein Falzheft
 
 Kreuze unter **Drucken → Papier** das **Falzheft (2 Seiten pro Blatt)** an. Drucke beidseitig, an der kurzen Kante gewendet, staple die Blätter der Reihe nach, falte sie in der Mitte und hefte sie im Falz. Wenn nötig, kommen am Ende leere Seiten dazu.

@@ -16,4 +16,8 @@ Type the words, then choose **Save these words as a list…** from the same butt
 
 **Export…** saves a list as a small file (.inklinewords) to send a colleague. **Import…** adds a list from such a file; opening the file, or dropping it on Inkline's window, does the same. A list with a name you already have is added beside it, as “Week 3 (2)”.
 
+## Reading level
+
+Under a field where you type the page's own sentences or words, a note says how hard they are to read. With a couple of sentences or more, it gives their reading level in Inkline's ages, measured against Inkline's own reading passages, and says whether that's harder or easier than the age chosen under **Age**. With an age chosen, it also names words that may be hard for that age: long words that aren't among the sight words, word search themes or reading passages for that age. Names are left out. It's a guide, not a rule: a spelling list can be harder on purpose.
+
 See also: [Patterns](patterns.md), [Projects and presets](projects-and-presets.md).

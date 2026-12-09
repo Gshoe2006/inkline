@@ -39,12 +39,13 @@ Wybierz wzór w sekcji **Twórz**: z galerii, z listy **Wzór** albo przez **Wsz
 ## Czytanie i pisanie
 
 - **Pisanie**: **Obrysuj** litery, liczby, swoje słowa albo imię, literami drukowanymi lub pismem łączonym, w szkolnym stylu twojego kraju (**Styl**).
-- **Dyktando** i **Popatrz, powiedz, zakryj, napisz, sprawdź**: linie na słowa do nauki pisowni; złóż kartkę wzdłuż przerywanej linii, żeby je zakryć.
+- **Dyktando** i **Popatrz, powiedz, zakryj, napisz, sprawdź**: linie na słowa do nauki pisowni; złóż kartkę wzdłuż przerywanej linii, żeby je zakryć. **Tryb** tworzy kartkę na konkurs literowania.
 - **Czytanie ze zrozumieniem**: tekst dopasowany do wieku, z pytaniami.
 - **Narysuj, co czytasz**: **Zdania** z ramką do rysowania.
 - **Drabinka słów**: zmieniaj po jednej literze; **Wskazówka** może zaznaczać literę, która się zmienia.
 - **Sortowanie głosek**: słowa do posortowania w kolumnach według głosek; **Głoski** wybiera etap, a **Zadanie**, czy słowa się wpisuje, czy wycina i wkleja (**Wytnij**).
 - **Słowo dnia**: wpisz **Słowo** albo zostaw puste, a Inkline wybierze słowo dla wieku; **Pola** wybiera, co jest na kartce.
+- **Słownictwo**: połącz słowa ze znaczeniami, napisz je i użyj ich.
 - **Uzupełnij luki**: **Zdania** Inkline albo **Twoje słowa**: słowa lub zdania z brakującym słowem w [nawiasach].
 - **Komiksy i plany opowiadań**: **Szablon** wybiera komiks, plan opowiadania (początek, rozwinięcie i zakończenie albo postacie, miejsce akcji, problem, co się dzieje i jak się kończy) lub szablon do pisania.
 

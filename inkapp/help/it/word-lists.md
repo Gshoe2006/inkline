@@ -16,4 +16,8 @@ Scrivi le parole, poi scegli **Salva queste parole come elenco…** nello stesso
 
 **Esporta…** salva un elenco come piccolo file (.inklinewords) da mandare a un collega. **Importa…** aggiunge un elenco da un file così; aprire il file, o trascinarlo sulla finestra di Inkline, fa lo stesso. Un elenco con un nome che hai già viene aggiunto accanto, come «Settimana 3 (2)».
 
+## Livello di lettura
+
+Sotto un campo dove scrivi frasi o parole tue per la pagina, una nota dice quanto sono difficili da leggere. Da un paio di frasi in su, dà il loro livello di lettura nelle età di Inkline, misurato sui testi di lettura di Inkline, e dice se è più difficile o più facile dell'età scelta in **Età**. Con un'età scelta, nomina anche le parole che potrebbero essere difficili a quell'età: parole lunghe che non sono tra le parole frequenti, i temi del cerca parole o i testi di lettura di quell'età. I nomi sono lasciati fuori. È una guida, non una regola: un elenco di ortografia può essere più difficile apposta.
+
 Vedi anche: [Modelli](patterns.md), [Progetti e preimpostazioni](projects-and-presets.md).

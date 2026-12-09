@@ -29,6 +29,10 @@ Inkline chiede alla stampante di stampare fronte e retro quando una pagina ne ha
 
 Se la tua stampante non stampa sui due lati, stampa i fogli dispari, rimetti la pila e stampa quelli pari.
 
+## Stampare più fogli insieme
+
+Per stampare insieme i fogli della settimana, falli uno per uno, poi scegli **File → Aggiungi alla coda di stampa** (Ctrl+Maiusc+P). La coda tiene ogni foglio com'era quando l'hai aggiunto, con la sua carta, le sue copie e i suoi nomi, ed è ancora lì la prossima volta che apri Inkline. **File → Coda di stampa…** li elenca: mettili in ordine con **Sposta su** e **Sposta giù**, togline uno con **Rimuovi**, poi scegli **Stampa…** o **Salva PDF…** per tutti insieme. In stampa, ogni foglio va alla stampante come un lavoro a sé, così un libretto da piegare e pinzare si stampa sempre fronte e retro. Salvati, formano un solo PDF. Togli la spunta a **Svuota la coda dopo la stampa o il salvataggio** per tenerli per un'altra volta.
+
 ## La pagina di test della stampante
 
 **Visualizza → Pagina di test della stampante** mostra una pagina con quadrati e righelli a grandezza reale, segni dei margini, tutti gli stili di retinatura e le dimensioni dei punti, e tutti gli spessori di linea. Stampala al 100% ("Dimensioni effettive") e misura i quadrati con un righello: se non sono della misura giusta, disattiva "Adatta alla pagina" o "Scala" nella finestra di stampa. Sceglila di nuovo per tornare al tuo disegno.

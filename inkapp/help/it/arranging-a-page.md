@@ -27,8 +27,10 @@ Usa **Aggiungi** sotto **Disegno**:
 - **Casella di testo** aggiunge un riquadro con le tue parole. Sceglila, scrivi in **Testo** e scegli **Dimensione del testo**, **Allineamento** e **Grassetto**. Il testo lungo va a capo dentro il riquadro, con il carattere della pagina (vale anche **Più facile da leggere**).
 - **Linea** aggiunge una separazione: di traverso in un riquadro largo, o in verticale in uno alto.
 - **Titolo** e la riga del nome aggiungono il titolo della pagina e la sua riga «Nome ______», se non ci sono ancora. Le loro parole vengono da **Testo della pagina**.
+- **Immagine** aggiunge uno dei disegni al tratto di Inkline: all'inizio una stella. Sceglilo e prendine un altro in **Immagine** (una casa, un pesce, un razzo e altri). È disegnato più grande possibile nel suo riquadro, con lo spessore delle linee della pagina, pronto da colorare.
+- **La tua immagine…** apre un file immagine (PNG, JPEG, WebP e altri). È disegnata in bianco e nero, intera nel suo riquadro, nello **Stile** scelto. **Luminosità** e **Contrasto** la schiariscono, la scuriscono o la fanno risaltare, solo quell'immagine. **Scegli un'altra immagine…** mette un'altra immagine nello stesso riquadro.
 
-Una pagina contiene al massimo 12 riquadri.
+Una pagina contiene al massimo 12 riquadri. E al massimo 4 immagini tue.
 
 ## Cambiare un solo disegno
 
@@ -41,6 +43,7 @@ Quando scegli un disegno nell’anteprima, le opzioni sotto **Disegno** (il mode
 - Formato e orientamento della carta possono cambiare in qualsiasi momento: i riquadri mantengono le proporzioni.
 - In arabo ed ebraico la pagina si dispone da destra: i riquadri sono disegnati a specchio, quindi il titolo è a destra anche in uno schema fatto in inglese.
 - Progetti e modelli conservano la pagina composta. Un progetto con una pagina composta richiede Inkline 7.0 o più recente per aprirsi.
+- Un progetto con immagini richiede Inkline 8.0 o più recente. Le tue immagini restano nel progetto; i modelli le lasciano fuori, come le foto, e tengono i disegni di Inkline.
 
 ## Con uno schermo touch o la tastiera
 

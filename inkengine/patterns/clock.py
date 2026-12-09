@@ -53,7 +53,7 @@ def _hands(ctx, cx, cy, r, h, m, lw, colour="#000"):
     ctx.stroke_style = "#000"
 
 
-def _face(ctx, cx, cy, r, lw, minute_marks):
+def _face(ctx, cx, cy, r, lw, minute_marks, big=False):
     ctx.line_width = max(1.0, lw * 1.2)
     ctx.begin_path()
     ctx.arc(cx, cy, r, 0, 2 * math.pi)
@@ -67,7 +67,7 @@ def _face(ctx, cx, cy, r, lw, minute_marks):
         ctx.move_to(cx + math.sin(a) * inner, cy - math.cos(a) * inner)
         ctx.line_to(cx + math.sin(a) * r * 0.97, cy - math.cos(a) * r * 0.97)
         ctx.stroke()
-    ctx.set_font(r * 0.2, 600)
+    ctx.set_font(r * (0.27 if big else 0.2), 600)   # Large print: the numbers bigger, still inside the hour marks
     ctx.text_align, ctx.text_baseline = "center", "middle"
     for n in range(1, 13):
         a = n / 12 * 2 * math.pi
@@ -87,19 +87,21 @@ def draw(ctx, box, rnd, c, settings=None, lw=1.0, dpi=300, solve=False, **_opts)
     rows = -(-len(clocks) // cols)
     cw, rh = box.w / cols, box.h / rows
     r = min(cw * 0.36, rh / 2.9)   # the face and, under it, the time or a line to write it on
+    big = bool(getattr(settings, "large_print", False))
+    tfs = r * (0.42 if big else 0.32)   # the time written under a clock
     ctx.save()
     ctx.fill_style = ctx.stroke_style = "#000"
     for k, (h, m, kind) in enumerate(clocks):
         col, row = k % cols, k // cols
         cx = box.x + (col + 0.5) * cw
         cy = box.y + row * rh + (rh - r * 2.6) / 2 + r   # the clock and its time, in the middle of the row
-        _face(ctx, cx, cy, r, lw, lv["minute_marks"])
+        _face(ctx, cx, cy, r, lw, lv["minute_marks"], big)
         if kind == "read" or solve:   # the hands: given to read, or the answer to one to draw
             _hands(ctx, cx, cy, r, h, m, lw, "#000" if kind == "read" else "#666")
         ty = cy + r * 1.5   # under the clock: the time, or a line to write it on
         ctx.text_align, ctx.text_baseline = "center", "alphabetic"
         if kind == "draw":
-            ctx.set_font(r * 0.32, 700)
+            ctx.set_font(tfs, 700)
             ctx.fill_style = "#000"
             ctx.fill_text(time_text(h, m), cx, ty)
         else:
@@ -109,7 +111,7 @@ def draw(ctx, box, rnd, c, settings=None, lw=1.0, dpi=300, solve=False, **_opts)
             ctx.line_to(cx + r * 0.7, ty + r * 0.04)
             ctx.stroke()
             if solve:
-                ctx.set_font(r * 0.32, 600)
+                ctx.set_font(tfs, 600)
                 ctx.fill_style = "#666"
                 ctx.fill_text(time_text(h, m), cx, ty - r * 0.04)
                 ctx.fill_style = "#000"

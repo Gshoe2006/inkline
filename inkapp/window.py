@@ -25,7 +25,7 @@ from PySide6.QtWidgets import (QAbstractItemView, QAbstractSlider, QAbstractSpin
                                QStackedWidget, QUndoView, QVBoxLayout, QWidget)
 from PySide6.QtGui import QPdfWriter
 
-from inkengine import ages, arrange, book, pack, photo
+from inkengine import ages, arrange, book, pack, photo, term
 from inkengine import i18n
 from inkengine.i18n import tr
 from inkengine.engine import CURRENT as ENGINE
@@ -33,7 +33,7 @@ from inkengine.page import PAGE_KEYS, Settings, clean_page, design_box, geometry
 from inkengine.patterns import NAMES
 
 from . import files as chosen
-from . import (android_print, classset, config, ios_print, jobs, project, recovery, settings, template, theme,
+from . import (android_print, classset, config, ios_print, jobs, printqueue, project, recovery, settings, template, theme,
                update_ui, whatsnew, wordlists)
 from .layout import BottomBar, MenuButton
 from .preview import ZOOM_STEP, Preview
@@ -53,8 +53,8 @@ STEP_NAMES = {"gen": "Pattern", "complexity": "Complexity", "weight": "Line weig
               "pages": "Design pages", "ramp": "Get harder", "mix": "Mix every pattern", "cover": "Cover page",
               "page_nums": "Page numbers", "key": "Answer pages", "maze_shape": "Maze shape", "maze_word": "Word or name", "spot_base": "Picture",
               "ws_theme": "Words from", "ws_words": "Your words", "name_text": "Name or word", "name_bg": "Around the letters",
-              "maths_kind": "Sums", "money": "Money", "clock_task": "Clocks", "frac_kind": "Worksheet", "ruled_kind": "Paper", "frame_kind": "Frames", "glass_shape": "Window", "column_kind": "Method", "chart_kind": "Chart", "reward_kind": "Reward", "reward_text": "Reward for", "bingo_kind": "Bingo", "early_kind": "Early maths", "bingo_theme": "Bingo words from", "bingo_words": "Your bingo words", "crypto_code": "Code", "crypto_source": "Put in code", "crypto_text": "Text in code", "ladder_kind": "Ladder help", "cal_kind": "Calendar", "cal_month": "Month", "cal_year": "Year", "cal_start": "Week starts on", "cal_art": "Picture", "scramble_kind": "Unscramble sheet", "speed_count": "How many facts", "speed_tables": "Tables", "speed_order": "Order", "speed_op": "Times or sharing", "speed_chart": "Progress chart", "draw_source": "Sentences", "draw_text": "Your sentences", "coord_kind": "Coordinate grid", "coord_answer": "Draw the picture joined up", "memory_kind": "Cards", "memory_words": "Your pairs", "memory_backs": "Card backs", "bonds_to": "Numbers", "bonds_missing": "Missing number", "bonds_style": "Drawn as", "bonds_count": "How many", "phonics_stage": "Sounds", "phonics_task": "Task", "wotd_word": "Word", "wotd_boxes": "Boxes", "blanks_source": "Sentences", "blanks_text": "Your words", "blanks_count": "How many", "blanks_bank": "Word bank", "pack_theme": "Worksheet pack", "pack_words": "Spelling words", "pack_days": "Worksheet pack days", "easy_read": "Easier to read", "show_level": "Say how hard", "digits": "Digits", "cream": "Cream paper", "trace_source": "Trace", "trace_dir": "Writing direction", "read_dir": "Writing direction", "trace_style": "Letters", "trace_hand": "Handwriting style", "trace_text": "Words to trace",
-              "cbn_maths": "Colour by maths", "age": "Age", "sheet": "On the sheet", "panel_gens": "Designs on the sheet", "cross_theme": "Crossword words", "cross_words": "Crossword words and clues",
+              "maths_kind": "Sums", "money": "Money", "clock_task": "Clocks", "frac_kind": "Worksheet", "ruled_kind": "Paper", "frame_kind": "Frames", "glass_shape": "Window", "column_kind": "Method", "chart_kind": "Chart", "reward_kind": "Reward", "reward_text": "Reward for", "bingo_kind": "Bingo", "early_kind": "Early maths", "bingo_theme": "Bingo words from", "bingo_words": "Your bingo words", "crypto_code": "Code", "crypto_source": "Put in code", "crypto_text": "Text in code", "ladder_kind": "Ladder help", "cal_kind": "Calendar", "cal_month": "Month", "cal_year": "Year", "cal_start": "Week starts on", "cal_art": "Picture", "scramble_kind": "Unscramble sheet", "speed_count": "How many facts", "speed_tables": "Tables", "speed_order": "Order", "speed_op": "Times or sharing", "speed_chart": "Progress chart", "draw_source": "Sentences", "draw_text": "Your sentences", "coord_kind": "Coordinate grid", "coord_answer": "Draw the picture joined up", "memory_kind": "Cards", "memory_words": "Your pairs", "memory_backs": "Card backs", "bonds_to": "Numbers", "bonds_missing": "Missing number", "bonds_style": "Drawn as", "bonds_count": "How many", "phonics_stage": "Sounds", "phonics_task": "Task", "wotd_word": "Word", "wotd_boxes": "Boxes", "blanks_source": "Sentences", "blanks_text": "Your words", "blanks_count": "How many", "blanks_bank": "Word bank", "pack_theme": "Worksheet pack", "pack_words": "Spelling words", "pack_days": "Worksheet pack days", "easy_read": "Easier to read", "large_print": "Large print", "show_level": "Say how hard", "digits": "Digits", "curriculum": "Learning goal", "cream": "Cream paper", "trace_source": "Trace", "trace_dir": "Writing direction", "read_dir": "Writing direction", "trace_style": "Letters", "trace_hand": "Handwriting style", "trace_text": "Words to trace",
+              "cbn_maths": "Colour by maths", "age": "Age", "sheet": "On the sheet", "panel_gens": "Designs on the sheet", "cross_theme": "Crossword words", "cross_words": "Crossword words and clues", "vocab_theme": "Vocabulary words", "vocab_words": "Vocabulary words and meanings", "vocab_kind": "Sections", "spell_kind": "Spelling test mode",
               "mode": "Mode", "style": "Style", "brightness": "Brightness", "contrast": "Contrast", "threshold": "Threshold",
               "dot": "Dot size", "fit": "Placement", "invert": "Invert", "pnono_size": "Squares across",
               "pnono_answer": "Show the answer", "pdots_n": "Dots", "pdots_answer": "Show the answer", "pcbn_colours": "Colours", "photobook": "Photo book", "pcover": "Cover page",
@@ -197,6 +197,10 @@ class Window(QMainWindow):
         self.class_lists = classset.read_class_lists(config.read("class-lists.json"))   # their levels too
         self.word_lists = wordlists.read_store(config.read(wordlists.FILE))   # My word lists: {name: [(word, clue)]}
         self._saved_class_set = project.class_set({})   # what the open project's file holds
+        # File → Add to print queue: sheets to print or save together, kept in print-queue.json until they are
+        self.print_queue, skipped = printqueue.load() if remember else ([], 0)
+        if skipped:
+            print(f"inkline: left {skipped} damaged sheet(s) out of the print queue")
         # the printer last chosen in the Print dialog ("" is the system's default): its dead edges are shown
         printers = config.read("printer.json") if remember else {}
         self.printer_name = printers.get("name", "")   # the printer last printed to: its edges show on the preview
@@ -341,6 +345,7 @@ class Window(QMainWindow):
         sb.preset_share.connect(lambda name: self.export_template(preset=name))
         sb.class_list_save.connect(self._save_class_list)
         sb.class_list_delete.connect(self._delete_class_list)
+        sb.class_list_import.connect(self.import_names)
         sb.class_levels_wanted.connect(self.edit_class_levels)
         sb.word_list_insert.connect(self.insert_word_list)
         sb.word_list_save.connect(self.save_word_list)
@@ -355,7 +360,8 @@ class Window(QMainWindow):
         sb.pages_edit.connect(self._edit_pages)
         sb.book_page_selected.connect(self._select_book_page)
         sb.book_page_added.connect(self._add_book_page)
-        sb.pack_make.connect(lambda: self._make_pack(tr("Make a week of worksheets")))
+        sb.pack_make.connect(lambda: self._make_pack(None))
+        sb.pack_preview.connect(self.preview_pack)
         sb.book_page_moved.connect(self._move_book_page)
         sb.book_page_copied.connect(self._copy_book_page)
         sb.book_page_removed.connect(self._remove_book_page)
@@ -369,6 +375,7 @@ class Window(QMainWindow):
         sb.arrange_stop.connect(self._arrange_stop)
         sb.arrange_add.connect(self._arrange_add)
         sb.arrange_text.connect(self._arrange_text)
+        sb.arrange_image.connect(self._replace_image)
         ar = pv.page.arranger
         ar.selected.connect(self._layout_selected)
         ar.changed.connect(self._layout_changed)
@@ -416,6 +423,7 @@ class Window(QMainWindow):
         act(f, "Starter temp&lates…", self.show_starters)   # the templates that come with Inkline
         act(f, "&Import template…", lambda: self.import_template())
         act(f, "Export te&mplate…", lambda: self.export_template())
+        act(f, "S&hare in the gallery…", lambda: self.share_template())   # GitHub's form, filled in (share.py)
         f.addSeparator()
         act(f, "&Open image…", lambda: self.open_images(self.state.settings.photobook), "Ctrl+O")
         self.recent_menu = f.addMenu(tr("Open &recent image"))
@@ -427,6 +435,8 @@ class Window(QMainWindow):
         self.act_svg = act(f, "Save &SVG…", lambda: self.save("svg"))
         f.addSeparator()
         act(f, "&Print…", self.print_, "Ctrl+P")
+        act(f, "A&dd to print queue", self.add_to_queue, "Ctrl+Shift+P")
+        act(f, "Print queu&e…", self.show_print_queue)
         f.addSeparator()
         act(f, "&Quit", self.close, "Ctrl+Q")
         e = mb.addMenu(tr("&Edit"))
@@ -943,11 +953,49 @@ class Window(QMainWindow):
                                   lambda gen: self.add_box("design", gen))
             self._add_patterns = d
             d.open()
+        elif kind == "image":   # which picture: the system's file chooser
+            picked = self._pick_image()
+            if picked:
+                self.add_box("image", **picked)
         else:
             self.add_box(kind)
 
-    def add_box(self, kind, gen=None):
-        """Add a box to the page being arranged (a design: of the pattern gen, with the options Create shows)."""
+    def _pick_image(self):
+        """A picture file chosen with the system's file chooser, as an image box keeps it: {"image", "name", "aspect"}
+        (aspect: its width over its height as shares of the arranged area), or None (cancelled, or not a picture)."""
+        f = chosen.ask_open(self, tr("Choose a picture"), self.last_dir, tr(IMAGE_FILTER))
+        if not f:
+            return None
+        self.last_dir = chosen.folder(f, self.last_dir)
+        from PySide6.QtGui import QImage
+        try:
+            with chosen.reading(f) as local:   # (Android: a copy of what its file chooser gave)
+                img = QImage(str(local))
+        except OSError:
+            img = QImage()
+        data = arrange.image_data(img)
+        if not data:
+            self._msg(tr("Couldn't read {files} as an image. Try PNG, JPEG or WebP.").format(files=chosen.name(f)))
+            return None
+        g = geometry(self.state.settings, PREVIEW_DPI)
+        return {"image": data, "name": chosen.name(f), "aspect": (img.width() / img.height()) / (g.box.w / g.box.h)}
+
+    def _replace_image(self):
+        """The selected image box → Choose another picture…: the new one in its place and at its size."""
+        st = self.state
+        k, items = st.layout_sel, st.layout
+        if not (0 <= k < len(items)) or items[k].get("kind") != "image":
+            return
+        picked = self._pick_image()
+        if not picked:
+            return
+        st.write_item(k, image=picked["image"], name=picked["name"][:arrange.MAX_NAME])
+        self._step_name = tr("Choose another picture")
+        self._arranged()
+
+    def add_box(self, kind, gen=None, image=None, name="", aspect=None):
+        """Add a box to the page being arranged (a design: of the pattern gen, with the options Create shows; an
+        image: its data, the file's name and its shape, from _pick_image)."""
         st = self.state
         items = st.layout
         if not st.arranging:
@@ -955,12 +1003,17 @@ class Window(QMainWindow):
         if len(items) >= arrange.MAX_ITEMS:
             self._msg(tr("A page holds up to {n} boxes.").format(n=arrange.MAX_ITEMS))
             return
-        new = arrange.new_item(kind, items, gen=gen, box=self._top_box(kind) if kind in ("title", "name") else None)
+        if kind == "image" and len(arrange.images(items)) >= arrange.MAX_IMAGES:
+            self._msg(tr("A page holds up to {n} of your own pictures.").format(n=arrange.MAX_IMAGES))
+            return
+        new = arrange.new_item(kind, items, gen=gen, box=self._top_box(kind) if kind in ("title", "name") else None,
+                               image=image, name=name, aspect=aspect)
         if kind == "design":
             new = arrange.with_page_keys([new], st.settings)[0]
             new["gen"] = gen
         self._step_name = {"design": tr("Add design"), "text": tr("Add text box"), "line": tr("Add line"),
-                           "title": tr("Add title"), "name": tr("Add Name line")}[kind]
+                           "title": tr("Add title"), "name": tr("Add Name line"), "picture": tr("Add picture"),
+                           "image": tr("Add your own picture")}[kind]
         st.set_layout([*items, new])
         st.layout_sel = len(items)
         if kind == "design":
@@ -1017,6 +1070,9 @@ class Window(QMainWindow):
             return
         if len(items) >= arrange.MAX_ITEMS:
             self._msg(tr("A page holds up to {n} boxes.").format(n=arrange.MAX_ITEMS))
+            return
+        if items[k].get("kind") == "image" and len(arrange.images(items)) >= arrange.MAX_IMAGES:
+            self._msg(tr("A page holds up to {n} of your own pictures.").format(n=arrange.MAX_IMAGES))
             return
         x, y, w, h = items[k]["box"]
         copy = {key: v for key, v in items[k].items() if key != "seed"}
@@ -1082,13 +1138,18 @@ class Window(QMainWindow):
         ar.resize_by(dx, dy)
 
     def _arrange_text(self, key, value):
-        """The selected text box's text, size, alignment or boldness (from Arrange's options)."""
+        """The selected box's own setting, from Arrange's options: a text box's text, size, alignment or boldness, a
+        picture's picture, an image's style, brightness or contrast."""
         st = self.state
         k, items = st.layout_sel, st.layout
-        if not (0 <= k < len(items)) or items[k].get("kind") != "text":
+        owns = {"text": ("text", "size", "align", "bold"), "picture": ("picture",),
+                "image": ("style", "brightness", "contrast")}
+        if not (0 <= k < len(items)) or key not in owns.get(items[k].get("kind"), ()):
             return
         st.write_item(k, **{key: value})
-        self._step_name = tr("Text box")
+        self._step_name = tr({"text": "Text box", "picture": "Picture"}.get(items[k]["kind"]) or
+                             {"brightness": "Brightness", "contrast": "Contrast"}.get(key, "Style"))
+        self._timed = key in ("brightness", "contrast")   # a slider dragged or stepped: one undo step, as Zoom
         self._typed = self.sidebar.text_box_text if key == "text" else None
         self._sync_arranger()
         self.schedule()
@@ -1645,6 +1706,34 @@ class Window(QMainWindow):
         self._msg(tr("Exported the template {name}. Photos and names aren't in it.").format(name=chosen.name(path)))
         return True
 
+    def share_template(self):
+        """File → Share in the gallery…: the design open now, checked as the gallery takes templates, then GitHub's
+        Share a template form opened in the browser, filled in. Nothing is sent until the person presses Submit
+        there. A template too long for a link goes on the clipboard, to paste into the form."""
+        from . import share
+        name = project.title(self.project_path) if self.project_path else ""
+        d = self._share_dialog(self.state.settings, name)
+        if d.exec() != QDialog.DialogCode.Accepted:
+            return False
+        raw, languages, age, author = d.values()
+        url, whole = share.issue_url(raw, languages, age, author)
+        if not whole:
+            QGuiApplication.clipboard().setText(share.compact(raw))
+        if not QDesktopServices.openUrl(QUrl.fromEncoded(url.encode("ascii"))):
+            QGuiApplication.clipboard().setText(url)
+            self._msg(tr("Couldn't open your browser. The form's link is on the clipboard: paste it into your browser."))
+            return False
+        if whole:
+            self._msg(tr("The gallery's form is open in your browser, filled in. Read it, then press Submit."))
+        else:
+            self._msg(tr("The gallery's form is open in your browser. The template is too long for the link, so it's "
+                         "on the clipboard: paste it into the form, then press Submit."))
+        return True
+
+    def _share_dialog(self, s, name):
+        from .template_dialog import ShareDialog
+        return ShareDialog(self, s, name, self.version)
+
     def _export_dialog(self, name):
         from .template_dialog import ExportDialog
         return ExportDialog(self, name)
@@ -2175,7 +2264,7 @@ class Window(QMainWindow):
             return
         self._step_name = tr("“{name}”").format(name=tr(name) if group == "b" else name)   # Edit → Undo “Maze booklet with answers”
         if p.get("pack"):   # a worksheet pack: its pages are made for the age and theme chosen now
-            self._make_pack(self._step_name)
+            self._make_pack(self._step_name, weeks=1)   # the preset is "a week", whatever Weeks says
             return
         self.state.apply_preset(p)
         self.state.mirror()
@@ -2189,21 +2278,45 @@ class Window(QMainWindow):
         self.schedule()
         self.remember_soon()
 
-    def _make_pack(self, step):
-        """Booklet → Make a week of worksheets (or its preset): five pages for the age and theme chosen, one undo step."""
-        self._step_name = step
-        self.state.update(**pack.week(self.state.settings, [new_seed() for _ in pack.DAYS]))
+    def _make_pack(self, step, weeks=None, seeds=None):
+        """Booklet → Make a week of worksheets (or its preset): five pages for the age and theme chosen, one undo step.
+        With Weeks above 1 (unless weeks says otherwise), a term: that many weeks of them, getting harder (term.py).
+        step: the undo step's name, or None for the button's ("Make 4 weeks of worksheets"). seeds: the pages' seeds
+        (the preview's, so it makes what was shown), or None for new ones."""
+        s = self.state.settings
+        weeks = s.pack_weeks if weeks is None else weeks
+        n = term.weeks_for(s) if weeks > 1 else 1   # as the button and hint count them
+        self._step_name = step or (tr("Make a week of worksheets") if n == 1 else
+                                   tr("Make {n} weeks of worksheets").format(n=n))
+        seeds = list(seeds) if seeds else [new_seed() for _ in range(term.pages_needed(s, weeks))]
+        self.state.update(**term.plan(s, seeds, weeks))
         self.state.page = self.state.book_sel = 0
         self.state.mirror()
         self.sidebar.only_pages.clear()
         self.sidebar.load()
         self.sidebar.fill_pages()
         s = self.state.settings
-        self._msg(tr("Made a week of worksheets for {age}: {theme}. Change any page in the page list.").format(
-            age=tr(ages.AGES_IN_TEXT[s.age if s.age in ages.EXTRAS else pack.DEFAULT_AGE]),
-            theme=tr(pack.THEME_NAMES[s.pack_theme])))   # as written: German nouns keep their capitals
+        age = tr(ages.AGES_IN_TEXT[s.age if s.age in ages.EXTRAS else pack.DEFAULT_AGE])
+        theme = tr(pack.THEME_NAMES[s.pack_theme])   # as written: German nouns keep their capitals
+        if n > 1:
+            self._msg(tr("Made {n} weeks of worksheets for {age}: {theme}. Change any page in the page list.").format(
+                n=n, age=age, theme=theme))
+        else:
+            self._msg(tr("Made a week of worksheets for {age}: {theme}. Change any page in the page list.").format(
+                age=age, theme=theme))
         self.schedule()
         self.remember_soon()
+
+    def preview_pack(self):
+        """Booklet → Worksheet pack → Preview…: the sheets Make would put in the booklet; its Make makes those."""
+        d = self._pack_dialog()
+        d.exec()
+        d.deleteLater()
+        return d.result() == QDialog.DialogCode.Accepted
+
+    def _pack_dialog(self):
+        from .pack_dialog import PackPreview
+        return PackPreview(self, self.state.settings.pack_weeks)
 
     def _save_preset(self, name):
         if not name:
@@ -2247,6 +2360,46 @@ class Window(QMainWindow):
         self.class_lists = nxt
         self.sidebar.fill_class_lists(nxt, name)
         self._msg((tr("Updated the list “{name}”.") if existed else tr("Saved the list “{name}”.")).format(name=name))
+
+    def import_names(self, path=None):
+        """Paper → Names → Import names…: a class list file from the school's system (roster.py), its names checked in
+        a dialog, then put in the Names field. True when they were."""
+        from . import roster
+        if path is None:
+            path = chosen.ask_open(self, tr("Import names"), self.last_dir, tr(roster.FILTER))
+            if not path:
+                return False
+        name = chosen.name(path)
+        if not chosen.exists(path):
+            self._msg(tr("Couldn't find {name}. It may have been moved or deleted.").format(name=name))
+            return False
+        try:
+            with chosen.reading(path) as local:
+                rows = roster.read(local)
+        except roster.RosterError as why:
+            self._msg(tr("Couldn't import {name}: it {why}.").format(name=name, why=why.text()))
+            return False
+        except OSError:
+            self._msg(tr("Couldn't open {name}. Check that you're allowed to read it.").format(name=name))
+            return False
+        self.last_dir = chosen.folder(path, self.last_dir)
+        d = self._import_names_dialog(rows, name, len(jobs.parse_names(self.sidebar.copies_names.text(), None)))
+        try:
+            if d.exec() != QDialog.DialogCode.Accepted or not d.names:
+                return False
+            n = len(d.names)
+            self.sidebar.copies_names.setText(d.text())
+        finally:
+            d.deleteLater()
+        self.sidebar.reveal(self.sidebar.copies_names)
+        self._msg((tr("Put 1 name from {file} in Names.") if n == 1 else
+                   tr("Put {n} names from {file} in Names.")).format(n=n, file=name) + " " +
+                  tr("Save names as a list… keeps them for next time."))
+        return True
+
+    def _import_names_dialog(self, rows, name, typed):
+        from .class_dialog import ImportNamesDialog
+        return ImportNamesDialog(self, rows, name, typed)
 
     def edit_class_levels(self):
         """Paper → Names → Names and levels…: the names typed as a table, each with its own level; what's chosen goes
@@ -2472,19 +2625,25 @@ class Window(QMainWindow):
         self._busy(True, tr("Rendering page {i} of {n}…").format(i=1, n=1))
         self.worker.submit(work)
 
+    def _job_args(self):
+        """jobs.job's arguments from the Paper section: its choice of pages, the copies, names and switches."""
+        sb = self.sidebar
+        names = sb.copies_names_list() if sb.shown(sb.copies_row) else []
+        # a switch that isn't shown doesn't count (one copy has no answer pages)
+        return {"only": sb.only_pages.text() if sb.shown(sb.only_row) else "",
+                "copies": sb.copies_count() if sb.shown(sb.copies_row) else 1,
+                "vary": sb.copies_vary.isChecked(), "names": names,
+                "answers": sb.shown(sb.copies_answers) and sb.copies_answers.isChecked(),
+                "answer_book": sb.shown(sb.copies_answer_book) and sb.copies_answer_book.isChecked(),
+                "levels": sb.copies_levels_list() if names else []}
+
     def _job(self, snap):
         """What Print and Save PDF produce, with the Paper section's choice of pages; None (and why, in the status
         line) when that choice doesn't make sense."""
-        sb = self.sidebar
-        only = sb.only_pages.text() if sb.shown(sb.only_row) else ""
-        copies = sb.copies_count() if sb.shown(sb.copies_row) else 1
         try:
-            names = sb.copies_names_list() if sb.shown(sb.copies_row) else []
-            # a switch that isn't shown doesn't count (one copy has no answer pages)
-            answers = sb.shown(sb.copies_answers) and sb.copies_answers.isChecked()
-            book = sb.shown(sb.copies_answer_book) and sb.copies_answer_book.isChecked()
-            levels = sb.copies_levels_list() if names else []
-            return jobs.job(snap, only, copies, sb.copies_vary.isChecked(), answers, names, book, levels)
+            a = self._job_args()
+            return jobs.job(snap, a["only"], a["copies"], a["vary"], a["answers"], a["names"], a["answer_book"],
+                            a["levels"])
         except ValueError as why:
             self._msg(tr("{why} Fix the pages under Print → Paper → Print or save only, or clear it to use every page.").format(
                 why=why))
@@ -2575,6 +2734,125 @@ class Window(QMainWindow):
         self._start(j, dev, tr("Opening the print dialog…"),
                     tr("Couldn't write {path}. Check the folder permissions.").format(path=path),
                     stopped=tr("Printing cancelled: nothing was sent to the printer."), path=path, then=opened)
+
+    # --- File → Add to print queue / Print queue… (printqueue.py) -------------------------------------
+    def add_to_queue(self):
+        """The work open now, and what Print would make of it, added to the print queue as it is now."""
+        if len(self.print_queue) >= printqueue.MAX_ENTRIES:
+            self._msg(tr("The print queue is full ({n} sheets). Print it, or take some sheets out of it first.").format(n=printqueue.MAX_ENTRIES))
+            return False
+        st = self.state
+        snap = State(st.settings, [replace(p) for p in st.photos], st.sel, st.page)
+        if self.state.settings.testpage:
+            self._msg(tr("The printer test page can't go in the print queue. Print it on its own."))
+            return False
+        j = self._job(snap)   # (says what's wrong with the pages chosen)
+        if j is None:
+            return False
+        name = printqueue.sheet_name(snap, project.title(self.project_path) if self.project_path else "")
+        e = printqueue.entry(snap, self._job_args(), name, self.version)
+        q = [*self.print_queue, e]
+        n = len(q)
+        return self.set_print_queue(q, (tr("Added {name} to the print queue. 1 sheet is waiting: File → Print queue… "
+                                           "prints it.") if n == 1 else
+                                        tr("Added {name} to the print queue. {n} sheets are waiting: File → Print "
+                                           "queue… prints them.")).format(name=name, n=n))
+
+    def set_print_queue(self, entries, what=None):
+        """Keep the print queue as it is now (print-queue.json). True when kept; with what, the status line says so."""
+        if self.remember:
+            err = printqueue.save(entries)
+            if err:
+                self._msg(err)
+                return False
+        self.print_queue = list(entries)
+        if what:
+            self._msg(what)
+        return True
+
+    def show_print_queue(self):
+        """File → Print queue…: the queue, to put in order and take out of, then print or save."""
+        d = self._queue_dialog()
+        try:
+            if d.exec() != QDialog.DialogCode.Accepted or not d.action:
+                return None
+            return self.run_print_queue(d.action, d.empty_after.isChecked())
+        finally:
+            d.deleteLater()
+
+    def _queue_dialog(self):
+        from .queue_dialog import QueueDialog
+        return QueueDialog(self)
+
+    def run_print_queue(self, action, empty_after=True):
+        """Print the whole queue ("print": each sheet its own print job, through one print dialog) or save it as one
+        PDF ("pdf"). With empty_after, the queue is emptied once that's done."""
+        if self._busy_saving or not self.print_queue:
+            return False
+        try:   # a printer gets white paper, as Print gives it
+            q = printqueue.Queue(self.print_queue, cream=action != "print")
+        except (ValueError, project.ProjectError):
+            self._msg(tr("A sheet in the print queue can't be made now: take it out of the queue first."))
+            return False
+        entries = list(self.print_queue)
+        then = (lambda: self.set_print_queue([e for e in self.print_queue if e not in entries])) if empty_after else None
+        first_s = q.parts[0][1]
+        if action == "pdf" or android_print.available() or ios_print.available():
+            if action == "pdf":
+                path = self._ask_path(tr("Save PDF of {what}").format(what=q.amount()), q.name, "pdf",
+                                      "PDF document (*.pdf)")
+                if not path:
+                    self._msg(tr("Save cancelled."))
+                    return False
+                scratch = chosen.scratch_for(path)
+                self._job_deliver = (scratch, path)
+                done = tr("Saved {what} as {name}").format(what=q.amount(), name=chosen.name(path))
+                stopped = tr("Save cancelled: the PDF wasn't kept.")
+            else:   # Android, iPhone and iPad: a PDF, for the system's own print dialog
+                printer = android_print if android_print.available() else ios_print
+                scratch = printer.job_path(q.name)
+
+                def opened(after=then, printer=printer, path=scratch):
+                    try:
+                        printer.print_pdf(path, q.name)
+                    except OSError as e:
+                        self._msg(tr("The print dialog didn't open ({why}). Save a PDF and print it from another "
+                                     "app.").format(why=e))
+                        return
+                    self._msg(tr("Choose a printer in the print dialog."))
+                    if after:
+                        after()
+                then = opened
+                done, stopped = tr("Opening the print dialog…"), tr("Printing cancelled: nothing was sent to the printer.")
+            dev = QPdfWriter(scratch)
+            dev.setResolution(q.geometry.dpi)
+            dev.setTitle(tr("Print queue"))
+            dev.setCreator("Inkline")
+            self._start(q, dev, done, tr("Couldn't write {path}. Check the folder permissions.").format(
+                path=chosen.name(scratch)), stopped=stopped, path=scratch, then=then)
+            return True
+        first = q.parts[0][0]
+        printer = QPrinter(QPrinter.PrinterMode.HighResolution)
+        printer.setPageLayout(jobs.page_layout(first_s, first.orient))
+        printer.setFullPage(True)
+        printer.setDocName(tr("Print queue"))
+        printer.setColorMode(QPrinter.ColorMode.GrayScale)
+        if self.print_with and self.print_with in settings.printers():
+            printer.setPrinterName(self.print_with)
+        self._msg(tr("Opening the print dialog…"))
+        dialog = QPrintDialog(printer, self)
+        dialog.setOption(QAbstractPrintDialog.PrintDialogOption.PrintPageRange, False)
+        if dialog.exec() != QPrintDialog.DialogCode.Accepted:
+            self._msg(tr("Print cancelled."))
+            return False
+        self._remember_printer(printer.printerName())
+        times = printer.copyCount()   # the dialog's own Copies prints each sheet that many times
+        done = (tr("Sent {what} to the printer, {times} times over (Copies in the print dialog).") if times > 1 else
+                tr("Sent {what} to the printer.")).format(what=q.amount(), times=times)
+        self._start(q, printer, done,
+                    tr("The printer didn't accept the job. Check that it's connected."),
+                    stopped=tr("Printing cancelled: nothing was sent to the printer."), then=then)
+        return True
 
     # --- Edit → Settings ------------------------------------------------------------------------------
     def show_settings(self):

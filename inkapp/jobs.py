@@ -358,9 +358,107 @@ def page_layout(s, orient):
 def run(j, device, progress=None, cancelled=lambda: False):
     """Draw every page of the job onto a QPdfWriter or QPrinter (already set up). True when finished.
     A printer gets the job only once every page is drawn (see _print), so cancelling never prints anything."""
+    if hasattr(j, "run"):   # the print queue (printqueue.Queue): several jobs, each with its own paper
+        return j.run(device, progress, cancelled)
     if QPrinter is not None and isinstance(device, QPrinter):
         return _print(j, device, progress, cancelled)
     return _draw(j, device, progress, cancelled)
+
+
+def _record(j, done, progress, cancelled):
+    """Every page of a job drawn as a QPicture (a print draws first and sends after: see _print); None if cancelled.
+    done: how many pages of a larger run came before, for progress."""
+    g, pages = j.geometry, []
+    for i in range(j.count):
+        if cancelled():
+            return None
+        if progress:
+            progress(done + i)
+        pic = QPicture()
+        p = QPainter(pic)
+        try:
+            j.draw(QtCanvas(p, g.W, g.H), i)
+        finally:
+            p.end()
+        pages.append(pic)
+    return pages
+
+
+def _play(p, printer, g, pic):
+    """A recorded page onto the printer's page."""
+    p.save()
+    _page_window(p, g)
+    # a picture plays back scaled from the resolution it was recorded at to the printer's: undo that, so it lands
+    # where the page's own coordinates say
+    p.scale(pic.logicalDpiX() / printer.logicalDpiX(), pic.logicalDpiY() / printer.logicalDpiY())
+    p.drawPicture(0, 0, pic)
+    p.restore()
+
+
+def print_parts(parts, printer, progress=None, cancelled=lambda: False):
+    """The print queue onto a printer: every page of every job drawn first, then each job sent as its own print
+    job, with its own paper, orientation and double-sided printing. parts: [(job, settings)]."""
+    recorded, done = [], 0
+    for j, _s in parts:
+        pages = _record(j, done, progress, cancelled)
+        if pages is None:
+            return False
+        recorded.append(pages)
+        done += j.count
+    if cancelled():
+        return False
+    if progress:
+        progress(done)   # every page drawn: now they go to the printer
+    name = printer.docName()
+    for (j, s), pages in zip(parts, recorded):
+        printer.setPageLayout(page_layout(s, j.orient))
+        printer.setDocName(f"{name} - {j.name}" if name else j.name)
+        printer.setDuplex(QPrinter.DuplexMode.DuplexShortSide if j.duplex else
+                          QPrinter.DuplexMode.DuplexLongSide if j.backs else QPrinter.DuplexMode.DuplexNone)
+        p = QPainter()
+        if not p.begin(printer):
+            return False
+        try:
+            for i, pic in enumerate(pages):
+                if i and not printer.newPage():
+                    return False
+                _play(p, printer, j.geometry, pic)
+        finally:
+            p.end()
+    return True
+
+
+def draw_parts(parts, device, progress=None, cancelled=lambda: False):
+    """The print queue as one PDF (a QPdfWriter), each page with its own job's paper and orientation."""
+    if not parts:
+        return False
+    device.setPageLayout(page_layout(parts[0][1], parts[0][0].orient))
+    p = QPainter()
+    if not p.begin(device):
+        return False
+    try:
+        n = 0
+        for j, s in parts:
+            g = j.geometry
+            for i in range(j.count):
+                if cancelled():
+                    return False
+                if n:
+                    if i == 0:   # the next job's paper, from this page on
+                        device.setPageLayout(page_layout(s, j.orient))
+                    if not device.newPage():
+                        return False
+                if progress:
+                    progress(n)
+                p.save()
+                p.setViewport(0, 0, device.width(), device.height())   # the painter keeps the first page's size
+                _page_window(p, g)
+                j.draw(QtCanvas(p, g.W, g.H), i)
+                p.restore()
+                n += 1
+        return True
+    finally:
+        p.end()
 
 
 def _page_window(p, g):
@@ -376,20 +474,8 @@ def _print(j, printer, progress, cancelled):
     """Print a job: every page is drawn first (recorded as a QPicture), and only then is the printer started
     and the pages played onto it. Not every printer system can call a job off once it's started (Qt can't on
     Linux), so a cancel while drawing leaves nothing sent; once sending starts it's quick and isn't stopped."""
-    g, pages = j.geometry, []
-    for i in range(j.count):
-        if cancelled():
-            return False
-        if progress:
-            progress(i)
-        pic = QPicture()
-        p = QPainter(pic)
-        try:
-            j.draw(QtCanvas(p, g.W, g.H), i)
-        finally:
-            p.end()
-        pages.append(pic)
-    if cancelled():
+    pages = _record(j, 0, progress, cancelled)
+    if pages is None or cancelled():
         return False
     if progress:
         progress(j.count)   # every page drawn: now they go to the printer
@@ -400,13 +486,7 @@ def _print(j, printer, progress, cancelled):
         for i, pic in enumerate(pages):
             if i and not printer.newPage():
                 return False
-            p.save()
-            _page_window(p, g)
-            # a picture plays back scaled from the resolution it was recorded at to the printer's: undo that,
-            # so it lands where the page's own coordinates say
-            p.scale(pic.logicalDpiX() / printer.logicalDpiX(), pic.logicalDpiY() / printer.logicalDpiY())
-            p.drawPicture(0, 0, pic)
-            p.restore()
+            _play(p, printer, j.geometry, pic)
         return True
     finally:
         p.end()

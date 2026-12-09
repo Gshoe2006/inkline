@@ -29,6 +29,12 @@ Chaque changement peut être annulé : **Édition → Annuler** (Ctrl+Z), ou **
 
 Tu préfères partir de quelque chose de tout prêt ? **Fichier → Gabarits de départ…** propose des livrets comme une **Semaine d'orthographe** et un **Livret de jeux**.
 
+## Objectifs d’apprentissage
+
+**Texte de la page → Objectif d’apprentissage** imprime en petit, sous le dessin, l’objectif que la page fait travailler selon **Angleterre (National Curriculum)** ou **États-Unis (Common Core)** : l’année ou le niveau et la norme, et l’objectif dans sa formulation publiée, en anglais. Il suit la page : des calculs jusqu’à 20 relèvent de Year 1, jusqu’à 1000 de Year 3. La ligne sous la liste montre l’objectif de la page. La plupart des jeux et des coloriages n’en ont pas.
+
+La recherche de **Tous les modèles…** trouve aussi les objectifs (en anglais) : essaie "year 2 fractions", "grade 3 time" or "3.OA".
+
 ## Regarder de plus près
 
 Pince l'aperçu, utilise Ctrl et la molette, ou **Affichage → Zoom avant** et **Zoom arrière**. Fais glisser pour te déplacer ; **Affichage → Page entière** (Ctrl+0) remontre toute la page. Le zoom ne change que l'affichage : la page imprimée reste la même.

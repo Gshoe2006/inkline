@@ -6,16 +6,18 @@ defaults are 2.x's. The sections, in 2.x's order: Presets, then Design and Bookl
 Photo ("Convert a photo"), then Page text, Poster and Paper.
 """
 
+import re
+
 from PySide6.QtCore import QEvent, QPoint, QSize, Qt, QTimer, Signal
 from PySide6.QtGui import QAction, QIntValidator, QKeySequence, QPixmap, QShortcut
 from PySide6.QtWidgets import (QStackedWidget, QAbstractItemView, QFrame, QHBoxLayout, QLabel, QListWidget, QListWidgetItem,
                                QProgressBar, QScrollArea, QVBoxLayout, QWidget)
 
-from inkengine import ages, arrange, book, cbn, i18n, pack, photo
+from inkengine import ages, arrange, book, cbn, curriculum, i18n, pack, photo, pictures, term
 from inkengine.i18n import tr
-from inkengine.page import DIGITS, PAGE_KEYS, PANELS, SHEETS, has_answer, pattern_name, sheet_gens
+from inkengine.page import DIGITS, PAGE_KEYS, PANELS, SHEETS, Settings, has_answer, pattern_name, sheet_gens, single_page
 from inkengine.patterns import (NAMES, WRITES_NAME, blanks, bonds, bingo, clock, coords, drawread, early, crossword, cryptogram, fractions, ladder, lscwc, memory, phonics, planner,
-                                reward, ruled, maths, maze, money, name, scramble, speed, spot, trace, wordday, words,
+                                reward, ruled, maths, maze, money, name, scramble, speed, spelltest, spot, trace, vocab, wordday, words,
                                 frames, glass, charts, column)
 
 from . import jobs, theme, thumbs
@@ -32,7 +34,7 @@ GEN_OPTIONS = [("mandala", "Mandala (colouring page)"), ("maze", "Maze"), ("truc
                ("trace", "Handwriting (letters and words to trace)"), ("crossword", "Crossword"),
                ("clock", "Telling the time (clock faces)"),
                ("scramble", "Unscramble (mixed-up words)"),
-               ("spelltest", "Spelling test (lines to write words read aloud)"),
+               ("spelltest", "Spelling test (lines to write words read aloud, or a spelling bee)"),
                ("fractions", "Fractions, number lines and times grids"),
                ("symmetry", "Symmetry (shade the mirror half)"),
                ("ruled", "Graph and lined paper"), ("reward", "Reward charts and certificates"),
@@ -52,6 +54,7 @@ GEN_OPTIONS = [("mandala", "Mandala (colouring page)"), ("maze", "Maze"), ("truc
                ("phonics", "Sound sort (sort words into columns by their sounds)"),
                ("wordday", "Word of the day (write it, draw it, say what it means)"),
                ("blanks", "Fill in the blanks (sentences with a word missing, and a word bank)"),
+               ("vocab", "Vocabulary (match words to their meanings, write them and use them)"),
                ("gridcopy", "Copy the grid (copy a picture square by square)"),
                ("frames", "Comic strips and story frames (panels, story maps, writing frames)"),
                ("glass", "Stained glass (a window of pieces to colour)"),
@@ -94,6 +97,9 @@ COMPLEXITY_HINTS = {
     "bonds": "With Numbers on Automatic: up to 10 at 1, 20 at 4 and 100 at 7 (in tens below 8).",
     "phonics": "Complexity sets how many sounds (2 to 4) and words; with Sounds on Automatic, the stage too.",
     "wordday": "Complexity sets Inkline's word for the age and, with Boxes on Automatic, the boxes.",
+    "vocab": "Complexity sets how many words (4 to 8) and, with Sections on Automatic, the sections.",
+    "spelltest/bee": "Complexity sets the rounds (2 to 4) and how long the words are: shortest first.",
+    "vocab/custom": "Your words are all used, up to 10; with Sections on Automatic, Complexity sets the sections.",
     "blanks": "Complexity sets the sentences: shorter ones up to 3; from 7 the word bank has two words too many.",
     "clock": "Complexity goes from o'clock and half past to quarters, five minutes and any minute.",
     "gridcopy": "Complexity sets the picture: simpler ones up to 3, numbered squares from 4, and from 7 a bigger copy.",
@@ -138,7 +144,9 @@ TEXT_SIZES = (10, 12, 14, 16, 18, 24, 32, 48, 72)   # Arrange: a text box's size
 def complexity_hint(s):
     """What Complexity does for the pattern chosen, in English (for tr), or "" when there's nothing to say."""
     kind = {"cryptogram": s.crypto_source == "custom" and "custom", "drawread": s.draw_source == "custom" and "custom",
-            "coords": s.coord_kind == "battle" and "battle", "memory": s.memory_kind == "custom" and "custom"}.get(s.gen)
+            "coords": s.coord_kind == "battle" and "battle", "memory": s.memory_kind == "custom" and "custom",
+            "vocab": s.vocab_theme == "custom" and "custom",
+            "spelltest": s.spell_kind == "bee" and "bee"}.get(s.gen)
     if kind:
         return COMPLEXITY_HINTS.get(f"{s.gen}/{kind}", "")
     return COMPLEXITY_HINTS.get(s.gen, "")
@@ -174,6 +182,7 @@ class Sidebar(QFrame):
     preset_share = Signal(str)          # a saved preset, to export as a template
     class_list_save = Signal(str)     # Paper → Names: save the names as a list (the one chosen, to update it)
     class_list_delete = Signal(str)
+    class_list_import = Signal()      # Paper → Names: Import names… from a class list file (roster.py)
     class_set_changed = Signal()      # Copies, Names or their switches changed (a project keeps them)
     class_levels_wanted = Signal()    # Paper → Names → Names and levels…: the table of names and their levels
     copy_step = Signal(int)           # the class set's copy pager: -1 / +1
@@ -185,6 +194,7 @@ class Sidebar(QFrame):
     photo_moved = Signal(int, int)
     photo_removed = Signal(int)
     pack_make = Signal()          # Booklet → Make a week of worksheets
+    pack_preview = Signal()       # Booklet → Worksheet pack → Preview…: the sheets, before they're made
     pages_edit = Signal(bool)     # Edit pages one by one (True) / Back to quick booklet (False)
     book_page_selected = Signal(int)
     book_page_added = Signal()
@@ -202,8 +212,10 @@ class Sidebar(QFrame):
     panel_built = Signal(str)     # a pattern's own options were built (build_panel)
     arrange_start = Signal(str)   # Arrange the page (""), or Start again from one of arrange.STARTS
     arrange_stop = Signal()       # Back to a fixed layout
-    arrange_add = Signal(str)     # Add: design, text, line, title or name
-    arrange_text = Signal(str, object)   # the selected text box's text, size, align or bold changed
+    arrange_add = Signal(str)     # Add: design, text, line, title, name, picture (Inkline's) or image (your own)
+    arrange_text = Signal(str, object)   # the selected box's own setting changed: a text box's text, size, align or
+                                         # bold, a picture's picture, an image's style, brightness or contrast
+    arrange_image = Signal()      # the selected image: Choose another picture…
 
     def __init__(self, state, version):
         super().__init__()
@@ -613,11 +625,13 @@ class Sidebar(QFrame):
         self.arrange_btn.clicked.connect(lambda: self.arrange_start.emit(""))
         self.arrange_row = sec.add(_tools(self.arrange_btn))
         self.arrange_opts = SubOptions()
-        self.arrange_add_btn = MenuPushButton("Add", "mini", "Add a design, a text box or a line to the page")
+        self.arrange_add_btn = MenuPushButton("Add", "mini", "Add a design, text, a line or a picture to the page")
         add_menu = self.arrange_add_btn.menu()
+        add_menu.setToolTipsVisible(True)   # a greyed-out entry says why (your own pictures: at most MAX_IMAGES)
         self.arrange_add_actions = {}
         for kind, text in (("design", tr("Design…")), ("text", tr("Text box")), ("line", tr("Line")),
-                           ("title", tr("Title")), ("name", tr('The "Name ______" line'))):
+                           ("title", tr("Title")), ("name", tr('The "Name ______" line')), ("picture", tr("Picture")),
+                           ("image", tr("Your own picture…"))):
             a = add_menu.addAction(text)
             a.triggered.connect(lambda _c=False, k=kind: self.arrange_add.emit(k))
             self.arrange_add_actions[kind] = a
@@ -635,7 +649,11 @@ class Sidebar(QFrame):
         tl.setSpacing(theme.ROW_GAP)
         self.text_box_text = line_edit(placeholder="e.g. Colour the shapes", max_length=arrange.MAX_TEXT)
         self.text_box_text.textEdited.connect(lambda v: self.arrange_text.emit("text", v))
-        tl.addWidget(OptionRow("Text", self.text_box_text))
+        self.text_box_row = OptionRow("Text", self.text_box_text)
+        tl.addWidget(self.text_box_row)
+        self._reading_hint("text_box_text", self.text_box_row, None, "sentences")
+        tl.addWidget(self._reading_hints["text_box_text"][0])
+        self.text_box_text.textEdited.connect(lambda _v: self.update_reading())
         self.text_box_size = combo([])
         for n in TEXT_SIZES:   # points: the same in every language (nothing to translate)
             self.text_box_size.addItem(f"{n} pt", n)
@@ -651,6 +669,42 @@ class Sidebar(QFrame):
         self.text_box_bold.toggled.connect(lambda on: None if self._loading else self.arrange_text.emit("bold", on))
         tl.addWidget(self.text_box_bold)
         self.arrange_opts.add(self.text_box_opts)
+        # the selected picture: which of Inkline's (named in the language shown: _sync_arrange)
+        self.picture_box_opts = QWidget()
+        pl = QVBoxLayout(self.picture_box_opts)
+        pl.setContentsMargins(0, 0, 0, 0)
+        pl.setSpacing(theme.ROW_GAP)
+        self.picture_box_picture = combo([])
+        for name in pictures.PICTURES:
+            self.picture_box_picture.addItem(name, name)   # (its word: _sync_arrange)
+        self.picture_box_picture.currentIndexChanged.connect(
+            lambda _i: None if self._loading else self.arrange_text.emit("picture", self.picture_box_picture.value()))
+        pl.addWidget(OptionRow("Picture", self.picture_box_picture))
+        self.arrange_opts.add(self.picture_box_opts)
+        # the selected image (the teacher's own picture): how it's drawn, or another picture in its place
+        self.image_box_opts = QWidget()
+        il = QVBoxLayout(self.image_box_opts)
+        il.setContentsMargins(0, 0, 0, 0)
+        il.setSpacing(theme.ROW_GAP)
+        self.image_box_style = combo([(k, photo.STYLE_NAMES[k]) for k in arrange.IMAGE_STYLES], key="style")
+        self.image_box_style.currentIndexChanged.connect(
+            lambda _i: None if self._loading else self.arrange_text.emit("style", self.image_box_style.value()))
+        il.addWidget(OptionRow("Style", self.image_box_style))
+        # its own tone: as the Photo page's Brightness and Contrast, but the box's (set in _sync_arrange, as Zoom is
+        # set for each photo in load_crop)
+        self.image_box_brightness_row, self.image_box_brightness = slider_row(
+            "Brightness", *arrange.BRIGHTNESS, Settings.brightness, lambda v: f"+{v}" if v > 0 else str(v))
+        self.image_box_contrast_row, self.image_box_contrast = slider_row(
+            "Contrast", *arrange.CONTRAST, Settings.contrast, lambda v: f"{v}%")
+        for key, sl in (("brightness", self.image_box_brightness), ("contrast", self.image_box_contrast)):
+            sl.valueChanged.connect(lambda v, key=key: None if self._loading else self.arrange_text.emit(key, v))
+        il.addWidget(self.image_box_brightness_row)
+        il.addWidget(self.image_box_contrast_row)
+        self.image_box_again = button("Choose another picture…", "mini", "Put another picture in this box, at its size "
+                                      "and place")
+        self.image_box_again.clicked.connect(self.arrange_image)
+        il.addWidget(_tools(self.image_box_again))
+        self.arrange_opts.add(self.image_box_opts)
         self.arrange_hint = self.arrange_opts.add(Hint(
             "Click a box on the preview to choose it, then drag it, or drag its handles to resize it; it lines up with "
             "the grid and the other boxes (hold Shift to place it freely). Arrow keys nudge it, Delete removes it, "
@@ -700,9 +754,12 @@ class Sidebar(QFrame):
         # a week of worksheets in one go: the theme (or this week's spelling words), then Make
         self.pack_theme = self._combo("pack_theme", list(pack.THEME_NAMES.items()))
         sec.add(OptionRow("Theme", self.pack_theme))
-        self.pack_words = self._text("pack_words", "e.g. because, friend, said, which", 600)
+        # 1 for this week's pack; 2..8 for a term (inkengine/term.py), a week's sheets each, getting harder
+        sec.add(self._slider("pack_weeks", "Weeks", 1, term.MAX_WEEKS))
+        self.pack_words = self._text("pack_words", "e.g. because, friend, said, which", 1200)
         self.pack_words_row = sec.add(OptionRow("Spelling words", self.pack_words))
         self._word_lists_button(self.pack_words_row, "pack_words")
+        self._reading_hint("pack_words", self.pack_words_row, sec, "words")
         # the week's five sheets: the usual ones for the theme, or the teacher's choice (pack_days)
         self.pack_day_combos = []
         for d in range(5):
@@ -718,7 +775,9 @@ class Sidebar(QFrame):
         self.pack_btn = button("Make a week of worksheets", "mini",
                                "Five worksheets with answers, set for the age under Age (Undo brings back what you had)")
         self.pack_btn.clicked.connect(self.pack_make)
-        sec.add(_tools(self.pack_btn))
+        self.pack_preview_btn = button("Preview…", "mini", "See the sheets before they're made")
+        self.pack_preview_btn.clicked.connect(self.pack_preview)
+        sec.add(_tools(self.pack_btn, self.pack_preview_btn))
         self.pack_hint = sec.add(Hint())
         book_fold = sec = Fold("Booklet", open_=True, guide=("booklets-and-worksheet-packs", ""))
         sec.add(self._check("booklet", "Make a multi-page booklet"))
@@ -900,7 +959,12 @@ class Sidebar(QFrame):
         sec.add(OptionRow("Title", self._text("title", "e.g. Rainy Day Mazes", 60)))
         self.name_line_check = sec.add(self._check("name_line", 'Add a "Name ______" line'))
         sec.add(self._check("easy_read", "Easier to read: a clearer font, with letters and words spaced wider"))
+        sec.add(self._check("large_print", "Large print: bigger text and bolder lines, with fewer things on a page "
+                                           "where they'd be small"))
         sec.add(self._check("show_level", "Say how hard each number puzzle is: Easy, Medium, Hard or Expert"))
+        # the curriculum goal the page practises, printed small under it (curriculum.py); the hint shows which
+        self.goal_row = sec.add(OptionRow("Learning goal", self._combo("curriculum", list(curriculum.FRAMEWORKS.items()))))
+        self.goal_hint = sec.add(Hint())
         # Arabic only: the digits numbers are printed in (Western 123, or the Eastern Arabic ١٢٣ many schools teach)
         self.digits_row = sec.add(OptionRow("Digits", self._combo("digits", list(DIGITS.items()))))
         self.digits_row.setVisible(i18n.LANG == "ar")
@@ -971,6 +1035,16 @@ class Sidebar(QFrame):
         srow.addStretch(1)
         srow.addWidget(self.class_list_save_btn)
         sec.add(self.class_list_save_row)
+        # names from the school's system (roster.py): on a line of its own under Save…, as wide as its words need
+        self.class_list_import_btn = button("Import names…", tip="Names from a class list your school's system "
+                                            "exports: a spreadsheet (Excel, CSV) or a text file")
+        self.class_list_import_btn.clicked.connect(lambda: self.class_list_import.emit())
+        self.class_list_import_row = QWidget()
+        irow = QHBoxLayout(self.class_list_import_row)
+        irow.setContentsMargins(0, 0, 0, 0)
+        irow.addStretch(1)
+        irow.addWidget(self.class_list_import_btn)
+        sec.add(self.class_list_import_row)
         self.copies_vary = check("A new design on each copy")
         self.copies_vary.setChecked(True)
         self.copies_vary.toggled.connect(lambda _on: (self.sync(), self.class_set_changed.emit()))
@@ -1018,7 +1092,17 @@ class Sidebar(QFrame):
         self.ws_words = self._text("ws_words", "e.g. mum, dad, grandma, pizza", 300)
         self.ws_words_row = self.words_opts.add(OptionRow("Your words", self.ws_words))
         self._word_lists_button(self.ws_words_row, "ws_words")
+        self._reading_hint("ws_words", self.ws_words_row, self.words_opts, "words")
         self.ws_note = self.words_opts.add(Hint())
+
+    def _panel_spell(self):
+        self.spell_opts = SubOptions()
+        self.spell_kind = self._combo("spell_kind", list(spelltest.MODES.items()))
+        self.spell_opts.add(OptionRow("Mode", self.spell_kind))
+        self.spell_note = self.spell_opts.add(Hint("The caller's sheet: the words in rounds, spare words and a table of spellers."))
+
+    def _sync_spell(self, s):
+        self.spell_note.setVisible(s.spell_kind == "bee")
 
     def _panel_maze(self):
         self.maze_opts = SubOptions()
@@ -1098,6 +1182,7 @@ class Sidebar(QFrame):
         self.bingo_words = self._text("bingo_words", "e.g. cat, dog, sun, hat, pen", 600)
         self.bingo_words_row = self.bingo_opts.add(OptionRow("Your words", self.bingo_words))
         self._word_lists_button(self.bingo_words_row, "bingo_words")
+        self._reading_hint("bingo_words", self.bingo_words_row, self.bingo_opts, "words")
         self.bingo_note = self.bingo_opts.add(Hint())
         self.bingo_opts.add(Hint("With copies or names under Print → Copies and names, every card is different; "
                                  "Answer pages adds the caller's sheet."))
@@ -1110,6 +1195,7 @@ class Sidebar(QFrame):
         self.crypto_opts.add(OptionRow("Put in code", self.crypto_source))
         self.crypto_text = self._text("crypto_text", "e.g. Happy birthday, Grandma!", cryptogram.MAX_TEXT)
         self.crypto_text_row = self.crypto_opts.add(OptionRow("Your text", self.crypto_text))
+        self._reading_hint("crypto_text", self.crypto_text_row, self.crypto_opts, "sentences")
         self.crypto_note = self.crypto_opts.add(Hint())
 
     def _panel_ladder(self):
@@ -1156,6 +1242,7 @@ class Sidebar(QFrame):
         self.draw_opts.add(OptionRow("Sentences", self.draw_source))
         self.draw_text = self._text("draw_text", "e.g. A red car; A dog in the rain", drawread.MAX_TEXT)
         self.draw_text_row = self.draw_opts.add(OptionRow("Your sentences", self.draw_text))
+        self._reading_hint("draw_text", self.draw_text_row, self.draw_opts, "sentences")
         self.draw_note = self.draw_opts.add(Hint())
 
     def _panel_coord(self):
@@ -1212,9 +1299,23 @@ class Sidebar(QFrame):
         self.blanks_text = self._text("blanks_text", "e.g. jump, happy; The [dog] barked.", blanks.MAX_TEXT)
         self.blanks_text_row = self.blanks_opts.add(OptionRow("Your words", self.blanks_text))
         self._word_lists_button(self.blanks_text_row, "blanks_text")
+        self._reading_hint("blanks_text", self.blanks_text_row, self.blanks_opts, "blanks")
         self.blanks_count_row = self.blanks_opts.add(OptionRow("How many", self.blanks_count))
         self.blanks_bank_check = self.blanks_opts.add(self._check("blanks_bank", "A word bank to choose from"))
         self.blanks_note = self.blanks_opts.add(Hint())
+
+    def _panel_vocab(self):
+        self.vocab_opts = SubOptions()
+        self.vocab_theme = self._combo("vocab_theme", list(vocab.SOURCES.items()))
+        self.vocab_kind = self._combo("vocab_kind", list(vocab.KINDS.items()))
+        self.vocab_opts.add(OptionRow("Words from", self.vocab_theme))
+        self.vocab_opts.add(OptionRow("Sections", self.vocab_kind))
+        self.vocab_words = self._text("vocab_words", "e.g. enormous: very big; fragile: easily broken", vocab.MAX_TEXT)
+        self.vocab_words_row = self.vocab_opts.add(OptionRow("Your words and meanings", self.vocab_words))
+        self._word_lists_button(self.vocab_words_row, "vocab_words")
+        self._reading_hint("vocab_words", self.vocab_words_row, self.vocab_opts, "clues")
+        self.vocab_words_hint = self.vocab_opts.add(Hint("Each as word: meaning, separated by ;"))
+        self.vocab_note = self.vocab_opts.add(Hint())
 
     def _panel_clock(self):
         self.clock_opts = SubOptions()
@@ -1243,6 +1344,7 @@ class Sidebar(QFrame):
         self.trace_text = self._text("trace_text", "e.g. cat, dog, sun, my name", 300)
         self.trace_text_row = self.trace_opts.add(OptionRow("Your words", self.trace_text))
         self._word_lists_button(self.trace_text_row, "trace_text")
+        self._reading_hint("trace_text", self.trace_text_row, self.trace_opts, "words")
         self.trace_hint = self.trace_opts.add(Hint())
 
     def _panel_cross(self):
@@ -1252,6 +1354,7 @@ class Sidebar(QFrame):
         self.cross_words = self._text("cross_words", "e.g. cat: Says miaow; sun: Our nearest star", 2000)
         self.cross_words_row = self.cross_opts.add(OptionRow("Your words and clues", self.cross_words))
         self._word_lists_button(self.cross_words_row, "cross_words")
+        self._reading_hint("cross_words", self.cross_words_row, self.cross_opts, "clues")
         self.cross_words_hint = self.cross_opts.add(Hint("Each as word: clue, separated by ; (a word without a clue gets ?)."))
         self.cross_note = self.cross_opts.add(Hint())
 
@@ -1386,6 +1489,12 @@ class Sidebar(QFrame):
         self.blanks_text_row.setVisible(s.blanks_source == "custom")
         self.blanks_note.setText(blanks.note(s))
         self.blanks_note.setVisible(bool(self.blanks_note.text()))
+
+    def _sync_vocab(self, s):
+        self.vocab_words_row.setVisible(s.vocab_theme == "custom")
+        self.vocab_words_hint.setVisible(s.vocab_theme == "custom")
+        self.vocab_note.setText(vocab.note(s))
+        self.vocab_note.setVisible(bool(self.vocab_note.text()))
 
     def _sync_cross(self, s):
         self.cross_words_row.setVisible(s.cross_theme == "custom")
@@ -1535,6 +1644,25 @@ class Sidebar(QFrame):
             return
         self.state.update(panel_gens=",".join(c.value() for _row, c in self.panel_combos))
         self.changed.emit("panel_gens")
+
+    # --- Reading level: under each field where a page's own words or sentences are typed (readability.py) ----------
+    def _reading_hint(self, key, row, panel, kind):
+        """A note under a field, saying how hard its text is to read for the age chosen (update_reading). kind:
+        "sentences", "blanks" (words and sentences with [the word] in brackets), "clues" (word: clue) or "words"."""
+        self._reading_hints = getattr(self, "_reading_hints", {})
+        hint = Hint()
+        hint.hide()
+        if panel is not None:
+            panel.add(hint)
+        self._reading_hints[key] = (hint, row, kind)
+        return hint
+
+    def update_reading(self):
+        for key, (hint, row, kind) in getattr(self, "_reading_hints", {}).items():
+            control = self.text_box_text if key == "text_box_text" else self._binds[key][0]
+            note = reading_note(control.text(), kind, self.state.settings.age) if not row.isHidden() else ""
+            hint.setText(note)
+            hint.setVisible(bool(note))
 
     def _bind(self, key, control, read, write, signal):
         self._binds = getattr(self, "_binds", {})
@@ -1867,9 +1995,29 @@ class Sidebar(QFrame):
         if pack.chosen_days(s.pack_days):   # the teacher's own week: say which sheets, in order
             what = tr("This week: {days}, for {age}.").replace("{days}", ", ".join(
                 tr(pack.day_name(g, self._pack_spelling(s))) for g in pack.chosen_days(s.pack_days)))   # as written (German nouns keep capitals)
-        self.pack_hint.setText(what.format(age=tr(ages.AGES_IN_TEXT[s.age if s.age in ages.EXTRAS else pack.DEFAULT_AGE]))
-                               if ready else tr("Type this week's spelling words to make the pack."))
+        age = tr(ages.AGES_IN_TEXT[s.age if s.age in ages.EXTRAS else pack.DEFAULT_AGE])
+        hint = what.format(age=age) if ready else tr("Type this week's spelling words to make the pack.")
+        weeks = term.weeks_for(s) if s.pack_weeks > 1 else 1
+        if s.pack_weeks > 1:   # a term: the weeks, each a little harder, then what's in a week
+            self.pack_words.setPlaceholderText(tr("e.g. cat, hat, mat; sun, fun, run (a ; between weeks)"))
+            if ready:
+                hint = (tr("{n} weeks, each a little harder than the last, with new words every week.").format(n=weeks)
+                        + " " + hint)
+                if spelling and weeks < s.pack_weeks:
+                    hint += " " + tr("Put a ; between the weeks' words for more weeks.")
+            else:
+                hint = tr("Type each week's spelling words, with a ; between the weeks.")
+        else:
+            self.pack_words.setPlaceholderText(tr("e.g. because, friend, said, which"))
+        self.pack_hint.setText(hint)
+        self.pack_btn.setText(tr("Make a week of worksheets") if weeks == 1 else
+                              tr("Make {n} weeks of worksheets").format(n=weeks))
+        self.pack_btn.setToolTip(tr("Five worksheets with answers, set for the age under Age (Undo brings back what you had)")
+                                 if weeks == 1 else
+                                 tr("Five worksheets a week with answers, getting harder week by week, in one booklet "
+                                    "(Undo brings back what you had)"))
         self.pack_btn.setEnabled(ready)
+        self.pack_preview_btn.setEnabled(ready)
         cbn_ok = s.gen in cbn.CBN_GENS or mix_book   # the patterns colour by number works on
         self.cbn_check.setVisible(cbn_ok)
         self.cbn_opts.setVisible(s.cbn and cbn_ok)
@@ -1922,6 +2070,10 @@ class Sidebar(QFrame):
             row.setVisible(s.style in PHOTO_SLIDERS[key])
         self.invert_check.setVisible(s.style != "cbn")   # colour by number reads the photo's colours, not its tones
         self._place_text_section(make)
+        self.goal_row.setVisible(make)   # a photo has no learning goal
+        self.goal_hint.setVisible(make and bool(s.curriculum))
+        if make and s.curriculum:
+            self.goal_hint.setText(curriculum.goal_hint(single_page(s), s))
         self.poster_opts.setVisible(s.poster)
         if s.poster:
             from inkengine.poster import size_note
@@ -1952,7 +2104,8 @@ class Sidebar(QFrame):
         names = self.copies_names_list() if shown else []
         typed_names = jobs.parse_names(self.copies_names.text()) if shown else []
         n = len(names) if names else self.copies_count() if shown else 1
-        for row in (self.copies_row, self.copies_names_row, self.class_list_row, self.class_list_save_row):
+        for row in (self.copies_row, self.copies_names_row, self.class_list_row, self.class_list_save_row,
+                    self.class_list_import_row):
             row.setVisible(shown)
         levels = self.copies_levels_list() if names else []
         levelled = any(levels)
@@ -2051,6 +2204,7 @@ class Sidebar(QFrame):
         vector = not make and s.style in photo.VECTOR_STYLES
         self.svg_btn.setEnabled((make or vector) and not s.testpage and not fold)
         self.save_tips(s)
+        self.update_reading()
         self.synced.emit()
 
     def _sync_arrange(self, s):
@@ -2060,6 +2214,21 @@ class Sidebar(QFrame):
         item = items[k] if 0 <= k < len(items) else None
         text = item is not None and item.get("kind") == "text"
         self.text_box_opts.setVisible(text)
+        kind = item.get("kind") if item is not None else None
+        self.picture_box_opts.setVisible(kind == "picture")
+        self.image_box_opts.setVisible(kind == "image")
+        if kind in ("picture", "image"):
+            was, self._loading = self._loading, True
+            for i in range(self.picture_box_picture.count()):   # the pictures' names, in the language shown
+                word = pictures.word(self.picture_box_picture.itemData(i), i18n.LANG)
+                self.picture_box_picture.setItemText(i, word[:1].upper() + word[1:])
+            if kind == "picture":
+                self.picture_box_picture.set_value(item.get("picture", arrange.PICTURE))
+            else:
+                self.image_box_style.set_value(item.get("style", arrange.IMAGE_STYLE))
+                self.image_box_brightness.setValue(int(item.get("brightness", Settings.brightness)))
+                self.image_box_contrast.setValue(int(item.get("contrast", Settings.contrast)))
+            self._loading = was
         if text:
             was, self._loading = self._loading, True
             if self.text_box_text.text() != item.get("text", ""):
@@ -2070,10 +2239,13 @@ class Sidebar(QFrame):
             self._loading = was
         full = len(items) >= arrange.MAX_ITEMS
         kinds = {it.get("kind") for it in items}
+        many = len(arrange.images(items)) >= arrange.MAX_IMAGES
         for kind, a in self.arrange_add_actions.items():
-            a.setEnabled(not full and not (kind in ("title", "name") and kind in kinds))
+            a.setEnabled(not full and not (kind in ("title", "name") and kind in kinds) and not (kind == "image" and many))
+        self.arrange_add_actions["image"].setToolTip(
+            tr("A page holds up to {n} of your own pictures.").format(n=arrange.MAX_IMAGES) if many else "")
         self.arrange_add_btn.setToolTip(tr("A page holds up to {n} boxes.").format(n=arrange.MAX_ITEMS) if full else
-                                        tr("Add a design, a text box or a line to the page"))
+                                        tr("Add a design, text, a line or a picture to the page"))
         rtl = arrange.rtl()   # Left and Right as they are on the page: a text box's start is its right in Arabic
         for i, value in enumerate(("start", "center", "end")):
             self.text_box_align.setItemText(i, tr({"start": "Right" if rtl else "Left", "center": "Centre",
@@ -2187,8 +2359,13 @@ def _page_detail(gen, p):
     if gen == "phonics":
         stage = p.get("phonics_stage", "auto")
         return tr(phonics.STAGES_NAMES[stage]) if stage in ("1", "2", "3") else ""
+    if gen == "spelltest":
+        return tr(spelltest.MODES["bee"]) if p.get("spell_kind") == "bee" else ""
     if gen == "wordday":
         return wordday.clean_word(p.get("wotd_word", ""))
+    if gen == "vocab":
+        theme = p.get("vocab_theme", "animals")
+        return tr("Your words") if theme == "custom" else tr(vocab.SOURCES.get(theme, ""))
     if gen == "blanks":
         return tr("Your words") if p.get("blanks_source") == "custom" else ""
     if gen == "maze" and p.get("maze_shape") == "word":
@@ -2292,6 +2469,7 @@ WORD_GENS = ("words", "scramble", "spelltest", "lscwc")   # the patterns whose w
 # (Sidebar.build_panel). tests/test_lazy_panels.py checks this table against what each _panel_ method makes.
 PATTERN_PANELS = {
     "words": (WORD_GENS, "words_opts ws_note ws_theme ws_words ws_words_row"),
+    "spell": (("spelltest",), "spell_kind spell_note spell_opts"),
     "maze": (("maze",), "maze_opts maze_shape maze_word maze_word_row"),
     "name": (("name",), "name_bg name_opts name_text"),
     "spot": (("spot",), "spot_base spot_opts"),
@@ -2318,6 +2496,7 @@ PATTERN_PANELS = {
     "phonics": (("phonics",), "phonics_note phonics_opts phonics_stage phonics_task"),
     "wordday": (("wordday",), "wordday_opts wotd_boxes wotd_note wotd_word"),
     "blanks": (("blanks",), "blanks_bank_check blanks_count blanks_count_row blanks_note blanks_opts blanks_source blanks_text blanks_text_row"),
+    "vocab": (("vocab",), "vocab_kind vocab_note vocab_opts vocab_theme vocab_words vocab_words_hint vocab_words_row"),
     "clock": (("clock",), "clock_opts clock_task"),
     "read": (("reading",), "read_dir read_opts"),
     "trace": (("trace",), "trace_dir trace_dir_row trace_hand trace_hand_row trace_hint trace_opts trace_source trace_style trace_text trace_text_row"),
@@ -2335,6 +2514,52 @@ def _fit_rows(lst, row_h, most):
     for i in range(lst.count()):
         lst.item(i).setSizeHint(QSize(0, h))
     lst.setFixedHeight(min(most, max(1, lst.count()) * (h + 4) + 4 + 2 * lst.frameWidth()))
+
+
+def reading_text(text, kind):
+    """The text children will read, from what's typed in a field of that kind (Sidebar._reading_hint)."""
+    if kind == "blanks":   # "jump, happy; The [dog] barked.": the sentences, the word in its place
+        return "; ".join(p.replace("[", "").replace("]", "").strip() for p in re.split(r"[;\n]", text) if "[" in p)
+    if kind == "clues":    # "cat: Says miaow; sun: Our nearest star": the clues
+        return "; ".join(p.partition(":")[2].strip() for p in re.split(r"[;\n]", text) if ":" in p)
+    return text
+
+
+def reading_note(text, kind, age):
+    """What the reading level note under a field says, or "": the age its sentences read at (when there are enough to
+    judge), and its words that may be hard for the age chosen under Age."""
+    from inkengine import readability
+    text = (text or "").strip()
+    if not text:
+        return ""
+    words = re.split(r"\s*[,;\n]\s*", text) if kind in ("words", "blanks") else None
+    read = reading_text(text, kind)
+    parts = []
+    if kind != "words":
+        at = readability.level(read)
+        if at is not None:
+            band = tr(ages.AGES_IN_TEXT[readability.age_for(at)])
+            mine = readability.AGE_LEVEL.get(age)
+            got = readability.AGE_LEVEL[readability.age_for(at)]
+            parts.append(tr("Reading level: about {band}.").format(band=band) if mine is None else
+                         tr("Reading level: about {band}, the age chosen.").format(band=band) if got == mine else
+                         tr("Reading level: about {band}, harder than {age}.").format(band=band, age=tr(ages.AGES_IN_TEXT[age]))
+                         if got > mine else
+                         tr("Reading level: about {band}, easier than {age}.").format(band=band, age=tr(ages.AGES_IN_TEXT[age])))
+    if age in readability.AGE_LEVEL:
+        source = read + " ; " + " ; ".join(w for w in words or [] if "[" not in w) if kind == "blanks" else \
+            "; ".join(words) if words else read
+        hard = readability.hard_words(source, age)
+        if hard:
+            shown = i18n.join_list(hard[:READING_HARD_SHOWN])
+            if len(hard) > READING_HARD_SHOWN:
+                shown = tr("{words} and {n} more").format(words=shown, n=len(hard) - READING_HARD_SHOWN)
+            parts.append(tr("Words that may be hard for {age}: {words}.").format(age=tr(ages.AGES_IN_TEXT[age]),
+                                                                              words=shown))
+    return ("" if i18n.LANG in ("ja", "zh") else " ").join(parts)   # Japanese and Chinese put no space between sentences
+
+
+READING_HARD_SHOWN = 5   # hard words a note names, at most
 
 
 def _tools(*buttons):

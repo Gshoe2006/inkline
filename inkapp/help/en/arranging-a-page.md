@@ -1,6 +1,6 @@
 # Arranging a page
 
-Put designs, text and lines exactly where you want them: a maze beside a dot-to-dot with instructions under them, a big colouring picture with a word search in the corner, or a worksheet with its own headings.
+Put designs, text, lines and pictures exactly where you want them: a maze beside a dot-to-dot, with instructions under them.
 
 ## Start from a layout
 
@@ -16,10 +16,10 @@ Choosing another layout under **On the sheet** goes back to a fixed sheet. **Edi
 - Boxes line up with a grid and with the edges and middles of the other boxes. Hold Shift while you drag to place a box freely.
 - The arrow keys nudge the chosen box (Shift and an arrow, a smaller step). **Delete** removes it and Ctrl+D duplicates it.
 - Alt and an arrow key make the chosen box wider, narrower, taller or shorter, from its right and bottom edges (Alt+Shift and an arrow, a smaller step). In Arabic and Hebrew, Alt+← and Alt+→ move its left edge. The box's menu has the same under **Box size**.
-- Right-click a box for its menu: **Duplicate**, **Delete**, **Bring to front** and **Send to back**. Boxes may overlap; the one in front is drawn last.
+- Right-click a box for its menu: **Duplicate**, **Delete**, **Bring to front** and **Send to back** (boxes may overlap).
 - Each drag is one step for **Edit → Undo**.
 
-## Add designs, text and lines
+## Add designs, text, lines and pictures
 
 Use **Add** under **Design**:
 
@@ -27,8 +27,10 @@ Use **Add** under **Design**:
 - **Text box** adds a box of your own words. Choose it, then type under **Text** and pick a **Text size**, an **Alignment** and **Bold**. Long text wraps inside the box, in the page's font (**Easier to read** applies too).
 - **Line** adds a divider: across a wide box, or down a tall one.
 - **Title** and the Name line add the page's title and its "Name ______" line, if they aren't there yet. Their words come from **Page text**.
+- **Picture** adds a line picture to colour; choose which under **Picture**.
+- **Your own picture…** opens a picture file, in black and white, with its own **Style**, **Brightness** and **Contrast**. **Choose another picture…** swaps it.
 
-A page holds up to 12 boxes.
+A page holds up to 12 boxes, and up to 4 of your own pictures.
 
 ## Change one design
 
@@ -37,10 +39,10 @@ When you choose a design on the preview, the options under **Design** (pattern, 
 ## Booklets, answers and saving
 
 - In a booklet built with **Edit pages one by one**, open a page with **Change this page** and use **Arrange the page**. **Back to a fixed layout** makes it one design again.
-- Answer pages show each puzzle's answer in the same box it has on the page, with your text and lines.
+- Answer pages show each puzzle's answer in the same box it has on the page, with your text, lines and pictures.
 - Paper size and orientation can change at any time: the boxes keep their proportions.
 - In Arabic and Hebrew the page is laid out from the right: the boxes are drawn mirrored, so the title is on the right even in a template made in English.
-- Projects and templates keep the arranged page. A project with an arranged page needs Inkline 7.0 or newer to open.
+- Projects and templates keep the arranged page. A project with an arranged page needs Inkline 7.0 or newer to open (with pictures, 8.0). Templates leave out your own pictures, as they leave out photos.
 
 ## Using a touch screen or the keyboard
 

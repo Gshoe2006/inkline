@@ -29,6 +29,10 @@ O Inkline pede impressão em frente e verso quando uma página precisa:
 
 Se a sua impressora não imprime dos dois lados, imprima as folhas ímpares, coloque a pilha de volta e imprima as pares.
 
+## Imprimir várias folhas de uma vez
+
+Para imprimir juntas as folhas da semana, faça cada uma e escolha **Arquivo → Adicionar à fila de impressão** (Ctrl+Shift+P). A fila guarda cada folha como estava quando você a adicionou, com seu papel, suas cópias e seus nomes, e ela continua lá na próxima vez que você abrir o Inkline. **Arquivo → Fila de impressão…** mostra as folhas: ponha-as em ordem com **Mover para cima** e **Mover para baixo**, tire uma com **Remover** e escolha **Imprimir…** ou **Salvar PDF…** para todas de uma vez. Na impressão, cada folha vai para a impressora como um trabalho separado, então um livreto de dobrar e grampear continua saindo frente e verso. Salvas, elas formam um só PDF. Desmarque **Esvaziar a fila depois de imprimir ou salvar** para guardá-las para outra vez.
+
 ## A página de teste da impressora
 
 **Exibir → Página de teste da impressora** mostra uma página com quadrados e réguas em tamanho real, marcas das margens, todos os estilos de pontilhado e tamanhos de ponto, e todas as espessuras de linha. Imprima a 100% ("Tamanho real") e meça os quadrados com uma régua: se o tamanho estiver errado, desligue "Ajustar à página" ou "Escala" na janela de impressão. Escolha de novo para voltar ao seu desenho.

@@ -39,12 +39,13 @@ Scegli un modello in **Crea**: dalla galleria, dall'elenco **Modello** o da **Tu
 ## Leggere e scrivere
 
 - **Scrittura**: **Ripassa** lettere, numeri, le tue parole o un nome, in stampatello o in corsivo, nello **Stile** scolastico del tuo paese.
-- **Dettato** e **Guarda, di', copri, scrivi, controlla**: righe per le parole da imparare; piega lungo la linea tratteggiata per coprirle.
+- **Dettato** e **Guarda, di', copri, scrivi, controlla**: righe per le parole da imparare; piega lungo la linea tratteggiata per coprirle. **Modalità** prepara un foglio per una gara di spelling.
 - **Comprensione del testo**: un brano per l'età, con domande.
 - **Disegna quello che leggi**: **Frasi** con un riquadro per disegnare.
 - **Scala di parole**: cambia una lettera alla volta; **Indizio** può segnare la lettera che cambia.
 - **Ordina i suoni**: parole da mettere in colonne secondo i suoni; **Suoni** sceglie il livello e **Compito** se si scrivono o si ritagliano e incollano (**Ritagliare**).
 - **Parola del giorno**: scrivi una **Parola** o lascia vuoto per una adatta all'età; **Riquadri** sceglie cosa c'è sul foglio.
+- **Vocabolario**: collega le parole al significato, scrivile e usale.
 - **Riempi gli spazi**: le **Frasi** di Inkline o **Le tue parole**: parole, o frasi con la parola mancante tra [parentesi quadre].
 - **Fumetti e schemi del racconto**: **Schema** sceglie una striscia a fumetti, uno schema del racconto (inizio, svolgimento e fine, oppure personaggi, luogo, problema, cosa succede e come finisce) o una traccia di scrittura.
 

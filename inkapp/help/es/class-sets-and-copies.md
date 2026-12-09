@@ -16,6 +16,10 @@ Escribe los nombres de los niños en **Nombres**, separados por comas: Inkline h
 
 Recorre las copias con las flechas bajo las opciones: la vista previa muestra el diseño y el nombre de cada copia.
 
+## Nombres del sistema del colegio
+
+Elige **Importar nombres…** para tomar los nombres de una lista de clase que exporta el sistema del colegio: una hoja de cálculo (Excel, LibreOffice o CSV) o un archivo de texto con un nombre por línea. Inkline encuentra la columna de los nombres (el nombre preferido, si la lista lo tiene) y la de los apellidos, y muestra los nombres antes de cambiar nada; si eligió mal la columna, elige otra en **Nombres** o **Apellidos (opcional)**. **Escribir a cada niño como** da los nombres, con la inicial del apellido cuando dos niños se llaman igual, nombres con inicial o nombres completos. **Usar estos nombres** los pone en **Nombres**, en lugar de los nombres escritos ahí. El archivo se queda donde está y solo se guardan los nombres.
+
 ## Un nivel para cada niño
 
 Cada niño puede tener su propio nivel de edad. Escríbelo después del nombre, como Ava (4-6), Ben (7-9), o elige **Nombres y niveles…** para escoger un **Nivel** para cada nombre en una tabla. La copia de ese niño, o todo su cuadernillo, se hace a ese nivel: la misma página, más fácil o más difícil. Los nombres sin nivel usan la página tal como está (**Nivel de la página**). Las soluciones siguen a cada copia, las listas guardadas conservan los niveles y las flechas muestran cada copia a su nivel.

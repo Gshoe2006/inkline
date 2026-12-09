@@ -14,7 +14,8 @@ across, and a long press opens the box's menu (a right click does with a mouse).
 from PySide6.QtCore import QObject, QPointF, QRectF, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QFont, QPen
 
-from inkengine.arrange import MIN_SIZE, clean_box
+from inkengine import i18n, pictures
+from inkengine.arrange import MIN_SIZE, PICTURE, clean_box
 from inkengine.i18n import tr
 from inkengine.patterns import NAMES
 
@@ -29,16 +30,19 @@ FINE = 1 / 480
 LONG_PRESS_MS = 550
 DRAG_PX = 4            # a press that moves less than this is a click, not a drag
 UNSELECTED_ALPHA = 200  # the other boxes' dashed outlines: plainly lighter than the selected one's, still 3:1 on white
-KIND_NAMES = {"text": "Text box", "line": "Line", "title": "Title", "name": "Name line"}
+KIND_NAMES = {"text": "Text box", "line": "Line", "title": "Title", "name": "Name line", "image": "Your own picture"}
 # the handles: which edges each one moves (left, top, right, bottom)
 HANDLES = {"nw": (1, 1, 0, 0), "n": (0, 1, 0, 0), "ne": (0, 1, 1, 0), "e": (0, 0, 1, 0), "se": (0, 0, 1, 1),
            "s": (0, 0, 0, 1), "sw": (1, 0, 0, 1), "w": (1, 0, 0, 0)}
 
 
 def item_name(item):
-    """What a box is called (translated): its pattern for a design, else its kind."""
+    """What a box is called (translated): its pattern for a design, its picture for one of Inkline's, else its kind."""
     if item.get("kind") == "design":
         return tr(NAMES.get(item.get("gen"), item.get("gen") or "Design"))
+    if item.get("kind") == "picture":
+        word = pictures.word(item.get("picture", PICTURE), i18n.LANG)
+        return word[:1].upper() + word[1:]
     return tr(KIND_NAMES.get(item.get("kind"), "Box"))
 
 

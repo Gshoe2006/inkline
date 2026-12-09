@@ -1,6 +1,7 @@
 """File → Export template… (and Presets → Share…): a name and a short description for the template, and what a
-template leaves out, before the file is chosen. Laid out as Edit → Settings is: labelled rows, a hint, and the
-buttons at the bottom right.
+template leaves out, before the file is chosen. File → Share in the gallery…: the same, with what the gallery's form
+asks (ages, languages, an author name, two promises), checked before GitHub's form opens (share.py). Laid out as
+Edit → Settings is: labelled rows, a hint, and the buttons at the bottom right.
 
 File → Starter templates…: the templates that come with Inkline, as cards with a picture of their first page and a
 search box, laid out as All patterns is (a heading over each group); under them, "Gallery (online)": the templates
@@ -14,7 +15,7 @@ from PySide6.QtWidgets import (QDialog, QGridLayout, QHBoxLayout, QLabel, QLineE
 from inkengine.i18n import tr
 
 from . import template, theme
-from .widgets import Hint, OptionRow, Pair, button, combo, label_as, line_edit
+from .widgets import Hint, OptionRow, Pair, button, check, combo, label_as, line_edit
 
 
 class ExportDialog(QDialog):
@@ -52,6 +53,115 @@ class ExportDialog(QDialog):
 
     def values(self):
         return self.name.text().strip(), self.description.text().strip()
+
+
+# --- File → Share in the gallery…: the gallery's details, checked, before GitHub's form opens (share.py) ---------
+# the kinds of personal data share.personal_data finds, as the dialog says them
+PERSONAL_WORDS = {"an email address": "an email address", "a web address": "a web address",
+                  "a phone number": "a phone number", "an @handle": "an @handle"}
+
+
+class ShareDialog(QDialog):
+    """The template's name and description, its ages and languages, an optional author name, and the two promises
+    the gallery's form asks for. The template is checked as each thing changes (share.check, share.check_details):
+    what's wrong is said under the fields, and Open the form… waits until nothing is."""
+
+    def __init__(self, parent, s, name="", version="dev"):
+        from inkengine import i18n
+        from inkengine.ages import AGES
+        from . import share
+        super().__init__(parent)
+        self.s, self.version = s, version
+        self.setWindowTitle(tr("Share in the gallery"))
+        self.setObjectName("shareTemplate")
+        lay = QVBoxLayout(self)
+        lay.setContentsMargins(theme.PAD_X, theme.PAD_X, theme.PAD_X, theme.PAD_X)
+        lay.setSpacing(theme.SECTION_GAP)
+        lay.addWidget(Hint("Inkline checks the template, then opens the gallery's form on GitHub in your browser, "
+                           "filled in. You need a GitHub account. Nothing is sent until you press Submit there, and "
+                           "the template is checked again before it's added."))
+        self.name = line_edit(name, max_length=template.MAX_NAME)
+        lay.addWidget(OptionRow("Name", self.name))
+        self.description = line_edit(placeholder="e.g. A week of spelling for Year 2", max_length=template.MAX_DESCRIPTION)
+        lay.addWidget(OptionRow("Description (optional)", self.description))
+        self.age = combo(list(AGES.items()), s.age if s.age in AGES else "any")
+        langs = share.suggested_languages(template.settings_of(s), i18n.LANG)
+        self.language = combo([("all", "Every language")] + list(i18n.LANGUAGES.items()),
+                              "all" if len(langs) > 1 else langs[0])
+        lay.addWidget(Pair(OptionRow("Age", self.age), OptionRow("Language", self.language)))
+        self.author = line_edit(placeholder="e.g. Ms Jo", max_length=share.MAX_AUTHOR)
+        lay.addWidget(OptionRow("Author name (optional)", self.author))
+        self.clean = check("It has no names, photos or contact details in it.")
+        self.mine = check("I made it, and agree to it being shared under Inkline's licence (GPL-3.0) for anyone to use.")
+        lay.addWidget(self.clean)
+        lay.addWidget(self.mine)
+        self.problem = Hint()
+        self.problem.hide()
+        lay.addWidget(self.problem)
+        row = QHBoxLayout()
+        row.setSpacing(theme.PAIR_GAP)
+        row.addStretch(1)
+        cancel = button("Cancel")
+        cancel.setAutoDefault(False)
+        cancel.clicked.connect(self.reject)
+        self.ok = button("Open the form…", "primary")
+        self.ok.setDefault(True)
+        self.ok.clicked.connect(self.accept)
+        row.addWidget(cancel)
+        row.addWidget(self.ok)
+        lay.addLayout(row)
+        for e in (self.name, self.description, self.author):
+            e.textChanged.connect(self.recheck)
+        for c in (self.clean, self.mine):
+            c.toggled.connect(self.recheck)
+        self.age.currentIndexChanged.connect(self.recheck)
+        self.language.currentIndexChanged.connect(self.recheck)
+        self.setMinimumWidth(460)
+        self.recheck()
+        self.name.setFocus()
+        self.name.selectAll()
+
+    def languages(self):
+        from inkengine.i18n import LANGUAGES
+        v = self.language.value()
+        return list(LANGUAGES) if v == "all" else [v]
+
+    def template_bytes(self):
+        from . import share
+        name, description = self.name.text().strip(), self.description.text().strip()
+        return share.template_bytes(self.s, name, description, self.version)
+
+    def why_not(self):
+        """What stops the template being shared, said for the person, or ""."""
+        from . import share
+        if not self.name.text().strip():
+            return ""   # nothing to say yet: Open the form… simply waits for a name
+        try:
+            share.check(self.template_bytes())
+        except share.ShareError as e:
+            if e.what:
+                return tr("It seems to hold personal data ({what}). Take it out of the title, description and word "
+                          "lists first.").format(what=tr(PERSONAL_WORDS.get(e.what, e.what)))
+            return tr("The gallery can't take this template: {why}.").format(why=str(e))
+        try:
+            share.check_details(self.languages(), self.age.value(), self.author.text().strip())
+        except share.ShareError as e:
+            if e.what:
+                return tr("Use a display name, such as Ms Jo: the author name seems to hold {what}.").format(
+                    what=tr(PERSONAL_WORDS.get(e.what, e.what)))
+            return str(e)
+        return ""
+
+    def recheck(self, *_):
+        why = self.why_not()
+        self.problem.setText(why)
+        self.problem.setVisible(bool(why))
+        self.ok.setEnabled(bool(self.name.text().strip()) and not why and self.clean.isChecked()
+                           and self.mine.isChecked())
+
+    def values(self):
+        """(the template's bytes, its languages, its age, the author name)."""
+        return self.template_bytes(), self.languages(), self.age.value(), self.author.text().strip()
 
 
 # --- File → Starter templates…: ready-made templates to start from, as pictures ---------------------------------

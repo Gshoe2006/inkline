@@ -27,6 +27,19 @@ Tourne les pages avec les flèches sous les options, ou ← et →. **Nouveau de
 
 Ouvre **Fiches de la semaine** sur la page Livret. Choisis un **Thème**, ou **Mots de dictée** et tape les mots de la semaine. Chaque jour, du lundi au vendredi, a sa fiche : change celles que tu veux, ou appuie sur **Jours habituels** pour les fiches habituelles du thème. **Créer les fiches de la semaine** crée un livret de cinq fiches, avec solutions, pour l'**Âge** choisi dans Créer. Annuler ramène ce que tu avais.
 
+**Aperçu…**, à côté, montre d'abord les fiches sans rien changer. **Nouveau dessin** les redessine avec de nouveaux jeux, et le bouton du bas crée exactement les fiches affichées. Sur plusieurs semaines, chaque semaine apparaît sous son thème ou ses mots.
+
+## Une période de fiches
+
+Mets **Semaines** au-dessus de 1 pour préparer jusqu'à huit semaines d'un coup. Le bouton crée alors ces semaines (« Créer les fiches de 6 semaines ») dans un seul livret, avec les cinq mêmes jours chaque semaine et les solutions à la fin.
+
+- Chaque semaine est un peu plus difficile que la précédente. La première est faite pour l'**Âge** choisi, et à la dernière les fiches sont à mi-chemin du niveau de l'âge suivant.
+- Avec un thème, chaque semaine passe au thème suivant (animaux, nourriture, espace, océan, météo, sports) : les mots croisés et les mots mêlés ont de nouveaux mots.
+- Avec les mots fréquents, chaque semaine a douze mots que la période n'a pas encore utilisés. Quand tous ont eu leur semaine, la liste recommence dans un autre ordre, et les dernières semaines révisent les premières.
+- Avec **Mots de dictée**, mets un **;** entre les mots de chaque semaine, par exemple `chat, rat, plat; lune, dune, une`. La période a autant de semaines que tu en as écrit, jusqu'à **Semaines**.
+
+Un livret a au plus 40 pages : une période a donc au plus huit semaines. Comme pour une seule semaine, tu peux ensuite modifier n'importe quelle page dans la liste des pages.
+
 ## Un livret à plier et agrafer
 
 Dans **Imprimer → Papier**, coche **Livret à plier et agrafer (2 pages par feuille)**. Imprime en recto verso, retournement sur le bord court, empile les feuilles dans l'ordre, plie-les en deux et agrafe le long du pli. Des pages blanches sont ajoutées à la fin si besoin.

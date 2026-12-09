@@ -39,12 +39,13 @@ Kies een soort onder **Maken**: in de galerij, de lijst **Soort** of **Alle soor
 ## Lezen en schrijven
 
 - **Schrijven**: letters, cijfers, je eigen woorden of een naam **Overtrekken**, in losse letters of schrijfletters, in de schoolse **Stijl** van je land.
-- **Dictee** en **Kijk, zeg, dek af, schrijf, controleer**: regels voor spellingwoorden; vouw langs de stippellijn om ze af te dekken.
+- **Dictee** en **Kijk, zeg, dek af, schrijf, controleer**: regels voor spellingwoorden; vouw langs de stippellijn om ze af te dekken. **Modus** maakt een blad voor een spellingwedstrijd.
 - **Begrijpend lezen**: een tekst voor de leeftijd, met vragen.
 - **Teken wat je leest**: **Zinnen** met een vak om in te tekenen.
 - **Woordladder**: verander telkens één letter; **Hint** kan de letter markeren die verandert.
 - **Klanken sorteren**: woorden in kolommen sorteren op hun klanken; **Klanken** kiest de fase en **Opdracht** of ze worden geschreven of geknipt en geplakt (**Knippen**).
 - **Woord van de dag**: typ een **Woord**, of laat het leeg voor een woord voor de leeftijd; **Vakken** kiest wat er op het blad staat.
+- **Woordenschat**: woorden aan hun betekenis koppelen, schrijven en gebruiken.
 - **Invuloefening**: **Zinnen** van Inkline, of **Jouw woorden**: woorden, of zinnen met het ontbrekende woord tussen [haken].
 - **Strips en verhaalplannen**: **Kaders** kiest een stripverhaal, een verhaalplan (begin, midden en einde, of personages, plaats, probleem, wat er gebeurt en hoe het afloopt) of een schrijfkader.
 

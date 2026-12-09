@@ -29,6 +29,12 @@ Varje ändring kan ångras: **Redigera → Ångra** (Ctrl+Z), eller **Redigera �
 
 Vill du hellre börja med något färdigt? **Arkiv → Startmallar…** har häften som en **Stavningsvecka** och ett **Pysselhäfte**.
 
+## Lärandemål
+
+**Sidtext → Lärandemål** skriver ut målet som sidan övar med liten text under mönstret, enligt **England (National Curriculum)** eller **USA (Common Core)**: årskursen, eller klassen och standarden, och målet i den publicerade engelska lydelsen. Det följer sidan: tal upp till 20 är Year 1, upp till 1000 Year 3. Raden under listan visar sidans mål. De flesta pussel och målarbilder har inget.
+
+Sökningen i **Alla mönster…** hittar också mål (på engelska): prova "year 2 fractions", "grade 3 time" or "3.OA".
+
 ## Titta närmare
 
 Nyp på förhandsvisningen, använd Ctrl och mushjulet, eller **Visa → Zooma in** och **Zooma ut**. Dra för att titta runt; **Visa → Hela sidan** (Ctrl+0) visar allt igen. Zoomen ändrar bara visningen: den utskrivna sidan förblir densamma.

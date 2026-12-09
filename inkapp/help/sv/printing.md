@@ -29,6 +29,10 @@ Inkline ber skrivaren om dubbelsidig utskrift när en sida behöver det:
 
 Om din skrivare inte kan skriva ut på båda sidor, skriv ut de udda arken, lägg tillbaka bunten och skriv ut de jämna.
 
+## Skriva ut flera blad på en gång
+
+För att skriva ut veckans blad tillsammans gör du dem ett i taget och väljer sedan **Arkiv → Lägg till i utskriftskön** (Ctrl+Skift+P). Kön behåller varje blad som det var när du lade till det, med sitt papper, sina kopior och namn, och den finns kvar nästa gång du öppnar Inkline. **Arkiv → Utskriftskö…** visar dem: ordna dem med **Flytta upp** och **Flytta ner**, ta bort ett med **Ta bort** och välj sedan **Skriv ut…** eller **Spara PDF…** för alla på en gång. Vid utskrift går varje blad till skrivaren som ett eget jobb, så ett vik-och-häfta-häfte skrivs fortfarande ut dubbelsidigt. Sparade blir de en PDF. Kryssa ur **Töm kön när den har skrivits ut eller sparats** för att spara dem till ett annat tillfälle.
+
 ## Skrivarens testsida
 
 **Visa → Skrivarens testsida** visar en sida med rutor och linjaler i verklig storlek, kantmärken, alla rastreringsstilar och punktstorlekar och alla linjetjocklekar. Skriv ut den i 100 % (”Faktisk storlek”) och kontrollera sedan rutorna med en linjal: om de har fel storlek, stäng av ”Anpassa till sidan” eller ”Skala” i utskriftsdialogen. Välj den igen för att gå tillbaka till ditt mönster.

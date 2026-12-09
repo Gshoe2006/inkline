@@ -1,6 +1,6 @@
 # Patterns
 
-Choose a pattern on **Create**, from the gallery, the **Pattern** list or **All patterns…**. Every pattern has **Complexity** and **Line weight**; the hint under Complexity says what it changes for that pattern. **Age** sets them to suit a child. Most puzzles get an answer page (see [Booklets](booklets-and-worksheet-packs.md) and [Class sets](class-sets-and-copies.md)).
+Choose a pattern on **Create**, from the gallery, the **Pattern** list or **All patterns…**. Every pattern has **Complexity** and **Line weight**; Complexity's hint says what it changes. **Age** sets them to suit a child. Most puzzles get an answer page (see [Booklets](booklets-and-worksheet-packs.md) and [Class sets](class-sets-and-copies.md)).
 
 **On the sheet** puts two to four designs on one page; they share Complexity and the options.
 
@@ -15,7 +15,7 @@ Choose a pattern on **Create**, from the gallery, the **Pattern** list or **All 
 ## Puzzles
 
 - **Maze**: **Maze shape** can be a heart, star, fish, house or **A word or name**.
-- **Dot-to-dot**, **Sudoku**, **Kakuro** and **Nonogram**: every sudoku, kakuro and nonogram has exactly one solution.
+- **Dot-to-dot**, **Sudoku**, **Kakuro** and **Nonogram**: each has exactly one solution.
 - **Word search** and **Crossword**: **Words from** a theme, sight words or **Your own list**.
 - **Spot the difference**: **Picture** chooses the drawing.
 - **Unscramble**: **Mixed-up letters** or **Missing letters**.
@@ -31,19 +31,20 @@ Choose a pattern on **Create**, from the gallery, the **Pattern** list or **All 
 - **Early maths**: **Pictures** chooses ten frames, number bonds, tens and ones, or counting, for ages 4–6.
 - **Telling the time**: **Clocks** to read, hands to draw, or both.
 - **Fractions and number lines**: **Worksheet** chooses fractions of shapes, number lines or a times grid.
-- **Coordinate grid**: plot points to draw a picture, or Battleships for two.
+- **Coordinate grid**: plot points for a picture, or Battleships for two.
 - **Written methods**: **Method** chooses column adding, taking away, multiplication or short division.
 - **Charts and data**: **Chart** chooses a tally chart, pictogram or bar chart, with questions.
 
 ## Reading and writing
 
 - **Handwriting**: **Trace** letters, numbers, your words or a name, in print or joined-up letters, in your country's school **Style**. In Japanese and Chinese, **Stroke order** numbers each kanji or hanzi's strokes and builds it up stroke by stroke.
-- **Spelling test** and **Look, say, cover, write, check**: lines for spelling words; fold along the dashed line to cover them.
+- **Spelling test** and **Look, say, cover, write, check**: lines for spelling words, folded to cover them. **Mode** makes a spelling bee sheet.
 - **Reading comprehension**: a passage for the age, with questions; in Japanese and Chinese, **Writing direction** can set it in columns.
 - **Draw what you read**: **Sentences** with a box to draw in.
 - **Word ladder**: change one letter at a time; **Clue** can mark the letter that changes.
 - **Sound sort**: words to sort by their sounds, written in or cut out and stuck.
 - **Word of the day**: type a **Word**, or none for one for the age; **Boxes** chooses what's on the sheet.
+- **Vocabulary**: match words to meanings, write and use them.
 - **Fill in the blanks**: Inkline's **Sentences**, or **Your words**: words, or sentences with the missing word in [brackets].
 - **Comic and story frames**: **Frames** chooses a comic strip, a story map or a writing frame.
 

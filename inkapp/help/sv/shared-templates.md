@@ -14,6 +14,6 @@ Inget om dig eller ditt arbete skickas. Inkline hämtar bara listan, bilderna oc
 
 ## Dela dina egna
 
-För att dela en egen mall sparar du den med **Arkiv → Exportera mall…** och bifogar den i ett ärende "Share a template" på Inklines GitHub-sida. Varje mall kontrolleras innan den läggs till: den får inte innehålla namn, foton eller kontaktuppgifter.
+Välj **Arkiv → Dela i galleriet…**. Ge den ett namn, säg vilka åldrar och språk den passar för och, om du vill, ett namn att visa (ett visningsnamn, till exempel fröken Jo). Kryssa i de två rutorna och välj **Öppna formuläret…**: Inkline kontrollerar att den inte innehåller namn, foton eller kontaktuppgifter och öppnar sedan galleriets formulär på GitHub i webbläsaren, redan ifyllt. Du behöver ett GitHub-konto. Inget skickas förrän du trycker på Submit där. En lång mall hamnar i urklipp i stället: klistra in den i formuläret. Varje mall kontrolleras igen innan den läggs till.
 
 Se också: [Projekt och förinställningar](projects-and-presets.md).

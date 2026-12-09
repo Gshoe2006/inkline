@@ -29,6 +29,12 @@ Every change can be undone: **Edit → Undo** (Ctrl+Z), or **Edit → History…
 
 Rather start from something ready-made? **File → Starter templates…** has booklets such as a **Spelling week** and a **Puzzle booklet**.
 
+## Learning goals
+
+**Page text → Learning goal** prints the goal a page practises in small type under the design, from **England (National Curriculum)** or **US (Common Core)**: the year, or the grade and standard, and the goal in its published wording. It follows the page: sums up to 20 are Year 1, sums up to 1000 Year 3. The line under the list shows the page's goal. Most puzzles and colouring pages have none.
+
+The search in **All patterns…** finds goals too: try "year 2 fractions", "grade 3 time" or "3.OA".
+
 ## Looking closer
 
 Pinch the preview, use Ctrl and the mouse wheel, or **View → Zoom in** and **Zoom out**. Drag to look round; **View → Whole page** (Ctrl+0) shows all of it again. Zooming only changes the view: the printed page stays the same.

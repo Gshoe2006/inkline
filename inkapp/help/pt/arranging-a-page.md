@@ -27,8 +27,10 @@ Use **Adicionar** em **Desenho**:
 - **Caixa de texto** adiciona uma caixa com suas próprias palavras. Escolha-a, escreva em **Texto** e escolha o **Tamanho do texto**, o **Alinhamento** e **Negrito**. Um texto longo quebra a linha dentro da caixa, com a fonte da página (**Mais fácil de ler** também vale).
 - **Linha** adiciona uma divisória: na horizontal numa caixa larga, ou na vertical numa caixa alta.
 - **Título** e a linha de nome adicionam o título da página e a linha «Nome ______», se ainda não estiverem lá. As palavras deles vêm de **Texto da página**.
+- **Figura** adiciona um dos desenhos de linhas do Inkline: no começo, uma estrela. Escolha-o e pegue outro em **Figura** (uma casa, um peixe, um foguete e mais). Ele é desenhado o maior possível no quadro, com a espessura de linha da página, pronto para colorir.
+- **Sua própria imagem…** abre um arquivo de imagem (PNG, JPEG, WebP e outros). Ela é desenhada em preto e branco, inteira dentro do quadro, no **Estilo** que você escolher. **Brilho** e **Contraste** clareiam, escurecem ou realçam, só essa imagem. **Escolher outra imagem…** coloca outra no mesmo quadro.
 
-Uma página tem no máximo 12 caixas.
+Uma página tem no máximo 12 caixas. E no máximo 4 imagens suas.
 
 ## Mudar um só desenho
 
@@ -41,6 +43,7 @@ Quando você escolhe um desenho na pré-visualização, as opções em **Desenho
 - O tamanho e a orientação do papel podem mudar a qualquer momento: as caixas mantêm as proporções.
 - Em árabe e hebraico a página é organizada a partir da direita: as caixas são desenhadas espelhadas, então o título fica à direita mesmo num molde feito em inglês.
 - Projetos e modelos guardam a página organizada. Um projeto com uma página organizada precisa do Inkline 7.0 ou mais novo para abrir.
+- Um projeto com imagens precisa do Inkline 8.0 ou mais novo. Suas imagens ficam dentro do projeto; os modelos as deixam de fora, como as fotos, e mantêm os desenhos do Inkline.
 
 ## Com tela sensível ao toque ou teclado
 

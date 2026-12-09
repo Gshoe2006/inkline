@@ -39,12 +39,13 @@ Escolha um modelo em **Criar**: na galeria, na lista **Modelo** ou em **Todos os
 ## Ler e escrever
 
 - **Caligrafia**: **Cobrir** letras, números, as suas palavras ou um nome, em letra de forma ou cursiva, no **Estilo** escolar do seu país.
-- **Ditado** e **Olhe, diga, cubra, escreva, confira**: linhas para as palavras do ditado; dobre na linha tracejada para cobri-las.
+- **Ditado** e **Olhe, diga, cubra, escreva, confira**: linhas para as palavras do ditado; dobre na linha tracejada para cobri-las. **Modo** prepara uma folha para um concurso de soletrar.
 - **Interpretação de texto**: um texto para a idade, com perguntas.
 - **Desenhe o que você lê**: **Frases** com um quadro para desenhar.
 - **Escada de palavras**: troque uma letra por vez; **Dica** pode marcar a letra que muda.
 - **Classificar sons**: palavras para separar em colunas pelos sons; **Sons** escolhe a etapa e **Tarefa** se são escritas ou recortadas e coladas (**Recortar**).
 - **Palavra do dia**: digite uma **Palavra** ou deixe vazio para uma da idade; **Quadros** escolhe o que vai na folha.
+- **Vocabulário**: ligue palavras aos significados, escreva-as e use-as.
 - **Complete as lacunas**: as **Frases** do Inkline ou **Suas palavras**: palavras, ou frases com a palavra que falta entre [colchetes].
 - **Quadrinhos e roteiros de história**: **Modelo** escolhe uma tirinha, um mapa da história (começo, meio e fim, ou personagens, cenário, problema, o que acontece e como termina) ou um modelo de escrita.
 

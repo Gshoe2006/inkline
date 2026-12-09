@@ -7,13 +7,20 @@ published with the translation review site at <https://gshoe2006.github.io/inkli
 
 ## Share a template
 
-1. In Inkline, make the design or booklet, then **File → Export template…**. Give it a clear name and a one-line
-   description. A template already leaves out photos, class names, the names typed on name pages and the paper.
-2. Check it has nothing personal in it: no child's name in a word list or title, no school name, no email address,
-   web address or phone number. Templates with any of these are refused.
-3. Open a [Share a template](https://github.com/Gshoe2006/inkline/issues/new?template=share-template.yml) issue,
-   attach the `.inklinetemplate` file (zip it first if GitHub won't take the extension), and say which languages and
-   ages it suits. An author name is optional: a display name you choose, or none.
+1. In Inkline, make the design or booklet, then **File → Share in the gallery…**. Give it a clear name and a one-line
+   description, and choose the ages and languages it suits (every language when it uses only Inkline's own word
+   lists; the language its words are in when you typed your own). An author name is optional: a display name you
+   choose, or none. A template already leaves out photos, class names, the names typed on name pages and the paper.
+2. Check it has nothing personal in it: no child's name in a word list or title, no school name. Inkline won't open
+   the form while it finds an email address, a web address, a phone number or an @handle in any of its text.
+3. **Open the form…** opens the [Share a template](https://github.com/Gshoe2006/inkline/issues/new?template=share-template.yml)
+   issue form in the browser with every field filled in, the template itself included (`inkapp/share.py`). Read it,
+   and press Submit. Nothing is sent until then, and Inkline sends nothing itself: it has no server. A template too
+   long for a link (about 7,000 characters, which few are) goes on the clipboard, to paste into the form's template
+   field.
+
+The form can also be filled in by hand: save the template with **File → Export template…** and attach the
+`.inklinetemplate` file (zip it first if GitHub won't take the extension).
 
 Or, if you're comfortable with Git, open a pull request that adds `gallery/templates/<id>.inklinetemplate` and
 `gallery/templates/<id>.json`, then runs `python3 packaging/gallery.py build` (below).
@@ -23,9 +30,14 @@ By sharing, you agree to the template being published under Inkline's licence (G
 ## For the maintainer: review and add one
 
 ```sh
+python3 packaging/gallery.py add --issue 151 --id halloween-maths --tags "halloween,maths"
 python3 packaging/gallery.py add shared.inklinetemplate --id halloween-maths --age 7-9 --languages en \
         --tags "halloween,maths" --author "Ms Jo"     # optional; a display name only
 ```
+
+`--issue N` reads a Share a template issue with `gh` and takes the template, its languages, ages and author from it
+(`--age`, `--languages` and `--author` still win when given). An issue with the template only attached says so:
+download it and give the file.
 
 `add` refuses the file unless Inkline's strict template reader (`inkapp/template.py`) takes it whole and it holds
 nothing the reader would skip (paper, names typed on name pages or name mazes, the printer test page, settings

@@ -16,6 +16,10 @@ Tape les prénoms des enfants dans **Prénoms**, séparés par des virgules : I
 
 Parcours les exemplaires avec les flèches sous les options : l'aperçu montre le dessin et le prénom de chacun.
 
+## Prénoms venant du logiciel de l'école
+
+Choisissez **Importer des prénoms…** pour reprendre les prénoms d'une liste de classe exportée par le logiciel de l'école : un tableur (Excel, LibreOffice ou CSV) ou un fichier texte avec un prénom par ligne. Inkline trouve la colonne des prénoms (le prénom d'usage, si la liste en a un) et celle des noms, et montre les prénoms avant de rien changer ; s'il s'est trompé de colonne, choisissez-en une autre dans **Prénoms** ou **Noms de famille (facultatif)**. **Écrire chaque enfant ainsi** donne les prénoms, avec l'initiale du nom quand deux enfants ont le même, les prénoms et initiales, ou les noms complets. **Utiliser ces prénoms** les met dans **Prénoms**, à la place des prénoms tapés. Le fichier reste où il est, et seuls les prénoms sont repris.
+
 ## Un niveau pour chaque enfant
 
 Chaque enfant peut avoir son propre niveau d'âge. Tape-le après le prénom, comme Ava (4-6), Ben (7-9), ou choisis **Prénoms et niveaux…** pour donner un **Niveau** à chaque prénom dans un tableau. L'exemplaire de cet enfant, ou tout son livret, est fait à ce niveau : la même page, plus facile ou plus difficile. Les prénoms sans niveau reprennent la page telle qu'elle est réglée (**Niveau de la page**). Les solutions suivent chaque exemplaire, les listes enregistrées gardent les niveaux, et les flèches montrent chaque exemplaire à son niveau.

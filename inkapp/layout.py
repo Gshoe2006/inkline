@@ -583,7 +583,7 @@ GROUPS = [("art", ["mandala", "truchet", "contour", "flow", "name", "symmetry", 
           ("puzzles", ["maze", "dots", "words", "crossword", "sudoku", "kakuro", "nonogram", "spot", "scramble", "logic",
                        "cryptogram", "calcudoku", "futoshiki", "skyscrapers", "killer", "numberpath"]),
           ("maths", ["maths", "speed", "bonds", "early", "clock", "fractions", "coords", "column", "charts"]),
-          ("literacy", ["trace", "spelltest", "lscwc", "phonics", "wordday", "blanks", "reading", "drawread", "ladder", "frames"]),
+          ("literacy", ["trace", "spelltest", "lscwc", "phonics", "wordday", "vocab", "blanks", "reading", "drawread", "ladder", "frames"]),
           ("classroom", ["bingo", "memory", "reward", "ruled", "calendar", "loopcards"])]
 # more words a search finds a pattern by, besides its name and description (in this language or in English)
 KEYWORDS = {"logic": "Einstein, reasoning, deduction, clues", "cryptogram": "Secret code, cipher, decode, quote, proverb",
@@ -596,6 +596,7 @@ KEYWORDS = {"logic": "Einstein, reasoning, deduction, clues", "cryptogram": "Sec
             "bonds": "Part-whole, parts, whole, bar model, adding, number facts, addition, subtraction",
             "phonics": "Phonics, sounds, letters, digraphs, vowels, sorting, cut and stick, columns",
             "wordday": "Vocabulary, new word, meaning, definition, synonyms, opposites, syllables",
+            "vocab": "Vocabulary, words, meanings, definitions, matching, draw lines, word bank, sentences, your own words",
             "blanks": "Gaps, cloze, missing words, sentences, word bank, grammar, your own words",
             "gridcopy": "Drawing, copy, grid, squares, enlarge, picture, art",
             "frames": "Comic, cartoon, panels, speech bubbles, story, plan, story map, writing frame, beginning, middle, end",
@@ -622,7 +623,31 @@ def matches(gen, query, names, descriptions, group=""):
     if not q:
         return True
     texts = [names.get(gen, gen), descriptions.get(gen, ""), gen, group, KEYWORDS.get(gen, "")]
-    return any(q in _plain(t) or q in _plain(tr(t)) for t in texts if t)
+    if any(q in _plain(t) or q in _plain(tr(t)) for t in texts if t):
+        return True
+    # a curriculum search ("year 2 fractions", "3.oa"): every word in the pattern's words and one of its learning
+    # goals together (curriculum.search_texts), a number only as a whole number (so "year 2" isn't "12 × 12")
+    from inkengine.curriculum import search_texts
+    base = " ".join(_plain(t) + " " + _plain(tr(t)) for t in texts if t)
+    return any(_every_word(q, base + " " + _plain(g)) for g in search_texts(gen))
+
+
+def _every_word(query, text):
+    """Whether every word of query is in text: "year 2" or "grade 3" as those words together, any other number only
+    as a number on its own (not in 12, 2-D or 3/4), anything else anywhere."""
+    import re
+    query = re.sub(r"\b(year|grade) (\d+)\b", r"\1_\2", query)   # one word: "year_2"
+    for w in query.split():
+        if "_" in w:
+            stage, n = w.split("_", 1)
+            ok = re.search(rf"\b{stage} {n}(?!\d)", text)
+        elif w.isdigit():
+            ok = re.search(rf"(?<![\d./-]){w}(?![\d/-])", text)
+        else:
+            ok = w in text
+        if not ok:
+            return False
+    return True
 
 
 class AllPatterns(QWidget):
