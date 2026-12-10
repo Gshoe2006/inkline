@@ -9,6 +9,8 @@ Spelling bee (Mode): the caller's sheet for a spelling bee played aloud. The wor
 spellers with a box for each round. Complexity sets the rounds (2 up to 3, 3 up to 7, 4 from 8) and which of the
 theme's words: its easiest for the youngest, its hardest from 8. Your own list is all used (up to 40), easiest
 first. The words are printed as written (with their accents), for the caller to read; there's no answer page.
+Bee words: Inkline's words (vocab_words.py, the step complexity takes and the one before), each with what it means
+beside it on its own line, 5 to a round.
 """
 
 import re
@@ -22,6 +24,8 @@ from .words import THEMES, THEMES_BY_LANGUAGE, word_pool
 
 MAX_OWN = 20
 MODES = {"test": "Spelling test", "bee": "Spelling bee"}
+BEE_FROM = {"theme": "A theme or your own words", "words": "Inkline's words (with meanings)"}
+BEE_PER_ROUND_MEANINGS = 5   # a word and its meaning take a line each: fewer to a round
 BEE_MAX_OWN = 40
 BEE_PER_ROUND = 6
 BEE_SPARE = 4
@@ -102,6 +106,39 @@ def _harder(word):
     return difficulty(word, i18n.LANG), _letters(word)
 
 
+def bee_meanings(rnd, c):
+    """{"rounds", "spare", "meanings": {word: meaning}} from Vocabulary's words to learn (vocab_words.py): the step
+    complexity takes and the one before it, easier words first, each with what it means for the caller to read."""
+    from .vocab import parse, step_for
+    from .vocab_words import WORDS
+    from .crossword import with_pinyin
+    step = step_for(c)
+    words = WORDS.get(i18n.LANG, WORDS["en"])
+    pool = []
+    for k in range(max(1, step - 1), step + 1):
+        entries = parse(words[k])
+        for i in range(len(entries) - 1, 0, -1):
+            j = pick(rnd, i + 1)
+            entries[i], entries[j] = entries[j], entries[i]
+        pool += sorted(((k, _harder(w)), w, with_pinyin(m, False)) for w, m in entries)
+    pool.sort(key=lambda e: e[0])
+    rounds = bee_rounds(c)
+    need = min(len(pool), BEE_PER_ROUND_MEANINGS * rounds + BEE_SPARE)
+    chosen = pool[len(pool) - need:] if step > 1 else pool[:need]
+    main, extra = chosen[:need - BEE_SPARE], chosen[need - BEE_SPARE:]
+    size = -(-len(main) // rounds)
+    return {"rounds": [[w for _k, w, _m in main[r * size:(r + 1) * size]] for r in range(rounds)
+                       if main[r * size:(r + 1) * size]],
+            "spare": [w for _k, w, _m in extra], "meanings": {w: m for _k, w, m in chosen}}
+
+
+def bee_sheet(rnd, c, settings=None):
+    """The bee's words: Inkline's with their meanings, or the theme's or your own (Words from)."""
+    if getattr(settings, "bee_from", "theme") == "words":
+        return bee_meanings(rnd, c)
+    return bee_words(rnd, c, getattr(settings, "ws_theme", "animals"), getattr(settings, "ws_words", ""))
+
+
 def bee_words(rnd, c, theme="animals", own=""):
     """{"rounds": [[words]], "spare": [words]}: the words as written, easier rounds first."""
     mine = []
@@ -143,7 +180,8 @@ def bee_words(rnd, c, theme="animals", own=""):
 
 def _bee_plan(ctx, sheet, w, fs, stretch=0.0):
     """[(kind, height, data)] at font size fs, each row stretch taller."""
-    cols = 3 if w > fs * 30 else 2
+    meanings = sheet.get("meanings")
+    cols = 1 if meanings else 3 if w > fs * 30 else 2
     out = [("intro", fs * 2.0, None)]
     groups = [(tr("Round {n}").format(n=k + 1), words) for k, words in enumerate(sheet["rounds"])]
     if sheet["spare"]:
@@ -156,7 +194,8 @@ def _bee_plan(ctx, sheet, w, fs, stretch=0.0):
 
 
 def draw_bee(ctx, box, rnd, c, settings=None, lw=1.0, dpi=300):
-    sheet = bee_words(rnd, c, getattr(settings, "ws_theme", "animals"), getattr(settings, "ws_words", ""))
+    sheet = bee_sheet(rnd, c, settings)
+    meanings = sheet.get("meanings") or {}
     if not sheet["rounds"]:
         return None
     ctx.save()
@@ -182,6 +221,8 @@ def draw_bee(ctx, box, rnd, c, settings=None, lw=1.0, dpi=300):
             ctx.set_font(fs * 0.85, 400)
             ctx.fill_style = "#555"
             text = tr("Say each word, use it in a sentence and say it again. Spell it right to stay in.")
+            if meanings:
+                text = tr("Say each word, what it means and the word again. Spell it right to stay in.")
             width = ctx.measure_text(text)
             if width > box.w:
                 ctx.set_font(fs * 0.85 * box.w / width * 0.97, 400)
@@ -201,11 +242,21 @@ def draw_bee(ctx, box, rnd, c, settings=None, lw=1.0, dpi=300):
                 ctx.line_width = lwt
                 ctx.stroke_rect(x, base - sq * 0.9, sq, sq)
                 ctx.set_font(fs, 600)
-                room = cw - sq * 1.6 - fs * 0.4
+                room = (cw * 0.34 if meanings else cw) - sq * 1.6 - fs * 0.4
                 width = ctx.measure_text(word)
                 if width > room:
                     ctx.set_font(fs * room / width * 0.97, 600)
                 ctx.fill_text(word, x + sq * 1.6, base)
+                if word in meanings:   # what it means, for the caller to read out when a speller asks
+                    ctx.set_font(fs * 0.9, 400)
+                    ctx.fill_style = "#444"
+                    mx = x + cw * 0.34 + fs * 0.4
+                    mroom = cw - (mx - x)
+                    width = ctx.measure_text(meanings[word])
+                    if width > mroom:
+                        ctx.set_font(fs * 0.9 * mroom / width * 0.97, 400)
+                    ctx.fill_text(meanings[word], mx, base)
+                    ctx.fill_style = "#000"
         elif kind == "spellers":
             ctx.set_font(fs * 1.1, 700)
             ctx.fill_text(tr("Spellers"), box.x, y + fs * 1.1)
@@ -239,4 +290,4 @@ def draw_bee(ctx, box, rnd, c, settings=None, lw=1.0, dpi=300):
                 ctx.stroke()
         y += h + gap
     ctx.restore()
-    return {"rounds": sheet["rounds"], "spare": sheet["spare"]}
+    return {"rounds": sheet["rounds"], "spare": sheet["spare"], "meanings": meanings}

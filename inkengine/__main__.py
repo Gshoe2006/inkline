@@ -124,6 +124,8 @@ def main(argv=None):
     ws.add_argument("--day-word", default="", help="word of the day: the word (default: one of Inkline's for the age)")
     ws.add_argument("--boxes", default="auto", choices=sorted(wordday.BOXES), help="word of the day: which boxes")
     ws.add_argument("--bee", action="store_true", help="spelling test: a spelling bee's caller sheet instead")
+    ws.add_argument("--bee-meanings", action="store_true",
+                    help="spelling bee: Inkline's words for the level, each with what it means")
     ws.add_argument("--vocab-from", default="words", choices=sorted(t for t in vocab.SOURCES if t != "custom"),
                     help="vocabulary: where its words come from (words: words to learn, harder as complexity goes up)")
     ws.add_argument("--meanings", default="", help='vocabulary: your own words, e.g. "enormous: very big; fragile: easily broken"')
@@ -207,7 +209,8 @@ def main(argv=None):
                  phonics_stage=a.sounds, phonics_task="cut" if a.cut else "write",
                  wotd_word=wordday.clean_word(a.day_word), wotd_boxes=a.boxes,
                  vocab_theme="custom" if a.meanings.strip() else a.vocab_from, vocab_words=a.meanings[:vocab.MAX_TEXT],
-                 vocab_kind=a.sections, spell_kind="bee" if a.bee else "test",
+                 vocab_kind=a.sections, spell_kind="bee" if a.bee or a.bee_meanings else "test",
+                 bee_from="words" if a.bee_meanings else "theme",
                  blanks_source="custom" if a.blank_words.strip() else "sentences", blanks_text=a.blank_words[:blanks.MAX_TEXT],
                  blanks_bank=not a.no_word_bank, read_dir="down" if a.down else "across",
                  trace_dir="down" if a.down else "across", trace_source="strokes" if a.stroke_order else "upper",

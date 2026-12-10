@@ -168,7 +168,7 @@ WORDS = {
            "widerstandsfähig: erholt sich schnell von Schwierigkeiten; "
            "redegewandt: kann gut und klar sprechen oder schreiben; unvermeidlich: wird ganz sicher passieren; "
            "gewissenhaft: fleißig und sorgfältig; wohlwollend: freundlich und bereit, anderen zu helfen; "
-           "beschaulich: ruhig und friedlich; flüchtig: schwer zu finden oder festzuhalten; "
+           "beschaulich: ruhig und friedlich; flüchtig: nur ganz kurz, schnell wieder vorbei; "
            "aufrichtig: ehrlich und ohne Hintergedanken; veraltet: nicht mehr benutzt, aus der Mode; "
            "begutachten: sehr genau prüfen und ansehen; unheilvoll: lässt ahnen, dass bald etwas Böses geschieht; "
            "beharrlich: gibt niemals auf; träge: langsam und ohne Schwung; "
@@ -183,7 +183,7 @@ WORDS = {
            "sussurrare: parlare pianissimo",
         2: "curioso: vuole scoprire tante cose; antico: molto, molto vecchio; fragile: si rompe facilmente; "
            "colossale: grande come un gigante; nervoso: preoccupato per quello che può succedere; "
-           "goffo: urta spesso le cose o le fa cadere; adocchiare: guardare qualcosa di sfuggita; "
+           "goffo: urta spesso le cose o le fa cadere; intravedere: notare qualcosa solo per un attimo; "
            "svanire: sparire all'improvviso; prudente: attento a evitare i pericoli; "
            "assonnato: ha tanta voglia di dormire; scintillare: brillare con piccoli lampi di luce; "
            "testardo: non vuole mai cambiare idea; generoso: felice di dare e condividere; cavo: vuoto dentro; "
@@ -224,8 +224,8 @@ WORDS = {
            "verbaasd: heel erg verrast",
         3: "onwillig: doet iets niet graag; overvloedig: meer dan genoeg; "
            "levendig: helder en duidelijk, vol kleur; overhalen: iemand zover krijgen dat hij het met je eens is; "
-           "obstakel: iets dat in de weg staat; woest: wild en sterk, klaar om aan te vallen; "
-           "ongerust: bang dat er iets mis is; prachtig: heel groots en mooi; "
+           "obstakel: iets wat in de weg staat; woest: wild en sterk, klaar om aan te vallen; "
+           "ongerust: bang dat er iets mis is; indrukwekkend: zo groots en mooi dat je er stil van wordt; "
            "piekeren: lang en diep nadenken over iets; gretig: heel graag iets willen doen; "
            "dicht: met dingen vlak tegen elkaar aan; beklimmen: naar boven gaan; "
            "medeleven: zorg voor iemand die het moeilijk heeft; paniekerig: wild van zorgen of haast; "
@@ -255,7 +255,7 @@ WORDS = {
            "migotać: świecić słabym, drżącym światłem; uparty: nie chce zmienić zdania; "
            "hojny: chętnie daje i dzieli się z innymi; wydrążony: pusty w środku; "
            "znużony: zmęczony czymś, co długo trwa; zdumiony: bardzo zdziwiony",
-        3: "niechętny: nie ma ochoty czegoś robić; obfity: taki, że jest go aż za dużo; "
+        3: "niechętny: nie ma ochoty czegoś robić; obfity: taki, że jest go więcej, niż trzeba; "
            "jaskrawy: bardzo mocny i rzucający się w oczy (o kolorze); "
            "przekonywać: sprawiać, że ktoś się z tobą zgodzi; przeszkoda: coś, co stoi na drodze; "
            "drapieżny: dziki, silny i gotowy zaatakować; zatroskany: pełen zmartwień i obaw; "
@@ -276,7 +276,7 @@ WORDS = {
            "ospały: powolny i bez energii; rozradowany: pełen szczęścia, zwłaszcza po sukcesie",
     },
     "sv": {
-        1: "enorm: väldigt, väldigt stor; pytteliten: mycket, mycket smått; förtjust: väldigt glad; "
+        1: "enorm: väldigt, väldigt stor; pytteliten: inte större än en myra; förtjust: väldigt glad; "
            "rasande: väldigt arg; utmattad: väldigt trött; kila: springa med snabba, små steg; "
            "glufsa: äta fort och mycket; fnissa: skratta på ett fånigt sätt; sörjig: blöt och mjuk; "
            "glänsande: blank och skinande; kika: titta snabbt; blyg: lite rädd och tyst bland andra; "
@@ -292,11 +292,11 @@ WORDS = {
         3: "motvillig: gör något fast man inte har lust; riklig: mer än tillräckligt; "
            "intensiv: stark och klar, syns tydligt; övertala: få någon att hålla med dig; "
            "hinder: något som är i vägen; vildsint: ilsken och stark, redo att anfalla; "
-           "ängslig: orolig och osäker; storslagen: väldigt pampig och vacker; fundera: tänka noga på något; "
-           "ivrig: vill väldigt gärna göra något; tät: med saker som sitter nära varandra; "
-           "stiga: röra sig uppåt, högre och högre; medkänsla: att bry sig om någon som lider; "
-           "uppjagad: vild av oro eller stress; likna: se ut som någon eller något; "
-           "sällsynt: svår att hitta, det finns inte mycket",
+           "ängslig: orolig och osäker; storslagen: väldigt pampig och vacker; "
+           "grubbla: tänka länge och noga på något; ivrig: vill väldigt gärna göra något; "
+           "tät: med saker som sitter nära varandra; stiga: röra sig uppåt, högre och högre; "
+           "medkänsla: att bry sig om någon som lider; uppjagad: vild av oro eller stress; "
+           "likna: se ut som någon eller något; sällsynt: svår att hitta, det finns inte mycket",
         4: "minutiös: mycket noga med varje detalj; tvetydig: kan betyda mer än en sak; "
            "motståndskraftig: kommer snabbt igen efter svårigheter; "
            "vältalig: uttrycker sig klart och vackert i ord; oundviklig: kommer säkert att hända; "
@@ -343,8 +343,8 @@ WORDS = {
            "сердитий: дуже злий; втомлений: який хоче відпочити; дріботіти: бігти малими кроками; "
            "уминати: їсти швидко й багато; хихотіти: сміятися тихенько; розмоклий: мокрий і м’який; "
            "блискучий: який сяє і світить; зазирнути: потай глянути на мить; боязкий: який усього лякається; "
-           "змерзлий: якому стало холодно; охайний: чистий, усе на місці; буркотливий: невдоволений і злий; "
-           "шепотіти: говорити дуже тихо",
+           "змерзлий: якому стало холодно; охайний: чистий, усе на місці; "
+           "буркотливий: невдоволений, у поганому настрої; шепотіти: говорити дуже тихо",
         2: "допитливий: який хоче все дізнатися; давній: дуже-дуже старий; крихкий: який легко зламати; "
            "гігантський: набагато більший, ніж звичайно; схвильований: який тривожиться перед чимось; "
            "незграбний: який часто спотикається і все впускає; зиркнути: кинути короткий погляд; "
@@ -366,8 +366,9 @@ WORDS = {
            "сумлінний: який чесно й старанно виконує свою роботу; "
            "доброзичливий: привітний і завжди готовий допомогти іншим; умиротворений: тихий і спокійний; "
            "невловимий: якого важко знайти чи спіймати; щирий: чесний і відкритий; "
-           "застарілий: який уже не вживають, вийшов з ужитку; розглядати: пильно вивчати кожну дрібницю; "
-           "зловісний: який віщує щось погане; наполегливий: який ніколи не здається; млявий: повільний і без сил; "
+           "застарілий: який уже не вживають, вийшов з ужитку; "
+           "аналізувати: уважно вивчати щось частину за частиною; зловісний: який віщує щось погане; "
+           "наполегливий: який ніколи не здається; млявий: повільний і без сил; "
            "ликувати: бурхливо радіти, особливо після успіху",
     },
     "ja": {
@@ -383,7 +384,7 @@ WORDS = {
         3: "しぶしぶ: 気が進まないまま、いやいやするようす; 豊富: 十分すぎるほど たくさんあること; あざやか: 色や形がはっきりして美しいようす; 説得する: 話をして 相手になっとくしてもらう; "
            "障害: 物事を進めるのをじゃまするもの; どうもう: 性質があらく、おそいかかりそうなようす; 不安: 心配で落ち着かない気持ち; 見事: とてもすばらしく、りっぱなこと; "
            "考えこむ: 一つのことを ずっと深く思う; 意気ごむ: ぜひやりとげようと、はりきる; 生いしげる: 草や木が すきまなくのびる; よじのぼる: 手足を使って高い所へ上がる; "
-           "思いやり: 相手の気持ちを考えて、やさしくすること; うろたえる: どうしていいかわからず、あわてる; 似る: 形や様子が同じように見える; とぼしい: 少ししかなく、足りないようす",
+           "思いやり: 相手の気持ちを考えて、やさしくすること; うろたえる: どうしていいかわからず、あわてる; 似通う: 形や様子が近く、ちがいが少ない; とぼしい: 少ししかなく、足りないようす",
         4: "念入り: 細部まで注意を行きとどかせること; あいまい: どちらの意味にもとれて、はっきりしない; 打たれ強い: つらいことがあっても、すぐ元気を取りもどす; 能弁: 話がうまく、すらすらと語れること; "
            "必然: どうしてもそうなると決まっていること; 勤勉: まじめに、こつこつ働くこと; 情け深い: 人を思いやり、助けようとする心がある; のどか: 静かで のんびりしているようす; "
            "とらえどころがない: つかまえにくく、正体がわかりにくい; 率直: かくさず、ありのままに言うこと; 時代おくれ: 今ではもう古くて使われないこと; "
@@ -402,7 +403,7 @@ WORDS = {
         3: "마지못하다: 하기 싫지만 어쩔 수 없이 하다; 풍부하다: 넉넉하고 아주 많다; 선명하다: 색이나 모양이 뚜렷하고 또렷하다; 설득하다: 잘 말해서 상대가 내 뜻을 따르게 하다; "
            "장애물: 앞길을 가로막는 것; 사납다: 성질이 거칠고 무섭다; 불안하다: 걱정되어 마음이 편하지 않다; 웅장하다: 크고 멋져서 우러러보이다; "
            "곱씹다: 어떤 일을 되풀이하여 깊이 생각하다; 간절하다: 몹시 바라고 원하다; 빽빽하다: 사이가 좁게 촘촘히 들어차 있다; 상승하다: 위쪽으로 올라가다; "
-           "동정심: 남의 어려움을 함께 슬퍼하는 마음; 허둥대다: 마음이 급해 어쩔 줄 모르고 서두르다; 닮다: 생김새나 성질이 비슷하다; 드물다: 흔하지 않고 아주 적다",
+           "동정심: 남의 어려움을 함께 슬퍼하는 마음; 허둥대다: 마음이 급해 어쩔 줄 모르고 서두르다; 흡사하다: 거의 같아 보일 만큼 비슷하다; 드물다: 흔하지 않고 아주 적다",
         4: "치밀하다: 아주 자세하고 빈틈이 없다; 모호하다: 뜻이 분명하지 않아 여러 가지로 해석되다; 회복력: 어려움을 겪어도 빨리 다시 일어서는 힘; "
            "유창하다: 말이나 글이 막힘없이 매끄럽다; 불가피하다: 피할 방법이 없다; 근면하다: 부지런히 열심히 일하다; 자비롭다: 남을 불쌍히 여기고 돕고자 하다; "
            "평온하다: 걱정 없이 조용하고 편안하다; 종잡을 수 없다: 짐작하거나 붙잡기 어렵다; 솔직하다: 숨김없이 바르고 정직하다; 구식: 낡아서 이제는 쓰지 않는 옛 방식; "
@@ -434,7 +435,7 @@ WORDS = {
     },
     "ar": {
         1: "ضخم: كبير جدا; ضئيل: صغير جدا; مسرور: سعيد جدا; غاضب: منزعج جدا; متعب: يحتاج إلى الراحة; "
-           "هرول: مشى بسرعة; التهم: أكل بسرعة كبيرة; قهقه: ضحك بصوت مرتفع; مبلل: فيه ماء كثير وطري; "
+           "هرول: مشى بسرعة; التهم: أكل بسرعة كبيرة; قهقه: ضحك بصوت مرتفع; مبلل: فيه ماء كثير فصار طريا; "
            "لامع: يبرق ويضيء; تلصص: نظر خفية لحظة; خجول: يستحي ويخاف بسهولة; بارد: ليس دافئا; "
            "مرتب: كل شيء في مكانه; عابس: وجهه متضايق وغير راض; همس: تكلم بصوت منخفض جدا",
         2: "فضولي: يحب أن يعرف كل شيء; عتيق: قديم جدا جدا; هش: ينكسر بسهولة; عملاق: أكبر بكثير من المعتاد; "
@@ -467,7 +468,7 @@ WORDS = {
         3: "מהסס: לא בטוח אם לעשות משהו; שופע: יש בו יותר ממה שצריך; ססגוני: צבעוני, בהיר וחי; "
            "לשכנע: לגרום למישהו להסכים איתך; מכשול: משהו שעומד בדרך; פראי: חזק, פרוע ומוכן לתקוף; "
            "חרד: דואג ולא רגוע; מפואר: מרשים ויפה מאוד; להרהר: לחשוב על משהו בשקט ובעיון; "
-           "נלהב: רוצה מאוד לעשות משהו; צפוף: דברים קרובים מאוד זה לזה; לטפס: לעלות למעלה בעזרת ידיים ורגליים; "
+           "נלהב: רוצה מאוד לעשות משהו; צפוף: דברים קרובים מאוד זה לזה; להעפיל: לעלות במאמץ אל מקום גבוה; "
            "חמלה: רצון לעזור למי שסובל; מבוהל: מפוחד ונסער מאוד; להידמות: להיראות כמו מישהו אחר או משהו אחר; "
            "נדיר: קשה למצוא אותו כי יש מעט ממנו",
         4: "קפדן: שם לב לכל פרט קטן; דו־משמעי: אפשר להבין אותו ביותר מדרך אחת; עמיד: מתאושש מהר מקשיים; "

@@ -140,3 +140,66 @@ def test_it_is_written_in_each_language(lang):
     out = GENERATORS["spelltest"](ctx, design_box(geometry(s), single_page(s), s), mulberry32(3), 6, s, dpi=60)
     assert sum(map(len, out["rounds"])) >= 6
     assert sorted(m for m in i18n.MISSING if re.search(r"[A-Za-z]{2}", m)) == []
+
+
+def test_inklines_words_come_with_what_they_mean():
+    from inkengine.patterns import vocab
+    for c in (1, 5, 9):
+        s = Settings(gen="spelltest", spell_kind="bee", bee_from="words", complexity=c)
+        sheet = spelltest.bee_sheet(mulberry32(4), c, s)
+        words = [w for r in sheet["rounds"] for w in r] + sheet["spare"]
+        assert len(sheet["rounds"]) == spelltest.bee_rounds(c) and len(sheet["spare"]) == spelltest.BEE_SPARE
+        assert all(len(r) <= spelltest.BEE_PER_ROUND_MEANINGS for r in sheet["rounds"])
+        step = vocab.step_for(c)
+        known = dict(p for k in range(max(1, step - 1), step + 1) for p in vocab.parse(vocab.WORDS["en"][k]))
+        assert all(sheet["meanings"][w] == known[w] for w in words)
+    ctx = Texts()
+    s = Settings(gen="spelltest", spell_kind="bee", bee_from="words", complexity=7)
+    out = GENERATORS["spelltest"](ctx, design_box(geometry(s), single_page(s), s), mulberry32(2), 7, s, dpi=300)
+    texts = [t[0] for t in ctx.texts]
+    assert all(w in texts and out["meanings"][w] in texts for r in out["rounds"] for w in r)
+    assert "Say each word, what it means and the word again. Spell it right to stay in." in texts
+    assert spelltest.bee_sheet(mulberry32(2), 7, Settings(spell_kind="bee")).get("meanings") is None   # the default
+
+
+@pytest.mark.parametrize("lang", LANGS)
+@pytest.mark.parametrize("orient", ["portrait", "landscape"])
+def test_a_bee_with_meanings_fits_the_page_in_each_language(lang, orient):
+    i18n.set_language(lang)
+    for c in (2, 9):
+        s = Settings(gen="spelltest", spell_kind="bee", bee_from="words", complexity=c, orient=orient, dpi=100)
+        g = geometry(s)
+        box = design_box(g, single_page(s), s)
+        ctx = Texts()
+        out = GENERATORS["spelltest"](ctx, box, mulberry32(c), c, s, lw=2, dpi=g.dpi)
+        assert out["meanings"]
+        for text, left, right, y in ctx.texts:
+            assert box.x - 2 <= left and right <= box.x + box.w + 2 and box.y <= y <= box.y + box.h + 2, (lang, c, text)
+
+
+def test_the_sidebar_offers_bee_words_only_for_a_bee_and_hides_words_from_for_inklines(tmp_path, monkeypatch):
+    monkeypatch.setenv("INKLINE_CONFIG_DIR", str(tmp_path))
+    from inkapp.window import Window
+    from helpers import settle_layouts
+    w = Window("8.1.0", remember=False)
+    w.show()
+    try:
+        sb = w.sidebar
+
+        def pick(combo, value):
+            combo.set_value(value)
+            settle_layouts()
+
+        pick(sb.gen, "spelltest")
+        assert not sb.shown(sb.bee_from_row) and sb.shown(sb.ws_theme_row)
+        pick(sb.spell_kind, "bee")
+        assert sb.shown(sb.bee_from_row) and sb.shown(sb.ws_theme_row)
+        pick(sb.bee_from, "words")
+        assert w.state.settings.bee_from == "words" and not sb.shown(sb.ws_theme_row)
+        pick(sb.spell_kind, "test")   # back to a test: its words from Words from again
+        assert not sb.shown(sb.bee_from_row) and sb.shown(sb.ws_theme_row)
+        pick(sb.gen, "words")   # another pattern sharing Words from: there as ever
+        assert sb.shown(sb.ws_theme_row)
+    finally:
+        w.close()
+        w.deleteLater()

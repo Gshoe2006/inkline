@@ -22,9 +22,10 @@ concurrency:
 jobs:
   selftest:
     runs-on: ubuntu-24.04
-    # the job takes about 30 minutes with 16 languages (the tests loop over each); installing can take 5 on a slow
-    # runner. 7.0's first run was stopped by the old 30-minute limit at 96 %
-    timeout-minutes: 50
+    # the job takes 30 to 45 minutes with 16 languages (the tests loop over each), and a slow runner is about 1.5
+    # times slower. 7.0's first run was stopped by the old 30-minute limit at 96 %, and a December 2026 run by the
+    # 50-minute one at 96 %
+    timeout-minutes: 70
     env:
       QT_QPA_PLATFORM: offscreen
     steps:
