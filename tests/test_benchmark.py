@@ -57,6 +57,22 @@ def test_startup_times():
     assert list(t) == benchmark.STARTUP_ITEMS and all(len(v) == 1 and v[0] > 0 for v in t.values())
 
 
+def test_the_startup_run_lets_the_window_finish_before_exiting():
+    """A start-up run that exits while the first preview is drawing on its worker thread can abort ("terminate called
+    without an active exception", on a busy CI runner): after the timings it waits for the preview and closes the
+    window. Run here, nothing but the main thread is left at the end."""
+    import os
+    import subprocess
+    import sys
+    import tempfile
+    script = benchmark._STARTUP + "\nimport threading\nprint('LEFT', len(threading.enumerate()), win.preview_settled)\n"
+    with tempfile.TemporaryDirectory() as cfg:
+        r = subprocess.run([sys.executable, "-c", script, benchmark.HERE], capture_output=True, text=True, timeout=300,
+                           env=dict(os.environ, QT_QPA_PLATFORM="offscreen", INKLINE_CONFIG_DIR=cfg))
+    assert r.returncode == 0, r.stderr[-500:]
+    assert "LEFT 1 True" in r.stdout
+
+
 def test_summary(tmp_path):
     def rep(system, items):
         return {"machine": {"platform": system, "machine": "x86_64", "cpu_count": 4, "python": "3.12", "qt": "6.12.0",

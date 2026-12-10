@@ -71,7 +71,16 @@ theme.apply(app, dark=False)
 win = inkapp.window.Window("benchmark", remember=False)
 app.processEvents()
 t3 = time.perf_counter()
-print("BENCH", t1 - t, t2 - t1, t3 - t2)
+print("BENCH", t1 - t, t2 - t1, t3 - t2, flush=True)
+# Let the first preview (drawn on a worker thread) finish and close the window before exiting: Python stopping a
+# thread in the middle of Qt's drawing at exit aborts the process ("terminate called without an active exception",
+# a busy CI runner, December 2026). Not timed.
+end = time.monotonic() + 120
+while time.monotonic() < end and not (win.preview_settled and (win.keeper is None or win.keeper.idle)):
+    app.processEvents()
+    time.sleep(0.01)
+win.close()
+app.processEvents()
 """
 STARTUP_ITEMS = ["import PySide6.QtWidgets", "import inkengine + inkapp.window", "build the window"]
 
