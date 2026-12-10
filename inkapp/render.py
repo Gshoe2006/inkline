@@ -23,6 +23,7 @@ from inkengine.qt import ensure_app
 
 from inkengine.i18n import tr
 
+from . import workers
 from .classset import always_vary, copies_vary, copy_settings, named_pages
 
 PREVIEW_DPI = 150          # colour by number's grid is 150 dpi, so the preview shows the same regions as print
@@ -214,7 +215,7 @@ class Renderer(QObject):
             self._running = True
         if start:
             self.busy.emit(True)
-            threading.Thread(target=self._loop, daemon=True).start()
+            workers.start(self._loop)
         return self._seq
 
     @property
@@ -232,7 +233,7 @@ class Renderer(QObject):
         while True:
             with self._lock:
                 job, self._pending = self._pending, None
-                if job is None:
+                if job is None or workers.closing.is_set():   # (Inkline is quitting: nothing new is drawn)
                     self._running = False
                     break
             n, fn = job

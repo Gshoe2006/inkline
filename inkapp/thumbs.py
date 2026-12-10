@@ -20,6 +20,7 @@ from inkengine.canvas import QtCanvas
 from inkengine.book import half_geometry
 from inkengine.page import draw_page, geometry
 
+from . import workers
 from .theme import PAPER_COLOUR
 
 # the settings the gallery draws a pattern's picture with, where its plain page would look like another pattern's (a
@@ -130,7 +131,7 @@ class Thumbnails(QObject):
             if start:
                 self._running = True
         if start:
-            threading.Thread(target=self._loop, daemon=True).start()
+            workers.start(self._loop)
 
     def cancel(self):
         """Drop the drawings not started yet (the one being drawn finishes)."""
@@ -145,6 +146,8 @@ class Thumbnails(QObject):
     def _loop(self):
         while True:
             with self._lock:
+                if workers.closing.is_set():   # Inkline is quitting: nothing new is drawn
+                    self._queue = []
                 if not self._queue:
                     self._running = False
                     return
