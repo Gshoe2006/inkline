@@ -161,7 +161,9 @@ def test_every_workflow_installs_with_the_apt_script():
 
 def test_the_opensuse_check_tries_again_when_opensuse_doesnt_answer(tmp_path):
     """openSUSE's download server at times doesn't answer (7.2.1's first try failed so): the job's zypper steps refresh
-    and try again, up to ZYPPER_TRIES times, and fail only when every try has. The step's own script, run with a
+    and try again, up to ZYPPER_TRIES times. After half of them the repositories come from openSUSE's own server
+    instead of its CDN, whose mirrors can lack a new snapshot's files (8.2.0). When every try fails, the check is
+    skipped with a warning (reachable=false) rather than holding up the release. The step's own script, run with a
     zypper that fails a given number of times and a sleep that doesn't wait."""
     import re
     import subprocess
@@ -187,13 +189,34 @@ def test_the_opensuse_check_tries_again_when_opensuse_doesnt_answer(tmp_path):
     repos = tmp_path / "repos.d"   # the container's repository files: moved to openSUSE's CDN first (7.3.0)
     repos.mkdir()
     (repos / "repo-oss.repo").write_text("[repo-oss]\nbaseurl=http://download.opensuse.org/tumbleweed/repo/oss/\n")
-    for fails, ok in ((2, True), (tries, False)):
+    switch = tries // 2   # failed tries on the CDN before openSUSE's own server
+    cdn = "[repo-oss]\nbaseurl=https://cdn.opensuse.org/tumbleweed/repo/oss/\n"
+    own = "[repo-oss]\nbaseurl=https://downloadcontent.opensuse.org/tumbleweed/repo/oss/\n"
+    for fails, reachable, repo in ((switch - 1, True, cdn), (switch, True, own), (tries, False, own)):
+        (repos / "repo-oss.repo").write_text("[repo-oss]\nbaseurl=http://download.opensuse.org/tumbleweed/repo/oss/\n")
         log = tmp_path / f"log{fails}"
+        out = tmp_path / f"out{fails}"
         env = {"PATH": f"{bins}:/usr/bin:/bin", "LOG": str(log), "FAILS": str(fails), "ZYPPER_TRIES": str(tries),
-               "ZYPP_REPOS": str(repos)}
+               "ZYPP_REPOS": str(repos), "GITHUB_OUTPUT": str(out)}
         r = subprocess.run(["bash", "-e", "-c", script], env=env, capture_output=True, text=True)
-        installs = log.read_text().count("install")
-        assert (r.returncode == 0) == ok, r.stdout + r.stderr
-        assert installs == (fails + 1 if ok else tries)
-        assert ("slept 30" in log.read_text()) and ("slept 60" in log.read_text())
-    assert (repos / "repo-oss.repo").read_text() == "[repo-oss]\nbaseurl=https://cdn.opensuse.org/tumbleweed/repo/oss/\n"
+        assert r.returncode == 0, r.stdout + r.stderr   # (the release isn't held up either way)
+        assert out.read_text() == f"reachable={'true' if reachable else 'false'}\n"
+        assert log.read_text().count("install") == (fails + 1 if reachable else tries)
+        assert (repos / "repo-oss.repo").read_text() == repo
+        assert ("own server" in r.stdout) == (repo == own)
+        assert ("wasn't checked" in r.stdout) == (not reachable)
+        assert log.read_text().count("slept") == min(fails, tries - 1)
+    job_text = job[:job.index("    steps:")]
+    assert "checked: ${{ steps.tools.outputs.reachable != 'false' }}" in job_text
+    later = step[step.index("- uses: actions/checkout@v7"):]
+    assert later.count("if: steps.tools.outputs.reachable != 'false'") == 3   # checkout, download, install and test
+    assert "needs.rpm-opensuse.outputs.checked" in wf[wf.index("\n  release:\n"):]
+
+
+def test_the_self_test_runs_the_tests_on_every_core():
+    """One after another the tests took 30 to 45 minutes on GitHub, and a slow runner went past the job's limit
+    (December 2026): they run on all the runner's cores, with pytest-xdist installed for it."""
+    flow = _read(".github", "workflows", "selftest.yml")
+    step = flow[flow.index("- name: Test the 3.0 engine"):flow.index("- name: Run the self-test")]
+    assert "pip install --disable-pip-version-check pytest pytest-xdist" in step
+    assert "python -m pytest -q -n auto tests" in step

@@ -307,34 +307,52 @@ jobs:
     container: opensuse/tumbleweed
     timeout-minutes: 20
     # openSUSE's download server doesn't always answer ("Failed to retrieve new repository metadata", 7.2.1's first
-    # try): each zypper step refreshes and tries again, up to 5 times over about 5 minutes, before the job fails.
-    # The repositories come from openSUSE's CDN (see Install tools)
+    # try): each zypper step refreshes and tries again, up to 5 times over about 5 minutes. The repositories come from
+    # openSUSE's CDN, then from openSUSE's own server (see Install tools). This job only checks the Fedora .rpm on
+    # openSUSE and makes no package, so when openSUSE can't be reached at all it is skipped with a warning, as the
+    # snaps are, rather than holding up the release; the .rpm failing to install still fails it
+    outputs:
+      checked: ${{ steps.tools.outputs.reachable != 'false' }}
     env:
       ZYPPER_TRIES: 5
     steps:
       - name: Install tools
+        id: tools
         shell: bash
         run: |
           # openSUSE's main server refused GitHub's machines (403 "Access to requested URL is forbidden", 7.3.0's
-          # first try) while answering elsewhere: its CDN serves the same repositories over HTTPS
+          # first try) while answering elsewhere: its CDN serves the same repositories over HTTPS. The CDN sends each
+          # file to a mirror, and a mirror still copying a new snapshot lacks files its list names (404, 8.2.0's
+          # first try), so after half the tries the repositories come from openSUSE's own server, which mirrors copy
           REPOS="${ZYPP_REPOS:-/etc/zypp/repos.d}"
           sed -i 's#https\?://download\.opensuse\.org#https://cdn.opensuse.org#g' "$REPOS"/*.repo
           grep -h '^baseurl' "$REPOS"/*.repo || true
           for i in $(seq 1 "$ZYPPER_TRIES"); do
-            zypper --non-interactive refresh && zypper --non-interactive install --no-recommends tar gzip poppler-tools python3 && break
-            [ "$i" = "$ZYPPER_TRIES" ] && { echo "::error::openSUSE's repositories didn't answer after $ZYPPER_TRIES tries"; exit 1; }
+            if [ "$i" = $((ZYPPER_TRIES / 2 + 1)) ]; then
+              echo "::warning::openSUSE's CDN failed $((i - 1)) times; using openSUSE's own server"
+              sed -i 's#https://cdn\.opensuse\.org#https://downloadcontent.opensuse.org#g' "$REPOS"/*.repo
+            fi
+            if zypper --non-interactive refresh && zypper --non-interactive install --no-recommends tar gzip poppler-tools python3; then
+              echo "reachable=true" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+            [ "$i" = "$ZYPPER_TRIES" ] && break
             echo "::warning::zypper failed (try $i of $ZYPPER_TRIES); trying again in $((30 * i)) s"
             sleep $((30 * i))
           done
+          echo "::warning::openSUSE's repositories didn't answer after $ZYPPER_TRIES tries, so the .rpm wasn't checked on openSUSE"
+          echo "reachable=false" >> "$GITHUB_OUTPUT"
 
       - uses: actions/checkout@v7
+        if: steps.tools.outputs.reachable != 'false'
 
       - uses: actions/download-artifact@v8
+        if: steps.tools.outputs.reachable != 'false'
         with:
           name: pkg-rpm-x86_64
           path: dist
 
       - name: Install it on openSUSE and run the self-test with it
+        if: steps.tools.outputs.reachable != 'false'
         shell: bash
         run: |
           for i in $(seq 1 "$ZYPPER_TRIES"); do   # (its dependencies come from openSUSE's repositories too)
@@ -837,6 +855,7 @@ jobs:
           SNAPS=$(ls dist | grep -c '\.snap$' || true)
           test "$(ls dist | grep -vc '\.snap$')" = "$WANT" || { echo "::error::Expected the $WANT packages besides the snaps in dist, found: $(ls dist)"; exit 1; }
           test "$SNAPS" = 2 || echo "::warning::Published without $((2 - SNAPS)) of the 2 snaps (the snap store couldn't be reached); add them with Actions -> Add the snaps to a release."
+          test "${{ needs.rpm-opensuse.outputs.checked }}" != false || echo "::warning::Published without checking the .rpm on openSUSE (openSUSE's repositories couldn't be reached); Fedora's check passed."
           gh release create "$V" dist/* \
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
