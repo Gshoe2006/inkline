@@ -248,7 +248,7 @@ QT_QPA_PLATFORM=offscreen python3 inkline.py --selftest /tmp/inkline-test
 python3 packaging/check_selftest.py /tmp/inkline-test
 ```
 
-The self-test opens the window, then writes every pattern, the photo styles, the printer test page, a booklet (plain and folded), two posters and a photo book through the app's own save code, and exits non-zero if anything fails. The unit tests (`python3 -m pip install pytest && QT_QPA_PLATFORM=offscreen python3 -m pytest -q tests`) check the engine against recordings of what Inkline 2.5 drew. GitHub runs both commands on every pull request (`.github/workflows/selftest.yml`) and keeps the rendered files for 7 days.
+The self-test opens the window, then writes every pattern, the photo styles, the printer test page, a booklet (plain and folded), two posters and a photo book through the app's own save code, and exits non-zero if anything fails. The unit tests (`python3 -m pip install pytest pytest-xdist && QT_QPA_PLATFORM=offscreen python3 -m pytest -q -n auto tests`; `-n auto` runs them on every core) check the engine against recordings of what Inkline 2.5 drew. GitHub runs both commands on every pull request (`.github/workflows/selftest.yml`) and keeps the rendered files for 7 days.
 
 
 How fast it is: `python3 inkline.py --benchmark` times start-up, every pattern and the photo styles without opening a window; [docs/performance.md](docs/performance.md) has the numbers and a Rust trial.

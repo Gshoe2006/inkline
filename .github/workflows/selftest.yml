@@ -22,9 +22,9 @@ concurrency:
 jobs:
   selftest:
     runs-on: ubuntu-24.04
-    # the job takes 30 to 45 minutes with 16 languages (the tests loop over each), and a slow runner is about 1.5
-    # times slower. 7.0's first run was stopped by the old 30-minute limit at 96 %, and a December 2026 run by the
-    # 50-minute one at 96 %
+    # the tests run on all the runner's cores (pytest-xdist). One after another they took 30 to 45 minutes with 16
+    # languages, and a slow runner is about 1.5 times slower: 7.0's first run was stopped by a 30-minute limit at 96 %,
+    # and a December 2026 run by a 50-minute one. The limit stays wide in case the tests ever run one at a time again
     timeout-minutes: 70
     env:
       QT_QPA_PLATFORM: offscreen
@@ -48,8 +48,9 @@ jobs:
 
       - name: Test the 3.0 engine (inkengine/)
         run: |
-          python -m pip install --disable-pip-version-check pytest
-          python -m pytest -q tests --durations=15   # the slowest tests, for when the job gets slow
+          python -m pip install --disable-pip-version-check pytest pytest-xdist
+          # -n auto: a worker per core, each with its own Qt application; the slowest tests, for when the job gets slow
+          python -m pytest -q -n auto tests --durations=15
 
       - name: Run the self-test
         # runner.temp is only available inside steps, not in job-level env

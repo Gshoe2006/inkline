@@ -211,3 +211,12 @@ def test_the_opensuse_check_tries_again_when_opensuse_doesnt_answer(tmp_path):
     later = step[step.index("- uses: actions/checkout@v7"):]
     assert later.count("if: steps.tools.outputs.reachable != 'false'") == 3   # checkout, download, install and test
     assert "needs.rpm-opensuse.outputs.checked" in wf[wf.index("\n  release:\n"):]
+
+
+def test_the_self_test_runs_the_tests_on_every_core():
+    """One after another the tests took 30 to 45 minutes on GitHub, and a slow runner went past the job's limit
+    (December 2026): they run on all the runner's cores, with pytest-xdist installed for it."""
+    flow = _read(".github", "workflows", "selftest.yml")
+    step = flow[flow.index("- name: Test the 3.0 engine"):flow.index("- name: Run the self-test")]
+    assert "pip install --disable-pip-version-check pytest pytest-xdist" in step
+    assert "python -m pytest -q -n auto tests" in step
