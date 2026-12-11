@@ -2,7 +2,7 @@
  "app": "Inkline",
  "kind": "template",
  "format": 1,
- "version": "8.2.0",
+ "version": "8.2.1",
  "name": "Puzzle booklet",
  "description": "Mazes, sudoku, word searches and more, with answer pages.",
  "what": "booklet",

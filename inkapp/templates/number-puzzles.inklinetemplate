@@ -2,7 +2,7 @@
  "app": "Inkline",
  "kind": "template",
  "format": 1,
- "version": "8.2.0",
+ "version": "8.2.1",
  "name": "Number puzzles",
  "description": "Sudoku, calcudoku, futoshiki, skyscrapers, killer sudoku and number paths, getting harder, with answers at the back.",
  "what": "booklet",
