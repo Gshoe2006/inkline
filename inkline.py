@@ -163,7 +163,8 @@ def main():
         win.open_file(path)
     if "--update" in sys.argv[1:]:   # from the update notification's button
         win.updates.check(asked=True)
-    sys.exit(app.exec())
+    from inkapp import workers
+    workers.finish(app.exec())   # once the drawing threads have finished (see inkapp/workers.py)
 
 
 if __name__ == "__main__":

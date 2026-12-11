@@ -1,0 +1,87 @@
+"""Quitting waits for the threads that draw (inkapp/workers.py): Python stopping one in the middle of Qt's drawing at
+exit aborts the process on Python 3.12 (closing Inkline while a photo was being converted did, about one time in six).
+"""
+import os
+import subprocess
+import sys
+import textwrap
+import threading
+import time
+
+import pytest
+
+from inkapp import workers
+from inkapp.render import Renderer
+from inkapp.thumbs import Thumbnails
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+@pytest.fixture
+def quitting():
+    """workers.closing is set for the test and cleared after it (the other tests run in this process)."""
+    yield
+    workers.closing.clear()
+
+
+def test_wait_lets_a_drawing_finish_and_gives_up_after_its_time(quitting):
+    go = threading.Event()
+    t = workers.start(lambda: go.wait(10))
+    assert t in workers.running()
+    start = time.monotonic()
+    assert workers.wait(0.2) is False and workers.closing.is_set()   # still drawing after 0.2 s
+    assert 0.15 < time.monotonic() - start < 2
+    go.set()
+    assert workers.wait(5) is True and not workers.running()
+
+
+def test_the_preview_and_thumbnails_draw_on_threads_quitting_waits_for(quitting):
+    go = threading.Event()
+    r = Renderer()
+    r.submit(lambda: go.wait(10))
+    assert any(t.is_alive() for t in workers.running())
+    go.set()
+    assert workers.wait(5)
+
+
+def test_once_inkline_is_quitting_nothing_new_is_drawn(quitting):
+    """A preview asked for while one is drawing, and thumbnails still queued, aren't started once quitting."""
+    go, drawn = threading.Event(), []
+    r = Renderer()
+    r.submit(lambda: go.wait(10))
+    r.submit(lambda: drawn.append("second"))   # waiting for the first
+    workers.closing.set()
+    go.set()
+    assert workers.wait(5) and drawn == [] and r.idle
+    th = Thumbnails()
+    with th._lock:
+        th._queue = [("k", None, None)]
+        th._running = True
+    th._loop()   # (as its thread would: nothing is drawn)
+    assert th.idle
+
+
+@pytest.mark.parametrize("busy", [False, True])
+def test_finish_exits_with_the_apps_code_and_runs_the_exit_handlers(busy):
+    """With nothing drawing, the normal exit; with a drawing still going after the wait, an immediate one: either way
+    the event loop's code and the exit handlers (the toolbar's arrow pictures are removed by one)."""
+    script = textwrap.dedent(f"""
+        import atexit, sys, threading
+        sys.path.insert(0, {ROOT!r})
+        from inkapp import workers
+        atexit.register(lambda: print("HANDLER", flush=True))
+        if {busy}:
+            workers.start(lambda: threading.Event().wait(60))
+        workers.finish(3, timeout=0.3)
+        print("NOT REACHED")
+    """)
+    start = time.monotonic()
+    r = subprocess.run([sys.executable, "-c", script], capture_output=True, text=True, timeout=60)
+    assert r.returncode == 3, r.stderr
+    assert r.stdout.split() == ["HANDLER"]
+    assert time.monotonic() - start < 30   # the drawing that never finishes isn't waited for
+
+
+def test_inkline_quits_through_finish():
+    src = open(os.path.join(ROOT, "inkline.py"), encoding="utf-8").read()
+    assert "workers.finish(app.exec())" in src and "sys.exit(app.exec())" not in src
