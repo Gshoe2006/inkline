@@ -6,6 +6,68 @@ To release a new version, add a section headed `## <version>` (the same text as 
 pull request that bumps `VERSION`. When it merges, `.github/workflows/release.yml` builds the packages
 and publishes a GitHub Release with that section as its notes.
 
+## 8.2.1 - 2026-12-11
+
+A fix for closing Inkline: on Windows and in the AppImage, closing it while a photo was still being drawn could make it crash on the way out. Your pages, settings and projects are unchanged.
+
+### Fixed
+
+- **Closing Inkline while it is drawing no longer crashes it.** If you closed the window while the preview was still converting a photo (most often in the halftone style), Inkline could crash as it quit, about one time in six. Nothing was lost, because your settings were already saved, but Windows could report the crash. Now Inkline lets the drawing in progress finish, waiting up to a few seconds, before it quits.
+
+Pages are drawn exactly as before, so Inkengine stays 3.0.0.
+
+### Upgrading
+
+Nothing changes in what Inkline needs. Your presets, settings, projects, recent files and printer carry over. If you have 5.6 or later, Inkline offers this update itself (**Help → Check for updates…**); otherwise, install it as below.
+
+**Windows**
+Run `inkline-8.2.1-windows-setup.exe`, or unzip `inkline-8.2.1-windows-portable.zip` and run `Inkline\Inkline.exe`.
+
+**macOS**
+Open `inkline-8.2.1-macos.dmg` and drag Inkline to Applications. It isn't signed by Apple yet, so the first time, Control-click Inkline and choose **Open**.
+
+**Debian / Ubuntu / Linux Mint / Pop!_OS / Raspberry Pi OS**
+```sh
+sudo apt install ./inkline_8.2.1-1_amd64.deb     # or _arm64.deb on ARM64
+```
+
+**Fedora / openSUSE**
+```sh
+sudo dnf install ./inkline-8.2.1-1.x86_64.rpm    # or .aarch64.rpm; openSUSE: sudo zypper install --allow-unsigned-rpm …
+```
+
+**Arch / CachyOS / Manjaro**
+```sh
+sudo pacman -U inkline-8.2.1-1-any.pkg.tar.zst
+```
+
+**Snap**
+```sh
+sudo snap install --dangerous ./inkline_8.2.1_amd64.snap   # or _arm64.snap
+```
+
+**Any distro, nothing installed**
+```sh
+chmod +x inkline-8.2.1-x86_64.AppImage && ./inkline-8.2.1-x86_64.AppImage   # or -aarch64.AppImage
+```
+
+**Any other distro**
+```sh
+sh inkline-8.2.1.run            # or --system for every user
+```
+
+**Flatpak**
+```sh
+flatpak install --user inkline-8.2.1.flatpak
+```
+
+**Android** (phones and tablets with Android 9 or later)
+Download `inkline-8.2.1-android-aarch64.apk` on the phone (`-x86_64.apk` for an emulator or a Chromebook with an Intel or AMD processor) and open it. Android asks once to allow installing apps from your browser or file manager.
+
+### Found a problem?
+
+Please open an issue saying what you did, what you expected, and what happened. Include your system (distro, Windows or macOS version), and the printer if it's about printing.
+
 ## 8.2.0 - 2026-12-10
 
 Inkline 8.2 lets a spelling bee read out what each word means, checks Inkline's vocabulary words in every language, and keeps Unscramble's letters big on its harder sheets.

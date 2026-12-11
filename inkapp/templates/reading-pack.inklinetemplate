@@ -2,7 +2,7 @@
  "app": "Inkline",
  "kind": "template",
  "format": 1,
- "version": "8.2.0",
+ "version": "8.2.1",
  "name": "Reading comprehension pack",
  "description": "Short stories with questions, then pictures to draw.",
  "what": "booklet",
