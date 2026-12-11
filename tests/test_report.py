@@ -132,11 +132,9 @@ def test_the_problem_dialog_offers_the_settings_unticked_and_copies_what_it_show
     d.with_settings.setChecked(True)
     assert d.chosen_settings() == report.page_settings(Settings(gen="maze"))
     assert d.view.toPlainText().endswith(d.chosen_settings())
-    assert d.problem.isHidden()
+    assert d.problem.isHidden() and d.ok.isDefault() and not d.copy.autoDefault()
     d.copy.click()
-    assert QGuiApplication.clipboard().text() == d.text() and d.problem.text() == tr("The details are on the clipboard.")
-    assert d.ok.isDefault() and not d.copy.autoDefault()
-    d.close()
+    assert QGuiApplication.clipboard().text() == d.text() and d.copied and d.result() == QDialog.DialogCode.Rejected
 
 
 def test_settings_with_personal_data_cant_be_added(win):
@@ -145,7 +143,6 @@ def test_settings_with_personal_data_cant_be_added(win):
     assert not d.with_settings.isEnabled() and not d.with_settings.isChecked()
     assert not d.problem.isHidden() and "an email address" in d.problem.text()
     d.copy.click()
-    assert "an email address" in d.problem.text() and tr("The details are on the clipboard.") in d.problem.text()
     assert "jo@school.org" not in QGuiApplication.clipboard().text()
     d.close()
 
@@ -159,8 +156,8 @@ def test_the_idea_dialog_has_the_versions_only(win):
 
 
 class _Dialog:
-    def __init__(self, accept, settings="", text="details"):
-        self.accept, self.settings, self._text = accept, settings, text
+    def __init__(self, accept, settings="", text="details", copied=False):
+        self.accept, self.settings, self._text, self.copied = accept, settings, text, copied
 
     def exec(self):
         return QDialog.DialogCode.Accepted if self.accept else QDialog.DialogCode.Rejected
@@ -188,6 +185,8 @@ def test_report_opens_the_form_and_puts_what_doesnt_fit_on_the_clipboard(win, mo
 
     monkeypatch.setattr(win, "_report_dialog", lambda kind: _Dialog(False))
     assert not win.report("idea") and len(opened) == 3
+    monkeypatch.setattr(win, "_report_dialog", lambda kind: _Dialog(False, copied=True))
+    assert not win.report("problem") and len(opened) == 3 and win.msgs[-1] == tr("The details are on the clipboard.")
 
     monkeypatch.setattr(QDesktopServices, "openUrl", lambda url: False)
     monkeypatch.setattr(win, "_report_dialog", lambda kind: _Dialog(True))

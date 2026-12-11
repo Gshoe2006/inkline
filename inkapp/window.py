@@ -3135,6 +3135,8 @@ class Window(QMainWindow):
         from . import report
         d = self._report_dialog(kind)
         if d.exec() != QDialog.DialogCode.Accepted:
+            if d.copied:
+                self._msg(tr("The details are on the clipboard."))
             return False
         url, whole = report.issue_url(kind, self.version, d.chosen_settings())
         if not whole:

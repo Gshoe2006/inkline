@@ -25,7 +25,7 @@ class ReportDialog(QDialog):
 
     def __init__(self, parent, kind, version, s=None):
         super().__init__(parent)
-        self.kind, self.version = kind, version
+        self.kind, self.version, self.copied = kind, version, False
         self.settings_json = report.page_settings(s) if kind == "problem" and s is not None else ""
         personal = report.personal_data(self.settings_json) if self.settings_json else ""
         self.setWindowTitle(tr(REPORT_TITLES[kind]))
@@ -80,6 +80,7 @@ class ReportDialog(QDialog):
         self.view.setPlainText(self.text())
 
     def copy_details(self):
+        """The details on the clipboard, then closed: the window says so, as it does for other copies."""
         QGuiApplication.clipboard().setText(self.text())
-        self.problem.setText("\n".join(t for t in (self.personal, tr("The details are on the clipboard.")) if t))
-        self.problem.show()
+        self.copied = True
+        self.reject()
