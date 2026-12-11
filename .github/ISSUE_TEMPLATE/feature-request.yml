@@ -1,0 +1,27 @@
+name: Suggest a feature
+description: An idea for Inkline, such as a new kind of worksheet or something that would make it easier to use
+title: "Idea: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the idea! **Help → Suggest a feature…** in Inkline opens this form with the version filled in.
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What would you like Inkline to do?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Who it's for
+      description: For example, the age of the children, and how you'd use it in class.
+  - type: textarea
+    id: system
+    attributes:
+      label: Inkline and your system
+      description: Filled in by Inkline.
+      render: text

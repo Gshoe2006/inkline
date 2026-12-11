@@ -40,7 +40,7 @@ Projetos, modelos e configurações salvos no Inkline 6.6 ou anterior mostram ex
 
 ## Ainda com problemas?
 
-**Ajuda → Sobre o Inkline** mostra a sua versão. Relate o problema na página do Inkline no GitHub, dizendo a versão e o sistema que você usa.
+**Ajuda → Sobre o Inkline** mostra a sua versão. **Ajuda → Relatar um problema…** abre um relatório de erro na página do Inkline no GitHub com a sua versão e o seu sistema já preenchidos, e **Ajuda → Sugerir um recurso…** abre um para uma ideia. É preciso uma conta no GitHub; **Copiar os detalhes** dá o texto para enviar de outra forma.
 
 ## Desinstalar o Inkline
 

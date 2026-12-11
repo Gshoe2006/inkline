@@ -20,7 +20,7 @@ from inkengine.canvas import QtCanvas
 from inkengine.book import half_geometry
 from inkengine.page import draw_page, geometry
 
-from . import workers
+from . import report, workers
 from .theme import PAPER_COLOUR
 
 # the settings the gallery draws a pattern's picture with, where its plain page would look like another pattern's (a
@@ -156,6 +156,7 @@ class Thumbnails(QObject):
                 img = draw(s, spec, self.look)
             except Exception:   # noqa: BLE001 — that row keeps its blank page; never a crash
                 traceback.print_exc()
+                report.remember(traceback.format_exc())   # for Help → Report a problem…
                 continue
             try:
                 self._done.emit(k, img)

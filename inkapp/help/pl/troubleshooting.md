@@ -40,7 +40,7 @@ Projekty, szablony i ustawienia zapisane w Inkline 6.6 lub starszym pokazują do
 
 ## Nadal nie działa?
 
-**Pomoc → O programie Inkline** pokazuje twoją wersję. Zgłoś problem na stronie Inkline na GitHubie i napisz, jakiej wersji i systemu używasz.
+**Pomoc → O programie Inkline** pokazuje twoją wersję. **Pomoc → Zgłoś problem…** otwiera zgłoszenie błędu na stronie Inkline na GitHubie z wpisaną już wersją i systemem, a **Pomoc → Zaproponuj funkcję…** otwiera zgłoszenie z pomysłem. Potrzebne jest konto GitHub; **Kopiuj szczegóły** daje tekst do przekazania w inny sposób.
 
 ## Odinstalowanie Inkline
 

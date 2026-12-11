@@ -140,6 +140,8 @@ def main():
     theme.restore(prefs)   # Edit → Settings → Appearance
     theme.TOUCH["on"] = theme.touch_wanted(prefs)   # larger controls, menus in the toolbar: on Android, or as chosen
     theme.apply(app)
+    from inkapp import report
+    report.install()   # the last error nobody caught, for Help → Report a problem…
     win = Window(app_version())
     if sys.platform == "ios":   # the whole screen (Qt keeps it inside the notch's and home bar's safe area)
         from PySide6.QtCore import Qt

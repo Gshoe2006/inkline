@@ -40,7 +40,7 @@ Les projets, modèles et réglages enregistrés avec Inkline 6.6 ou une version 
 
 ## Toujours bloqué ?
 
-**Aide → À propos d'Inkline** montre ta version. Signale le problème sur la page GitHub d'Inkline, en précisant ta version et ton système.
+**Aide → À propos d'Inkline** montre ta version. **Aide → Signaler un problème…** ouvre un rapport de bogue sur la page GitHub d'Inkline, avec votre version et votre système déjà remplis, et **Aide → Suggérer une fonctionnalité…** en ouvre un pour une idée. Il faut un compte GitHub ; **Copier les détails** vous donne le texte pour le transmettre autrement.
 
 ## Désinstaller Inkline
 

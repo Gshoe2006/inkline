@@ -40,7 +40,7 @@ Projecten, sjablonen en instellingen die met Inkline 6.6 of ouder zijn opgeslage
 
 ## Kom je er niet uit?
 
-**Help → Over Inkline** toont je versie. Meld het probleem op de GitHub-pagina van Inkline, en zeg welke versie en welk systeem je gebruikt.
+**Help → Over Inkline** toont je versie. **Help → Een probleem melden…** opent een foutmelding op de GitHub-pagina van Inkline met je versie en systeem al ingevuld, en **Help → Een functie voorstellen…** opent er een voor een idee. Je hebt een GitHub-account nodig; **Gegevens kopiëren** geeft je de tekst om op een andere manier door te geven.
 
 ## Inkline verwijderen
 

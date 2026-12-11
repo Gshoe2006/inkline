@@ -40,7 +40,7 @@ Projekte, Vorlagen und Einstellungen, die mit Inkline 6.6 oder älter gespeicher
 
 ## Kommst du nicht weiter?
 
-**Hilfe → Über Inkline** zeigt deine Version. Melde das Problem auf der GitHub-Seite von Inkline, und sag dazu, welche Version und welches System du nutzt.
+**Hilfe → Über Inkline** zeigt deine Version. **Hilfe → Problem melden…** öffnet einen Fehlerbericht auf der GitHub-Seite von Inkline, in dem deine Version und dein System schon stehen, und **Hilfe → Funktion vorschlagen…** öffnet einen für eine Idee. Dafür brauchst du ein GitHub-Konto; **Angaben kopieren** gibt dir den Text, um ihn auf anderem Weg weiterzugeben.
 
 ## Inkline deinstallieren
 
