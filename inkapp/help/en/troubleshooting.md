@@ -40,7 +40,7 @@ Projects, templates and settings saved with Inkline 6.6 or earlier show exactly 
 
 ## Still stuck?
 
-**Help → About Inkline** shows your version. Report a problem on Inkline's GitHub page, and say which version and system you use.
+**Help → About Inkline** shows your version. **Help → Report a problem…** opens a bug report on Inkline's GitHub page with your version and system filled in, and **Help → Suggest a feature…** opens one for an idea. You need a GitHub account; **Copy the details** gives you the text to pass on another way.
 
 ## Uninstalling Inkline
 

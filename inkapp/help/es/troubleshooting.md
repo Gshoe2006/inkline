@@ -40,7 +40,7 @@ Los proyectos, plantillas y ajustes guardados con Inkline 6.6 o anterior muestra
 
 ## ¿Sigues atascado?
 
-**Ayuda → Acerca de Inkline** muestra tu versión. Informa del problema en la página de Inkline en GitHub, y di qué versión y qué sistema usas.
+**Ayuda → Acerca de Inkline** muestra tu versión. **Ayuda → Informar de un problema…** abre un informe de error en la página de Inkline en GitHub con tu versión y tu sistema ya rellenados, y **Ayuda → Sugerir una función…** abre uno para una idea. Necesitas una cuenta de GitHub; **Copiar los datos** te da el texto para enviarlo de otra forma.
 
 ## Desinstalar Inkline
 

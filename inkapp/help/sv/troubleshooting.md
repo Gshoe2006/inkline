@@ -40,7 +40,7 @@ Projekt, mallar och inställningar som sparats med Inkline 6.6 eller äldre visa
 
 ## Fortfarande problem?
 
-**Hjälp → Om Inkline** visar din version. Rapportera ett problem på Inklines GitHub-sida, och berätta vilken version och vilket system du använder.
+**Hjälp → Om Inkline** visar din version. **Hjälp → Rapportera ett problem…** öppnar en felrapport på Inklines GitHub-sida med din version och ditt system redan ifyllda, och **Hjälp → Föreslå en funktion…** öppnar ett förslag för en idé. Du behöver ett GitHub-konto; **Kopiera uppgifterna** ger dig texten att skicka vidare på annat sätt.
 
 ## Avinstallera Inkline
 

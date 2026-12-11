@@ -376,7 +376,8 @@ def _help_translate(tmp_path, monkeypatch, lang="en", answer="open"):
         help_menu = w._top_menus[-1]
         texts = [a.text() for a in help_menu.actions()]
         name = i18n.tr(HELP_TRANSLATE)
-        assert name in texts and texts.index(name) == texts.index(i18n.tr("&About Inkline")) - 1
+        # last of its group, before Report a problem…, Suggest a feature… and About
+        assert name in texts and texts[texts.index(name) + 1] == "" and texts.index(name) == texts.index(i18n.tr("&About Inkline")) - 4
         w.act_translate.trigger()
     finally:
         w.close()

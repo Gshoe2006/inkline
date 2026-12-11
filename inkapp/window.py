@@ -513,6 +513,9 @@ class Window(QMainWindow):
         act(h, "Check for &updates…", lambda: self.updates.check(asked=True))
         self.updates.add_menu(h.addMenu(tr("Check for updates au&tomatically")))
         self.act_translate = act(h, "Help t&ranslate Inkline…", self._help_translate)
+        h.addSeparator()
+        act(h, "Report a &problem…", lambda: self.report("problem"))
+        act(h, "Suggest a &feature…", lambda: self.report("idea"))
         act(h, "&About Inkline", self._about)
 
     # --- state changes -------------------------------------------------------------------------------
@@ -3124,6 +3127,34 @@ class Window(QMainWindow):
             return False
         whatsnew.WhatsNew(self, self.version, text).exec()
         return True
+
+    def report(self, kind):
+        """Help → Report a problem… ("problem") or Suggest a feature… ("idea"): what Inkline adds to GitHub's form,
+        shown first, then the form opened in the browser, filled in (report.py). Nothing is sent until the person
+        presses Submit there. What's too long for a link goes on the clipboard, to paste into the form."""
+        from . import report
+        d = self._report_dialog(kind)
+        if d.exec() != QDialog.DialogCode.Accepted:
+            if d.copied:
+                self._msg(tr("The details are on the clipboard."))
+            return False
+        url, whole = report.issue_url(kind, self.version, d.chosen_settings())
+        if not whole:
+            QGuiApplication.clipboard().setText(d.text())
+        if not QDesktopServices.openUrl(QUrl.fromEncoded(url.encode("ascii"))):
+            QGuiApplication.clipboard().setText(url)
+            self._msg(tr("Couldn't open your browser. The form's link is on the clipboard: paste it into your browser."))
+            return False
+        if whole:
+            self._msg(tr("The form is open in your browser, filled in. Add what's missing, then press Submit."))
+        else:
+            self._msg(tr("The form is open in your browser. The details are too long for the link, so they're on the "
+                         "clipboard: paste them into the form, then press Submit."))
+        return True
+
+    def _report_dialog(self, kind):
+        from .report_dialog import ReportDialog
+        return ReportDialog(self, kind, self.version, self.state.settings)
 
     def _help_translate(self):
         """Which languages still need a native speaker's check, then the review site in the browser: the page for

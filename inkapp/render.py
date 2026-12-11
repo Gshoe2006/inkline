@@ -23,7 +23,7 @@ from inkengine.qt import ensure_app
 
 from inkengine.i18n import tr
 
-from . import workers
+from . import report, workers
 from .classset import always_vary, copies_vary, copy_settings, named_pages
 
 PREVIEW_DPI = 150          # colour by number's grid is 150 dpi, so the preview shows the same regions as print
@@ -247,6 +247,7 @@ class Renderer(QObject):
                     return
             except Exception:   # noqa: BLE001 — reported in the status line, never a crash
                 traceback.print_exc()   # the details, for a bug report
+                report.remember(traceback.format_exc())   # (for Help → Report a problem…)
                 try:
                     self.failed.emit(n, traceback.format_exc(limit=1).strip().splitlines()[-1])
                 except RuntimeError:

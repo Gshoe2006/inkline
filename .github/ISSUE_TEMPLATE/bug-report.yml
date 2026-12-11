@@ -1,0 +1,47 @@
+name: Report a problem
+description: Something in Inkline that doesn't work, looks wrong or crashed
+title: "Problem: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for telling us! **Help → Report a problem…** in Inkline opens this form with the versions, your
+        system and the last error filled in. Please don't include children's names, photos or contact details.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, step by step, and what happened. A screenshot helps.
+      placeholder: "1. I chose Maze, then Complexity 10.\n2. I pressed Print.\n3. Inkline closed."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+  - type: input
+    id: printer
+    attributes:
+      label: Printer (if it's about printing)
+  - type: textarea
+    id: system
+    attributes:
+      label: Inkline and your system
+      description: Filled in by Inkline. Otherwise, the version in Help → About Inkline, and your system (Windows or
+        macOS version, or Linux distribution).
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Last error
+      description: Filled in by Inkline, if it hit one.
+      render: text
+  - type: textarea
+    id: settings
+    attributes:
+      label: The page's settings
+      description: Filled in by Inkline if you chose to add them, so the problem can be repeated.
+      render: json

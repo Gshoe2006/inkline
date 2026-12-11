@@ -40,7 +40,7 @@ I progetti, i modelli e le impostazioni salvati con Inkline 6.6 o precedenti mos
 
 ## Ancora bloccato?
 
-**Aiuto → Informazioni su Inkline** mostra la tua versione. Segnala il problema sulla pagina GitHub di Inkline, dicendo quale versione e quale sistema usi.
+**Aiuto → Informazioni su Inkline** mostra la tua versione. **Aiuto → Segnala un problema…** apre una segnalazione di errore sulla pagina GitHub di Inkline con la tua versione e il tuo sistema già compilati, e **Aiuto → Suggerisci una funzione…** ne apre una per un'idea. Serve un account GitHub; **Copia i dettagli** ti dà il testo da inoltrare in un altro modo.
 
 ## Disinstallare Inkline
 
