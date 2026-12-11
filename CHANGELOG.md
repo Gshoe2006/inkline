@@ -6,6 +6,71 @@ To release a new version, add a section headed `## <version>` (the same text as 
 pull request that bumps `VERSION`. When it merges, `.github/workflows/release.yml` builds the packages
 and publishes a GitHub Release with that section as its notes.
 
+## 8.3.0 - 2026-12-11
+
+You can now tell us about a problem, or suggest an idea, straight from Inkline's Help menu. Your pages, settings and projects are unchanged.
+
+### New
+
+- **Help → Report a problem…** opens a bug report on Inkline's GitHub page in your browser, already filled in with Inkline's version, your system and the last error Inkline hit, so you only need to say what you did and what happened. Before anything opens, a window shows you exactly what will be included. You can also add the page's settings so the problem can be repeated. They're left out unless you tick the box, and can't be added when they seem to hold personal data such as an email address.
+- **Help → Suggest a feature…** opens a feature request the same way, with just the versions filled in.
+- Nothing is sent by Inkline itself: you read the form and press Submit on GitHub, which needs a GitHub account. Without one, **Copy the details** puts the same text on the clipboard to pass on another way.
+- When drawing goes wrong, Inkline now keeps the error for your report instead of losing it. Your home folder is written as `~`, so your user name isn't included.
+
+Pages are drawn exactly as before, so Inkengine stays 3.0.0.
+
+### Upgrading
+
+Nothing changes in what Inkline needs. Your presets, settings, projects, recent files and printer carry over. If you have 5.6 or later, Inkline offers this update itself (**Help → Check for updates…**); otherwise, install it as below.
+
+**Windows**
+Run `inkline-8.3.0-windows-setup.exe`, or unzip `inkline-8.3.0-windows-portable.zip` and run `Inkline\Inkline.exe`.
+
+**macOS**
+Open `inkline-8.3.0-macos.dmg` and drag Inkline to Applications. It isn't signed by Apple yet, so the first time, Control-click Inkline and choose **Open**.
+
+**Debian / Ubuntu / Linux Mint / Pop!_OS / Raspberry Pi OS**
+```sh
+sudo apt install ./inkline_8.3.0-1_amd64.deb     # or _arm64.deb on ARM64
+```
+
+**Fedora / openSUSE**
+```sh
+sudo dnf install ./inkline-8.3.0-1.x86_64.rpm    # or .aarch64.rpm; openSUSE: sudo zypper install --allow-unsigned-rpm …
+```
+
+**Arch / CachyOS / Manjaro**
+```sh
+sudo pacman -U inkline-8.3.0-1-any.pkg.tar.zst
+```
+
+**Snap**
+```sh
+sudo snap install --dangerous ./inkline_8.3.0_amd64.snap   # or _arm64.snap
+```
+
+**Any distro, nothing installed**
+```sh
+chmod +x inkline-8.3.0-x86_64.AppImage && ./inkline-8.3.0-x86_64.AppImage   # or -aarch64.AppImage
+```
+
+**Any other distro**
+```sh
+sh inkline-8.3.0.run            # or --system for every user
+```
+
+**Flatpak**
+```sh
+flatpak install --user inkline-8.3.0.flatpak
+```
+
+**Android** (phones and tablets with Android 9 or later)
+Download `inkline-8.3.0-android-aarch64.apk` on the phone (`-x86_64.apk` for an emulator or a Chromebook with an Intel or AMD processor) and open it. Android asks once to allow installing apps from your browser or file manager.
+
+### Found a problem?
+
+Please open an issue saying what you did, what you expected, and what happened. Include your system (distro, Windows or macOS version), and the printer if it's about printing.
+
 ## 8.2.1 - 2026-12-11
 
 A fix for closing Inkline: on Windows and in the AppImage, closing it while a photo was still being drawn could make it crash on the way out. Your pages, settings and projects are unchanged.
