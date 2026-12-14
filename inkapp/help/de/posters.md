@@ -5,7 +5,7 @@ Drucke ein Design oder Foto groß, über mehrere Blätter normales Papier, für 
 1. Mach das Design unter **Gestalten**, oder öffne ein Foto unter **Foto**.
 2. Wähle **Poster** in der Leiste und kreuze **Groß drucken, über mehrere Blätter** an.
 3. Wähle die **Blätter**: von 2 nebeneinander × 1 bis 4 × 4. Der Hinweis darunter sagt, wie groß das Poster wird.
-4. Wähle eine **Überlappung**: ¼ in, ½ in oder keine. Die Überlappung ist ein Streifen, der auf beide Nachbarblätter gedruckt wird, zum Ausrichten und Überkleben.
+4. Wähle eine **Überlappung**: ¼ Zoll, ½ Zoll oder keine. Die Überlappung ist ein Streifen, der auf beide Nachbarblätter gedruckt wird, zum Ausrichten und Überkleben.
 5. **Drucken…** oder ein **PDF** speichern.
 
 ![Poster: Groß drucken, über mehrere Blätter, mit Blätter und Überlappung](img/poster.png)

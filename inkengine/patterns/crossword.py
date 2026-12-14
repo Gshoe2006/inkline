@@ -355,7 +355,7 @@ THEMES_DE = {
     "sports": "Fußball: Schieß den Ball ins Tor; Tennis: Schlag den Ball mit dem Schläger übers Netz; Golf: Schlag "
               "einen kleinen Ball ins Loch; Hockey: Man spielt mit einem Schläger; Rugby: Man spielt mit einem "
               "eiförmigen Ball; Eislauf: Gleiten auf dem Eis; Ski: Damit fährst du den Berg hinab; Rudern: Ein Boot "
-              "mit Rudern bewegen; Boxen: Kämpfen mit dicken Handschuhen; Surfen: Auf Wellen reiten; Turnen: Rolle "
+              "mit Riemen vorwärtsbewegen; Boxen: Kämpfen mit dicken Handschuhen; Surfen: Auf Wellen reiten; Turnen: Rolle "
               "und Handstand; Reiten: Sport auf dem Pferd; Tauchen: Unter Wasser schwimmen; Laufen: Schnell auf den "
               "Füßen sein; Schwimmen: Sich im Wasser bewegen; Tor: Triff es, um zu gewinnen; Ball: Rund, du kickst "
               "oder wirfst ihn; Team: Spieler, die zusammen spielen; Medaille: Ein Preis für den Sieg",

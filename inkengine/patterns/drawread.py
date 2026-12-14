@@ -116,7 +116,7 @@ READ_SENTENCES = {
         ["Ein großer roter Ball.", "Eine Katze auf einer Matte.", "Die Sonne ist heiß.", "Ein Fisch im Glas.",
          "Zwei grüne Äpfel.", "Ein Hund mit Hut.", "Ein Boot auf dem Meer.", "Drei gelbe Sterne.",
          "Ein Vogel im Baum.", "Ein kleines blaues Auto.", "Eine Ente im Teich.", "Ein Kuchen mit Kerzen."],
-        ["Ein roter Ball liegt unter einem großen Baum.", "Ein Mädchen lässt auf einem Hügel einen Drachen steigen.",
+        ["Ein roter Ball liegt unter einem großen Baum.", "Ein Mädchen lässt auf einem windigen Hügel einen Drachen steigen.",
          "Zwei Katzen schlafen auf einem blauen Sofa.", "Ein Schneemann trägt einen Hut und einen langen Schal.",
          "Eine Rakete fliegt am Mond und an den Sternen vorbei.", "Ein Frosch sitzt auf einem Blatt mitten im Teich.",
          "Am Fenster stehen vier Blumen in einem Topf.", "Ein Junge isst am Strand ein Eis.",
