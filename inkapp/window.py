@@ -249,11 +249,13 @@ class Window(QMainWindow):
         self.renderer.finished.connect(self._rendered)
         self.renderer.failed.connect(self._render_failed)
         self.shown = 0   # the last preview request whose result reached the window (tests wait for it)
-        self.renderer.busy.connect(lambda on: None if on or not self.renderer.idle else self.preview.set_busy(""))
-        self.renderer.converting.connect(lambda: self.preview.set_busy(tr("converting photo…")))
+        # (the renderers aren't the window's children: connected to its methods, not to lambdas that hold it, so a
+        # closed window can be freed; a lambda kept alive by a renderer's connection kept the window too)
+        self.renderer.busy.connect(self._render_busy)
+        self.renderer.converting.connect(self._converting)
         self.worker = Renderer()        # saving and printing
         self.worker.finished.connect(self._job_done)
-        self.worker.failed.connect(lambda _n, why: self._job_failed(why))
+        self.worker.failed.connect(self._worker_failed)
         self.status.connect(self.sidebar.set_status)
         # a message goes after a while, or with the next change made (not while a print or save shows its progress)
         self._status_timer = QTimer(self, singleShot=True, timeout=lambda: self.sidebar.set_status(""))
@@ -2185,6 +2187,13 @@ class Window(QMainWindow):
         """Every preview asked for has been drawn and shown: nothing scheduled, drawing or on its way."""
         return not self._render_timer.isActive() and self.renderer.idle and self.shown == self.renderer.latest
 
+    def _render_busy(self, on):
+        if not on and self.renderer.idle:
+            self.preview.set_busy("")
+
+    def _converting(self):
+        self.preview.set_busy(tr("converting photo…"))
+
     def _rendered(self, n, r):
         self.shown = max(self.shown, n)
         if n != self.renderer.latest:
@@ -3009,6 +3018,9 @@ class Window(QMainWindow):
             self._msg(tr("Saved {name}").format(name=chosen.name(path)))
         except OSError:
             self._msg(tr("Couldn't write {path}. Check the folder permissions.").format(path=chosen.name(path)))
+
+    def _worker_failed(self, _n, why):
+        self._job_failed(why)
 
     def _job_failed(self, why):
         print(f"inkline: a print or save failed: {why!r}")

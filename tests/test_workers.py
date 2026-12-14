@@ -132,3 +132,38 @@ def test_a_gallery_client_closed_while_fetching_is_freed_on_the_ui_thread(monkey
     assert not t.is_alive() and freed_on == []   # not freed on the worker
     gcguard.collect()
     assert freed_on == [True]
+
+
+def test_a_closed_window_is_freed_its_preview_renderer_on_the_ui_thread(tmp_path, monkeypatch):
+    """A window closed while its preview draws: freed, not kept alive by its renderers' connections (lambdas that
+    held the window did, for the whole run), and the renderer it leaves to its thread is freed on the UI thread."""
+    import weakref
+    from PySide6.QtCore import QEvent
+    from PySide6.QtWidgets import QApplication
+    from helpers import settle
+    from inkapp import gcguard
+    from inkapp.window import Window
+    monkeypatch.setenv("INKLINE_CONFIG_DIR", str(tmp_path))
+    app, go, freed_on = QApplication.instance(), threading.Event(), []
+    w = Window("6.0.0", remember=False)
+    w.show()
+    settle(w)
+    window = weakref.ref(w)
+    weakref.finalize(w.renderer, lambda: freed_on.append(threading.current_thread() is threading.main_thread()))
+    before = set(threading.enumerate())
+    w.renderer.submit(lambda: go.wait(10))   # still drawing when the window closes
+    (t,) = set(threading.enumerate()) - before
+    w.close()
+    w.deleteLater()
+    del w
+    app.sendPostedEvents(None, QEvent.Type.DeferredDelete.value)
+    app.processEvents()
+    gcguard.collect()
+    assert window() is None   # freed
+    go.set()
+    t.join(5)
+    time.sleep(0.05)
+    assert freed_on == []   # not on the worker, as its thread ended
+    app.processEvents()
+    gcguard.collect()
+    assert freed_on == [True]
