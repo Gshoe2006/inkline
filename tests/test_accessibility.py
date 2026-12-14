@@ -130,10 +130,10 @@ def test_the_preview_says_which_page_it_shows(win):
 
 def _tab_chain(w):
     """The widgets Tab goes through, in order, from the first."""
-    out, seen = [], set()
+    out, seen = [], {}
     x = w.nextInFocusChain()
     while x is not w and id(x) not in seen:
-        seen.add(id(x))
+        seen[id(x)] = x   # kept alive: a freed wrapper's id can come back for the next widget and end the walk early
         if x.focusPolicy() & Qt.FocusPolicy.TabFocus and x.isVisibleTo(w) and x.isEnabled() and x.window() is w:
             out.append(x)
         x = x.nextInFocusChain()
