@@ -7,7 +7,6 @@ The network and the installing run on worker threads; their results come back to
 import os
 import subprocess
 import sys
-import threading
 import time
 
 from PySide6.QtCore import QObject, QUrl, Signal
@@ -17,7 +16,7 @@ from PySide6.QtWidgets import QApplication, QMessageBox, QProgressDialog
 
 from inkengine.i18n import tr
 
-from . import config, update_schedule, updater, whatsnew
+from . import config, update_schedule, updater, whatsnew, workers
 
 NOTIFY_ONLY = ("flatpak", "snap", "android", "source")
 STORE_UPDATED = ("android-play", "ios-appstore")   # the store updates it, and its rules don't let Inkline point elsewhere: no checks
@@ -102,7 +101,7 @@ class Updates(QObject):
                 self.failed.emit(str(e), asked)
                 return
             self.found.emit(release, asked)
-        threading.Thread(target=work, daemon=True).start()
+        workers.thread(work)
 
     # --- when to check ----------------------------------------------------------------------------------
     def schedule(self):
@@ -153,8 +152,7 @@ class Updates(QObject):
         if not self.window.remember:
             return
         kind = self.kind
-        threading.Thread(target=lambda: self.scheduled.emit(update_schedule.apply(key, kind) or "", quiet),
-                         daemon=True).start()
+        workers.thread(lambda: self.scheduled.emit(update_schedule.apply(key, kind) or "", quiet))
 
     def _scheduled(self, err, quiet):
         if err and not quiet:
@@ -246,7 +244,7 @@ class Updates(QObject):
                 self.downloaded.emit(None, str(e))
                 return
             self.downloaded.emit(path, "")
-        threading.Thread(target=work, daemon=True).start()
+        workers.thread(work)
 
     def _show_progress(self, done, total):
         d = self._progress_dialog
@@ -298,7 +296,7 @@ class Updates(QObject):
                 return
             ok, out = updater.run(cmd)
             self.installed.emit(ok, out)
-        threading.Thread(target=work, daemon=True).start()
+        workers.thread(work)
 
     def _installed(self, ok, out):
         updater.clean_download(getattr(self, "_path", None))

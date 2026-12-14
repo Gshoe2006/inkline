@@ -26,9 +26,19 @@ _finished = []   # the targets of threads that have ended, to be let go on the U
 
 
 def start(target):
-    """Run target on a new daemon thread that quitting waits for. When it ends, the thread keeps no reference to
-    target: release() drops it on the UI thread, since it may be the last one to a Qt object (a closed widget's
-    Thumbnails, through its bound _loop), which must not be freed on a worker."""
+    """Run target on a new daemon thread that quitting waits for (a drawing: see finish)."""
+    t = thread(target, start=False)
+    with _lock:
+        _threads.add(t)
+    t.start()
+    return t
+
+
+def thread(target, start=True):
+    """A daemon thread for target that quitting doesn't wait for (a download, an update check). When it ends, the
+    thread keeps no reference to target: release() drops it on the UI thread, since it may be the last one to a Qt
+    object (a closed widget's Thumbnails through its bound _loop, a closed dialog's client through a closure), which
+    must not be freed on a worker."""
     box = [target]
     del target
 
@@ -41,9 +51,8 @@ def start(target):
                 _finished.append(fn)
                 del fn
     t = threading.Thread(target=run, daemon=True)
-    with _lock:
-        _threads.add(t)
-    t.start()
+    if start:
+        t.start()
     return t
 
 

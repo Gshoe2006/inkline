@@ -110,3 +110,25 @@ def test_a_drawing_threads_owner_is_freed_on_the_ui_thread():
     assert not t.is_alive() and freed_on == []   # not freed on the worker
     gcguard.collect()
     assert freed_on == [True]   # freed here, on the UI thread
+
+
+def test_a_gallery_client_closed_while_fetching_is_freed_on_the_ui_thread(monkeypatch):
+    """The gallery dialog closed while its list loads: the fetch's closure holds the client (a QObject) last. It goes
+    on the UI thread too, and quitting doesn't wait for a download."""
+    import weakref
+    from inkapp import gallery, gcguard
+    go, freed_on = threading.Event(), []
+    monkeypatch.setattr(gallery, "load_index", lambda cache, base: (go.wait(10), ([], False))[1])
+    client = gallery.GalleryClient()
+    weakref.finalize(client, lambda: freed_on.append(threading.current_thread() is threading.main_thread()))
+    before = set(threading.enumerate())
+    client.list()
+    (t,) = set(threading.enumerate()) - before
+    assert t not in workers.running()   # not one quitting waits for
+    del client   # the dialog closed
+    go.set()
+    t.join(5)
+    time.sleep(0.05)
+    assert not t.is_alive() and freed_on == []   # not freed on the worker
+    gcguard.collect()
+    assert freed_on == [True]
