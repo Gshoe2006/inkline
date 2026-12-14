@@ -85,3 +85,28 @@ def test_finish_exits_with_the_apps_code_and_runs_the_exit_handlers(busy):
 def test_inkline_quits_through_finish():
     src = open(os.path.join(ROOT, "inkline.py"), encoding="utf-8").read()
     assert "workers.finish(app.exec())" in src and "sys.exit(app.exec())" not in src
+
+
+def test_a_drawing_threads_owner_is_freed_on_the_ui_thread():
+    """A widget closed while its thumbnails draw leaves the Thumbnails object held only by its worker thread's target.
+    Freed there, on the worker, a queued signal for it could reach the half-freed object on the UI thread (the test
+    run crashed so, delivering a thumbnail to its _put). The thread hands its target back, and the UI thread's
+    collection frees it."""
+    import functools
+    import weakref
+    from inkapp import gcguard
+    go, freed_on = threading.Event(), []
+    th = Thumbnails()
+    weakref.finalize(th, lambda: freed_on.append(threading.current_thread() is threading.main_thread()))
+
+    def draw(thumbs):
+        go.wait(10)
+        thumbs._loop()   # (its own loop: the queue is empty, so it returns)
+    t = workers.start(functools.partial(draw, th))
+    del th   # the owner is gone: only the thread holds it now
+    go.set()
+    t.join(5)
+    time.sleep(0.05)   # (the thread's last references go as it ends)
+    assert not t.is_alive() and freed_on == []   # not freed on the worker
+    gcguard.collect()
+    assert freed_on == [True]   # freed here, on the UI thread

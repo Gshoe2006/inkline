@@ -22,13 +22,37 @@ _threads = weakref.WeakSet()
 _lock = threading.Lock()
 
 
+_finished = []   # the targets of threads that have ended, to be let go on the UI thread (release)
+
+
 def start(target):
-    """Run target on a new daemon thread that quitting waits for."""
-    t = threading.Thread(target=target, daemon=True)
+    """Run target on a new daemon thread that quitting waits for. When it ends, the thread keeps no reference to
+    target: release() drops it on the UI thread, since it may be the last one to a Qt object (a closed widget's
+    Thumbnails, through its bound _loop), which must not be freed on a worker."""
+    box = [target]
+    del target
+
+    def run():
+        fn = box.pop()   # (the thread's only reference: none is left in a closure)
+        try:
+            fn()
+        finally:
+            with _lock:   # handed over and dropped under the lock, so release() can't run between the two
+                _finished.append(fn)
+                del fn
+    t = threading.Thread(target=run, daemon=True)
     with _lock:
         _threads.add(t)
     t.start()
     return t
+
+
+def release():
+    """On the UI thread: let go of the targets of threads that have ended (gcguard.collect calls this)."""
+    with _lock:
+        done = _finished[:]
+        _finished.clear()
+    del done   # (here, outside the lock: freeing a Qt object can run Python code)
 
 
 def running():
