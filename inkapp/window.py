@@ -3134,9 +3134,8 @@ class Window(QMainWindow):
         presses Submit there. What's too long for a link goes on the clipboard, to paste into the form."""
         from . import report
         d = self._report_dialog(kind)
+        d.copied.connect(lambda: self._msg(tr("The details are on the clipboard.")))
         if d.exec() != QDialog.DialogCode.Accepted:
-            if d.copied:
-                self._msg(tr("The details are on the clipboard."))
             return False
         url, whole = report.issue_url(kind, self.version, d.chosen_settings())
         if not whole:

@@ -2,6 +2,7 @@
 opens (report.py), with the page's settings to add or not for a problem. Laid out as File → Share in the gallery…
 is: a hint, the rows, what stops it under them, and the buttons at the bottom right."""
 
+from PySide6.QtCore import QTimer, Signal
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtWidgets import QDialog, QHBoxLayout, QTextBrowser, QVBoxLayout
 
@@ -23,9 +24,11 @@ REPORT_INTROS = {
 class ReportDialog(QDialog):
     """kind: "problem" or "idea". s: the page's settings, offered (unticked) for a problem."""
 
+    copied = Signal()   # Copy the details put them on the clipboard: the window says so, as it does for other copies
+
     def __init__(self, parent, kind, version, s=None):
         super().__init__(parent)
-        self.kind, self.version, self.copied = kind, version, False
+        self.kind, self.version = kind, version
         self.settings_json = report.page_settings(s) if kind == "problem" and s is not None else ""
         personal = report.personal_data(self.settings_json) if self.settings_json else ""
         self.setWindowTitle(tr(REPORT_TITLES[kind]))
@@ -80,7 +83,10 @@ class ReportDialog(QDialog):
         self.view.setPlainText(self.text())
 
     def copy_details(self):
-        """The details on the clipboard, then closed: the window says so, as it does for other copies."""
+        """The details on the clipboard, the dialog left open (to open the form too): the button says Copied for a
+        moment, and the window's status bar says where they are."""
         QGuiApplication.clipboard().setText(self.text())
-        self.copied = True
-        self.reject()
+        self.copy.setMinimumWidth(self.copy.sizeHint().width())   # the row doesn't shift for the shorter word
+        self.copy.setText(tr("Copied"))
+        QTimer.singleShot(2000, self, lambda: self.copy.setText(tr("Copy the details")))
+        self.copied.emit()
