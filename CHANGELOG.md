@@ -6,6 +6,69 @@ To release a new version, add a section headed `## <version>` (the same text as 
 pull request that bumps `VERSION`. When it merges, `.github/workflows/release.yml` builds the packages
 and publishes a GitHub Release with that section as its notes.
 
+## 8.3.1 - 2026-12-14
+
+Small fixes to 8.3.0. Your pages, settings and projects are unchanged.
+
+### Fixed
+
+- **Copy the details leaves the report window open.** In **Help → Report a problem…** and **Suggest a feature…**, copying the details used to close the window, so you had to open it again to open the form. Now the button reads "Copied" for a moment, and the window stays open.
+- **Closing a dialog while it's still loading can't crash Inkline.** If you closed a dialog while its page pictures were still being drawn, or closed the gallery while it was still downloading, Inkline could occasionally crash. They now finish safely in the background.
+
+Pages are drawn exactly as before, so Inkengine stays 3.0.0.
+
+### Upgrading
+
+Nothing changes in what Inkline needs. Your presets, settings, projects, recent files and printer carry over. If you have 5.6 or later, Inkline offers this update itself (**Help → Check for updates…**); otherwise, install it as below.
+
+**Windows**
+Run `inkline-8.3.1-windows-setup.exe`, or unzip `inkline-8.3.1-windows-portable.zip` and run `Inkline\Inkline.exe`.
+
+**macOS**
+Open `inkline-8.3.1-macos.dmg` and drag Inkline to Applications. It isn't signed by Apple yet, so the first time, Control-click Inkline and choose **Open**.
+
+**Debian / Ubuntu / Linux Mint / Pop!_OS / Raspberry Pi OS**
+```sh
+sudo apt install ./inkline_8.3.1-1_amd64.deb     # or _arm64.deb on ARM64
+```
+
+**Fedora / openSUSE**
+```sh
+sudo dnf install ./inkline-8.3.1-1.x86_64.rpm    # or .aarch64.rpm; openSUSE: sudo zypper install --allow-unsigned-rpm …
+```
+
+**Arch / CachyOS / Manjaro**
+```sh
+sudo pacman -U inkline-8.3.1-1-any.pkg.tar.zst
+```
+
+**Snap**
+```sh
+sudo snap install --dangerous ./inkline_8.3.1_amd64.snap   # or _arm64.snap
+```
+
+**Any distro, nothing installed**
+```sh
+chmod +x inkline-8.3.1-x86_64.AppImage && ./inkline-8.3.1-x86_64.AppImage   # or -aarch64.AppImage
+```
+
+**Any other distro**
+```sh
+sh inkline-8.3.1.run            # or --system for every user
+```
+
+**Flatpak**
+```sh
+flatpak install --user inkline-8.3.1.flatpak
+```
+
+**Android** (phones and tablets with Android 9 or later)
+Download `inkline-8.3.1-android-aarch64.apk` on the phone (`-x86_64.apk` for an emulator or a Chromebook with an Intel or AMD processor) and open it. Android asks once to allow installing apps from your browser or file manager.
+
+### Found a problem?
+
+Please open an issue saying what you did, what you expected, and what happened. Include your system (distro, Windows or macOS version), and the printer if it's about printing.
+
 ## 8.3.0 - 2026-12-11
 
 You can now tell us about a problem, or suggest an idea, straight from Inkline's Help menu. Your pages, settings and projects are unchanged.
