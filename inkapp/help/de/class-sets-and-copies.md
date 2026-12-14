@@ -1,6 +1,6 @@
 # Klassensätze und Exemplare
 
-Drucke dieselbe Seite für die ganze Klasse, ein anderes Rätsel für jedes Kind, oder ein Heft mit dem Namen jedes Kindes. Wähle **Drucken** in der Leiste und öffne **Exemplare und Namen**.
+Drucke dieselbe Seite für die ganze Klasse, ein anderes Rätsel für jedes Kind oder ein Heft mit dem Namen jedes Kindes. Wähle **Drucken** in der Leiste und öffne **Exemplare und Namen**.
 
 ## Exemplare
 

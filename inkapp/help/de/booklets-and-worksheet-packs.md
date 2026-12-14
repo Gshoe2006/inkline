@@ -17,7 +17,7 @@ Blättere mit den Pfeilen unter den Optionen, oder mit ← und →. **Neues Desi
 
 - **Seite hinzufügen** fügt eine wie die letzte hinzu, mit neuem Design.
 - Doppelklicke auf eine Seite, oder wähle sie und drücke **Diese Seite ändern**, um sie mit den Bedienelementen von Gestalten zu ändern; **‹ Zurück zur Seitenliste** führt zurück.
-- Zieh eine Seite, um sie zu verschieben. Hat die Liste den Fokus, verschieben Alt+↑ und Alt+↓ sie, Ctrl+D verdoppelt sie und Entf entfernt sie.
+- Zieh eine Seite, um sie zu verschieben. Hat die Liste den Fokus, verschieben Alt+↑ und Alt+↓ sie, Strg+D verdoppelt sie und Entf entfernt sie.
 - **Diese Seite in die Lösungsseiten aufnehmen** lässt, wenn nicht angekreuzt, die Lösung dieser Seite weg.
 - **Bearbeiten → Seite kopieren** und **Bearbeiten → Einfügen** kopieren Seiten zwischen Heften.
 
@@ -34,8 +34,8 @@ Blättere mit den Pfeilen unter den Optionen, oder mit ← und →. **Neues Desi
 Stelle **Wochen** über 1, um bis zu acht Wochen auf einmal zu planen. Der Knopf erstellt dann so viele Wochen („Arbeitsblätter für 6 Wochen“) in einem Heft, mit denselben fünf Tagen in jeder Woche und den Lösungen am Ende.
 
 - Jede Woche ist etwas schwieriger als die vorige. Die erste passt zum gewählten **Alter**, und in der letzten sind die Blätter auf halbem Weg zum Niveau des nächsten Alters.
-- Bei einem Thema kommt jede Woche das nächste Thema dran (Tiere, Essen, Weltraum, Meer, Wetter, Sport), so haben Kreuzworträtsel und Suchsel neue Wörter.
-- Bei Grundwörtern hat jede Woche zwölf Wörter, die noch nicht dran waren. Wenn alle eine Woche hatten, beginnt die Liste in neuer Reihenfolge, und die späteren Wochen wiederholen die früheren.
+- Bei einem Thema kommt jede Woche das nächste Thema dran (Tiere, Essen, Weltraum, Meer, Wetter, Sport), sodass Kreuzworträtsel und Buchstabensalate neue Wörter haben.
+- Bei häufigen Wörtern hat jede Woche zwölf Wörter, die noch nicht dran waren. Wenn alle eine Woche hatten, beginnt die Liste in neuer Reihenfolge, und die späteren Wochen wiederholen die früheren.
 - Bei **Lernwörter** setze ein **;** zwischen die Wörter der Wochen, zum Beispiel `Haus, Maus, raus; Hund, rund, bunt`. Es gibt so viele Wochen, wie du eingetippt hast, höchstens **Wochen**.
 
 Ein Heft hat höchstens 40 Seiten, also sind es höchstens acht Wochen. Wie bei einer einzelnen Woche lässt sich danach jede Seite in der Seitenliste ändern.

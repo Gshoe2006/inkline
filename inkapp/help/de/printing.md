@@ -1,16 +1,16 @@
 # Drucken
 
-**Drucken…** (Ctrl+P) öffnet den Druckdialog deines Systems. **PDF** (Ctrl+E), **PNG** (Ctrl+Shift+E) und **SVG** speichern stattdessen eine Datei, in echter Papiergröße. Während ein Druck oder eine Datei gezeichnet wird, hält **Abbrechen** oder Esc ihn an.
+**Drucken…** (Strg+P) öffnet den Druckdialog deines Systems. **PDF** (Strg+E), **PNG** (Strg+Umschalt+E) und **SVG** speichern stattdessen eine Datei, in echter Papiergröße. Während ein Druck oder eine Datei erstellt wird, bricht **Abbrechen** oder Esc den Vorgang ab.
 
 ## Papier
 
 Wähle **Drucken** in der Leiste und öffne **Papier**:
 
 - **Format**: US-Letter oder A4. **Ausrichtung**: Hochformat oder Querformat.
-- **Rand**: der weiße Rand um das Design, von ¼ in bis 1 in.
+- **Rand**: der weiße Rand um das Design, von ¼ Zoll bis 1 Zoll.
 - **Auflösung**: **150 dpi** ist schneller; **300 dpi** ist schärfer.
 - **Cremefarbenes Papier am Bildschirm und in PDFs (beim Drucken bleibt es weiß)**: ein augenfreundlicher Farbton.
-- **Nur drucken/speichern**: Bei einem Heft oder Fotobuch tippst du die gewünschten Seiten ein, etwa `3-5, 8, Deckblatt` oder `Lösungen`. Leer bleibt es für alle Seiten. Es wird nicht gemerkt, damit ein Nachdruck einen späteren Druck nicht unbemerkt kürzt.
+- **Nur drucken/speichern**: Bei einem Heft oder Fotobuch tippst du die gewünschten Seiten ein, etwa `3-5, 8, Deckblatt` oder `Lösungen`. Lass das Feld leer für alle Seiten. Es wird nicht gemerkt, damit ein Nachdruck einen späteren Druck nicht unbemerkt kürzt.
 
 ![Drucken: der Abschnitt Papier](img/paper.png)
 
@@ -31,7 +31,7 @@ Kann dein Drucker nicht beidseitig drucken, drucke die ungeraden Blätter, leg d
 
 ## Mehrere Blätter auf einmal drucken
 
-Um die Blätter der Woche zusammen zu drucken, mach jedes einzeln und wähle dann **Datei → Zur Druckwarteschlange hinzufügen** (Strg+Umschalt+P). Die Warteschlange behält jedes Blatt so, wie es beim Hinzufügen war, mit seinem Papier, seinen Exemplaren und Namen, und sie ist auch beim nächsten Öffnen von Inkline noch da. **Datei → Druckwarteschlange…** zeigt sie: Bring sie mit **Nach oben** und **Nach unten** in die richtige Reihenfolge, nimm eines mit **Entfernen** heraus und wähle dann **Drucken…** oder **PDF speichern…** für alle auf einmal. Beim Drucken geht jedes Blatt als eigener Auftrag an den Drucker, deshalb wird ein Falt-und-Heft-Heft weiterhin beidseitig gedruckt. Gespeichert ergeben sie ein PDF. Nimm das Häkchen bei **Warteschlange leeren, wenn sie gedruckt oder gespeichert ist** weg, um sie für ein anderes Mal zu behalten.
+Um die Blätter der Woche zusammen zu drucken, mach jedes einzeln und wähle dann **Datei → Zur Druckwarteschlange hinzufügen** (Strg+Umschalt+P). Die Warteschlange behält jedes Blatt so, wie es beim Hinzufügen war, mit seinem Papier, seinen Exemplaren und Namen, und sie ist auch beim nächsten Öffnen von Inkline noch da. **Datei → Druckwarteschlange…** zeigt sie: Bring sie mit **Nach oben** und **Nach unten** in die richtige Reihenfolge, nimm eines mit **Entfernen** heraus und wähle dann **Drucken…** oder **PDF speichern…** für alle auf einmal. Beim Drucken geht jedes Blatt als eigener Auftrag an den Drucker, deshalb wird ein Falzheft weiterhin beidseitig gedruckt. Gespeichert ergeben sie ein PDF. Nimm das Häkchen bei **Warteschlange leeren, wenn sie gedruckt oder gespeichert ist** weg, um sie für ein anderes Mal zu behalten.
 
 ## Die Drucker-Testseite
 
@@ -39,6 +39,6 @@ Um die Blätter der Woche zusammen zu drucken, mach jedes einzeln und wähle dan
 
 ## Stattdessen speichern
 
-**Bearbeiten → Einstellungen… → Speichern** wählt, was Ctrl+E speichert: PDF, PNG oder SVG. SVG speichert entworfene Designs als echte Vektorlinien für Inkscape, Schneideplotter und Laserschneider.
+**Bearbeiten → Einstellungen… → Speichern** wählt, was Strg+E speichert: PDF, PNG oder SVG. SVG speichert entworfene Designs als echte Vektorlinien für Inkscape, Schneideplotter und Laserschneider.
 
 Siehe auch: [Hilfe bei Problemen](troubleshooting.md), [Poster](posters.md), [Klassensätze und Exemplare](class-sets-and-copies.md).

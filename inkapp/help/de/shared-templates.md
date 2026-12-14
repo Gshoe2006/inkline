@@ -5,7 +5,7 @@ Unter den Startschablonen zeigt **Galerie (online)** Schablonen, die andere Lehr
 ## Eine auswählen
 
 - Jede zeigt ein Bild ihrer ersten Seite, für welche Altersstufen und Sprachen sie gedacht ist und, falls angegeben, den Namen, den ihr Autor gewählt hat. Auch das Suchfeld findet sie, und **Sprache** und **Alter** grenzen die Liste ein.
-- Wählst du eine, lädt Inkline sie herunter, prüft, ob sie genau die Datei aus der Liste der Galerie ist, und fragt vorher, wie beim Importieren einer Schablonendatei: Wähle **Importieren** und hake **Zu den Vorlagen hinzufügen** an, um sie zu behalten. **Bearbeiten → Rückgängig** nimmt es zurück.
+- Wählst du eine, lädt Inkline sie herunter, prüft, ob sie genau die Datei aus der Liste der Galerie ist, und fragt vorher, wie beim Importieren einer Schablone: Wähle **Importieren** und hake **Zu den Vorlagen hinzufügen** an, um sie zu behalten. **Bearbeiten → Rückgängig** nimmt es zurück.
 - Ohne Internet sagt Inkline das und zeigt die Liste vom letzten Mal, falls es eine gibt; **Noch einmal versuchen** fragt erneut.
 
 ## Was gesendet wird
