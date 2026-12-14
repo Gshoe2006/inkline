@@ -66,7 +66,8 @@ import inkengine.page, inkengine.output, inkengine.patterns
 import inkapp.window
 t2 = time.perf_counter()
 app = QApplication([])
-from inkapp import theme
+from inkapp import gcguard, theme
+gcguard.install(app)   # as inkline.py does: collected on this thread, and finished workers' targets freed here
 theme.apply(app, dark=False)
 win = inkapp.window.Window("benchmark", remember=False)
 app.processEvents()
