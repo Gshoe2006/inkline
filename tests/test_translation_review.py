@@ -532,7 +532,7 @@ const { chromium } = require('playwright');
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     page.on('dialog', d => d.accept());
-    await page.goto('file://' + process.argv[2]);
+    await page.goto(process.argv[2]);
     const rows = () => page.locator('#rows > tr').count();
     out.all = await rows();
     out.longRows = await page.locator('#rows > tr.long').count();
@@ -606,8 +606,24 @@ def test_the_page_works_in_a_browser(crafted_page, tmp_path):
         pytest.skip("needs node with playwright (and its Chromium)")
     script = tmp_path / "check.js"
     script.write_text(BROWSER_TEST, encoding="utf-8")
-    run = subprocess.run([node, str(script), str(crafted_page)], env=env, capture_output=True, text=True,
-                         timeout=180)
+    # Served over HTTP, as the review site is: on a file:// page, Chromium sometimes reloads into an empty
+    # localStorage under load (the edits are still there on the next reload), which isn't the page's doing.
+    import functools
+    import http.server
+    import threading
+
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+    server = http.server.ThreadingHTTPServer(
+        ("127.0.0.1", 0), functools.partial(Quiet, directory=str(crafted_page.parent)))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        url = f"http://127.0.0.1:{server.server_address[1]}/{crafted_page.name}"
+        run = subprocess.run([node, str(script), url], env=env, capture_output=True, text=True, timeout=180)
+    finally:
+        server.shutdown()
+        server.server_close()
     if run.returncode and "Executable doesn't exist" in run.stderr:
         pytest.skip("playwright's Chromium isn't installed")
     assert run.returncode == 0, run.stderr

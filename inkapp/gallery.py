@@ -34,7 +34,7 @@ from PySide6.QtCore import QObject, Signal
 from inkengine.ages import AGES
 from inkengine.i18n import LANGUAGES, tr
 
-from . import template
+from . import template, workers
 
 BASE = "https://gshoe2006.github.io/inkline/gallery/"
 INDEX = "index.json"
@@ -498,7 +498,7 @@ class GalleryClient(QObject):
                 pass
 
     def _run(self, work):
-        threading.Thread(target=work, daemon=True).start()
+        workers.thread(work)   # (its target let go on the UI thread: it holds this client, a QObject)
 
     def list(self):
         def work():

@@ -4,7 +4,8 @@ Inkline draws previews, page thumbnails and recovery copies on worker threads. P
 whichever thread happens to be allocating, so a worker could be the one to free a closed window's widgets, which
 Qt objects must never be (the test run crashed that way, in a thumbnail thread). So automatic collection is
 turned off and a timer on the UI thread collects every few seconds instead; reference counting still frees almost
-everything at once, as before.
+everything at once, as before. Reference counting can free one on a worker too, when a thread that has ended held
+the last reference to its object: workers.release(), called here, lets those go on the UI thread.
 """
 
 import gc
@@ -27,4 +28,6 @@ def install(app, every_ms=EVERY_MS):
 
 
 def collect():
+    from inkapp import workers
+    workers.release()   # first: what it frees may leave cycles for gc
     gc.collect()
