@@ -12,6 +12,8 @@ from . import report, theme
 from .template_dialog import PERSONAL_WORDS
 from .widgets import Hint, button, check
 
+COPIED_MS = 2000   # how long Copy the details reads Copied
+
 REPORT_TITLES = {"problem": "Report a problem", "idea": "Suggest a feature"}
 REPORT_INTROS = {
     "problem": "Inkline opens a bug report on GitHub in your browser, with what's below filled in. Say there what you "
@@ -60,6 +62,10 @@ class ReportDialog(QDialog):
         self.copy = button("Copy the details")
         self.copy.setAutoDefault(False)
         self.copy.clicked.connect(self.copy_details)
+        self.copy_back = QTimer(self)   # Copied goes back to Copy the details after a moment
+        self.copy_back.setSingleShot(True)
+        self.copy_back.setInterval(COPIED_MS)
+        self.copy_back.timeout.connect(self.copy_label_back)
         self.ok = button("Open the form…", "primary")
         self.ok.setDefault(True)
         self.ok.clicked.connect(self.accept)
@@ -88,5 +94,8 @@ class ReportDialog(QDialog):
         QGuiApplication.clipboard().setText(self.text())
         self.copy.setMinimumWidth(self.copy.sizeHint().width())   # the row doesn't shift for the shorter word
         self.copy.setText(tr("Copied"))
-        QTimer.singleShot(2000, self, lambda: self.copy.setText(tr("Copy the details")))
+        self.copy_back.start()
         self.copied.emit()
+
+    def copy_label_back(self):
+        self.copy.setText(tr("Copy the details"))
