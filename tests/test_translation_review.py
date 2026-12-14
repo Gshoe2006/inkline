@@ -661,6 +661,60 @@ def test_the_page_works_in_a_browser(crafted_page, tmp_path):
     assert out["cleared"].startswith("Nothing to send yet")
 
 
+FILE_TEST = r"""
+const { chromium } = require('playwright');
+(async () => {
+  const out = {};
+  const browser = await chromium.launch();
+  try {
+    const page = await (await browser.newContext()).newPage();
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    // a suggestion kept from an earlier visit, there before the page's script reads it
+    await page.addInitScript(() => {
+      if (!sessionStorage.getItem('seeded')) {
+        sessionStorage.setItem('seeded', '1');
+        localStorage.setItem('inkline-translation-suggestions',
+                             JSON.stringify({'fr\u0001Copies\u0001Exemplaires': {text: 'Copies à imprimer'}}));
+      }
+    });
+    await page.goto('file://' + process.argv[2]);
+    out.tray = await page.locator('#tray-text').textContent();
+    out.copies = await page.locator('#rows > tr').filter({ has: page.locator('td.en', { hasText: /^Copies$/ }) })
+      .locator('textarea').inputValue();
+    await page.locator('#rows > tr').filter({ has: page.locator('td.en', { hasText: '&File' }) })
+      .locator('.fine input').check();
+    out.stored = await page.evaluate(() => JSON.parse(localStorage.getItem('inkline-translation-suggestions')));
+    out.errors = errors;
+  } finally {
+    await browser.close();
+  }
+  console.log(JSON.stringify(out));
+})().catch(e => { console.error(e); process.exit(1); });
+"""
+
+
+def test_the_page_opened_from_a_file_keeps_its_changes_in_the_browser(crafted_page, tmp_path):
+    """Opened from disk (file://), as a saved page is used offline: what was kept from an earlier visit comes back, and
+    a change made now is written to localStorage at once. Read in the page itself, without a reload: on file:// pages,
+    Chromium under load at times reloads into an empty localStorage (the browser test above is served over HTTP)."""
+    import subprocess
+    node, env = _node_with_playwright()
+    if node is None:
+        pytest.skip("needs node with playwright (and its Chromium)")
+    script = tmp_path / "file_check.js"
+    script.write_text(FILE_TEST, encoding="utf-8")
+    run = subprocess.run([node, str(script), str(crafted_page)], env=env, capture_output=True, text=True, timeout=180)
+    if run.returncode and "Executable doesn't exist" in run.stderr:
+        pytest.skip("playwright's Chromium isn't installed")
+    assert run.returncode == 0, run.stderr
+    out = json.loads(run.stdout.strip().splitlines()[-1])
+    assert out["errors"] == []
+    assert out["tray"].startswith("1 change — not sent yet") and out["copies"] == "Copies à imprimer"
+    assert out["stored"] == {"fr\u0001Copies\u0001Exemplaires": {"text": "Copies à imprimer"},
+                             "fr\u0001&File\u0001&Fichier": {"fine": True}}
+
+
 # --- apply.py: the guide's pages ----------------------------------------------------------------------------------
 
 @pytest.fixture
