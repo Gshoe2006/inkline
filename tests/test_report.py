@@ -139,8 +139,10 @@ def test_the_problem_dialog_offers_the_settings_unticked_and_copies_what_it_show
     d.copy.click()
     assert QGuiApplication.clipboard().text() == d.text() and copies == [1]
     assert d.isVisible() and d.copy.text() == tr("Copied")   # left open, to open the form too
-    from PySide6.QtTest import QTest
-    QTest.qWait(2100)
+    # it goes back when its timer ends; the test doesn't wait for a wall-clock time, which a busy machine can miss
+    assert d.copy_back.isActive() and d.copy_back.isSingleShot() and d.copy_back.interval() == 2000
+    d.copy_back.stop()
+    d.copy_label_back()
     assert d.copy.text() == tr("Copy the details")
     d.close()
 
