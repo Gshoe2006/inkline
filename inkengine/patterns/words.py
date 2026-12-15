@@ -52,13 +52,13 @@ THEMES_ES = {
              "medusa langosta ancla barco perla sal almeja",
     "space": "estrella luna planeta cometa cohete orbita galaxia saturno marte venus tierra jupiter asteroide "
              "nebulosa extraterrestre sol meteorito crater astronauta telescopio",
-    "food": "manzana pan queso pizza pasta sopa ensalada platano uva mango zanahoria arroz miel galleta magdalena "
-            "melocoton limon tostada mantequilla pera ciruela piña",
-    "weather": "lluvia nieve viento nube tormenta sol trueno niebla granizo escarcha arcoiris brisa rocio calor frio "
+    "food": "manzana pan queso pizza pasta sopa ensalada platano uva mango zanahoria arroz miel galleta fresa "
+            "durazno limon tostada mantequilla pera ciruela piña",
+    "weather": "lluvia nieve viento nube tormenta sol trueno niebla granizo escarcha arcoiris brisa neblina calor frio "
                "llovizna tornado",
-    "sports": "futbol tenis golf hockey rugby ciclismo patinaje esqui remo boxeo karate surf tiro beisbol criquet "
+    "sports": "futbol tenis golf hockey rugby ciclismo patinaje esqui remo boxeo karate surf arqueria beisbol criquet "
               "buceo judo carrera",
-    "autumn": "hoja bellota castaña calabaza cosecha manzana ardilla erizo seta rastrillo viento naranja marron "
+    "autumn": "hoja bellota castaña calabaza cosecha manzana ardilla erizo hongo rastrillo viento naranja marron "
               "bufanda botas colegio lapiz mochila uva nuez paja buho niebla charco",
     "halloween": "calabaza fantasma murcielago bruja escoba gato disfraz mascara caramelo araña linterna luna buho "
                  "farol caldero pocion mago esqueleto monstruo fiesta noche sombrero vela dulce",
@@ -66,7 +66,7 @@ THEMES_ES = {
               "patines pingüino carambano regalo estrella vela manta chimenea diciembre",
     "spring": "flor tulipan margarita cordero pollito nido huevo conejo lluvia charco abeja mariposa semilla jardin "
               "hierba arcoiris pajaro patito paraguas rana brote abril primavera",
-    "summer": "sol playa arena cubo pala concha ola nadar helado picnic vacaciones gorra gafas cometa tienda barco "
+    "summer": "sol playa arena balde pala concha ola nadar helado picnic vacaciones gorra lentes cometa tienda barco "
               "isla castillo limonada sandia chanclas piscina julio toalla",
     "sight1": "las casa mamá papá sol mesa pato oso ama mira come dame sube baja amigo niño niña gato perro agua "
               "luna leche pelota rojo azul hola mano dedo pie",
