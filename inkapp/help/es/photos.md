@@ -7,18 +7,18 @@ Elige **Foto** en la barra. Suelta una imagen en cualquier parte de la ventana, 
 Elige un **Estilo**:
 
 - **Tramado: suave (Floyd–Steinberg)**, **Tramado: nítido (Atkinson)** y **Tramado: patrón (ordenado)**: tonos de gris hechos de puntos negros.
-- **Puntos de semitono**, **Líneas de grabado** y **Puntillismo**: el aspecto de un periódico, un grabado antiguo o puntos de bolígrafo. **Tamaño del punto** dice cuán grandes.
+- **Puntos de semitono**, **Líneas de grabado** y **Puntillismo**: el aspecto de un periódico, un grabado antiguo o puntos de bolígrafo. **Tamaño del punto** fija su tamaño.
 - **Blanco y negro puros**: cada píxel negro o blanco.
 - **Dibujo de líneas (página para colorear)**: los contornos, para colorear.
-- **Colorear por números**: zonas de color parecido, cada una con su número. **Colores** dice cuántas pinturas.
-- **Nonograma (dibujo lógico)**: un pasatiempo que descubre la foto. **Casillas de ancho** dice su tamaño.
-- **Unir los puntos**: **Puntos** dice cuántos.
+- **Colorear por números**: una clave de colores y zonas de color parecido, cada una con su número. **Colores** fija cuántos crayones.
+- **Nonograma (dibujo lógico)**: un pasatiempo que descubre la foto. **Casillas de ancho** fija su tamaño.
+- **Unir los puntos**: puntos numerados alrededor del contorno. **Puntos** fija cuántos.
 
 Cada estilo muestra los controles que usa: **Brillo**, **Contraste**, **Umbral / detalle** y **Tamaño del punto**. **Invertir** cambia el negro por el blanco. En los pasatiempos, **Mostrar la solución en el pasatiempo** muestra la solución.
 
 ## Recortar
 
-En **Recortar**, gira la foto a la izquierda o a la derecha, o **Restablecer** la deja como estaba. **Zoom** la agranda, y **Mover ↔** y **Mover ↕** la mueven; también puedes arrastrar la vista previa y usar la rueda sobre ella. **Colocación** elige **Que quepa entera** (toda la foto) o **Llenar la página** (sin bordes blancos).
+En **Recortar**, gira la foto a la izquierda o a la derecha, o restablécela con **Restablecer**. **Zoom** la agranda, y **Mover ↔** y **Mover ↕** la mueven; también puedes arrastrar la vista previa y usar la rueda sobre ella. **Colocación** elige **Que quepa entera** (toda la foto) o **Llenar la página** (sin bordes blancos).
 
 ## Libros de fotos
 

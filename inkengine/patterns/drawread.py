@@ -46,9 +46,9 @@ READ_SENTENCES = {
     "es": [
         ["Una pelota roja grande.", "Un gato en una alfombra.", "El sol calienta.", "Un pez en una pecera.",
          "Dos manzanas verdes.", "Un perro con sombrero.", "Un barco en el mar.", "Tres estrellas amarillas.",
-         "Un pájaro en un árbol.", "Un coche azul pequeño.", "Un pato en un estanque.", "Una tarta con velas."],
+         "Un pájaro en un árbol.", "Un coche azul pequeño.", "Un pato en un estanque.", "Un pastel con velas."],
         ["Una pelota roja está debajo de un árbol grande.", "Una niña vuela una cometa en una colina con viento.",
-         "Dos gatos duermen en un sofá azul.", "Un muñeco de nieve lleva sombrero y una bufanda larga.",
+         "Dos gatos duermen en un sofá azul y blando.", "Un muñeco de nieve lleva sombrero y una bufanda larga.",
          "Un cohete pasa volando junto a la luna y las estrellas.", "Una rana está sentada en una hoja en medio de un estanque.",
          "Hay cuatro flores en una maceta junto a la ventana.", "Un niño come un helado en la playa.",
          "Una araña ha hecho una telaraña entre dos ramas.", "Una jirafa alta come hojas de un árbol.",
@@ -64,7 +64,7 @@ READ_SENTENCES = {
          "Un caracol y una mariquita hacen una carrera por un muro del jardín. Va ganando el caracol.",
          "Un robot riega plantas en un invernadero. Una de las plantas es más alta que el robot.",
          "Dos niños hacen un castillo de arena con un foso. Una ola grande está a punto de llegar.",
-         "En el escaparate de una pastelería hay tres tartas. La más grande tiene una cereza encima."],
+         "En el escaparate de una pastelería hay tres pasteles. El más grande tiene una cereza encima."],
     ],
     "fr": [
         ["Un gros ballon rouge.", "Un chat sur un tapis.", "Le soleil est chaud.", "Un poisson dans un bocal.",

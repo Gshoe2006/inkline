@@ -91,7 +91,7 @@ THEMES = {
 }
 THEMES_ES = {
     "animals": "gato: Dice miau; perro: Ladra y mueve la cola; vaca: Nos da leche; caballo: Puedes montar en él; "
-               "oveja: Su lana sirve para jerséis; pato: Dice cua cua; rana: Verde, y salta; buho: Ulula de noche; "
+               "oveja: Su lana sirve para hacer ropa de abrigo; pato: Dice cua cua; rana: Verde, y salta; buho: Ulula de noche; "
                "leon: El rey de la selva; tigre: Un gran felino con rayas; cebra: Un caballo con rayas; "
                "mono: Se columpia en los árboles; conejo: Tiene orejas largas y salta; raton: Pequeño, y le gusta el queso; "
                "elefante: Tiene trompa; jirafa: Tiene el cuello muy largo; serpiente: Larga y sin patas; "
@@ -99,9 +99,9 @@ THEMES_ES = {
     "food": "manzana: Una fruta roja o verde; platano: Una fruta larga y amarilla; pan: Con él se hacen tostadas; "
             "queso: A los ratones les encanta; huevo: Lo ponen las gallinas; leche: Una bebida blanca de la vaca; "
             "pizza: Redonda y con ingredientes encima; zanahoria: Una verdura naranja; sopa: Se toma caliente en un plato hondo; "
-            "tarta: Lleva velas en un cumpleaños; miel: La hacen las abejas; arroz: Granos pequeños y blancos; "
+            "pastel: Lleva velas en un cumpleaños; miel: La hacen las abejas; arroz: Granos pequeños y blancos; "
             "pera: Una fruta con forma de campana; limon: Una fruta amarilla y ácida; uva: Pequeña, crece en racimos; "
-            "guisantes: Bolitas verdes; mermelada: Se unta en las tostadas; pasta: Los espaguetis lo son",
+            "tomate: Es rojo y se pone en la ensalada; mermelada: Se unta en las tostadas; pasta: Los espaguetis lo son",
     "space": "sol: Nuestra estrella más cercana; luna: Brilla de noche; estrella: Centellea en el cielo; "
              "tierra: El planeta donde vivimos; marte: El planeta rojo; cohete: Vuela al espacio; "
              "cometa: Tiene una larga cola; orbita: El camino alrededor de un planeta; saturno: El planeta con anillos; "
@@ -113,8 +113,8 @@ THEMES_ES = {
              "salta; foca: Aplaude con sus aletas; marea: El mar sube y baja con ella; arena: Con ella haces "
              "castillos; calamar: Echa tinta; estrella: La de mar tiene cinco brazos; medusa: Es blanda y puede "
              "picar; langosta: Tiene pinzas y una cola larga; ancla: Sujeta el barco para que no se vaya; barco: "
-             "Flota en el agua; perla: Una bolita brillante dentro de una ostra; sal: Hace que el agua del mar "
-             "sepa salada",
+             "Flota en el agua; perla: Una bolita brillante dentro de una ostra; sal: El mar tiene mucha y por eso "
+             "su agua no se puede beber",
     "weather": "lluvia: Agua que cae de las nubes; nieve: Blanca y fría, sirve para hacer muñecos; viento: Hace "
                "volar las cometas; nube: Blanca y esponjosa en el cielo; tormenta: Tiene truenos y rayos; sol: "
                "Brilla y nos da calor; trueno: Un ruido fuerte en una tormenta; niebla: No te deja ver lejos; "
@@ -123,7 +123,8 @@ THEMES_ES = {
                "amanecer; calor: Lo sientes en verano; frio: Lo sientes en invierno; llovizna: Lluvia muy fina; "
                "tornado: Un viento que gira muy rápido; paraguas: Te protege de la lluvia; charco: Saltas en él "
                "después de llover; rayo: Una luz fuerte en una tormenta",
-    "sports": "futbol: Metes el balón en la portería con el pie; tenis: Se juega con raqueta y red; golf: Metes una "
+    "sports": "futbol: Lo juegas con los pies, sin tocar la pelota con las manos; tenis: Se juega con "
+              "raqueta y red; golf: Metes una "
               "pelotita en un hoyo; hockey: Se juega con un palo; rugby: Se juega con un balón ovalado; ciclismo: "
               "Carreras en bici; patinaje: Deslizarse sobre el hielo; esqui: Bajar por la nieve; remo: Con él "
               "mueves una barca; boxeo: Pelear con guantes grandes; karate: Un arte marcial de Japón; surf: Montar "
@@ -132,15 +133,16 @@ THEMES_ES = {
               "en la piscina; gol: Lo celebras en el fútbol; balon: Lo pateas o lo lanzas; equipo: Jugadores que "
               "juegan juntos",
     "autumn": "hoja: Cae de los árboles en otoño; bellota: De ella crece un roble; castaña: Se come asada en otoño; "
-              "calabaza: Una verdura grande y naranja; cosecha: Cuando se recoge lo sembrado; manzana: Se coge de "
-              "un árbol; ardilla: Guarda nueces para el invierno; erizo: Tiene púas y duerme en invierno; seta: "
+              "calabaza: Una verdura grande y naranja; cosecha: Cuando se recoge lo sembrado; manzana: Se recoge de "
+              "un árbol; ardilla: Guarda nueces para el invierno; erizo: Tiene púas y duerme en invierno; hongo: "
               "Sale en el bosque después de llover; rastrillo: Sirve para juntar las hojas; viento: Hace volar las "
               "hojas; bufanda: Te abriga el cuello; botas: Para saltar en los charcos; colegio: Donde vas a "
               "aprender; lapiz: Con él escribes y dibujas; mochila: Llevas los libros en ella",
-    "halloween": "calabaza: Le haces una cara y una vela dentro; fantasma: Es blanco y dice bu; murcielago: Vuela de "
+    "halloween": "calabaza: Le haces una cara y le pones una vela dentro; fantasma: Es blanco y dice bu; murcielago: Vuela de "
                  "noche y duerme boca abajo; bruja: Vuela en una escoba; escoba: Una bruja vuela en ella; disfraz: Te "
                  "lo pones para parecer otro; mascara: Te tapa la cara; caramelo: Un dulce que te dan; araña: Tiene "
-                 "ocho patas; telaraña: La teje una araña; luna: Brilla redonda de noche; buho: Ulula en la oscuridad; "
+                 "ocho patas; telaraña: Red de hilos donde se atrapan moscas; luna: Brilla redonda de "
+                 "noche; buho: Ulula en la oscuridad; "
                  "caldero: Una olla grande de bruja; mago: Tiene una varita mágica; esqueleto: Todos los huesos del "
                  "cuerpo; fiesta: Juegos y diversión con amigos",
     "winter": "nieve: Blanca, cae del cielo; hielo: Agua congelada; frio: Lo sientes sin abrigo; bufanda: Te la "
@@ -157,10 +159,10 @@ THEMES_ES = {
               "de flor en flor; mariposa: Tiene alas de colores; semilla: La plantas para que crezca una flor; "
               "jardin: Allí crecen las flores; arcoiris: Colores en el cielo después de llover; patito: El hijo de "
               "la pata; nube: Trae la lluvia",
-    "summer": "sol: Calienta mucho en el cielo; playa: Arena junto al mar; arena: Con ella haces castillos; cubo: "
+    "summer": "sol: Calienta mucho en el cielo; playa: Arena junto al mar; arena: Con ella haces castillos; balde: "
               "Lo llenas de arena o de agua; pala: Con ella cavas en la arena; concha: La encuentras en la orilla; "
-              "ola: El mar la trae a la playa; nadar: Moverse en el agua; helado: Frío y dulce, en cucurucho; "
-              "vacaciones: Días sin colegio; gafas: Las de sol protegen tus ojos; cometa: Vuela alto con una "
+              "ola: El mar la trae a la playa; nadar: Moverse en el agua; helado: Frío y dulce, en cono o en vasito; "
+              "vacaciones: Días sin colegio; lentes: Las de sol protegen tus ojos; cometa: Vuela alto con una "
               "cuerda; tienda: Duermes en ella de acampada; isla: Tierra con agua alrededor; limonada: Una bebida "
               "fría de limón; sandia: Fruta grande, verde por fuera y roja por dentro; piscina: Te bañas en ella; "
               "toalla: Te secas con ella",
