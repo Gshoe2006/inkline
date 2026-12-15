@@ -28,7 +28,7 @@ La primera vez que se abre, Inkline pregunta si debe buscar actualizaciones. **A
 
 ## Inkline va lento
 
-Los cuadernillos, pósteres y juegos para la clase grandes tardan en dibujarse: un mensaje muestra el progreso, y **Cancelar** (o Esc) lo detiene. **150 ppp** en **Imprimir → Papel → Resolución** dibuja más rápido.
+Los cuadernillos, pósteres y series para la clase grandes tardan en dibujarse: un mensaje muestra el progreso, y **Cancelar** (o Esc) lo detiene. **150 ppp** en **Imprimir → Papel → Resolución** dibuja más rápido.
 
 ## Los ajustes parecen raros
 
