@@ -2,16 +2,16 @@
 
 ## Un cuadernillo rápido
 
-1. Elige un diseño en **Crear**.
+1. Elige un tipo en **Crear**.
 2. Elige **Cuadernillo** en la barra y marca **Hacer un cuadernillo de varias páginas**.
-3. **Páginas de diseño** dice cuántas páginas. **Más difícil página a página** sube la complejidad, y **Mezclar todos los diseños (menos las páginas de nombre)** hace cada página con un diseño distinto.
+3. **Páginas de diseño** fija cuántas páginas hay. **Más difícil página a página** sube la complejidad, y **Mezclar todos los tipos (menos las páginas de nombre)** pone un tipo distinto en cada página.
 4. Marca **Portada**, **Números de página** y **Páginas de soluciones (pasatiempos, fichas y colorear por números)** a tu gusto. El título y la línea para el nombre de **Texto de la página** van en la portada.
 
 Pasa las páginas con las flechas bajo las opciones, o con ← y →. **Nuevo diseño para esta página** cambia solo la página que se ve (su solución la sigue), y **Volver al original** la recupera.
 
 ## Página a página
 
-**Editar las páginas una a una** enumera las páginas, cada una con una imagen pequeña, para que cada página tenga su propio diseño, opciones y complejidad: una sopa de letras de animales, la siguiente con tus propias palabras.
+**Editar las páginas una a una** enumera las páginas, cada una con una imagen pequeña, para que cada página tenga su propio tipo, sus opciones y su complejidad: una sopa de letras de animales, la siguiente con tus propias palabras.
 
 ![Cuadernillo: la lista de páginas, cada una con su imagen y sus botones](img/page-list.png)
 
@@ -46,6 +46,6 @@ En **Imprimir → Papel**, marca **Libro para doblar y grapar (2 páginas por ho
 
 ## Soluciones y cuadernos del profesor
 
-Las páginas de soluciones van al final del cuadernillo. Para hacer un cuadernillo para cada niño con las soluciones en un solo cuaderno para ti, ver [Juegos para la clase y copias](class-sets-and-copies.md).
+Las páginas de soluciones van al final del cuadernillo. Para hacer un cuadernillo para cada niño con las soluciones en un solo cuaderno para ti, ver [Series para la clase y copias](class-sets-and-copies.md).
 
 PDF e Imprimir usan todas las páginas, o solo algunas: ver [Imprimir](printing.md). PNG y SVG guardan la página que se ve.

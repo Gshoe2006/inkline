@@ -12,11 +12,11 @@ Imprime **Ver → Página de prueba de la impresora** al 100 % y mide sus cuadra
 
 Imprime a doble cara, girando por el borde corto, y deja las hojas en el orden en que salen. Los reversos de las cartas de memoria se giran por el lado largo.
 
-## Las letras se ven distintas en otro ordenador
+## Las letras se ven distintas en otra computadora
 
-Los laberintos de palabras y las páginas de nombre usan las fuentes instaladas en tu ordenador, así que sus letras pueden verse algo distintas de un ordenador a otro. Las fuentes de caligrafía y de Más fácil de leer vienen con Inkline, y los PDF llevan las fuentes que usan, así que un PDF se ve igual en todas partes.
+Los laberintos de palabras y las páginas de nombre usan las fuentes instaladas en tu computadora, así que sus letras pueden verse algo distintas de una computadora a otra. Las fuentes de caligrafía y de Más fácil de leer vienen con Inkline, y los PDF llevan las fuentes que usan, así que un PDF se ve igual en todas partes.
 
-Si el texto japonés sale como cuadros vacíos (□), no se ha encontrado ninguna fuente japonesa. Inkline trae Noto Sans JP, pero algunos paquetes la quitan: instala una fuente japonesa como Noto Sans CJK JP (en Linux, el paquete fonts-noto-cjk) y reinicia Inkline.
+El texto japonés, chino o coreano sale como cuadros vacíos (□) cuando no se encuentra una fuente para él. Inkline trae Noto Sans JP, SC y KR, pero algunos paquetes las quitan: instala Noto Sans CJK (en Linux, el paquete fonts-noto-cjk) y reinicia Inkline.
 
 ## Actualizaciones
 
@@ -44,7 +44,7 @@ Los proyectos, plantillas y ajustes guardados con Inkline 6.6 o anterior muestra
 
 ## Desinstalar Inkline
 
-Si Inkline busca actualizaciones con Inkline cerrado, desactívalo primero: **Ayuda → Buscar actualizaciones automáticamente → Nunca**. Luego quita Inkline según cómo lo instalaste:
+Si Inkline busca actualizaciones estando cerrado, desactívalo primero: **Ayuda → Buscar actualizaciones automáticamente → Nunca**. Luego quita Inkline según cómo lo instalaste:
 
 - Windows: Configuración → Aplicaciones → Inkline → Desinstalar, o `winget uninstall Gshoe2006.Inkline`. Una copia portátil: borra su carpeta.
 - Mac: arrastra Inkline de Aplicaciones a la Papelera, o `brew uninstall --cask inkline`.

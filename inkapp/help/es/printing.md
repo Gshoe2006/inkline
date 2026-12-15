@@ -1,13 +1,13 @@
 # Imprimir
 
-**Imprimir…** (Ctrl+P) abre el cuadro de impresión de tu sistema. **PDF** (Ctrl+E), **PNG** (Ctrl+Shift+E) y **SVG** guardan un archivo, al tamaño real del papel. Mientras se dibuja una impresión o un archivo, **Cancelar** o Esc lo detiene.
+**Imprimir…** (Ctrl+P) abre el cuadro de impresión de tu sistema. **PDF** (Ctrl+E), **PNG** (Ctrl+Mayús+E) y **SVG** guardan un archivo, al tamaño real del papel. Mientras se dibuja una impresión o un archivo, **Cancelar** o Esc lo detiene.
 
 ## Papel
 
 Elige **Imprimir** en la barra y abre **Papel**:
 
 - **Tamaño**: Carta o A4. **Orientación**: vertical u horizontal.
-- **Margen**: el borde blanco alrededor del diseño, de ¼ in a 1 in.
+- **Margen**: el borde blanco alrededor del diseño, de ¼ pulg. a 1 pulg.
 - **Resolución**: **150 ppp** es más rápido; **300 ppp** es más nítido.
 - **Papel crema en pantalla y en los PDF (al imprimir se usa papel blanco)**: un tono más suave para la vista.
 - **Imprimir o guardar solo**: en un cuadernillo o libro de fotos, escribe las páginas que quieres, como `3-5, 8, portada` o `soluciones`. Déjalo vacío para todas. No se recuerda, así que una reimpresión no acorta por sorpresa una impresión posterior.
@@ -31,7 +31,7 @@ Si tu impresora no imprime por las dos caras, imprime las hojas impares, vuelve 
 
 ## Imprimir varias hojas a la vez
 
-Para imprimir juntas las hojas de la semana, haz cada una y elige **Archivo → Añadir a la cola de impresión** (Ctrl+Shift+P). La cola guarda cada hoja tal como estaba al añadirla, con su papel, sus copias y sus nombres, y sigue ahí la próxima vez que abras Inkline. **Archivo → Cola de impresión…** las muestra: ordénalas con **Subir** y **Bajar**, quita una con **Quitar** y elige **Imprimir…** o **Guardar PDF…** para todas a la vez. Al imprimir, cada hoja va a la impresora como un trabajo aparte, así que un cuadernillo para doblar y grapar se sigue imprimiendo a doble cara. Al guardar, forman un solo PDF. Desmarca **Vaciar la cola cuando se imprima o se guarde** para conservarlas para otra vez.
+Para imprimir juntas las hojas de la semana, haz cada una y elige **Archivo → Añadir a la cola de impresión** (Ctrl+Mayús+P). La cola guarda cada hoja tal como estaba al añadirla, con su papel, sus copias y sus nombres, y sigue ahí la próxima vez que abras Inkline. **Archivo → Cola de impresión…** las muestra: ordénalas con **Subir** y **Bajar**, quita una con **Quitar** y elige **Imprimir…** o **Guardar PDF…** para todas a la vez. Al imprimir, cada hoja va a la impresora como un trabajo aparte, así que un cuadernillo para doblar y grapar se sigue imprimiendo a doble cara. Al guardar, forman un solo PDF. Desmarca **Vaciar la cola cuando se imprima o se guarde** para conservarlas para otra vez.
 
 ## La página de prueba de la impresora
 
@@ -41,4 +41,4 @@ Para imprimir juntas las hojas de la semana, haz cada una y elige **Archivo → 
 
 **Editar → Configuración… → Guardar** elige qué guarda Ctrl+E: PDF, PNG o SVG. SVG guarda los diseños creados como líneas vectoriales de verdad para Inkscape, máquinas de corte y cortadoras láser.
 
-Ver también: [Solución de problemas](troubleshooting.md), [Pósteres](posters.md), [Juegos para la clase y copias](class-sets-and-copies.md).
+Ver también: [Solución de problemas](troubleshooting.md), [Pósteres](posters.md), [Series para la clase y copias](class-sets-and-copies.md).

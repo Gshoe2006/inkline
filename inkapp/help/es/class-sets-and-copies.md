@@ -1,4 +1,4 @@
-# Juegos para la clase y copias
+# Series para la clase y copias
 
 Imprime la misma página para toda la clase, un pasatiempo distinto para cada niño, o un cuadernillo con el nombre de cada uno. Elige **Imprimir** en la barra y abre **Copias y nombres**.
 
@@ -8,7 +8,7 @@ Escribe cuántas en **Copias** (hasta 100). **Un diseño nuevo en cada copia** d
 
 ## Nombres
 
-Escribe los nombres de los niños en **Nombres**, separados por comas: Inkline hace una copia para cada nombre y lo escribe en su línea para el nombre (que se activa sola). En un cuadernillo, cada nombre va también en su portada y sus líneas para el nombre.
+Escribe los nombres de los niños en **Nombres**, separados por comas: Inkline hace una copia para cada nombre y lo escribe en su línea de nombre (que se activa sola). En un cuadernillo, cada nombre va también en su portada y sus líneas de nombre.
 
 ![Imprimir: Copias y nombres, con los nombres de una clase escritos](img/copies.png)
 
@@ -27,13 +27,13 @@ Cada niño puede tener su propio nivel de edad. Escríbelo después del nombre, 
 ## Soluciones
 
 - **Páginas de soluciones al final**: las soluciones siguen a las copias, cada una con el nombre o el número de su copia.
-- **Páginas de soluciones en un cuaderno aparte para el profesor**: en un juego de cuadernillos, las soluciones van en un solo cuaderno para ti, no en el cuadernillo de cada niño. Cada cuadernillo lleva un número, o un nombre, que coincide.
+- **Páginas de soluciones en un cuaderno aparte para el profesor**: en una serie de cuadernillos, las soluciones van en un solo cuaderno para ti, no en el cuadernillo de cada niño. Cada cuadernillo lleva un número, o un nombre, que coincide.
 
 ## Conviene saber
 
 - Los cartones de **Bingo** son todos distintos con copias, y la página de soluciones es la hoja de quien canta.
-- Las tablas de pegatinas y los diplomas de la **Tabla de premios** escriben el nombre de cada niño en su propia línea, así que no necesitan la línea de nombre de la página (su casilla se oculta).
-- Las copias y los nombres se guardan en el proyecto, pero no en tus ajustes, para que un juego de la clase no te sorprenda al día siguiente.
+- Las tablas de adhesivos y los diplomas de la **Tabla de premios** escriben el nombre de cada niño en su propia línea, así que no necesitan la línea de nombre de la página (su casilla se oculta).
+- Las copias y los nombres se guardan en el proyecto, pero no en tus ajustes, para que una serie para la clase no te sorprenda al día siguiente.
 - PDF e Imprimir hacen todas las copias; PNG y SVG guardan la que se ve.
 
 Ver también: [Cuadernillos y fichas de la semana](booklets-and-worksheet-packs.md), [Imprimir](printing.md).
