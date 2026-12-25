@@ -1,16 +1,16 @@
 # Pantallas táctiles y tabletas
 
-## El diseño para pantalla táctil
+## La disposición para pantalla táctil
 
-Activa **Diseño para pantalla táctil** en **Editar → Configuración… → Apariencia** (en Android siempre está activado). Cada control pasa a tener al menos la altura de la yema de un dedo, y el texto un punto más grande. Ayuda en cualquier ordenador si te resultan más fáciles los controles grandes.
+Activa **Disposición para pantalla táctil** en **Editar → Configuración… → Apariencia** (en Android siempre está activado). Cada control pasa a tener al menos la altura de la yema de un dedo, y el texto, un tamaño más grande. Ayuda en cualquier computadora si te resultan más fáciles los controles grandes.
 
-## Móviles y ventanas estrechas
+## Teléfonos y ventanas estrechas
 
 En una ventana más estrecha que una tableta pequeña, Inkline muestra una sola columna con una barra abajo: **Crear**, **Foto**, **Cuadernillo**, **Póster**, **Imprimir** y **Vista previa**. Las opciones y la vista previa se turnan: toca **Vista previa** para ver la página, y el nombre de una página para volver a sus opciones.
 
-![La disposición para pantallas táctiles en un móvil: una columna, con las páginas abajo](img/touch.png)
+![La disposición para pantallas táctiles en un teléfono: una columna, con las páginas abajo](img/touch.png)
 
-En una pantalla táctil no hay barra de menús: el botón **Menú** de la barra de herramientas contiene los menús Archivo, Editar, Ver y Ayuda, y en el móvil también **Ajustes guardados**.
+En una pantalla táctil no hay barra de menús: el botón **Menú** de la barra de herramientas contiene los menús Archivo, Editar, Ver y Ayuda, y en el teléfono también **Ajustes guardados**.
 
 ## Tabletas en horizontal
 
@@ -26,8 +26,8 @@ Una pantalla táctil ancha mantiene la barra a la izquierda, da a la página la 
 
 **Imprimir…** pasa el PDF al servicio de impresión de Android. En Android, Google Play mantiene Inkline actualizado.
 
-## Esta guía en el móvil
+## Esta guía en el teléfono
 
-En el móvil, la guía ocupa toda la ventana, con el índice encima de la página.
+En el teléfono, la guía ocupa toda la ventana, con el índice encima de la página.
 
 Ver también: [Teclado y accesibilidad](keyboard-and-accessibility.md), [Primeros pasos](getting-started.md).

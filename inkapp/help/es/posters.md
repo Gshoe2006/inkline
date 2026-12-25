@@ -5,7 +5,7 @@ Imprime cualquier diseño o foto en grande, en varias hojas de papel normal, par
 1. Haz el diseño en **Crear**, o abre una foto en **Foto**.
 2. Elige **Póster** en la barra y marca **Imprimirlo en grande, en varias hojas**.
 3. Elige las **Hojas**: de 2 de ancho × 1 hasta 4 × 4. La indicación de debajo dice qué tamaño tendrá el póster.
-4. Elige un **Solapamiento**: ¼ in, ½ in o ninguno. El solapamiento es una franja que se imprime en las dos hojas vecinas, para alinearlas y pegar encima.
+4. Elige un **Solapamiento**: ¼ pulg., ½ pulg. o ninguno. El solapamiento es una franja que se imprime en las dos hojas vecinas, para alinearlas y pegar encima.
 5. **Imprimir…** o guarda un **PDF**.
 
 ![Póster: Imprimirlo en grande, en varias hojas, con Hojas y Solapamiento](img/poster.png)

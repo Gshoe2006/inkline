@@ -1,6 +1,6 @@
 # Idiomas y traducciones
 
-Inkline habla inglés, español, francés, portugués, alemán, italiano, neerlandés, polaco, sueco, japonés, ucraniano, ruso, chino simplificado, coreano, árabe y hebreo. Al principio usa el idioma de tu sistema.
+Inkline habla inglés, español, francés, portugués, alemán, italiano, neerlandés, polaco, sueco, japonés, ucraniano, ruso, chino simplificado, coreano, árabe y hebreo. Al principio usa el idioma de tu sistema. El árabe y el hebreo se escriben de derecha a izquierda: toda la ventana se refleja y las páginas de texto empiezan por la derecha.
 
 ## Elegir un idioma
 
@@ -10,6 +10,7 @@ El idioma cambia más que la ventana:
 
 - Todo lo impreso se traduce: títulos, instrucciones y páginas de soluciones.
 - Las sopas de letras, los crucigramas, las escaleras de palabras, los criptogramas y los problemas de lógica usan palabras de ese idioma, y las fichas de caligrafía su alfabeto.
+- En japonés y chino, **Dirección de la escritura** escribe las fichas de comprensión lectora y de caligrafía en columnas, de derecha a izquierda, como suelen estar allí los libros.
 - **Caligrafía** elige el estilo escolar de letra ligada de tu idioma; su lista **Estilo** tiene otros.
 - Esta guía también está traducida. Una página que aún no lo está se muestra en inglés.
 

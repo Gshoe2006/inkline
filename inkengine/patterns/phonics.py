@@ -46,9 +46,9 @@ SOUNDS = {
     "es": [
         ("start", {"m": ["mesa", "mono", "mano", "moto", "miel", "mar", "mula", "mamá"],
                    "p": ["pato", "pera", "pino", "puma", "pie", "pan", "pez", "papá"],
-                   "s": ["sol", "sapo", "sopa", "sal", "seta", "suma", "saco", "sofá"],
+                   "s": ["sol", "sapo", "sopa", "sal", "sandía", "suma", "saco", "sofá"],
                    "l": ["luna", "lupa", "lago", "loro", "lima", "lobo", "lata", "lana"],
-                   "t": ["taza", "toro", "tomate", "tubo", "tela", "tapa", "tina", "tigre"]}),
+                   "t": ["taza", "toro", "tomate", "tubo", "tela", "tapa", "tortuga", "tigre"]}),
         ("in", {"ch": ["coche", "leche", "noche", "chico", "ducha", "cuchara", "mochila", "chocolate"],
                 "ll": ["llave", "lluvia", "pollo", "silla", "gallina", "calle", "caballo", "estrella"],
                 "rr": ["perro", "carro", "torre", "burro", "gorra", "tierra", "zorro", "barro"],

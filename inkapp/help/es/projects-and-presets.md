@@ -2,13 +2,13 @@
 
 ## Proyectos
 
-Un proyecto guarda todo lo que estás haciendo en un archivo `.inkline`: el diseño y sus opciones, las páginas de un cuadernillo, las copias y los nombres, y las propias fotos, para que se abra más tarde, o en otro ordenador, aunque las imágenes originales se hayan movido.
+Un proyecto guarda todo lo que estás haciendo en un archivo `.inkline`: el tipo y sus opciones, las páginas de un cuadernillo, las copias y los nombres, y las propias fotos, para que se abra más tarde, o en otra computadora, aunque las imágenes originales se hayan movido.
 
-- **Archivo → Guardar proyecto** (Ctrl+S) y **Guardar proyecto como…** (Ctrl+Shift+S) lo guardan.
-- **Archivo → Abrir proyecto…** (Ctrl+Shift+O) y **Abrir proyecto reciente** lo recuperan.
-- **Archivo → Nuevo proyecto** (Ctrl+Shift+N) empieza de nuevo; Inkline pregunta antes si hay cambios sin guardar.
+- **Archivo → Guardar proyecto** (Ctrl+S) y **Guardar proyecto como…** (Ctrl+Mayús+S) lo guardan.
+- **Archivo → Abrir proyecto…** (Ctrl+Mayús+O) y **Abrir proyecto reciente** lo recuperan.
+- **Archivo → Nuevo proyecto** (Ctrl+Mayús+N) empieza de nuevo; Inkline pregunta antes si hay cambios sin guardar.
 
-El título de la ventana muestra el nombre del proyecto y si tiene cambios sin guardar. Instalado desde un paquete, los proyectos se abren en Inkline con un doble clic.
+El título de la ventana muestra el nombre del proyecto y si tiene cambios sin guardar. Si instalaste Inkline desde un paquete, los archivos de proyecto se abren en Inkline con un doble clic.
 
 ## Si Inkline se cierra de repente
 
@@ -18,7 +18,7 @@ Mientras hay trabajo sin guardar, Inkline guarda una copia en su carpeta de ajus
 
 **Ajustes guardados** en la barra de herramientas abre un panel de puntos de partida:
 
-- En **— Incluidos —**: preparaciones listas como **Página para colorear, líneas gruesas**, **Cuadernillo de laberintos con soluciones**, **Fichas para una semana, con soluciones**, **Foto para colorear** y **Póster de pared 3 × 3**. Al elegir uno solo cambia lo que le corresponde.
+- En **— Incluidos —**: configuraciones listas como **Página para colorear, líneas gruesas**, **Cuadernillo de laberintos con soluciones**, **Fichas de la semana, con soluciones**, **Foto para colorear** y **Póster de pared 3 × 3**. Al elegir una, solo cambia lo que le corresponde.
 - **Empezar de cero (valores iniciales)** devuelve todas las opciones a como empieza Inkline.
 - Para guardar los tuyos, escribe un nombre en **Nombre de estos ajustes** y pulsa **Guardar**. Aparece en **— Guardados —**; elígelo y pulsa **Borrar** para quitarlo.
 

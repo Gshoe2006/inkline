@@ -109,15 +109,15 @@ world worry worth would woven wrist write wrong wrote yacht yards young yours yo
 """,
     "es": """
 ajo ala ama ave bar bus col con dar das dos eco era fin gas gol hay hoy ida las les los luz mal mar mes mil mis
-nos oca ojo ola oro oso pan par paz pez pie red rey rio sal sed ser sol son sur tal tan ten tia tio uno uva van ven
+nos oca ojo ola oro oso pan par paz pez pie red rey río sal sed ser sol son sur tal tan ten tía tío uno uva van ven
 ver vez vid zoo
 bala baja bajo bata boca boda bola bota cada caja cama capa cara caro casa caso cera cola copa cosa cuna dama dado
-dato dedo dona fama faro fila fino foca foco foto gana gano gata gato gota hada higo hija hijo hilo hola kilo lado
+dato dedo duna fama faro fila fino foca foco foto gana gano gata gato gota hada higo hija hijo hilo hola kilo lado
 lago lana lata lija lima lino lobo loca loco loma lona loro luna malo mala mano masa mata mayo mesa mina mira misa
 moda modo mona mono moto nada nado nata nota pala palo pana para paro pasa paso pata pato pavo pelo pera pesa peso
 piña pino pisa piso poco polo rama ramo rana raro rata rato rayo remo risa rima roca ropa rosa rota sala sano sapo
 saco sola solo sopa suma tapa taza tela tiza toca todo topo toro vaca vale vaso vela velo vino beso cena pena sana
-tono tipo dama boca coco coro duro muro puro mudo nube nudo pila pico rico lote bote mote
+tono tipo coco coro duro muro puro mudo nube nudo pila pico rico lote bote mote
 balas bajos batas bocas bolas botas cajas camas capas caras casas casos colas copas cosas cunas dados dedos focas
 fotos gatas gatos gotas hadas higos hijos hilos lagos latas limas lobos lunas manos masas matas mesas monos motos
 notas palos patas patos pavos pelos peras pesas pesos pinos pisos ramas ramos ranas ratas ratos rayos remos rocas
