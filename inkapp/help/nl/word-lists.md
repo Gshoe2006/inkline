@@ -8,7 +8,7 @@ Naast de woorden van een pagina staat een knop **Woordenlijsten**. Kies daarin e
 
 ## Je woorden als lijst opslaan
 
-Typ de woorden, kies dan in dezelfde knop **Deze woorden als lijst opslaan…** en geef de lijst een naam. Opslaan onder een naam die je al hebt, werkt die lijst bij.
+Typ de woorden, kies dan via dezelfde knop **Deze woorden als lijst opslaan…** en geef de lijst een naam. Opslaan onder een naam die je al hebt, werkt die lijst bij.
 
 ## Beheren, delen en importeren
 
@@ -18,6 +18,6 @@ Typ de woorden, kies dan in dezelfde knop **Deze woorden als lijst opslaan…** 
 
 ## Leesniveau
 
-Onder een veld waarin je eigen zinnen of woorden voor de pagina typt, zegt een opmerking hoe moeilijk ze te lezen zijn. Vanaf een paar zinnen geeft ze het leesniveau in de leeftijden van Inkline, gemeten aan Inklines eigen leesteksten, en zegt ze of dat moeilijker of makkelijker is dan de leeftijd die bij **Leeftijd** is gekozen. Is er een leeftijd gekozen, dan noemt ze ook woorden die voor die leeftijd moeilijk kunnen zijn: lange woorden die niet bij de basiswoorden, de thema's van de woordzoeker of de leesteksten voor die leeftijd staan. Namen worden overgeslagen. Het is een hulp, geen regel: een spellinglijst mag met opzet moeilijker zijn.
+Onder een veld waarin je eigen zinnen of woorden voor de pagina typt, zegt een opmerking hoe moeilijk ze te lezen zijn. Vanaf een paar zinnen geeft ze het leesniveau in de leeftijden van Inkline, gemeten aan Inklines eigen leesteksten, en zegt ze of dat moeilijker of makkelijker is dan de leeftijd die bij **Leeftijd** is gekozen. Is er een leeftijd gekozen, dan noemt ze ook woorden die voor die leeftijd moeilijk kunnen zijn: lange woorden die niet bij de leeswoorden, de thema's van de woordzoeker of de leesteksten voor die leeftijd staan. Namen worden overgeslagen. Het is een hulp, geen regel: een spellinglijst mag met opzet moeilijker zijn.
 
 Zie ook: [Soorten](patterns.md), [Projecten en voorinstellingen](projects-and-presets.md).

@@ -11,17 +11,17 @@ Blader met de pijlen onder de opties, of met ← en →. **Nieuw ontwerp voor de
 
 ## Pagina voor pagina
 
-**Pagina's een voor een bewerken** zet de pagina's in een lijst, elk met een klein plaatje, zodat elke pagina een eigen soort, opties en moeilijkheid kan hebben: een woordzoeker met dieren, de volgende met je eigen woorden.
+**Pagina's één voor één bewerken** zet de pagina's in een lijst, elk met een klein plaatje, zodat elke pagina een eigen soort, opties en moeilijkheid kan hebben: een woordzoeker met dieren, de volgende met je eigen woorden.
 
 ![Boekje: de lijst met pagina's, elk met een plaatje en knoppen](img/page-list.png)
 
 - **Pagina toevoegen** voegt er een toe zoals de laatste, met een nieuw ontwerp.
 - Dubbelklik op een pagina, of kies hem en druk op **Deze pagina wijzigen**, om hem met de knoppen van Maken te veranderen; **‹ Terug naar de paginalijst** gaat terug.
-- Sleep een pagina om hem te verplaatsen. Heeft de lijst de focus, dan verplaatsen Alt+↑ en Alt+↓ hem, verdubbelt Ctrl+D hem en haalt Del hem weg.
+- Sleep een pagina om hem te verplaatsen. Heeft de lijst de focus, dan verplaatsen Alt+↑ en Alt+↓ hem, dupliceert Ctrl+D hem en haalt Del hem weg.
 - **Deze pagina opnemen in de antwoordpagina's** laat, als het niet is aangevinkt, het antwoord van die pagina weg.
 - **Bewerken → Pagina kopiëren** en **Bewerken → Plakken** kopiëren pagina's tussen boekjes.
 
-**Terug naar eenvoudig boekje** maakt de pagina's weer uit Ontwerppagina's (Ongedaan maken haalt je pagina's terug). Lijndikte, kader, titel en papier gelden voor alle pagina's.
+**Terug naar eenvoudig boekje** maakt de pagina's weer uit Ontwerppagina's (Ongedaan maken haalt je pagina's terug). Lijndikte, rand, titel en papier gelden voor alle pagina's.
 
 ## Een week werkbladen
 
@@ -35,14 +35,14 @@ Zet **Weken** hoger dan 1 om tot acht weken in één keer te plannen. De knop ma
 
 - Elke week is iets moeilijker dan de vorige. De eerste past bij de gekozen **Leeftijd**, en in de laatste zitten de werkbladen halverwege het niveau van de volgende leeftijd.
 - Bij een thema gaat elke week naar het volgende thema (dieren, eten, ruimte, oceaan, weer, sport), zodat kruiswoordpuzzels en woordzoekers nieuwe woorden hebben.
-- Bij hoogfrequente woorden heeft elke week twaalf woorden die nog niet aan de beurt waren. Als ze allemaal een week hebben gehad, begint de lijst opnieuw in een andere volgorde en herhalen de latere weken de eerdere.
-- Bij **Spellingwoorden** zet je een **;** tussen de woorden van de weken, bijvoorbeeld `kat, mat, pat; zon, ton, bon`. De periode heeft zoveel weken als je hebt getypt, tot **Weken**.
+- Bij leeswoorden heeft elke week twaalf woorden die nog niet aan de beurt waren. Als ze allemaal een week hebben gehad, begint de lijst opnieuw in een andere volgorde en herhalen de latere weken de eerdere.
+- Bij **Spellingwoorden** zet je een **;** tussen de woorden van de weken, bijvoorbeeld `kat, mat, rat; zon, ton, bon`. De periode heeft zoveel weken als je hebt getypt, tot **Weken**.
 
 Een boekje heeft hooguit 40 pagina's, dus een periode heeft hooguit acht weken. Net als bij één week kun je daarna elke pagina in de paginalijst wijzigen.
 
 ## Een vouwboekje
 
-Vink onder **Afdrukken → Papier** het **Vouwboekje (2 pagina's per vel)** aan. Druk dubbelzijdig af, omslaan langs de korte kant, leg de vellen op volgorde, vouw ze dubbel en niet ze in de vouw. Als het nodig is, komen er aan het eind lege pagina's bij.
+Vink onder **Afdrukken → Papier** het **Vouwboekje (2 pagina's per vel)** aan. Druk dubbelzijdig af, omslaan langs de korte kant, leg de vellen op volgorde, vouw ze dubbel en zet nietjes in de vouw. Als het nodig is, komen er aan het eind lege pagina's bij.
 
 ## Antwoorden en docentenboekjes
 
