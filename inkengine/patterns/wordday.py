@@ -53,7 +53,7 @@ WORDS = {
     "it": [["mela", "arcobaleno", "razzo", "tartaruga", "castello", "matita", "fiore", "ragno", "drago", "giardino",
             "gattino", "farfalla"],
            ["enorme", "sussurrare", "gentile", "curioso", "scintillare", "coraggioso", "ridacchiare", "ruzzolare",
-            "feroce", "accogliente", "passeggiare", "brontolone"],
+            "feroce", "accogliente", "girovagare", "brontolone"],
            ["riluttante", "magnifico", "fragile", "convincere", "antico", "determinato", "cupo", "abbondante", "prudente",
             "vivace", "generoso", "misterioso"]],
     "nl": [["appel", "regenboog", "raket", "schildpad", "kasteel", "potlood", "bloem", "spin", "draak", "tuin",

@@ -139,7 +139,7 @@ READ_SENTENCES = {
         ["Una grande palla rossa.", "Un gatto su un tappeto.", "Il sole è caldo.", "Un pesce nella boccia.",
          "Due mele verdi.", "Un cane con il cappello.", "Una barca sul mare.", "Tre stelle gialle.",
          "Un uccello su un albero.", "Una piccola auto blu.", "Un'anatra nello stagno.", "Una torta con le candeline."],
-        ["Una palla rossa è sotto un grande albero.", "Una bambina fa volare un aquilone su una collina.",
+        ["Una palla rossa è sotto un grande albero.", "Una bambina fa volare un aquilone su una collina ventosa.",
          "Due gatti dormono su un divano blu.", "Un pupazzo di neve ha un cappello e una lunga sciarpa.",
          "Un razzo vola vicino alla luna e alle stelle.", "Una rana è seduta su una foglia in mezzo allo stagno.",
          "Ci sono quattro fiori in un vaso vicino alla finestra.", "Un bambino mangia un gelato in spiaggia.",
