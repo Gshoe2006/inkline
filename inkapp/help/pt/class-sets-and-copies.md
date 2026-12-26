@@ -8,17 +8,17 @@ Digite quantas em **Cópias** (até 100). **Um desenho novo em cada cópia** dá
 
 ## Nomes
 
-Digite os nomes das crianças em **Nomes**, separados por vírgulas: o Inkline faz uma cópia para cada nome e o escreve na linha para o nome (que se liga sozinha). Em um livreto, cada nome vai também na capa e nas linhas para o nome.
+Digite os nomes das crianças em **Nomes**, separados por vírgulas: o Inkline faz uma cópia para cada nome e o escreve na linha de nome da cópia (a linha de nome é ativada sozinha). Em um livreto, cada nome vai também na capa e nas linhas de nome.
 
 ![Imprimir: Cópias e nomes, com os nomes de uma turma digitados](img/copies.png)
 
 **Salvar como lista…** guarda os nomes para usar de novo; da próxima vez, escolha uma lista em **Listas salvas…**, ou **Excluir** para apagá-la.
 
-Veja as cópias com as setas abaixo das opções: a visualização mostra o desenho e o nome de cada cópia.
+Veja as cópias com as setas abaixo das opções: a prévia mostra o desenho e o nome de cada cópia.
 
 ## Nomes do sistema da escola
 
-Escolha **Importar nomes…** para trazer os nomes de uma lista da turma exportada pelo sistema da escola: uma planilha (Excel, LibreOffice ou CSV) ou um arquivo de texto com um nome por linha. O Inkline encontra a coluna dos nomes (o nome social, quando a lista tem) e a dos sobrenomes, e mostra os nomes antes de mudar qualquer coisa; se escolheu a coluna errada, escolha outra em **Nomes** ou **Sobrenomes (opcional)**. **Escrever cada criança como** dá os nomes, com a inicial do sobrenome quando duas crianças têm o mesmo, nomes e iniciais, ou nomes completos. **Usar estes nomes** coloca-os em **Nomes**, no lugar dos nomes digitados ali. O arquivo fica onde está, e só os nomes são usados.
+Escolha **Importar nomes…** para trazer os nomes de uma lista da turma exportada pelo sistema da escola: uma planilha (Excel, LibreOffice ou CSV) ou um arquivo de texto com um nome por linha. O Inkline encontra a coluna dos nomes (o nome social, quando a lista tem) e a dos sobrenomes, e mostra os nomes antes de mudar qualquer coisa; se escolheu a coluna errada, escolha outra em **Nomes** ou **Sobrenomes (opcional)**. **Escrever cada criança como** dá os nomes, com a inicial do sobrenome quando duas crianças têm o mesmo, nomes e iniciais, ou nomes completos. **Usar estes nomes** os coloca em **Nomes**, no lugar dos nomes digitados ali. O arquivo fica onde está, e só os nomes são guardados.
 
 ## Um nível para cada criança
 
@@ -27,7 +27,7 @@ Cada criança pode ter seu próprio nível de idade. Digite-o depois do nome, co
 ## Respostas
 
 - **Páginas de respostas no final**: as respostas vêm depois das cópias, cada uma com o nome ou o número da sua cópia.
-- **Páginas de respostas em um caderno separado para o professor**: em um conjunto de livretos, as respostas vão em um só caderno para você, e não no livreto de cada criança. Cada livreto recebe um número, ou um nome, que combina.
+- **Páginas de respostas em um caderno separado para o professor**: em um conjunto de livretos, as respostas vão em um só caderno para você, e não no livreto de cada criança. Cada livreto recebe um número, ou um nome, correspondente.
 
 ## Bom saber
 

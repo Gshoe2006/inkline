@@ -6,7 +6,7 @@ Ligue **Layout para tela sensível ao toque** em **Editar → Configurações…
 
 ## Celulares e janelas estreitas
 
-Em uma janela mais estreita que um tablet pequeno, o Inkline mostra uma só coluna com uma barra embaixo: **Criar**, **Foto**, **Livreto**, **Pôster**, **Imprimir** e **Visualização**. As opções e a visualização se revezam: toque em **Visualização** para ver a página, e no nome de uma página para voltar às opções dela.
+Em uma janela mais estreita que um tablet pequeno, o Inkline mostra uma só coluna com uma barra embaixo: **Criar**, **Foto**, **Livreto**, **Pôster**, **Imprimir** e **Prévia**. As opções e a prévia se revezam: toque em **Prévia** para ver a página, e no nome de uma página para voltar às opções dela.
 
 ![O layout para tela sensível ao toque num celular: uma coluna, com as páginas embaixo](img/touch.png)
 
@@ -18,8 +18,8 @@ Uma tela sensível ao toque larga mantém a barra à esquerda, dá à página a 
 
 ## Gestos
 
-- Faça o gesto de pinça na visualização para dar zoom; arraste com um dedo para olhar em volta; toque duas vezes para ver a página inteira de novo.
-- Com uma foto aberta, arraste a visualização com um dedo para mover a foto; **Zoom** aumenta a foto.
+- Faça o gesto de pinça na prévia para dar zoom; arraste com um dedo para olhar em volta; toque duas vezes para ver a página inteira de novo.
+- Com uma foto aberta, arraste a prévia com um dedo para mover a foto; **Zoom** aumenta a foto.
 - Em um livreto feito página por página, toque duas vezes em uma página para mudá-la, e arraste para movê-la.
 
 ## Imprimir no Android
