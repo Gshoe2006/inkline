@@ -564,7 +564,8 @@ def test_the_apk_self_test_requires_inkline_fast_in_ci():
 
 def test_release_apks_and_the_bundle_carry_inkline_fast():
     flow = _workflow("android-release.yml")
-    assert "uses: dtolnay/rust-toolchain@stable" in flow and "targets: ${{ matrix.arch }}-linux-android" in flow
+    assert "uses: dtolnay/rust-toolchain@" in flow and "targets: ${{ matrix.arch }}-linux-android" in flow
+    assert "toolchain: ${{ env.RUST_TOOLCHAIN }}" in flow and 'RUST_TOOLCHAIN: "1.' in flow   # releases pin Rust
     assert flow.index("dtolnay/rust-toolchain") < flow.index("packaging/android/build.py --release")
     assert 'check_16kb.py --bundled inkline_fast.abi3.so "$APK"' in flow
     assert 'check_16kb.py --bundled inkline_fast.abi3.so "$AAB"' in flow
@@ -597,3 +598,12 @@ def test_activity_results_are_passed_on_to_qt():
     assert "registerActivityResultListener" in java and '"onActivityResult", int.class, int.class, Intent.class' in java
     assert "org.qtproject.qt.android.QtNative" in java
     assert "forward_activity_results()" in open(os.path.join(ROOT, "inkline.py"), encoding="utf-8").read()
+
+
+def test_releases_build_with_one_pinned_rust():
+    """Every Rust step of a release uses the same pinned toolchain, so a broken new Rust can't stop a release."""
+    for name in ("release.yml", "android-release.yml"):
+        flow = _workflow(name)
+        steps = flow.count("dtolnay/rust-toolchain@")
+        assert steps and flow.count("toolchain: ${{ env.RUST_TOOLCHAIN }}") == steps, name
+        assert "rust-toolchain@stable" not in flow and 'RUST_TOOLCHAIN: "1.' in flow, name

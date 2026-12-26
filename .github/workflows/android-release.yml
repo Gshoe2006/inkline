@@ -24,6 +24,11 @@ on:
 permissions:
   contents: write
 
+env:
+  # Rust 1.101.0 (December 2026) crashes compiling the numpy crate on Windows (an internal compiler error),
+  # so releases build with the last version that worked. Raise it once a fixed Rust is out.
+  RUST_TOOLCHAIN: "1.100.1"
+
 jobs:
   apk:
     if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
@@ -76,9 +81,10 @@ jobs:
           KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: sh packaging/android/check-key.sh "$RUNNER_TEMP/inkline.keystore"
 
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@master   # pinned: see RUST_TOOLCHAIN
         if: env.HAVE_KEY == 'true'
         with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
           targets: ${{ matrix.arch }}-linux-android
 
       - uses: actions/cache@v5
