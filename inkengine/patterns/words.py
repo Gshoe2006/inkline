@@ -79,7 +79,7 @@ THEMES_FR = {
     "animals": "chat chien cheval tigre zèbre lapin singe girafe lion ours souris mouton chèvre canard grenouille "
                "hibou aigle panda koala loutre chameau serpent tortue loup renard pingouin écureuil",
     "ocean": "vague coquillage crabe baleine requin corail pieuvre dauphin phoque marée sable récif calmar algue "
-             "étoile méduse homard ancre bateau perle sel moule",
+             "oursin méduse homard ancre bateau perle sel moule",
     "space": "étoile lune planète comète fusée orbite galaxie saturne mars vénus terre jupiter astéroïde nébuleuse "
              "soleil météorite cratère astronaute télescope satellite",
     "food": "pomme pain fromage pizza pâtes soupe salade banane raisin mangue carotte riz miel biscuit gâteau "

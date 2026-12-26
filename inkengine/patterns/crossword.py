@@ -176,7 +176,7 @@ THEMES_FR = {
                "une trompe; girafe: Elle a un très long cou; serpent: Long et sans pattes; ours: Gros, poilu et il "
                "aime le miel; poisson: Il nage et a des nageoires; abeille: Elle fait du miel",
     "food": "pomme: Un fruit rouge ou vert; banane: Un fruit long et jaune; pain: On en fait des tartines; "
-            "fromage: Les souris l'adorent; oeuf: Les poules le pondent; lait: Une boisson blanche de la vache; "
+            "fromage: Les souris l'adorent; œuf: Les poules le pondent; lait: Une boisson blanche de la vache; "
             "pizza: Ronde avec des garnitures dessus; carotte: Un légume orange; soupe: On la mange chaude dans "
             "une assiette creuse; gâteau: Il a des bougies pour un anniversaire; miel: Les abeilles le "
             "fabriquent; riz: De petits grains blancs; poire: Un fruit en forme de cloche; citron: Un fruit jaune "
@@ -213,18 +213,19 @@ THEMES_FR = {
               "dans un panier; escrime: On se bat avec une épée; voile: Le vent pousse le bateau grâce à elle; "
               "plongée: Nager sous l'eau; but: On en marque au football",
     "autumn": "feuille: Elle tombe des arbres en automne; gland: Un chêne pousse à partir de lui; marron: Il est "
-              "brillant et tombe du marronnier; citrouille: Un gros légume orange; récolte: Quand on ramasse ce qui "
+              "brillant et brun, et tombe d'un grand arbre en automne; citrouille: Un gros légume orange; récolte: Quand on ramasse ce qui "
               "a poussé; pomme: On la cueille dans un arbre; écureuil: Il cache des noisettes pour l'hiver; "
               "hérisson: Il a des piquants et dort tout l'hiver; champignon: Il pousse dans les bois après la "
               "pluie; râteau: Il ramasse les feuilles mortes; vent: Il fait voler les feuilles; écharpe: Elle te "
               "tient le cou au chaud; bottes: Pour sauter dans les flaques; école: On y va pour apprendre; crayon: "
               "On écrit et on dessine avec; cartable: Le sac pour l'école",
-    "halloween": "citrouille: On y creuse un visage; fantôme: Il est tout blanc et fait bouh; sorcière: Elle vole sur "
-                 "un balai; balai: Une sorcière vole dessus; costume: On le met pour se déguiser; masque: Il cache ton "
+    "halloween": "citrouille: On y creuse un visage; fantôme: Il est tout blanc et fait bouh; sorcière: Elle a un "
+                 "chapeau pointu et fait des potions; balai: On s'en sert pour nettoyer le sol, et parfois pour voler; "
+                 "déguisement: On le porte pour ressembler à un monstre ou une princesse; masque: Il cache ton "
                  "visage; bonbon: On en reçoit en frappant aux portes; araignée: Elle a huit pattes; toile: L'araignée "
                  "la tisse; lune: Elle brille ronde la nuit; hibou: Il hulule dans le noir; lanterne: Une lumière "
-                 "qu'on porte; chaudron: La grosse marmite de la sorcière; sorcier: Il a une baguette magique; "
-                 "squelette: Tous les os du corps; fête: Des jeux et des amis; chat: Le noir est l'ami de la sorcière",
+                 "qu'on porte; chaudron: Une grosse marmite pour les potions magiques; sorcier: Il a une baguette magique; "
+                 "squelette: Tous les os du corps; fête: Des jeux et des amis; chat: Il fait miaou, et à Halloween il est tout noir",
     "winter": "neige: Elle tombe blanche du ciel; glace: De l'eau gelée; froid: On le sent sans manteau; écharpe: "
               "On l'enroule autour du cou; moufle: Elle garde ta main au chaud; bonnet: Il te couvre la tête; "
               "manteau: On le met avant de sortir; luge: On glisse dessus dans la neige; bonhomme: Celui de neige a "
@@ -234,7 +235,7 @@ THEMES_FR = {
               "sapin; bougie: Sa petite flamme éclaire; couverture: On se blottit dessous",
     "spring": "fleur: Elle pousse d'une graine et sent bon; tulipe: Une fleur en forme de coupe; jonquille: Une "
               "fleur jaune du printemps; agneau: Le bébé du mouton; poussin: Le bébé de la poule; nid: Les oiseaux "
-              "y pondent leurs oeufs; oeuf: On le cherche en chocolat à Pâques; lapin: Il a de longues oreilles; "
+              "y pondent leurs œufs; œuf: On le cherche en chocolat à Pâques; lapin: Il a de longues oreilles; "
               "pluie: Elle aide les plantes à pousser; flaque: On saute dedans avec ses bottes; abeille: Elle "
               "butine les fleurs; papillon: Il a de jolies ailes colorées; graine: On la plante pour avoir une "
               "fleur; bourgeon: Il deviendra une feuille ou une fleur; jardin: Les fleurs y poussent; oiseau: Il "

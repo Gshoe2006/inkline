@@ -53,7 +53,7 @@ WORDS = {
            "umbrella": "paraguas", "apple": "manzana", "gem": "joya", "butterfly": "mariposa"},
     "fr": {"house": "maison", "star": "étoile", "heart": "cœur", "fish": "poisson", "boat": "bateau", "rocket": "fusée",
            "tree": "sapin", "cat": "chat", "crown": "couronne", "kite": "cerf-volant", "cup": "tasse", "car": "voiture",
-           "umbrella": "parapluie", "apple": "pomme", "gem": "bijou", "butterfly": "papillon"},
+           "umbrella": "parapluie", "apple": "pomme", "gem": "diamant", "butterfly": "papillon"},
     "pt": {"house": "casa", "star": "estrela", "heart": "coração", "fish": "peixe", "boat": "barco", "rocket": "foguete",
            "tree": "árvore", "cat": "gato", "crown": "coroa", "kite": "pipa", "cup": "xícara", "car": "carro",
            "umbrella": "guarda-chuva", "apple": "maçã", "gem": "joia", "butterfly": "borboleta"},
