@@ -4,7 +4,7 @@ Pod szablonami startowymi **Galeria (online)** pokazuje szablony udostępnione p
 
 ## Wybieranie szablonu
 
-- Każdy pokazuje obrazek pierwszej strony, wiek i języki, dla których jest, oraz, jeśli je podał, imię lub nazwę wybraną przez autora. Pole wyszukiwania też je znajduje, a **Język** i **Wiek** zawężają listę.
+- Każdy pokazuje obrazek pierwszej strony, wiek i języki, dla których jest przeznaczony, oraz imię lub nazwę autora, jeśli została podana. Pole wyszukiwania też je znajduje, a **Język** i **Wiek** zawężają listę.
 - Gdy wybierzesz szablon, Inkline go pobiera, sprawdza, czy to dokładnie plik z listy galerii, i najpierw pyta, tak jak przy importowaniu szablonu: wybierz **Importuj** i zaznacz **Dodaj do Zestawów**, żeby go zachować. **Edycja → Cofnij** to odwraca.
 - Bez internetu Inkline o tym mówi i pokazuje listę z ostatniego razu, jeśli ją ma; **Spróbuj ponownie** pyta jeszcze raz.
 
