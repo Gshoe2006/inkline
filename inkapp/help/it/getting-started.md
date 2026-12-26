@@ -2,7 +2,7 @@
 
 ## La finestra
 
-La barra a sinistra sceglie su cosa lavori:
+Con la barra a sinistra scegli su cosa lavorare:
 
 - **Crea**: un modello inventato per te, come un mandala, un labirinto o degli esercizi di calcolo.
 - **Foto**: una foto trasformata in una pagina in bianco e nero.
@@ -10,7 +10,7 @@ La barra a sinistra sceglie su cosa lavori:
 
 ![La barra laterale: Crea e Foto, poi Libretto, Poster e Stampa](img/rail.png)
 
-Da Ctrl+1 a Ctrl+5 le scelgono con la tastiera. Ogni pagina tiene le sue opzioni in sezioni che si alternano: aprirne una chiude le altre, così la pagina sta tutta senza scorrere. Il piccolo ? a destra del titolo di una sezione apre questa guida alla parte che ne parla.
+Con i tasti da Ctrl+1 a Ctrl+5 le scegli dalla tastiera. Ogni pagina tiene le sue opzioni in sezioni che si alternano: aprirne una chiude le altre, così la pagina sta tutta senza scorrere. Il piccolo ? a destra del titolo di una sezione apre questa guida alla parte che ne parla.
 
 La barra degli strumenti sopra l'anteprima ha **Preimpostazioni**, **Nuovo disegno**, **Altri disegni…**, i pulsanti per salvare **PDF**, **PNG** e **SVG**, e **Stampa…**. Un breve messaggio sotto l'anteprima dice cosa è appena successo.
 
@@ -19,7 +19,7 @@ La barra degli strumenti sopra l'anteprima ha **Preimpostazioni**, **Nuovo diseg
 1. Scegli **Crea**.
 2. Fai clic su un'immagine della galleria, o scegli dall'elenco **Modello**. **Tutti i modelli…** mostra tutti i modelli come immagini, per tipo, con una casella di ricerca.
 3. Scegli un'**Età**. Regola **Complessità**, **Spessore linea** e le opzioni di conseguenza; poi puoi cambiare tutto.
-4. Il disegno non ti piace? **Nuovo disegno** (Ctrl+N) ne crea un altro. **Altri disegni…** (Ctrl+Shift+M) ne mostra sei tra cui scegliere.
+4. Il disegno non ti piace? **Nuovo disegno** (Ctrl+N) ne crea un altro. **Altri disegni…** (Ctrl+Maiusc+M) ne mostra sei tra cui scegliere.
 5. Apri **Testo della pagina** per aggiungere un **Titolo** o una riga per il nome.
 6. **Stampa…** (Ctrl+P) lo stampa, e **PDF** (Ctrl+E) lo salva.
 
@@ -33,11 +33,11 @@ Preferisci partire da qualcosa di già pronto? **File → Schemi pronti…** ha 
 
 **Testo della pagina → Obiettivo di apprendimento** stampa in piccolo, sotto il disegno, l’obiettivo che la pagina esercita secondo **Inghilterra (National Curriculum)** o **USA (Common Core)**: l’anno, o la classe e lo standard, e l’obiettivo nella formulazione pubblicata, in inglese. Segue la pagina: i calcoli fino a 20 sono Year 1, fino a 1000 Year 3. La riga sotto l’elenco mostra l’obiettivo della pagina. La maggior parte dei giochi e dei disegni da colorare non ne ha.
 
-Anche la ricerca di **Tutti i modelli…** trova gli obiettivi (in inglese): prova "year 2 fractions", "grade 3 time" or "3.OA".
+Anche la ricerca di **Tutti i modelli…** trova gli obiettivi (in inglese): prova "year 2 fractions", "grade 3 time" o "3.OA".
 
 ## Guardare da vicino
 
-Allarga l'anteprima con due dita, usa Ctrl e la rotellina del mouse, o **Visualizza → Ingrandisci** e **Riduci**. Trascina per guardarti intorno; **Visualizza → Vedi la pagina intera** (Ctrl+0) mostra di nuovo tutta la pagina. Lo zoom cambia solo la vista: la pagina stampata resta uguale.
+Allarga l'anteprima con due dita, usa Ctrl e la rotellina del mouse, o **Visualizza → Ingrandisci** e **Riduci**. Trascina per guardarti intorno; **Visualizza → Pagina intera** (Ctrl+0) mostra di nuovo tutta la pagina. Lo zoom cambia solo la vista: la pagina stampata resta uguale.
 
 ## La prossima volta
 

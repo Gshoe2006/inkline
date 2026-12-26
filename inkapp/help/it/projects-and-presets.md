@@ -4,11 +4,11 @@
 
 Un progetto conserva tutto quello che stai creando in un file `.inkline`: il modello e le sue opzioni, le pagine di un libretto, copie e nomi, e le foto stesse, così si riapre più tardi, o su un altro computer, anche se le immagini originali sono state spostate.
 
-- **File → Salva progetto** (Ctrl+S) e **Salva progetto con nome…** (Ctrl+Shift+S) lo salvano.
-- **File → Apri progetto…** (Ctrl+Shift+O) e **Apri progetto recente** lo riaprono.
-- **File → Nuovo progetto** (Ctrl+Shift+N) ricomincia; Inkline chiede prima se ci sono modifiche non salvate.
+- **File → Salva progetto** (Ctrl+S) e **Salva progetto con nome…** (Ctrl+Maiusc+S) lo salvano.
+- **File → Apri progetto…** (Ctrl+Maiusc+O) e **Apri progetto recente** lo riaprono.
+- **File → Nuovo progetto** (Ctrl+Maiusc+N) ricomincia; Inkline chiede prima se ci sono modifiche non salvate.
 
-Il titolo della finestra mostra il nome del progetto, e se ha modifiche non salvate. Installato da un pacchetto, un progetto si apre in Inkline con un doppio clic.
+Il titolo della finestra mostra il nome del progetto, e se ha modifiche non salvate. Se Inkline è installato da un pacchetto, i file di progetto si aprono in Inkline con un doppio clic.
 
 ## Se Inkline si chiude all'improvviso
 

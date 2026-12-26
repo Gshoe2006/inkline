@@ -4,10 +4,10 @@
 
 1. Scegli un modello in **Crea**.
 2. Scegli **Libretto** nella barra e spunta **Crea un libretto di più pagine**.
-3. **Pagine di disegno** regola quante pagine. **Più difficile pagina dopo pagina** aumenta la complessità, e **Mescola tutti i modelli (tranne le pagine del nome)** fa ogni pagina con un modello diverso.
+3. **Pagine di disegno** regola quante pagine. **Più difficile pagina dopo pagina** aumenta la complessità, e **Mescola tutti i modelli (tranne le pagine del nome)** dà a ogni pagina un modello diverso.
 4. Spunta **Copertina**, **Numeri di pagina** e **Pagine delle soluzioni (giochi, schede e colora per numeri)** come preferisci. Il titolo e la riga per il nome di **Testo della pagina** vanno sulla copertina.
 
-Sfoglia le pagine con le frecce sotto le opzioni, o con ← e →. **Nuovo disegno per questa pagina** cambia solo la pagina mostrata (la sua soluzione segue), e **Torna all'originale** la riporta com'era.
+Sfoglia le pagine con le frecce sotto le opzioni, o con ← e →. **Nuovo disegno per questa pagina** cambia solo la pagina mostrata (e con lei la sua soluzione), e **Torna all'originale** la riporta com'era.
 
 ## Pagina per pagina
 
@@ -31,14 +31,14 @@ Apri **Schede della settimana** nella pagina Libretto. Scegli un **Tema**, o **P
 
 ## Un periodo di schede
 
-Porta **Settimane** sopra 1 per preparare fino a otto settimane in una volta. Il pulsante crea allora quelle settimane ("Crea le schede di 6 settimane") in un unico fascicolo, con gli stessi cinque giorni ogni settimana e le soluzioni in fondo.
+Porta **Settimane** sopra 1 per preparare fino a otto settimane in una volta. Il pulsante crea allora quelle settimane ("Crea le schede di 6 settimane") in un unico libretto, con gli stessi cinque giorni ogni settimana e le soluzioni in fondo.
 
 - Ogni settimana è un po' più difficile della precedente. La prima è pensata per l'**Età** scelta, e nell'ultima le schede sono a metà strada verso il livello dell'età successiva.
-- Con un tema, ogni settimana passa al tema successivo (animali, cibo, spazio, oceano, tempo, sport), così cruciverba e crucipuzzle usano parole nuove.
+- Con un tema, ogni settimana passa al tema successivo (animali, cibo, spazio, oceano, meteo, sport), così cruciverba e cerca parole usano parole nuove.
 - Con le parole frequenti, ogni settimana ha dodici parole che il periodo non ha ancora usato. Quando tutte hanno avuto la loro settimana, l'elenco ricomincia in un altro ordine e le ultime settimane ripassano le prime.
-- Con **Parole del dettato**, metti un **;** tra le parole di ogni settimana, per esempio `gatto, matto, piatto; sole, mole, viole`. Il periodo ha tante settimane quante ne hai scritte, fino a **Settimane**.
+- Con **Parole del dettato**, metti un **;** tra le parole di ogni settimana, per esempio `gatto, matto, piatto; cane, pane, rane`. Il periodo ha tante settimane quante ne hai scritte, fino a **Settimane**.
 
-Un fascicolo ha al massimo 40 pagine, quindi un periodo ha al massimo otto settimane. Come per una settimana sola, dopo puoi cambiare qualsiasi pagina nell'elenco delle pagine.
+Un libretto ha al massimo 40 pagine, quindi un periodo ha al massimo otto settimane. Come per una settimana sola, dopo puoi cambiare qualsiasi pagina nell'elenco delle pagine.
 
 ## Un libretto da piegare e spillare
 

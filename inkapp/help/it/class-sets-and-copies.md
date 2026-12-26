@@ -4,7 +4,7 @@ Stampa la stessa pagina per tutta la classe, un gioco diverso per ogni bambino, 
 
 ## Copie
 
-Scrivi quante in **Copie** (fino a 100). **Un nuovo disegno su ogni copia** dà a ogni copia il suo disegno, così i compagni non si copiano le risposte; togli la spunta per copie tutte uguali. La prima copia è il disegno che vedi.
+Scrivi quante copie vuoi in **Copie** (fino a 100). **Un nuovo disegno su ogni copia** dà a ogni copia il suo disegno, così i compagni non si copiano le risposte; togli la spunta per copie tutte uguali. La prima copia è il disegno che vedi.
 
 ## Nomi
 
@@ -31,7 +31,7 @@ Ogni bambino può avere il suo livello di età. Scrivilo dopo il nome, come Ava 
 
 ## Buono a sapersi
 
-- Le cartelle del **Bingo** sono tutte diverse con le copie, e la pagina delle soluzioni è il foglio di chi estrae.
+- Le cartelle del **Bingo** sono tutte diverse con le copie, e la pagina delle soluzioni è il tabellone.
 - Le tabelle degli adesivi e gli attestati della **Tabella dei premi** scrivono il nome di ogni bambino su una riga propria, quindi non serve la riga del nome della pagina (la sua casella viene nascosta).
 - Copie e nomi si salvano nel progetto, ma non nelle tue impostazioni, così una serie per la classe non ti sorprende il giorno dopo.
 - PDF e Stampa creano tutte le copie; PNG e SVG salvano quella mostrata.
