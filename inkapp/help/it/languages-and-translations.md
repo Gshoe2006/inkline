@@ -1,6 +1,6 @@
 # Lingue e traduzioni
 
-Inkline parla inglese, spagnolo, francese, portoghese, tedesco, italiano, olandese, polacco, svedese, giapponese, ucraino, russo, cinese semplificato, coreano, arabo ed ebraico. All'inizio usa la lingua del tuo sistema.
+Inkline parla inglese, spagnolo, francese, portoghese, tedesco, italiano, olandese, polacco, svedese, giapponese, ucraino, russo, cinese semplificato, coreano, arabo ed ebraico. All'inizio usa la lingua del tuo sistema. L'arabo e l'ebraico si scrivono da destra a sinistra: tutta la finestra è speculare e le pagine di testo iniziano a destra.
 
 ## Scegliere una lingua
 
@@ -10,6 +10,7 @@ La lingua cambia più della finestra:
 
 - Tutto ciò che si stampa è tradotto: titoli, istruzioni e pagine delle soluzioni.
 - Cerca parole, cruciverba, scale di parole, crittogrammi e problemi di logica usano parole di quella lingua, e le schede di scrittura il suo alfabeto.
+- In giapponese e in cinese, **Direzione di scrittura** dispone le schede di comprensione del testo e di scrittura in colonne, da destra a sinistra, come spesso i libri di quei paesi.
 - **Scrittura** sceglie lo stile scolastico di corsivo della tua lingua; il suo elenco **Stile** ne ha altri.
 - Anche questa guida è tradotta. Una pagina non ancora tradotta compare in inglese.
 

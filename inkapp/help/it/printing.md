@@ -1,6 +1,6 @@
 # Stampa
 
-**Stampa…** (Ctrl+P) apre la finestra di stampa del tuo sistema. **PDF** (Ctrl+E), **PNG** (Ctrl+Shift+E) e **SVG** salvano invece un file, alla grandezza reale della carta. Mentre si disegna una stampa o un file, **Annulla** o Esc la ferma.
+**Stampa…** (Ctrl+P) apre la finestra di stampa del tuo sistema. **PDF** (Ctrl+E), **PNG** (Ctrl+Maiusc+E) e **SVG** salvano invece un file, alla grandezza reale della carta. Mentre si prepara una stampa o un salvataggio, **Annulla** o Esc la ferma.
 
 ## Carta
 
@@ -25,13 +25,13 @@ Quasi tutte le stampanti non arrivano al bordo del foglio. Scegli la tua stampan
 Inkline chiede alla stampante di stampare fronte e retro quando una pagina ne ha bisogno:
 
 - Un **Libretto da piegare e spillare (2 pagine per foglio)**: si gira sul lato corto.
-- **Carte del memory** con **Retri delle carte**: si gira sul lato lungo, così ogni retro finisce dietro la sua carta.
+- **Carte del memory** con **Retro delle carte**: si gira sul lato lungo, così ogni retro finisce dietro la sua carta.
 
 Se la tua stampante non stampa sui due lati, stampa i fogli dispari, rimetti la pila e stampa quelli pari.
 
 ## Stampare più fogli insieme
 
-Per stampare insieme i fogli della settimana, falli uno per uno, poi scegli **File → Aggiungi alla coda di stampa** (Ctrl+Maiusc+P). La coda tiene ogni foglio com'era quando l'hai aggiunto, con la sua carta, le sue copie e i suoi nomi, ed è ancora lì la prossima volta che apri Inkline. **File → Coda di stampa…** li elenca: mettili in ordine con **Sposta su** e **Sposta giù**, togline uno con **Rimuovi**, poi scegli **Stampa…** o **Salva PDF…** per tutti insieme. In stampa, ogni foglio va alla stampante come un lavoro a sé, così un libretto da piegare e pinzare si stampa sempre fronte e retro. Salvati, formano un solo PDF. Togli la spunta a **Svuota la coda dopo la stampa o il salvataggio** per tenerli per un'altra volta.
+Per stampare insieme i fogli della settimana, falli uno per uno, poi scegli **File → Aggiungi alla coda di stampa** (Ctrl+Maiusc+P). La coda tiene ogni foglio com'era quando l'hai aggiunto, con la sua carta, le sue copie e i suoi nomi, ed è ancora lì la prossima volta che apri Inkline. **File → Fogli in coda…** li elenca: mettili in ordine con **Sposta su** e **Sposta giù**, togline uno con **Rimuovi**, poi scegli **Stampa…** o **Salva PDF…** per tutti insieme. In stampa, ogni foglio va alla stampante come un lavoro a sé, così un libretto da piegare e spillare si stampa comunque fronte e retro. Salvati, formano un solo PDF. Togli la spunta a **Svuota la coda dopo la stampa o il salvataggio** per tenerli per un'altra volta.
 
 ## La pagina di test della stampante
 

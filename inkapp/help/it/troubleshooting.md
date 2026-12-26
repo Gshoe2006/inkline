@@ -10,20 +10,20 @@ Stampa **Visualizza → Pagina di test della stampante** al 100% e misura i suoi
 
 ## Un libretto da piegare e spillare esce in disordine
 
-Stampa fronte e retro, girando sul lato corto, e tieni i fogli nell'ordine in cui escono. I retri delle carte del memory si girano sul lato lungo.
+Stampa fronte e retro, girando sul lato corto, e tieni i fogli nell'ordine in cui escono. I retro delle carte del memory si girano sul lato lungo.
 
 ## Le lettere sembrano diverse su un altro computer
 
 I labirinti di parole e le pagine del nome usano i caratteri installati sul tuo computer, quindi le loro lettere possono cambiare un po' da un computer all'altro. I caratteri della scrittura e di Più facile da leggere arrivano con Inkline, e i PDF contengono i caratteri che usano, quindi un PDF è uguale ovunque.
 
-Se il testo giapponese appare come quadratini vuoti (□), non è stato trovato nessun carattere giapponese. Inkline include Noto Sans JP, ma alcuni pacchetti lo tolgono: installa un carattere giapponese come Noto Sans CJK JP (su Linux, il pacchetto fonts-noto-cjk) e riavvia Inkline.
+Il testo giapponese, cinese o coreano appare come quadratini vuoti (□) se non viene trovato un carattere adatto. Inkline include Noto Sans JP, SC e KR, ma alcuni pacchetti li tolgono: installa Noto Sans CJK (su Linux, il pacchetto fonts-noto-cjk) e riavvia Inkline.
 
 ## Aggiornamenti
 
 Al primo avvio, Inkline chiede se deve cercare aggiornamenti. **Aiuto → Cerca aggiornamenti…** cerca subito, e **Aiuto → Cerca aggiornamenti automaticamente** sceglie quando: **Mai**, **All'avvio di Inkline**, o anche a Inkline chiuso. Quando c'è una nuova versione, scegli **Aggiorna ora**, **Novità**, **Più tardi** o **Salta questa versione**.
 
 - "Impossibile cercare aggiornamenti": controlla la connessione a internet e riprova.
-- Un Flatpak, uno Snap o una copia avviata dal codice sorgente si aggiorna in quel modo, non da Inkline: apre invece la pagina della versione.
+- Un Flatpak, uno Snap o una copia avviata dal codice sorgente si aggiorna tramite quelli, non da Inkline, che apre invece la pagina della versione.
 - **Aiuto → Novità** mostra cosa è cambiato in questa versione.
 
 ## Inkline è lento
@@ -32,11 +32,11 @@ Libretti, poster e serie per la classe grandi richiedono tempo per essere disegn
 
 ## Le impostazioni sembrano strane
 
-**Preimpostazioni → Ricomincia da zero (predefinite)** riporta tutte le opzioni. **Modifica → Impostazioni…** mostra con cosa iniziano i nuovi progetti.
+**Preimpostazioni → Ricomincia da zero (predefinite)** riporta tutte le opzioni ai valori predefiniti. **Modifica → Impostazioni…** mostra con cosa iniziano i nuovi progetti.
 
 ## Giochi dei progetti più vecchi
 
-I progetti, i modelli e le impostazioni salvati con Inkline 6.6 o precedenti mostrano esattamente gli stessi giochi di sempre. Inkline 7.0 crea i kakuro in modo un po' diverso: dopo **Nuovo disegno**, i kakuro di un progetto più vecchio vengono creati nel nuovo modo, con altre cifre di partenza. Tutti gli altri giochi vengono creati come prima.
+I progetti, gli schemi e le impostazioni salvati con Inkline 6.6 o precedenti mostrano esattamente gli stessi giochi di sempre. Inkline 7.0 crea i kakuro in modo un po' diverso: dopo **Nuovo disegno**, i kakuro di un progetto più vecchio vengono creati nel nuovo modo, con altre cifre di partenza. Tutti gli altri giochi vengono creati come prima.
 
 ## Ancora bloccato?
 
@@ -44,7 +44,7 @@ I progetti, i modelli e le impostazioni salvati con Inkline 6.6 o precedenti mos
 
 ## Disinstallare Inkline
 
-Se Inkline cerca aggiornamenti anche a Inkline chiuso, disattivalo prima: **Aiuto → Cerca aggiornamenti automaticamente → Mai**. Poi rimuovi Inkline nel modo in cui l'hai installato:
+Se Inkline cerca aggiornamenti anche quando è chiuso, disattivalo prima: **Aiuto → Cerca aggiornamenti automaticamente → Mai**. Poi rimuovi Inkline nel modo in cui l'hai installato:
 
 - Windows: Impostazioni → App → Inkline → Disinstalla, oppure `winget uninstall Gshoe2006.Inkline`. Una copia portatile: elimina la sua cartella.
 - Mac: trascina Inkline da Applicazioni al Cestino, oppure `brew uninstall --cask inkline`.

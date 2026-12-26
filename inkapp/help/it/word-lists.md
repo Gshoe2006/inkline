@@ -1,10 +1,10 @@
 # Elenchi di parole
 
-Scrivi un elenco di parole una volta e usalo in qualsiasi pagina che usa parole: un cerca parole, le schede di ortografia, una settimana di schede di ortografia, la tombola, la scrittura, le frasi da completare, un cruciverba o le carte del memory. I tuoi elenchi restano sul tuo computer.
+Scrivi un elenco di parole una volta e usalo in qualsiasi pagina che usa parole: un cerca parole, le schede di ortografia, una settimana di schede di ortografia, il bingo, la scrittura, le frasi da completare, un cruciverba o le carte del memory. I tuoi elenchi restano sul tuo computer.
 
 ## Usare un elenco salvato
 
-Accanto alle parole di una pagina c'è un pulsante **Elenchi di parole**. Scegli lì un elenco e le sue parole entrano al posto di quelle scritte (Annulla torna indietro). Un cruciverba riceve l'indizio di ogni parola, e le carte del memory lo ricevono come coppia della parola. Se un elenco è più lungo di quanto il campo contiene, entrano le parole che ci stanno e la riga di stato dice quante sono rimaste fuori.
+Accanto alle parole di una pagina c'è un pulsante **Elenchi di parole**. Scegli lì un elenco e le sue parole entrano al posto di quelle scritte (Annulla torna indietro). Un cruciverba riceve l'indizio di ogni parola, e le carte del memory lo ricevono come coppia della parola. Se un elenco ha più parole di quante ne stiano nel campo, entrano quelle che ci stanno e la riga di stato dice quante sono rimaste fuori.
 
 ## Salvare le tue parole come elenco
 
