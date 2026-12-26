@@ -790,7 +790,7 @@ class Sidebar(QFrame):
                                      "Choose each page's pattern and complexity, and reorder, copy or remove pages")
         self.pages_edit_btn.clicked.connect(lambda: self.pages_edit.emit(True))
         self.pages_quick_btn = button("Back to quick booklet", "mini", "Make the pages from Design pages, "
-                                      "Get harder and Mix again (Undo brings your pages back)")
+                                      "Get harder page by page and Mix every pattern (Undo brings your pages back)")
         self.pages_quick_btn.clicked.connect(lambda: self.pages_edit.emit(False))
         self.page_change_btn = button("Change this page", "mini", "Change the selected page's pattern and options here "
                                       "(or double-click a page)")
