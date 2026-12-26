@@ -7,12 +7,12 @@ Kies **Foto** in de balk. Sleep een afbeelding ergens in het venster, plak er ee
 Kies een **Stijl**:
 
 - **Raster: zacht (Floyd–Steinberg)**, **Raster: scherp (Atkinson)** en **Raster: patroon (geordend)**: grijstinten van zwarte stipjes.
-- **Rasterstippen**, **Gravurelijnen** en **Stippels**: het uiterlijk van een krant, een oude gravure of stipjes met een pen. **Stipgrootte** stelt in hoe groot.
+- **Halftoonstippen**, **Gravurelijnen** en **Stippels**: het uiterlijk van een krant, een oude gravure of stipjes met een pen. **Stipgrootte** stelt in hoe groot.
 - **Puur zwart-wit**: elke pixel zwart of wit.
 - **Lijntekening (kleurplaat)**: de omtrekken, om in te kleuren.
-- **Kleuren op nummer**: vlakken met een gelijke kleur, elk met een nummer. **Kleuren** stelt in hoeveel kleurpotloden.
+- **Kleuren op nummer**: een kleurcode en vlakken met een vergelijkbare kleur, elk met een nummer. **Kleuren** stelt in hoeveel kleurpotloden.
 - **Nonogrampuzzel (logische tekening)**: een puzzel die de foto onthult. **Vakjes per rij** stelt de grootte in.
-- **Stip-naar-stip**: **Stippen** stelt in hoeveel.
+- **Stip-naar-stip**: genummerde stippen langs de omtrek. **Stippen** stelt in hoeveel.
 
 Elke stijl toont de schuifregelaars die hij gebruikt: **Helderheid**, **Contrast**, **Drempel / detail** en **Stipgrootte**. **Omkeren** wisselt zwart en wit om. Bij de puzzels toont **Antwoord in de puzzel tonen** de oplossing.
 

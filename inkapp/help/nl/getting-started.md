@@ -18,7 +18,7 @@ De werkbalk boven het voorbeeld heeft **Voorinstellingen**, **Nieuw ontwerp**, *
 
 1. Kies **Maken**.
 2. Klik op een plaatje in de galerij, of kies uit de lijst **Soort**. **Alle soorten…** toont elke soort als plaatje, per groep, met een zoekvak.
-3. Kies een **Leeftijd**. Die zet **Moeilijkheid**, **Lijndikte** en de opties passend; daarna kun je alles nog veranderen.
+3. Kies een **Leeftijd**. Die stelt **Moeilijkheid**, **Lijndikte** en de opties passend in; daarna kun je alles nog veranderen.
 4. Vind je het ontwerp niet mooi? **Nieuw ontwerp** (Ctrl+N) maakt een ander. **Meer ontwerpen…** (Ctrl+Shift+M) toont er zes om uit te kiezen.
 5. Open **Paginatekst** om een **Titel** of een naamregel toe te voegen.
 6. **Afdrukken…** (Ctrl+P) drukt het af, en **PDF** (Ctrl+E) slaat het op.
@@ -33,11 +33,11 @@ Liever beginnen met iets kant-en-klaars? **Bestand → Startsjablonen…** heeft
 
 **Paginatekst → Leerdoel** drukt klein onder het ontwerp het leerdoel dat de pagina oefent, volgens **Engeland (National Curriculum)** of **VS (Common Core)**: het jaar, of de groep en de standaard, en het doel in de gepubliceerde Engelse tekst. Het volgt de pagina: sommen tot 20 zijn Year 1, tot 1000 Year 3. De regel onder de lijst toont het doel van de pagina. De meeste puzzels en kleurplaten hebben er geen.
 
-Het zoekvak in **Alle soorten…** vindt ook leerdoelen (in het Engels): probeer "year 2 fractions", "grade 3 time" or "3.OA".
+Het zoekvak in **Alle soorten…** vindt ook leerdoelen (in het Engels): probeer "year 2 fractions", "grade 3 time" of "3.OA".
 
 ## Van dichtbij kijken
 
-Knijp in het voorbeeld, gebruik Ctrl en het muiswiel, of **Beeld → Inzoomen** en **Uitzoomen**. Sleep om rond te kijken; **Beeld → Hele pagina** (Ctrl+0) toont weer alles. Zoomen verandert alleen de weergave: de afgedrukte pagina blijft hetzelfde.
+Zoom met twee vingers in het voorbeeld, gebruik Ctrl en het muiswiel, of **Beeld → Inzoomen** en **Uitzoomen**. Sleep om rond te kijken; **Beeld → Hele pagina** (Ctrl+0) toont weer alles. Zoomen verandert alleen de weergave: de afgedrukte pagina blijft hetzelfde.
 
 ## De volgende keer
 

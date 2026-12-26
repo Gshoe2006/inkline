@@ -14,7 +14,7 @@ Kies **Afdrukken** in de balk en open **Papier**:
 
 ![Afdrukken: het onderdeel Papier](img/paper.png)
 
-Dit geldt voor het ontwerp dat nu open is. **Bewerken → Instellingen…** stelt het papier in waarmee nieuwe projecten beginnen; **Voor dit ontwerp gebruiken** zet dat op het ontwerp dat nu open is.
+Dit geldt voor het ontwerp dat nu open is. **Bewerken → Instellingen…** stelt het papier in waarmee nieuwe projecten beginnen; **Voor dit ontwerp gebruiken** past die instellingen toe op het ontwerp dat nu open is.
 
 ## De randen van je printer
 
@@ -31,14 +31,14 @@ Kan je printer niet dubbelzijdig afdrukken, druk dan de oneven vellen af, leg de
 
 ## Meerdere bladen tegelijk afdrukken
 
-Om de bladen van de week samen af te drukken, maak je ze een voor een en kies je dan **Bestand → Toevoegen aan afdrukwachtrij** (Ctrl+Shift+P). De wachtrij bewaart elk blad zoals het was toen je het toevoegde, met zijn eigen papier, exemplaren en namen, en hij is er de volgende keer dat je Inkline opent nog. **Bestand → Afdrukwachtrij…** toont ze: zet ze op volgorde met **Omhoog** en **Omlaag**, haal er een uit met **Verwijderen** en kies dan **Afdrukken…** of **PDF opslaan…** voor allemaal tegelijk. Bij het afdrukken gaat elk blad als een eigen opdracht naar de printer, dus een vouw-en-nietboekje wordt nog steeds dubbelzijdig afgedrukt. Opgeslagen vormen ze één pdf. Vink **Wachtrij leegmaken als hij is afgedrukt of opgeslagen** uit om ze voor een andere keer te bewaren.
+Om de bladen van de week samen af te drukken, maak je ze één voor één en kies je dan **Bestand → Toevoegen aan afdrukwachtrij** (Ctrl+Shift+P). De wachtrij bewaart elk blad zoals het was toen je het toevoegde, met zijn eigen papier, exemplaren en namen, en hij is er de volgende keer dat je Inkline opent nog. **Bestand → Afdrukwachtrij…** toont ze: zet ze op volgorde met **Omhoog** en **Omlaag**, haal er een uit met **Verwijderen** en kies dan **Afdrukken…** of **PDF opslaan…** voor allemaal tegelijk. Bij het afdrukken gaat elk blad als een eigen opdracht naar de printer, dus een vouwboekje wordt nog steeds dubbelzijdig afgedrukt. Opgeslagen vormen ze één PDF. Vink **Wachtrij leegmaken als hij is afgedrukt of opgeslagen** uit om ze voor een andere keer te bewaren.
 
 ## De printertestpagina
 
-**Beeld → Printertestpagina** toont een pagina met vierkanten en linialen op ware grootte, margetekens, alle rasterstijlen en stipgroottes, en alle lijndiktes. Druk hem af op 100% ("Ware grootte") en meet de vierkanten met een liniaal: kloppen ze niet, zet dan "Aanpassen aan pagina" of "Schalen" uit in het afdrukvenster. Kies hem nog een keer om terug te gaan naar je ontwerp.
+**Beeld → Printertestpagina** toont een pagina met vierkanten en linialen op ware grootte, margetekens, alle rastersoorten en stipgroottes, en alle lijndiktes. Druk hem af op 100% ("Ware grootte") en meet de vierkanten met een liniaal: kloppen ze niet, zet dan "Aanpassen aan pagina" of "Schalen" uit in het afdrukvenster. Kies hem nog een keer om terug te gaan naar je ontwerp.
 
 ## In plaats daarvan opslaan
 
-**Bewerken → Instellingen… → Opslaan** kiest wat Ctrl+E opslaat: PDF, PNG of SVG. SVG slaat bedachte ontwerpen op als echte vectorlijnen voor Inkscape, snijplotters en lasersnijders.
+**Bewerken → Instellingen… → Opslaan** kiest wat Ctrl+E opslaat: PDF, PNG of SVG. SVG slaat door Inkline gemaakte ontwerpen op als echte vectorlijnen voor Inkscape, snijplotters en lasersnijders.
 
 Zie ook: [Problemen oplossen](troubleshooting.md), [Posters](posters.md), [Klassensets en exemplaren](class-sets-and-copies.md).

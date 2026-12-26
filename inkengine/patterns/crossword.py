@@ -481,7 +481,7 @@ THEMES_NL = {
             "wortel: Oranje groente die konijnen lusten; peer: Fruit dat onderaan dik is; druif: Klein, rond fruit "
             "aan een tros; citroen: Geel en heel zuur; honing: Zoet en gemaakt door bijen; rijst: Kleine witte "
             "korrels; tomaat: Rood en rond, voor in de salade; aardbei: Rood fruit met pitjes aan de buitenkant; "
-            "pannenkoek: Plat en rond, uit de koekenpan",
+            "pannenkoek: Plat en rond, lekker met stroop",
     "space": "zon: Onze dichtstbijzijnde ster; maan: Schijnt 's nachts aan de hemel; ster: Twinkelt in de nacht; "
              "aarde: De planeet waar wij wonen; mars: De rode planeet; raket: Vliegt de ruimte in; astronaut: "
              "Reist naar de ruimte; komeet: Heeft een lange staart van ijs en stof; planeet: Draait om de zon; "
@@ -491,7 +491,7 @@ THEMES_NL = {
     "ocean": "golf: Rolt naar het strand; schelp: Vind je op het strand; krab: Loopt zijwaarts en heeft scharen; "
              "walvis: Het grootste dier in de zee; haai: Een vis met scherpe tanden; koraal: Daar zijn kleurige "
              "riffen van; octopus: Heeft acht armen; dolfijn: Een slim zeedier dat springt; zeehond: Ligt graag op "
-             "een zandbank; zand: Daar bouw je kastelen van; zeester: Lijkt op een ster; kwal: Doorzichtig en kan "
+             "een zandbank; zand: Daar bouw je kastelen van; zeester: Heeft vijf armen en kruipt over de bodem; kwal: Doorzichtig en kan "
              "prikken; kreeft: Rood als hij gekookt is; anker: Houdt het schip op zijn plek; boot: Drijft op het "
              "water; parel: Glanst in een oester; zout: Daarom smaakt zeewater vies; eb: Dan staat het water laag",
     "weather": "regen: Water dat uit de wolken valt; sneeuw: Witte vlokken in de winter; wind: Laat de vlieger "
@@ -506,14 +506,14 @@ THEMES_NL = {
               "een stick en een kleine bal; judo: Een vechtsport in een wit pak; turnen: Salto's en de evenwichtsbalk; "
               "dansen: Bewegen op muziek; roeien: Met riemen door het water; zeilen: De wind duwt je boot vooruit; "
               "basketbal: Gooi de bal door de ring; golf: Sla een balletje in een holletje; skiën: Van een besneeuwde "
-              "berg glijden; surfen: Op een plank over de golven; korfbal: Gooi de bal in de korf; hardlopen: Zo "
+              "berg glijden; surfen: Op een plank over de golven; korfbal: Sport met een mand op een hoge paal; hardlopen: Zo "
               "snel mogelijk rennen; scheidsrechter: Fluit bij een overtreding; medaille: Krijg je als je wint",
     "autumn": "herfst: Het seizoen van vallende bladeren; blad: Valt in de herfst van de boom; kastanje: Bruin en "
-              "glanzend, uit een stekelig bolster; eikel: Groeit aan een eik; paddenstoel: Groeit in het bos, "
+              "glanzend, uit een stekelige bolster; eikel: Nootje met een hoedje, eekhoorns eten het graag; paddenstoel: Groeit in het bos, "
               "soms met stippen; pompoen: Grote oranje vrucht; egel: Heeft stekels en zoekt een plek om te slapen; "
               "eekhoorn: Verzamelt nootjes voor de winter; regen: Valt in de herfst heel vaak; wind: Blaast de "
               "bladeren weg; laarzen: Trek je aan om in plassen te stampen; sjaal: Houdt je nek warm; vlieger: Gaat "
-              "omhoog als het waait; noot: Heeft een harde dop; oogst: Dan worden appels en graan geplukt; mist: "
+              "omhoog als het waait; noot: Heeft een harde dop; oogst: Dan worden appels geplukt en wordt graan gemaaid; mist: "
               "Grijze wolk dicht bij de grond; lantaarn: Daarmee loop je met Sint-Maarten",
     "halloween": "pompoen: Daar snijd je een gezicht in; heks: Vliegt op een bezem; spook: Een wit laken met gaten; "
                  "bezem: Daar vliegt de heks op; ketel: Daar roert de heks haar soep in; spin: Heeft acht poten en "

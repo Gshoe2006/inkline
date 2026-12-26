@@ -18,8 +18,8 @@ Zolang er niet-opgeslagen werk is, bewaart Inkline een kopie in zijn map met ins
 
 **Voorinstellingen** in de werkbalk opent een paneel met startpunten:
 
-- Onder **— Ingebouwd —**: kant-en-klare instellingen zoals **Kleurplaat, dikke lijnen**, **Doolhofboekje met antwoorden**, **Werkbladpakket: een week, met antwoorden**, **Fotokleurplaat** en **Muurposter 3 × 3**. Er een kiezen verandert alleen waar het over gaat.
-- **Opnieuw beginnen (standaard)** zet alle opties terug zoals Inkline begint.
+- Onder **— Ingebouwd —**: kant-en-klare instellingen zoals **Kleurplaat, dikke lijnen**, **Doolhofboekje met antwoorden**, **Werkbladpakket: een week, met antwoorden**, **Fotokleurplaat** en **Muurposter 3 × 3**. Als je er een kiest, veranderen alleen de instellingen waar die over gaat.
+- **Opnieuw beginnen (standaard)** zet alle opties terug naar hoe ze staan als Inkline start.
 - Om je eigen te bewaren, typ je een naam bij **Naam voor de huidige instellingen** en druk je op **Opslaan**. Hij verschijnt onder **— Opgeslagen —**; kies hem en druk op **Verwijderen** om hem weg te halen.
 
 ![Het paneel Voorinstellingen](img/presets.png)
@@ -40,9 +40,9 @@ Een sjabloonbestand laat je foto's, de namen van de klas, op naampagina's getypt
 
 ## Startsjablonen
 
-**Bestand → Startsjablonen…** toont de sjabloonbestanden die bij Inkline horen, elk met een plaatje van de eerste pagina en een regel uitleg: **Spellingweek**, **Puzzelboekje**, **Kalender om te kleuren**, **Logica en geheimschrift** en meer. Typ in het zoekvak om er een te vinden en kies hem om ermee te beginnen. Net als bij het importeren van een sjabloonbestand vervangt hij het ontwerp en de pagina's van het boekje; je foto's, de namen van de klas en het papier blijven zoals ze zijn, en **Bewerken → Ongedaan maken** draait het terug. De woorden komen uit de taal van Inkline, dus ze passen bij elke klas.
+**Bestand → Startsjablonen…** toont de sjabloonbestanden die bij Inkline horen, elk met een plaatje van de eerste pagina en een regel uitleg: **Spellingweek**, **Puzzelboekje**, **Kalender om te kleuren**, **Logica en geheimschrift** en meer. Typ in het zoekvak om er een te vinden en kies het om ermee te beginnen. Net als bij het importeren van een sjabloonbestand vervangt het het ontwerp en de pagina's van het boekje; je foto's, de namen van de klas en het papier blijven zoals ze zijn, en **Bewerken → Ongedaan maken** draait het terug. De woorden komen uit de taal van Inkline, dus ze passen bij elke klas.
 
-Daaronder toont **Galerie (online)** sjablonen die andere leerkrachten hebben gedeeld, als je ja zegt: zie [Gedeelde sjablonen (online)](shared-templates.md).
+Daaronder toont **Galerij (online)** sjablonen die andere leerkrachten hebben gedeeld, als je ja zegt: zie [Gedeelde sjablonen (online)](shared-templates.md).
 
 ## Instellingen die blijven
 

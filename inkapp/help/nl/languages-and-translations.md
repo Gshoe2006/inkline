@@ -1,6 +1,6 @@
 # Talen en vertalingen
 
-Inkline spreekt Engels, Spaans, Frans, Portugees, Duits, Italiaans, Nederlands, Pools, Zweeds, Japans, Oekraïens, Russisch, vereenvoudigd Chinees, Koreaans, Arabisch en Hebreeuws. In het begin gebruikt het de taal van je systeem.
+Inkline spreekt Engels, Spaans, Frans, Portugees, Duits, Italiaans, Nederlands, Pools, Zweeds, Japans, Oekraïens, Russisch, vereenvoudigd Chinees, Koreaans, Arabisch en Hebreeuws. In het begin gebruikt het de taal van je systeem. Arabisch en Hebreeuws worden van rechts naar links geschreven: het hele venster wordt gespiegeld en tekstpagina's beginnen rechts.
 
 ## Een taal kiezen
 
@@ -10,6 +10,7 @@ De taal verandert meer dan het venster:
 
 - Alles wat wordt afgedrukt is vertaald: titels, opdrachten en antwoordpagina's.
 - Woordzoekers, kruiswoordpuzzels, woordladders, cryptogrammen en logicapuzzels gebruiken woorden in die taal, en schrijfbladen het alfabet ervan.
+- In het Japans en Chinees zet **Schrijfrichting** begrijpend-lezenbladen en schrijfbladen in kolommen, van rechts naar links, zoals boeken daar vaak zijn.
 - **Schrijven** kiest de schoolse schrijfletters van je taal; de lijst **Stijl** heeft er meer.
 - Deze handleiding is ook vertaald. Een pagina die nog niet vertaald is, verschijnt in het Engels.
 

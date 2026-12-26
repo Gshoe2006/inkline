@@ -18,7 +18,7 @@ Blader met de pijlen onder de opties door de exemplaren: het voorbeeld toont het
 
 ## Namen uit het systeem van de school
 
-Kies **Namen importeren…** om de namen over te nemen uit een klassenlijst die het systeem van de school exporteert: een spreadsheet (Excel, LibreOffice of CSV) of een tekstbestand met een naam per regel. Inkline vindt de kolom met voornamen (de roepnaam, als de lijst die heeft) en de achternamen, en laat de namen zien voordat er iets verandert; is de verkeerde kolom gekozen, kies dan een andere bij **Namen** of **Achternamen (optioneel)**. **Elk kind schrijven als** geeft voornamen, met de eerste letter van de achternaam waar twee kinderen hetzelfde heten, voornamen met voorletter, of volledige namen. **Deze namen gebruiken** zet ze bij **Namen**, in plaats van de namen die daar staan. Het bestand blijft waar het is, en alleen de namen worden overgenomen.
+Kies **Namen importeren…** om de namen over te nemen uit een klassenlijst die het systeem van de school exporteert: een spreadsheet (Excel, LibreOffice of CSV) of een tekstbestand met een naam per regel. Inkline vindt de kolom met voornamen (de roepnaam, als de lijst die heeft) en de achternamen, en laat de namen zien voordat er iets verandert; is de verkeerde kolom gekozen, kies dan een andere bij **Namen** of **Achternamen (optioneel)**. **Elk kind schrijven als** geeft voornamen, met de eerste letter van de achternaam als twee kinderen dezelfde voornaam hebben, voornamen met de eerste letter van de achternaam, of volledige namen. **Deze namen gebruiken** zet ze bij **Namen**, in plaats van de namen die daar staan. Het bestand blijft waar het is, en alleen de namen worden overgenomen.
 
 ## Een niveau voor elk kind
 
@@ -31,7 +31,7 @@ Elk kind kan een eigen leeftijdsniveau hebben. Typ het achter de naam, zoals Ava
 
 ## Goed om te weten
 
-- **Bingo**-kaarten zijn met exemplaren allemaal verschillend, en de antwoordpagina is het blad voor wie omroept.
+- Met exemplaren zijn alle **Bingo**-kaarten verschillend, en de antwoordpagina is de omroeplijst.
 - Stickerkaarten en oorkondes van de **Beloningskaart** schrijven de naam van elk kind op een eigen regel, dus de naamregel van de pagina is niet nodig (het vakje ervan wordt verborgen).
 - Exemplaren en namen worden in het project bewaard, maar niet in je instellingen, zodat een klassenset je de volgende dag niet verrast.
 - PDF en Afdrukken maken alle exemplaren; PNG en SVG slaan het getoonde op.
