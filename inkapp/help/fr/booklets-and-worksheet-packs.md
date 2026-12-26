@@ -3,9 +3,9 @@
 ## Un livret rapide
 
 1. Choisis un modèle dans **Créer**.
-2. Choisis **Livret** dans la barre et coche **Créer un livret de plusieurs pages**.
+2. Choisis **Livret** dans la barre latérale et coche **Créer un livret de plusieurs pages**.
 3. **Pages de dessin** règle le nombre de pages. **Plus dur à chaque page** augmente la complexité, et **Mélanger tous les modèles (sauf les pages de prénom)** fait de chaque page un modèle différent.
-4. Coche **Couverture**, **Numéros de page** et **Pages de solutions (jeux, fiches et coloriages numérotés)** comme tu veux. Le titre et la ligne pour le prénom de **Texte de la page** vont sur la couverture.
+4. Coche **Couverture**, **Numéros de page** et **Pages de solutions (jeux, fiches et coloriages magiques)** comme tu veux. Le titre et la **Ligne Prénom** de **Texte de la page** vont sur la couverture.
 
 Tourne les pages avec les flèches sous les options, ou ← et →. **Nouveau dessin pour cette page** remplace seulement la page affichée (sa solution suit), et **Revenir à l'original** la ramène.
 
@@ -13,7 +13,7 @@ Tourne les pages avec les flèches sous les options, ou ← et →. **Nouveau de
 
 **Modifier les pages une à une** liste les pages, chacune avec une petite image, pour que chaque page ait son propre modèle, ses options et sa complexité : des mots mêlés sur les animaux, puis d'autres avec tes propres mots.
 
-![Livret : la liste des pages, chacune avec son image et ses boutons](img/page-list.png)
+![Livret : la liste des pages, chacune avec son image et ses boutons](img/page-list.png)
 
 - **Ajouter une page** en ajoute une comme la dernière, avec un nouveau dessin.
 - Double-clique sur une page, ou choisis-la et appuie sur **Modifier cette page**, pour la changer avec les commandes de Créer ; **‹ Retour à la liste des pages** revient.
@@ -31,14 +31,14 @@ Ouvre **Fiches de la semaine** sur la page Livret. Choisis un **Thème**, ou **M
 
 ## Une période de fiches
 
-Mets **Semaines** au-dessus de 1 pour préparer jusqu'à huit semaines d'un coup. Le bouton crée alors ces semaines (« Créer les fiches de 6 semaines ») dans un seul livret, avec les cinq mêmes jours chaque semaine et les solutions à la fin.
+Mets **Semaines** au-dessus de 1 pour préparer jusqu'à huit semaines d'un coup. Le bouton crée alors ces semaines (« Créer les fiches de 6 semaines ») dans un seul livret, avec les cinq mêmes jours chaque semaine et les solutions à la fin.
 
 - Chaque semaine est un peu plus difficile que la précédente. La première est faite pour l'**Âge** choisi, et à la dernière les fiches sont à mi-chemin du niveau de l'âge suivant.
-- Avec un thème, chaque semaine passe au thème suivant (animaux, nourriture, espace, océan, météo, sports) : les mots croisés et les mots mêlés ont de nouveaux mots.
+- Avec un thème, chaque semaine passe au thème suivant (animaux, nourriture, espace, océan, météo, sports) : les mots croisés et les mots mêlés ont de nouveaux mots.
 - Avec les mots fréquents, chaque semaine a douze mots que la période n'a pas encore utilisés. Quand tous ont eu leur semaine, la liste recommence dans un autre ordre, et les dernières semaines révisent les premières.
 - Avec **Mots de dictée**, mets un **;** entre les mots de chaque semaine, par exemple `chat, rat, plat; lune, dune, une`. La période a autant de semaines que tu en as écrit, jusqu'à **Semaines**.
 
-Un livret a au plus 40 pages : une période a donc au plus huit semaines. Comme pour une seule semaine, tu peux ensuite modifier n'importe quelle page dans la liste des pages.
+Un livret a au plus 40 pages : une période a donc au plus huit semaines. Comme pour une seule semaine, tu peux ensuite modifier n'importe quelle page dans la liste des pages.
 
 ## Un livret à plier et agrafer
 

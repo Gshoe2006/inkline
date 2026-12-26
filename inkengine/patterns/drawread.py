@@ -70,7 +70,7 @@ READ_SENTENCES = {
         ["Un gros ballon rouge.", "Un chat sur un tapis.", "Le soleil est chaud.", "Un poisson dans un bocal.",
          "Deux pommes vertes.", "Un chien avec un chapeau.", "Un bateau sur la mer.", "Trois étoiles jaunes.",
          "Un oiseau dans un arbre.", "Une petite voiture bleue.", "Un canard dans une mare.", "Un gâteau avec des bougies."],
-        ["Un ballon rouge est sous un grand arbre.", "Une fille fait voler un cerf-volant sur une colline.",
+        ["Un ballon rouge est sous un grand arbre.", "Une fille fait voler un cerf-volant sur une colline où il y a du vent.",
          "Deux chats dorment sur un canapé bleu.", "Un bonhomme de neige porte un chapeau et une longue écharpe.",
          "Une fusée vole près de la lune et des étoiles.", "Une grenouille est assise sur une feuille au milieu d'une mare.",
          "Il y a quatre fleurs dans un pot près de la fenêtre.", "Un garçon mange une glace sur la plage.",

@@ -3,12 +3,12 @@
 Imprime n'importe quel dessin ou photo en grand, sur plusieurs feuilles de papier ordinaire, pour un mur ou la porte de la classe.
 
 1. Crée le dessin dans **Créer**, ou ouvre une photo dans **Photo**.
-2. Choisis **Affiche** dans la barre et coche **L'imprimer en grand, sur plusieurs feuilles**.
+2. Choisis **Affiche** dans la barre latérale et coche **L'imprimer en grand, sur plusieurs feuilles**.
 3. Choisis les **Feuilles** : de 2 en largeur × 1 jusqu'à 4 × 4. L'aide en dessous dit la taille de l'affiche.
-4. Choisis un **Chevauchement** : ¼ in, ½ in ou aucun. Le chevauchement est une bande imprimée sur les deux feuilles voisines, pour les aligner et coller par-dessus.
+4. Choisis un **Chevauchement** : ¼ po, ½ po ou aucun. Le chevauchement est une bande imprimée sur les deux feuilles voisines, pour les aligner et coller par-dessus.
 5. **Imprimer…** ou enregistre un **PDF**.
 
-![Affiche : L'imprimer en grand, sur plusieurs feuilles, avec Feuilles et Chevauchement](img/poster.png)
+![Affiche : L'imprimer en grand, sur plusieurs feuilles, avec Feuilles et Chevauchement](img/poster.png)
 
 Chaque feuille porte une étiquette (A1, A2…) et des traits de coupe. Coupe le long des traits, aligne les feuilles voisines grâce à la bande commune, puis assemble-les par l'arrière avec du ruban adhésif ou de la colle.
 

@@ -126,14 +126,14 @@ nubes muros plato plata playa pluma llama llave carta tarta parte pasta pista co
 punta junta junto juego fuego luego lento lente gente verde perla perro burro barro barra cerdo dulce noche leche
 """,
     "fr": """
-air ami art bac bal bar bas bec bol bon bus cas col cou don dos dur fer feu fil fin fou ile jeu jus lac lin lit
+air ami art bac bal bar bas bec bol bon bus cas col cou don dos dur fer feu fil fin fou île jeu jus lac lin lit
 loi mal mer moi mon mot mur nez nid nom non nul oie par pas peu pin pot pou pur rat roi rue sac sec sel sol son
 sur tas toi ton tri vol vue
 bain bord bout boue cave chat char chou clou coup cour dame dent dose dune fait fort four gain gare joue jour lame
-lait lave loup lune main mare mere mont mort mots mule nain nous page pain pare pere pont port pose poux rame rare
+lait lave loup lune main mare mère mont mort mots mule nain nous page pain pare père pont port pose poux rame rare
 robe roue rose rive sain sort sous tard tour tout vain vent vous vrai pore pois mois noix voix bois rois loin soin
-foin coin lion pion fil mine fine pile file ride rire dire lire cire pire bise mise rose
-arbre balle belle bulle cable carte carpe corde corne fable ferme forme fleur livre libre linge lourd porte poire
+foin coin lion pion mine fine pile file ride rire dire lire cire pire bise mise
+arbre balle belle bulle câble carte carpe corde corne fable ferme forme fleur livre libre linge lourd porte poire
 pomme rouge sable singe songe table terre verre verte salle selle ville mille fille bille quille cache vache tache
 poche roche biche niche mouche bouche douche louche
 """,
