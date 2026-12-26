@@ -42,6 +42,11 @@ concurrency:
   group: release
   cancel-in-progress: false
 
+env:
+  # Rust 1.101.0 (December 2026) crashes compiling the numpy crate on Windows (an internal compiler error),
+  # so releases build with the last version that worked. Raise it once a fixed Rust is out.
+  RUST_TOOLCHAIN: "1.100.1"
+
 jobs:
   check:
     runs-on: ubuntu-24.04
@@ -186,7 +191,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@master   # pinned: see RUST_TOOLCHAIN
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
 
       # the optional Rust module, for this processor, needing no newer glibc than the package asks for
       - name: Build inkline_fast
@@ -228,7 +235,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@master   # pinned: see RUST_TOOLCHAIN
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
 
       - name: Build inkline_fast
         run: |
@@ -436,7 +445,9 @@ jobs:
           python -m pip install PySide6-Essentials==6.12.0 shiboken6==6.12.0 numpy==2.3.5 pyinstaller
           choco install innosetup -y --no-progress
 
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@master   # pinned: see RUST_TOOLCHAIN
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
 
       - name: Build and install inkline_fast (the optional Rust module, which PyInstaller then bundles)
         run: |
@@ -703,8 +714,9 @@ jobs:
           echo "PY=$PY" >> "$GITHUB_ENV"
 
       # the optional Rust module, for the app's processors (both, in one universal2 library, for the universal app)
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@master   # pinned: see RUST_TOOLCHAIN
         with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
           targets: ${{ matrix.arch == 'universal' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
 
       - name: Build and install inkline_fast

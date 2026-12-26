@@ -183,7 +183,7 @@ def test_the_release_builds_it_for_each_package_and_their_self_tests_require_it(
     assert "--max-glibc ${{ matrix.arch == 'x86_64' && '2.34' || '2.39' }}" in job["rpm"]
     assert "dnf install" in job["rpm"] and " cargo rust gcc" in job["rpm"]
     for name in ("deb", "appimage", "windows", "macos"):
-        assert "uses: dtolnay/rust-toolchain@stable" in job[name], name
+        assert "uses: dtolnay/rust-toolchain@" in job[name] and "toolchain: ${{ env.RUST_TOOLCHAIN }}" in job[name], name
     assert "INKLINE_EXPECT_FAST=1" in job["rpm-opensuse"] and "INKLINE_EXPECT_FAST=1" in job["snap"]
     assert 'python packaging/build_fast.py --out "$env:RUNNER_TEMP\\wheels" --install' in job["windows"]
     assert job["windows"].count('INKLINE_EXPECT_FAST: "1"') == 2           # the installed app and the portable one
