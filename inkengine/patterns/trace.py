@@ -60,7 +60,7 @@ HANDS = {"auto": "Your language's school style", "gb": "England", "us-trad": "Un
 UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 DIGITS = "0123456789"
 DEFAULT_WORDS = {"en": ["cat", "dog", "sun", "tree"], "es": ["gato", "perro", "sol", "árbol"],
-                 "fr": ["chat", "chien", "soleil", "arbre"], "pt": ["gato", "bola", "sol", "árvore"],
+                 "fr": ["chat", "chien", "soleil", "arbre"], "pt": ["gato", "cachorro", "sol", "árvore"],
                  "de": ["Katze", "Hund", "Sonne", "Baum"], "it": ["gatto", "cane", "sole", "albero"],
                  "nl": ["kat", "hond", "zon", "boom"], "pl": ["kot", "pies", "słońce", "drzewo"],
                  "sv": ["katt", "hund", "sol", "träd"], "ja": ["ねこ", "いぬ", "はな", "やま"],

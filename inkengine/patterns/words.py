@@ -128,7 +128,7 @@ THEMES_PT = {
               "rosa margarida joaninha minhoca coelho girassol tulipa piquenique lagarta verde",
     "summer": "verão praia sol mar areia sorvete piscina férias chapéu óculos calor toalha balde concha onda "
               "castelo bermuda chinelo picolé melancia coco pipa barco suco",
-    "sight1": "uma casa mamãe papai sol bola pato gato cão vovó vovô dedo mão água leite azul vermelho amarelo "
+    "sight1": "uma casa mamãe papai sol bola pato gato cachorro vovó vovô dedo mão água leite azul vermelho amarelo "
               "menino menina amigo olha come dia lua rua sim não",
     "sight2": "que com por para mas mais muito está são tem logo quando onde aqui ali hoje bem grande feliz bonito "
               "novo todo pouco outro fazer dizer ver dar",

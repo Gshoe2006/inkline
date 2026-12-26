@@ -290,7 +290,7 @@ THEMES_PT = {
               "para ganhar; bola: Redonda, você chuta ou joga; time: Jogadores que jogam juntos; medalha: Prêmio "
               "para quem vence; judô: Luta com faixa e quimono",
     "autumn": "folha: Cai da árvore no outono; abóbora: Grande e laranja; colheita: Quando se recolhe o que "
-              "plantou; maçã: Fruta colhida no outono; esquilo: Guarda nozes para o inverno; noz: O esquilo adora; "
+              "se plantou; maçã: Fruta colhida no outono; esquilo: Guarda nozes para o inverno; noz: O esquilo adora; "
               "vento: Faz as folhas voarem; galho: Parte da árvore que segura as folhas; árvore: Tem tronco e "
               "galhos; cogumelo: Nasce no chão úmido da floresta; espantalho: Assusta os passarinhos na plantação; "
               "casaco: Vestimos quando esfria; chuva: Água que cai das nuvens; marrom: A cor das folhas secas; "
@@ -313,7 +313,7 @@ THEMES_PT = {
               "faz mel; jardim: Lugar com plantas e flores; semente: Plantada, vira uma planta; broto: Planta bem "
               "novinha; ninho: Casa do passarinho; pássaro: Tem penas e canta; grama: Verde e cobre o chão; pétala: "
               "Parte colorida da flor; joaninha: Vermelha com bolinhas pretas; minhoca: Mora debaixo da terra; "
-              "girassol: Flor amarela que segue o sol; tulipa: Flor em forma de copo; lagarta: Vira borboleta; "
+              "girassol: Planta alta e amarela que acompanha a luz do dia; tulipa: Flor em forma de copo; lagarta: Vira borboleta; "
               "primavera: A estação das flores; coelho: Tem orelhas compridas e pula; chuva: Ajuda as plantas a "
               "crescer; regador: Usado para molhar as plantas",
     "summer": "praia: Lugar com areia e mar; sol: Brilha forte no verão; mar: Água salgada com ondas; areia: Dá "

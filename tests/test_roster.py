@@ -24,6 +24,12 @@ def test_a_schools_export_gives_first_names_with_an_initial_where_two_are_alike(
     assert _names(SIMS.encode(), "full") == ["Ava Smith", "Ben Jones", "Ava Brown"]
 
 
+def test_a_brazilian_export_uses_the_nome_social():
+    data = "Nome,Sobrenome,Nome social\nGabriel,Souza,Gabi\nLucas,Lima,\n".encode()
+    assert _names(data) == ["Gabi", "Lucas"]   # the nome social; Lima has none: his registered name
+    assert _names(data, "full") == ["Gabi Souza", "Lucas Lima"]
+
+
 @pytest.mark.parametrize("data, expect", [
     (b"Ava Smith\nBen Jones\n", ["Ava", "Ben"]),                                   # a plain list
     (b"Smith, Ava\nJones, Ben\n", ["Ava", "Ben"]),                                 # surname first
