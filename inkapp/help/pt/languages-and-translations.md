@@ -1,6 +1,6 @@
 # Idiomas e traduções
 
-O Inkline fala inglês, espanhol, francês, português, alemão, italiano, holandês, polonês, sueco, japonês, ucraniano, russo, chinês simplificado, coreano, árabe e hebraico. No início, ele usa o idioma do seu sistema.
+O Inkline fala inglês, espanhol, francês, português, alemão, italiano, holandês, polonês, sueco, japonês, ucraniano, russo, chinês simplificado, coreano, árabe e hebraico. No início, ele usa o idioma do seu sistema. O árabe e o hebraico são escritos da direita para a esquerda: a janela inteira fica espelhada, e as páginas de texto começam pela direita.
 
 ## Escolher um idioma
 
@@ -10,6 +10,7 @@ O idioma muda mais do que a janela:
 
 - Tudo o que é impresso é traduzido: títulos, instruções e páginas de respostas.
 - Caça-palavras, palavras cruzadas, escadas de palavras, criptogramas e problemas de lógica usam palavras desse idioma, e as atividades de caligrafia o alfabeto dele.
+- Em japonês e chinês, **Direção da escrita** nas atividades de interpretação de texto e de caligrafia escreve o texto em colunas, da direita para a esquerda, como costumam ser os livros nesses idiomas.
 - **Caligrafia** escolhe o estilo escolar de letra cursiva do seu idioma; a lista **Estilo** tem outros.
 - Este guia também é traduzido. Uma página ainda não traduzida aparece em inglês.
 

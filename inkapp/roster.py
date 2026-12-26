@@ -32,7 +32,8 @@ STYLE_NAMES = {"first": "First names (with an initial where two are alike)",
 
 # header words, folded (lower case, no accents or punctuation), in Inkline's languages
 PREFERRED = {"preferred first name", "preferred name", "preferred forename", "known as", "chosen name", "nickname",
-             "rufname", "prenom usuel", "nombre preferido", "roepnaam", "tilltalsnamn"}
+             "rufname", "prenom usuel", "nombre preferido", "nome social", "nome preferido",
+             "roepnaam", "tilltalsnamn"}
 FIRST = {"first name", "firstname", "first", "given name", "given names", "forename", "forenames", "legal forename",
          "legal first name", "student first name", "pupil first name", "vorname", "prenom", "nombre", "nombres",
          "nome", "voornaam", "imie", "primeiro nome", "fornamn", "имя", "імя", "ім'я", "名", "名前", "이름",

@@ -7,8 +7,8 @@
 Escolha **Imprimir** na barra e abra **Papel**:
 
 - **Tamanho**: Carta ou A4. **Orientação**: retrato ou paisagem.
-- **Margem**: a borda branca em volta do desenho, de ¼ in a 1 in.
-- **Resolução**: **150 ppp** é mais rápido; **300 ppp** é mais nítido.
+- **Margem**: a borda branca em volta do desenho, de ¼ pol a 1 pol.
+- **Resolução**: **150 dpi** é mais rápido; **300 dpi** é mais nítido.
 - **Papel creme na tela e nos PDFs (a impressão continua em papel branco)**: um tom mais suave para os olhos.
 - **Imprimir ou salvar só**: em um livreto ou livro de fotos, digite as páginas que você quer, como `3-5, 8, capa` ou `respostas`. Deixe vazio para todas. Não fica guardado, para que uma reimpressão não encurte uma impressão seguinte sem você perceber.
 
@@ -18,7 +18,7 @@ Isso vale para o desenho aberto agora. **Editar → Configurações…** escolhe
 
 ## As bordas da sua impressora
 
-A maioria das impressoras não imprime até a borda do papel. Escolha a sua impressora em **Editar → Configurações… → Impressão → Impressora**: a visualização passa a hachurar a borda que ela não alcança, e se o desenho entrar nela, **Papel** avisa e diz qual **Margem** basta.
+A maioria das impressoras não imprime até a borda do papel. Escolha a sua impressora em **Editar → Configurações… → Impressão → Impressora**: a prévia passa a hachurar a borda que ela não alcança, e se o desenho entrar nela, **Papel** avisa e diz qual **Margem** basta.
 
 ## Frente e verso
 
@@ -35,7 +35,7 @@ Para imprimir juntas as folhas da semana, faça cada uma e escolha **Arquivo →
 
 ## A página de teste da impressora
 
-**Exibir → Página de teste da impressora** mostra uma página com quadrados e réguas em tamanho real, marcas das margens, todos os estilos de pontilhado e tamanhos de ponto, e todas as espessuras de linha. Imprima a 100% ("Tamanho real") e meça os quadrados com uma régua: se o tamanho estiver errado, desligue "Ajustar à página" ou "Escala" na janela de impressão. Escolha de novo para voltar ao seu desenho.
+**Exibir → Página de teste da impressora** mostra uma página com quadrados e réguas em tamanho real, marcas das margens, todos os estilos de pontilhado e tamanhos de ponto, e todas as espessuras de linha. Imprima a 100% (“Tamanho real”) e meça os quadrados com uma régua: se o tamanho estiver errado, desligue “Ajustar à página” ou “Escala” na janela de impressão. Escolha de novo para voltar ao seu desenho.
 
 ## Salvar em vez de imprimir
 

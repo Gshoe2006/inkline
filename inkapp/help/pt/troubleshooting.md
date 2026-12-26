@@ -2,7 +2,7 @@
 
 ## A borda do desenho sai cortada
 
-A sua impressora não alcança a borda do papel. Escolha a impressora em **Editar → Configurações… → Impressão → Impressora**: a visualização hachura a borda que ela não alcança, e **Imprimir → Papel** diz qual **Margem** basta. Escolha essa margem.
+A sua impressora não alcança a borda do papel. Escolha a impressora em **Editar → Configurações… → Impressão → Impressora**: a prévia hachura a borda que ela não alcança, e **Imprimir → Papel** diz qual **Margem** basta. Escolha essa margem.
 
 ## A página sai pequena ou grande demais
 
@@ -16,19 +16,19 @@ Imprima em frente e verso, virando pela borda curta, e mantenha as folhas na ord
 
 Labirintos de palavras e páginas de nome usam as fontes instaladas no seu computador, então as letras podem ficar um pouco diferentes de um computador para outro. As fontes de caligrafia e de Mais fácil de ler vêm com o Inkline, e os PDFs levam as fontes que usam, então um PDF fica igual em qualquer lugar.
 
-Se o texto em japonês aparecer como quadrados vazios (□), nenhuma fonte japonesa foi encontrada. O Inkline vem com a Noto Sans JP, mas alguns pacotes a removem: instale uma fonte japonesa como a Noto Sans CJK JP (no Linux, o pacote fonts-noto-cjk) e reinicie o Inkline.
+Textos em japonês, chinês ou coreano aparecem como quadrados vazios (□) quando nenhuma fonte para eles é encontrada. O Inkline vem com a Noto Sans JP, SC e KR, mas alguns pacotes as deixam de fora: instale a Noto Sans CJK (no Linux, o pacote fonts-noto-cjk) e reinicie o Inkline.
 
 ## Atualizações
 
 Na primeira abertura, o Inkline pergunta se deve procurar atualizações. **Ajuda → Procurar atualizações…** procura agora, e **Ajuda → Procurar atualizações automaticamente** escolhe quando: **Nunca**, **Ao abrir o Inkline**, ou também com o Inkline fechado. Quando há uma versão nova, escolha **Atualizar agora**, **Novidades**, **Mais tarde** ou **Ignorar esta versão**.
 
-- "Não foi possível procurar atualizações": confira a conexão com a internet e tente de novo.
+- "Não foi possível procurar atualizações": verifique a conexão com a internet e tente de novo.
 - Um Flatpak, um Snap ou uma cópia executada a partir do código-fonte é atualizado por eles, não pelo Inkline: ele abre a página da versão.
 - **Ajuda → Novidades** mostra o que mudou nesta versão.
 
 ## O Inkline está lento
 
-Livretos, pôsteres e conjuntos para a turma grandes demoram para ser desenhados: uma mensagem mostra o andamento, e **Cancelar** (ou Esc) interrompe. **150 ppp** em **Imprimir → Papel → Resolução** desenha mais rápido.
+Livretos, pôsteres e conjuntos para a turma grandes demoram para ser desenhados: uma mensagem mostra o andamento, e **Cancelar** (ou Esc) interrompe. **150 dpi** em **Imprimir → Papel → Resolução** desenha mais rápido.
 
 ## As configurações parecem estranhas
 
@@ -36,7 +36,7 @@ Livretos, pôsteres e conjuntos para a turma grandes demoram para ser desenhados
 
 ## Passatempos de projetos antigos
 
-Projetos, modelos e configurações salvos no Inkline 6.6 ou anterior mostram exatamente os mesmos passatempos de sempre. O Inkline 7.0 cria os kakuros de um jeito um pouco diferente: depois de **Novo desenho**, os kakuros de um projeto antigo são criados do novo jeito, com outros números iniciais. Todos os outros passatempos são criados como antes.
+Projetos, moldes e configurações salvos no Inkline 6.6 ou anterior mostram exatamente os mesmos passatempos de sempre. O Inkline 7.0 cria os kakuros de um jeito um pouco diferente: depois de **Novo desenho**, os kakuros de um projeto antigo são criados do novo jeito, com outros números iniciais. Todos os outros passatempos são criados como antes.
 
 ## Ainda com problemas?
 

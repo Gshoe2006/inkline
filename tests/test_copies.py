@@ -1,5 +1,6 @@
 """Print and Save PDF of several copies of a single page, each with its own design or alike."""
 
+import threading
 import pytest
 from dataclasses import replace
 from PySide6.QtWidgets import QApplication
@@ -726,7 +727,8 @@ def test_class_names_reach_a_sticker_chart_without_the_name_line(win):
     assert not sb.copies_hint.text().startswith("To write the names")
     seen = []
     real = reward.draw
-    reward.draw = lambda *a, **k: seen.append(k.get("filled_name")) or real(*a, **k)
+    here = threading.get_ident()   # only this test's drawing: the window's preview may draw on its own thread meanwhile
+    reward.draw = lambda *a, **k: (threading.get_ident() == here and seen.append(k.get("filled_name"))) or real(*a, **k)
     try:
         from inkengine import patterns
         patterns.GENERATORS["reward"], keep = reward.draw, patterns.GENERATORS["reward"]
