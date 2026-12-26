@@ -6,6 +6,82 @@ To release a new version, add a section headed `## <version>` (the same text as 
 pull request that bumps `VERSION`. When it merges, `.github/workflows/release.yml` builds the packages
 and publishes a GitHub Release with that section as its notes.
 
+## 8.3.2 - 2026-12-26
+
+Better German, Spanish and French. We checked every word Inkline shows in these three languages against the English, and fixed the mistakes we found. Your settings and projects are unchanged.
+
+### Fixed
+
+- **Wrong meanings.** For example:
+  - The Calcudoku description said its cages make "a calculation" (German) instead of adding up to a total.
+  - "Halftone" read as "midtones" (French).
+  - The coordinate grid said "join the dots" (Spanish).
+  - Crossword clues gave their answers away in all three languages.
+- **The same thing now has one name** in each language:
+  - German: Schwierigkeit, Strg/Umschalt.
+  - Spanish: **Tipo** for the kind of puzzle, so Diseño now only means a design.
+  - French: Gabarit for templates.
+- **French says "tu" everywhere.** About 40 messages used "vous".
+- **Spanish uses words understood everywhere,** in Spain and Latin America: computadora, crayones, adhesivos, Batalla naval. Searching "hundir la flota" still finds Battleships.
+- **The user guide in all three languages** is up to date with the English. Several pages had been translated from an older version and were missing sentences.
+- **Puzzle word lists** lost a few wrong or region-only words, such as "rocío" (dew) for mist, and "costume" (a man's suit) for a fancy-dress costume.
+
+No native speaker has checked these yet. If you speak German, Spanish or French, **Help → Help translate Inkline** shows each translation beside the English, so you can correct it.
+
+Some German, Spanish and French pages come out a little differently: puzzle words, clues and instructions have changed. So Inkengine is now 4.0.0 (**Help → About Inkline**, `inkline --version`). Pages in other languages are drawn exactly as before.
+
+### Upgrading
+
+Nothing changes in what Inkline needs. Your presets, settings, projects, recent files and printer carry over. If you have 5.6 or later, Inkline offers this update itself (**Help → Check for updates…**); otherwise, install it as below.
+
+**Windows**
+Run `inkline-8.3.2-windows-setup.exe`, or unzip `inkline-8.3.2-windows-portable.zip` and run `Inkline\Inkline.exe`.
+
+**macOS**
+Open `inkline-8.3.2-macos.dmg` and drag Inkline to Applications. It isn't signed by Apple yet, so the first time, Control-click Inkline and choose **Open**.
+
+**Debian / Ubuntu / Linux Mint / Pop!_OS / Raspberry Pi OS**
+```sh
+sudo apt install ./inkline_8.3.2-1_amd64.deb     # or _arm64.deb on ARM64
+```
+
+**Fedora / openSUSE**
+```sh
+sudo dnf install ./inkline-8.3.2-1.x86_64.rpm    # or .aarch64.rpm; openSUSE: sudo zypper install --allow-unsigned-rpm …
+```
+
+**Arch / CachyOS / Manjaro**
+```sh
+sudo pacman -U inkline-8.3.2-1-any.pkg.tar.zst
+```
+
+**Snap**
+```sh
+sudo snap install --dangerous ./inkline_8.3.2_amd64.snap   # or _arm64.snap
+```
+
+**Any distro, nothing installed**
+```sh
+chmod +x inkline-8.3.2-x86_64.AppImage && ./inkline-8.3.2-x86_64.AppImage   # or -aarch64.AppImage
+```
+
+**Any other distro**
+```sh
+sh inkline-8.3.2.run            # or --system for every user
+```
+
+**Flatpak**
+```sh
+flatpak install --user inkline-8.3.2.flatpak
+```
+
+**Android** (phones and tablets with Android 9 or later)
+Download `inkline-8.3.2-android-aarch64.apk` on the phone (`-x86_64.apk` for an emulator or a Chromebook with an Intel or AMD processor) and open it. Android asks once to allow installing apps from your browser or file manager.
+
+### Found a problem?
+
+Please open an issue saying what you did, what you expected, and what happened. Include your system (distro, Windows or macOS version), and the printer if it's about printing.
+
 ## 8.3.1 - 2026-12-14
 
 Small fixes to 8.3.0. Your pages, settings and projects are unchanged.
