@@ -18,6 +18,6 @@ Skriv orden, välj sedan **Spara de här orden som en lista…** i samma knapp o
 
 ## Läsnivå
 
-Under ett fält där du skriver sidans egna meningar eller ord står det hur svåra de är att läsa. Från ett par meningar ger anteckningen deras läsnivå i Inklines åldrar, mätt mot Inklines egna lästexter, och säger om den är svårare eller lättare än åldern som valts under **Ålder**. Med en ålder vald nämner den också ord som kan vara svåra för den åldern: långa ord som inte finns bland högfrekventa ord, ordjaktens teman eller lästexterna för den åldern. Namn hoppas över. Det är en vägledning, inte en regel: en stavningslista kan vara svårare med flit.
+Under ett fält där du skriver sidans egna meningar eller ord står det hur svåra de är att läsa. Från ett par meningar och uppåt ger anteckningen deras läsnivå i Inklines åldrar, mätt mot Inklines egna lästexter, och säger om den är svårare eller lättare än åldern som valts under **Ålder**. Med en ålder vald nämner den också ord som kan vara svåra för den åldern: långa ord som inte finns bland de vanliga orden, ordsökningens teman eller lästexterna för den åldern. Namn hoppas över. Det är en vägledning, inte en regel: en stavningslista kan vara svårare med flit.
 
 Se också: [Mönster](patterns.md), [Projekt och förinställningar](projects-and-presets.md).

@@ -19,7 +19,7 @@ Medan det finns osparat arbete håller Inkline en kopia i sin inställningsmapp,
 **Förinställningar** i verktygsfältet öppnar en panel med utgångspunkter:
 
 - Under **— Inbyggda —**: färdiga inställningar som **Målarbild, tjocka linjer**, **Labyrinthäfte med facit**, **Arbetsbladspaket: en vecka, med facit**, **Målarbild av foto** och **Väggaffisch 3 × 3**. Att välja en ändrar bara det den gäller.
-- **Börja om (standard)** ställer tillbaka alla alternativ till hur Inkline startar.
+- **Börja från början (standardvärden)** ställer tillbaka alla alternativ till hur Inkline startar.
 - För att behålla dina egna skriver du ett namn i **Namn för nuvarande inställningar** och trycker på **Spara**. Den hamnar under **— Sparade —**; välj den och tryck på **Ta bort** för att ta bort den.
 
 ![Panelen Förinställningar](img/presets.png)
@@ -30,11 +30,11 @@ För att ge en sparad förinställning till någon annan väljer du den och tryc
 
 ## Dela mallar
 
-En mall är en liten fil att ge till en annan lärare eller förälder: mönstret och ett häftes sidor, som en utgångspunkt.
+En mall är en liten fil att ge till en annan lärare eller förälder: motivet och ett häftes sidor, som en utgångspunkt.
 
 - **Arkiv → Exportera mall…** sparar det som är öppet nu som en `.inklinetemplate`-fil. Ge den ett namn och, om du vill, en **Beskrivning (valfritt)**, och tryck sedan på **Exportera…**.
 - För att dela en av dina förinställningar väljer du den under **— Sparade —** och trycker på **Dela…**.
-- **Arkiv → Importera mall…** öppnar en mall. Inkline säger vad den innehåller innan den ersätter mönstret och häftets sidor; kryssa i **Lägg till i Förinställningar** för att behålla den där också. **Redigera → Ångra** tar tillbaka det.
+- **Arkiv → Importera mall…** öppnar en mall. Inkline säger vad den innehåller innan den ersätter motivet och häftets sidor; kryssa i **Lägg till i Förinställningar** för att behålla den där också. **Redigera → Ångra** tar tillbaka det.
 
 En mall utelämnar dina foton, klassens namn, namn som skrivits på namnsidor, och pappersstorlek, marginal och upplösning: den som importerar den behåller sina egna. Ett projekt behåller allt, så behåll projekt för dig själv och dela mallar.
 
@@ -46,7 +46,7 @@ Under dem visar **Galleri (online)** mallar som andra lärare har delat, om du s
 
 ## Inställningar som följer med
 
-Inkline kommer ihåg dina senaste inställningar och ditt senaste mönster till nästa gång, och **Redigera → Inställningar…** behåller det som nya projekt börjar med: papper, skrivaren, vad Ctrl+E sparar, uppdateringar, språk och utseende.
+Inkline kommer ihåg dina senaste inställningar och ditt senaste motiv till nästa gång, och **Redigera → Inställningar…** behåller det som nya projekt börjar med: papper, skrivaren, vad Ctrl+E sparar, uppdateringar, språk och utseende.
 
 ## Ångra
 

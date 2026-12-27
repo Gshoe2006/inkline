@@ -2,10 +2,10 @@
 
 ## Tangentbordet
 
-Tabb går från listen genom alternativen till verktygsfältet och förhandsvisningen, och kontrollen som har fokus har en ram i alla teman. **Hjälp → Kortkommandon** listar alla kortkommandon. De vanligaste:
+Tabb går från sidofältet genom alternativen till verktygsfältet och förhandsvisningen, och kontrollen som har fokus har en ram i alla teman. **Hjälp → Kortkommandon** listar alla kortkommandon. De vanligaste:
 
 - Ctrl+1 till Ctrl+5: **Skapa**, **Foto**, **Häfte**, **Affisch** eller **Skriv ut**.
-- Ctrl+N: ett nytt mönster. Ctrl+Shift+M: fler mönster att välja mellan.
+- Ctrl+N: ett nytt motiv. Ctrl+Shift+M: fler motiv att välja mellan.
 - Ctrl+P: skriv ut. Ctrl+E: spara en PDF. Ctrl+S: spara projektet.
 - Ctrl+Z och Ctrl+Shift+Z: ångra och gör om.
 - ← och →: ett häftes sidor. Esc: stoppa utskrift eller sparande.
@@ -27,7 +27,7 @@ Varje knapp, lista, reglage och kryssruta har ett namn på ditt språk, och för
 ## Sidor som är lättare att läsa
 
 - **Lättare att läsa**, under **Sidtext**, skriver ut sidans text med Atkinson Hyperlegible Next (gjort för läsare med nedsatt syn, och rekommenderat vid dyslexi), med bokstäver och ord längre isär.
-- **Stor stil**, också under **Sidtext**, gör sidans text hälften så stor till och linjerna kraftigare. Ett mönster vars ord eller tal står i små rutor, som ett långt räkneblad eller ett stort ordsök, får färre och större rutor, så att texten håller ungefär 16 punkter, den storlek som riktlinjer för stor stil anger.
+- **Stor stil**, också under **Sidtext**, gör sidans text 50 % större och linjerna kraftigare. Ett mönster vars ord eller tal står i små rutor, som ett långt räkneblad eller en stor ordsökning, får färre och större rutor, så att texten håller ungefär 16 punkter, den storlek som riktlinjer för stor stil anger.
 - **Krämfärgat papper**, under **Skriv ut → Papper**, tonar sidan på skärmen och i PDF-filer; Skriv ut använder fortfarande vitt papper.
 
 Se också: [Pekskärmar och surfplattor](touch-screens-and-tablets.md).
