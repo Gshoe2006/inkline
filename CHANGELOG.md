@@ -6,6 +6,83 @@ To release a new version, add a section headed `## <version>` (the same text as 
 pull request that bumps `VERSION`. When it merges, `.github/workflows/release.yml` builds the packages
 and publishes a GitHub Release with that section as its notes.
 
+## 8.3.3 - 2026-12-27
+
+Better Portuguese, Italian, Dutch and Polish. As with German, Spanish and French in 8.3.2, we checked every word Inkline shows in these languages against the English and fixed the mistakes we found. Your settings and projects are unchanged.
+
+### Fixed
+
+- **One word, one meaning.** Each of these languages used a single word for several things:
+  - Portuguese: Modelo meant pattern, frames and template. A pattern is now **Tipo**.
+  - Italian: Schema meant template, frames, story map and ten frames. Now it means only template.
+  - Polish: Wzór meant both design and pattern. A design is now **Rysunek**, and "projekt" means only a saved project.
+  - Dutch: the gallery, complexity and templates each had two names. Now each has one.
+- **Wrong meanings, fixed.** For example:
+  - Italian showed a stray "(F)" in the Print queue menu item.
+  - Dutch called a bug report an "error message".
+  - Polish told users any letters work in word lists, when letters like ą and ł are the ones refused.
+  - Several crossword clues gave their answers away.
+- **Polish grammar.** Sentences with a number now read correctly for any number. The wording no longer assumes the user is a man.
+- **Portuguese** is Brazilian Portuguese throughout. Class lists now recognize the **nome social** column that Brazilian school systems export.
+- **The user guide** in all four languages is up to date with the English. Several pages had been translated from an older version and were missing sentences.
+- **Back to quick booklet** named its checkboxes wrongly in every language, English included. It now uses their real names.
+
+No native speaker has checked these yet. If you speak one of these languages, **Help → Help translate Inkline** shows each translation beside the English, so you can correct it.
+
+Some Portuguese, Italian, Dutch and Polish pages come out a little differently: puzzle words, clues and instructions have changed. So Inkengine is now 5.0.0 (**Help → About Inkline**, `inkline --version`). Pages in other languages are drawn exactly as in 8.3.2.
+
+### Upgrading
+
+Nothing changes in what Inkline needs. Your presets, settings, projects, recent files and printer carry over. If you have 5.6 or later, Inkline offers this update itself (**Help → Check for updates…**); otherwise, install it as below.
+
+**Windows**
+Run `inkline-8.3.3-windows-setup.exe`, or unzip `inkline-8.3.3-windows-portable.zip` and run `Inkline\Inkline.exe`.
+
+**macOS**
+Open `inkline-8.3.3-macos.dmg` and drag Inkline to Applications. It isn't signed by Apple yet, so the first time, Control-click Inkline and choose **Open**.
+
+**Debian / Ubuntu / Linux Mint / Pop!_OS / Raspberry Pi OS**
+```sh
+sudo apt install ./inkline_8.3.3-1_amd64.deb     # or _arm64.deb on ARM64
+```
+
+**Fedora / openSUSE**
+```sh
+sudo dnf install ./inkline-8.3.3-1.x86_64.rpm    # or .aarch64.rpm; openSUSE: sudo zypper install --allow-unsigned-rpm …
+```
+
+**Arch / CachyOS / Manjaro**
+```sh
+sudo pacman -U inkline-8.3.3-1-any.pkg.tar.zst
+```
+
+**Snap**
+```sh
+sudo snap install --dangerous ./inkline_8.3.3_amd64.snap   # or _arm64.snap
+```
+
+**Any distro, nothing installed**
+```sh
+chmod +x inkline-8.3.3-x86_64.AppImage && ./inkline-8.3.3-x86_64.AppImage   # or -aarch64.AppImage
+```
+
+**Any other distro**
+```sh
+sh inkline-8.3.3.run            # or --system for every user
+```
+
+**Flatpak**
+```sh
+flatpak install --user inkline-8.3.3.flatpak
+```
+
+**Android** (phones and tablets with Android 9 or later)
+Download `inkline-8.3.3-android-aarch64.apk` on the phone (`-x86_64.apk` for an emulator or a Chromebook with an Intel or AMD processor) and open it. Android asks once to allow installing apps from your browser or file manager.
+
+### Found a problem?
+
+Please open an issue saying what you did, what you expected, and what happened. Include your system (distro, Windows or macOS version), and the printer if it's about printing.
+
 ## 8.3.2 - 2026-12-26
 
 Better German, Spanish and French. We checked every word Inkline shows in these three languages against the English, and fixed the mistakes we found. Your settings and projects are unchanged.
