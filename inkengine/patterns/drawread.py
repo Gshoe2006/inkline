@@ -202,7 +202,7 @@ READ_SENTENCES = {
          "Ślimak i biedronka ścigają się po murku w ogrodzie. Ślimak wygrywa.",
          "Robot podlewa rośliny w szklarni. Jedna z roślin jest wyższa od robota.",
          "Dwoje dzieci buduje zamek z piasku z fosą. Zaraz dotrze do niego wielka fala.",
-         "Na wystawie piekarni stoją trzy torty. Największy ma na wierzchu wisienkę."],
+         "Na wystawie cukierni stoją trzy torty. Największy ma na wierzchu wisienkę."],
     ],
     "sv": [
         ["En stor röd boll.", "En katt på en matta.", "Solen är varm.", "En fisk i en skål.", "Två gröna äpplen.",

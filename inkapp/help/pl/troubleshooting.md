@@ -1,6 +1,6 @@
 # Rozwiązywanie problemów
 
-## Brzeg wzoru jest obcięty
+## Brzeg rysunku jest obcięty
 
 Twoja drukarka nie sięga do samego brzegu papieru. Wybierz ją w **Edycja → Ustawienia… → Drukowanie → Drukarka**: podgląd zakreskowuje brzeg, do którego nie sięga, a **Drukuj → Papier** podaje, który **Margines** jest dość szeroki. Wybierz ten margines.
 
@@ -14,16 +14,16 @@ Drukuj dwustronnie, z obracaniem wzdłuż krótszej krawędzi, i zachowaj kolejn
 
 ## Litery wyglądają inaczej na innym komputerze
 
-Labirynty z imienia i strony z imieniem używają czcionek zainstalowanych na komputerze, więc ich litery mogą się trochę różnić między komputerami. Czcionki do pisania i do Łatwiejszego czytania są dołączone do Inkline, a pliki PDF zawierają używane czcionki, więc PDF wygląda wszędzie tak samo.
+Labirynty w kształcie słowa i strony z imieniem używają czcionek zainstalowanych na komputerze, więc ich litery mogą się trochę różnić między komputerami. Czcionki do pisania i do Łatwiejszego czytania są dołączone do Inkline, a pliki PDF zawierają używane czcionki, więc PDF wygląda wszędzie tak samo.
 
-Jeśli japoński tekst wyświetla się jako puste kwadraty (□), nie znaleziono japońskiej czcionki. Inkline zawiera Noto Sans JP, ale niektóre pakiety ją pomijają: zainstaluj japońską czcionkę, np. Noto Sans CJK JP (w Linuksie pakiet fonts-noto-cjk), i uruchom Inkline ponownie.
+Tekst japoński, chiński lub koreański wyświetla się jako puste kwadraty (□), gdy nie znaleziono dla niego czcionki. Inkline zawiera czcionki Noto Sans JP, SC i KR, ale niektóre pakiety je pomijają: zainstaluj Noto Sans CJK (w Linuksie pakiet fonts-noto-cjk) i uruchom Inkline ponownie.
 
 ## Aktualizacje
 
 Przy pierwszym uruchomieniu Inkline pyta, czy sprawdzać aktualizacje. **Pomoc → Sprawdź aktualizacje…** sprawdza teraz, a **Pomoc → Sprawdzaj aktualizacje automatycznie** wybiera kiedy: **Nigdy**, **Gdy Inkline się uruchamia** albo także wtedy, gdy Inkline jest zamknięty. Gdy jest nowa wersja, wybierz **Aktualizuj teraz**, **Co nowego**, **Później** albo **Pomiń tę wersję**.
 
 - „Nie udało się sprawdzić aktualizacji”: sprawdź połączenie z internetem i spróbuj ponownie.
-- Flatpak, Snap albo kopię uruchamianą z kodu źródłowego aktualizują one same, a nie Inkline: zamiast tego otwiera się strona wydania.
+- Flatpak, Snap i kopia uruchamiana z kodu źródłowego są aktualizowane przez te narzędzia, a nie przez Inkline: Inkline otwiera wtedy stronę wydania.
 - **Pomoc → Co nowego** pokazuje, co zmieniło się w tej wersji.
 
 ## Inkline działa wolno
@@ -36,7 +36,7 @@ Duże książeczki, plakaty i komplety dla klasy rysują się chwilę: komunikat
 
 ## Łamigłówki ze starszych projektów
 
-Projekty, szablony i ustawienia zapisane w Inkline 6.6 lub starszym pokazują dokładnie te same łamigłówki co zawsze. Inkline 7.0 tworzy kakuro trochę inaczej: po kliknięciu **Nowy wzór** kakuro ze starszego projektu powstaje w nowy sposób, z innymi cyframi na start. Wszystkie inne łamigłówki powstają tak jak dotąd.
+Projekty, szablony i ustawienia zapisane w Inkline 6.6 lub starszym pokazują dokładnie te same łamigłówki co zawsze. Inkline 7.0 tworzy kakuro trochę inaczej: po kliknięciu **Nowy rysunek** kakuro ze starszego projektu powstaje w nowy sposób, z innymi cyframi na start. Wszystkie inne łamigłówki powstają tak jak dotąd.
 
 ## Nadal nie działa?
 

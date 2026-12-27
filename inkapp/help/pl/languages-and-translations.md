@@ -1,15 +1,16 @@
 # Języki i tłumaczenia
 
-Inkline mówi po angielsku, hiszpańsku, francusku, portugalsku, niemiecku, włosku, niderlandzku, polsku, szwedzku, japońsku, ukraińsku, rosyjsku, chińsku (uproszczonym), koreańsku, arabsku i hebrajsku. Na początku używa języka twojego systemu.
+Inkline mówi po angielsku, hiszpańsku, francusku, portugalsku, niemiecku, włosku, niderlandzku, polsku, szwedzku, japońsku, ukraińsku, rosyjsku, chińsku (uproszczonym), koreańsku, arabsku i hebrajsku. Na początku używa języka twojego systemu. Arabski i hebrajski pisze się od prawej do lewej: całe okno jest wtedy odbite lustrzanie, a strony z tekstem zaczynają się po prawej.
 
 ## Wybór języka
 
-Wybierz język w **Widok → Język** albo w **Edycja → Ustawienia… → Język**. Każdy język jest podany w swojej własnej nazwie, więc każdy znajdzie swój. Inkline użyje go od następnego uruchomienia.
+Wybierz język w **Widok → Język** albo w **Edycja → Ustawienia… → Język**. Każdy język jest podany pod własną nazwą, więc każdy łatwo znajdzie swój. Inkline użyje go od następnego uruchomienia.
 
 Język zmienia więcej niż samo okno:
 
 - Wszystko, co drukowane, jest przetłumaczone: tytuły, polecenia i strony z rozwiązaniami.
-- Wykreślanki, krzyżówki, drabinki słów, kryptogramy i zagadki logiczne używają słów w tym języku, a karty do pisania jego alfabetu. Polskie łamigłówki zachowują litery takie jak Ą, Ł i Ż.
+- Wykreślanki, krzyżówki, drabinki słów, kryptogramy i zagadki logiczne używają słów w tym języku, a karty do pisania jego alfabetu.
+- W japońskim i chińskim **Kierunek pisma** na kartach z czytaniem ze zrozumieniem i kartach do pisania układa tekst w kolumnach, od prawej do lewej, jak często w tamtejszych książkach.
 - **Pisanie** wybiera szkolny styl pisma łączonego w twoim języku; lista **Styl** ma też inne.
 - Ten podręcznik też jest przetłumaczony. Strona, która nie jest jeszcze przetłumaczona, pokazuje się po angielsku.
 

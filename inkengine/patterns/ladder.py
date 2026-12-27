@@ -182,13 +182,13 @@ wegen tegen deken teken leven zeven beker peper water later kater vader
 """,
     "pl": """
 bal bar bat bez bok ból bór bób but byk cel cud dal dar dąb dom dół dym gol gra hak jak jar kit koc kod kok kos
-kot kół kur las lek lew lis lód lok los lot lud mak mam mur muł nic noc nos oko pan pas pal pąk pot por pył rak rok
+kot kół kij las lek lew lis lód lok los lot lud mak mam mur muł nic noc nos oko pan pas pal pąk pot por pył rak rok
 rów ryk rym ryż sad sam sen ser sok sos sól sum syn tak tam ten tor tom tył wał wąs wir wór wóz żal żar żuk żur
 kasa kosa masa rasa rosa koza kora kura kula góra nora lata lato mata mapa lama rama rana rata data tata mama dama
-nuta buty koty kity kosy losy lasy nosy sosy soki boki wody lody woda soda moda pole pola sala fala dach duch ruch
+nuta buty koty kozy kosy losy lasy nosy sosy soki boki wody lody woda soda moda pole pola sala fala dach duch ruch
 mech kino lina mina mila lipa rola sowa sowy nowy mowa rowy ryby ryba kawa łapa łaty łata lisy maki raki
 dary dziś góry kury nory domy tamy rury kurs park bank dzik ławy miły mały piły pije wije żyje
-żona żony bony tony tona noga nogi rogi nowa wola pora dola wata waza wazy kasy lupa zupa żaba mała bała cała
+żona żony bony tony tona noga nogi rogi nowa wola pora koła wata waza wazy kasy lupa zupa żaba mała hala cała
 mleko kotek kotki kotka lotka łódka łódki górka norka nóżka kózka kózki lasek kasza
 wazon balon salon kolor kosze koszt lampa lampy rampa rampy trawa trawy krowa krowy głowa słowa słowo
 ławka ławki łapka łapki lalka lalki paski pasek motyl motor mokry mokra sucha suchy
