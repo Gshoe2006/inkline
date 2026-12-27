@@ -1,10 +1,10 @@
 # Klassuppsättningar och kopior
 
-Skriv ut samma sida till en hel klass, ett annat pussel till varje barn, eller ett häfte med varje barns namn på. Välj **Skriv ut** i listen och öppna **Kopior och namn**.
+Skriv ut samma sida till en hel klass, ett annat pussel till varje barn, eller ett häfte med varje barns namn på. Välj **Skriv ut** i sidofältet och öppna **Kopior och namn**.
 
 ## Kopior
 
-Skriv hur många i **Kopior** (upp till 100). **Ett nytt mönster på varje kopia** ger varje kopia sitt eget mönster, så att bänkgrannar inte kan skriva av varandras svar; kryssa ur det för likadana kopior. Den första kopian är mönstret du ser.
+Skriv hur många i **Kopior** (upp till 100). **Ett nytt motiv på varje kopia** ger varje kopia sitt eget motiv, så att bänkgrannar inte kan skriva av varandras svar; kryssa ur det för likadana kopior. Den första kopian är motivet du ser.
 
 ## Namn
 
@@ -14,7 +14,7 @@ Skriv barnens namn i **Namn**, åtskilda med kommatecken: Inkline gör en kopia 
 
 **Spara namnen som en lista…** behåller namnen för att använda dem igen; välj en sparad lista under **Sparade listor…** nästa gång, eller **Ta bort** den.
 
-Bläddra bland kopiorna med pilarna under alternativen: förhandsvisningen visar varje kopias mönster och namn.
+Bläddra bland kopiorna med pilarna under alternativen: förhandsvisningen visar varje kopias motiv och namn.
 
 ## Namn från skolans system
 
@@ -32,7 +32,7 @@ Varje barn kan ha en egen åldersnivå. Skriv den efter namnet, till exempel Ava
 ## Bra att veta
 
 - **Bingo**brickor blir alla olika med kopior, och facitsidan är utroparens lista.
-- Klistermärkesscheman och diplom i **Belöningsschema** skriver varje barns namn på en egen rad, så de behöver inte sidans namnrad (dess ruta döljs).
+- Klistermärkesscheman och diplom i **Belöningsschema** skriver varje barns namn på sin egen namnrad, så de behöver inte sidans namnrad (dess kryssruta döljs för dem).
 - Kopior och namn sparas i ett projekt, men inte i dina inställningar, så en klassuppsättning överraskar dig inte nästa dag.
 - PDF och Skriv ut gör alla kopior; PNG och SVG sparar den som visas.
 

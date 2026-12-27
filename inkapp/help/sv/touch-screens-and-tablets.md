@@ -14,7 +14,7 @@ Det finns ingen menyrad på en pekskärm: knappen **Meny** i verktygsfältet har
 
 ## Surfplattor som hålls på bredden
 
-En bred pekskärm behåller listen till vänster, ger sidan fönstrets höjd och alternativen platsen bredvid, och visar **Fler mönster…** i verktygsfältet när det finns plats.
+En bred pekskärm behåller sidofältet till vänster, ger sidan fönstrets höjd och alternativen platsen bredvid, och visar **Fler motiv…** i verktygsfältet när det finns plats.
 
 ## Gester
 

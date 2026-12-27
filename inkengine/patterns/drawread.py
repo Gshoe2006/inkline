@@ -217,7 +217,7 @@ READ_SENTENCES = {
         ["En fyr står på en klippa i ett stormigt hav. En liten båt med ett segel seglar mot den.",
          "Ett slott har två torn med flaggor på toppen. En drake sover framför porten.",
          "En buss väntar vid en hållplats en regnig dag. Tre personer med paraplyer står i kö.",
-         "En trädkoja är byggd i en gammal ek. En repstege hänger ner och en katt klättrar upp för den.",
+         "En trädkoja är byggd i en gammal ek. En repstege hänger ner och en katt klättrar uppför den.",
          "En astronaut svävar utanför en rymdstation. Bakom henne syns jorden.",
          "Ett marknadsstånd säljer frukt i korgar. Till vänster ligger bananer och till höger vindruvor.",
          "En randig luftballong svävar över en bondgård. Under den står kor bredvid en röd lada.",

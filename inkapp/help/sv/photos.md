@@ -1,6 +1,6 @@
 # Foton
 
-Välj **Foto** i listen. Släpp en bild var som helst i fönstret, klistra in en, eller använd **Öppna bild…** (Ctrl+O). **Använd exempel** låter dig prova stilarna på ett exempelfoto först.
+Välj **Foto** i sidofältet. Släpp en bild var som helst i fönstret, klistra in en, eller använd **Öppna bild…** (Ctrl+O). **Använd exempel** provar stilarna på ett exempelfoto först.
 
 ## Stilar
 
@@ -10,7 +10,7 @@ Välj en **Stil**:
 - **Rasterpunkter**, **Gravyrlinjer** och **Punkteringsprickar**: utseendet av en tidning, en gammal gravyr eller prickar med penna. **Punktstorlek** avgör hur stora.
 - **Helt svartvitt**: varje pixel svart eller vit.
 - **Linjeteckning (målarbild)**: konturerna, att färglägga.
-- **Måla efter nummer**: fält med liknande färg, vart och ett numrerat. **Färger** avgör hur många kritor.
+- **Måla efter nummer**: en färgnyckel och fält med liknande färg, vart och ett numrerat. **Färger** avgör hur många kritor.
 - **Nonogrampussel (bildlogik)**: ett pussel som avslöjar fotot. **Rutor i bredd** avgör storleken.
 - **Prick till prick**: numrerade prickar runt konturen. **Prickar** avgör hur många.
 
@@ -18,7 +18,7 @@ Varje stil visar de reglage den använder: **Ljusstyrka**, **Kontrast**, **Trös
 
 ## Beskära
 
-Under **Beskär** roterar du fotot åt vänster eller höger, eller använder **Återställ**. **Zoom** gör det större, och **Flytta ↔** och **Flytta ↕** flyttar det; du kan också dra i förhandsvisningen och scrolla över den. **Placering** väljer **Anpassa inuti** (hela fotot) eller **Fyll sidan** (inga vita kanter).
+Under **Beskär** roterar du fotot åt vänster eller höger, eller återställer det med **Återställ**. **Zoom** gör det större, och **Flytta ↔** och **Flytta ↕** flyttar det; du kan också dra i förhandsvisningen och scrolla över den. **Placering** väljer **Anpassa inuti** (hela fotot) eller **Fyll sidan** (inga vita kanter).
 
 ## Fotoböcker
 

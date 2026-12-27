@@ -1,6 +1,6 @@
 # Språk och översättningar
 
-Inkline talar engelska, spanska, franska, portugisiska, tyska, italienska, nederländska, polska, svenska, japanska, ukrainska, ryska, förenklad kinesiska, koreanska, arabiska och hebreiska. Från början använder det systemets språk.
+Inkline talar engelska, spanska, franska, portugisiska, tyska, italienska, nederländska, polska, svenska, japanska, ukrainska, ryska, förenklad kinesiska, koreanska, arabiska och hebreiska. Från början använder det systemets språk. Arabiska och hebreiska skrivs från höger till vänster: hela fönstret spegelvänds och textsidor börjar till höger.
 
 ## Välja ett språk
 
@@ -9,8 +9,9 @@ Välj ett under **Visa → Språk**, eller under **Redigera → Inställningar�
 Språket ändrar mer än fönstret:
 
 - Allt som skrivs ut är översatt: rubriker, instruktioner och facitsidor.
-- Ordsökningar, korsord, ordstegar, kryptogram och logikpussel använder ord på det språket, och skrivarken dess alfabet. Svenska pussel behåller Å, Ä och Ö.
-- **Skrivning** väljer ditt språks skolstil för skrivstil; listan **Stil** har andra. Svenska använder Englands stil, eftersom det inte finns någon svensk.
+- Ordsökningar, korsord, ordstegar, kryptogram och logikpussel använder ord på det språket, och skrivträningsblad dess alfabet.
+- På japanska och kinesiska skriver **Skrivriktning** på läsförståelse- och skrivträningsblad texten nedåt i kolumner, från höger till vänster, som böcker där ofta är tryckta.
+- **Skrivträning** väljer ditt språks skolstil för skrivstil; listan **Stil** har fler.
 - Den här guiden är också översatt. En sida som inte är översatt än visas på engelska.
 
 ## Hjälp till att göra översättningarna bättre

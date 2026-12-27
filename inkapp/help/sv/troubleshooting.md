@@ -1,6 +1,6 @@
 # Felsökning
 
-## Mönstrets kant är avskuren
+## Motivets kant är avskuren
 
 Din skrivare når inte ända ut till papperets kant. Välj den under **Redigera → Inställningar… → Utskrift → Skrivare**: förhandsvisningen streckar kanten den inte når, och **Skriv ut → Papper** säger vilken **Marginal** som är tillräckligt bred. Välj den marginalen.
 
@@ -14,9 +14,9 @@ Skriv ut dubbelsidigt, vänd längs kortsidan, och behåll arken i den ordning d
 
 ## Bokstäverna ser annorlunda ut på en annan dator
 
-Namnlabyrinter och namnsidor använder typsnitten som finns installerade på datorn, så deras bokstäver kan se lite olika ut från en dator till en annan. Typsnitten för skrivstil och Lättare att läsa följer med Inkline, och PDF-filer bär med sig sina typsnitt, så en PDF ser likadan ut överallt.
+Namnlabyrinter och namnsidor använder typsnitten som finns installerade på datorn, så deras bokstäver kan se lite olika ut från en dator till en annan. Typsnitten för skrivträning och Lättare att läsa följer med Inkline, och PDF-filer bär med sig sina typsnitt, så en PDF ser likadan ut överallt.
 
-Visas japansk text som tomma rutor (□) har inget japanskt typsnitt hittats. Inkline har med Noto Sans JP, men vissa paket utelämnar det: installera ett japanskt typsnitt som Noto Sans CJK JP (på Linux paketet fonts-noto-cjk) och starta om Inkline.
+Japansk, kinesisk eller koreansk text visas som tomma rutor (□) när inget typsnitt för den hittas. Inkline har med Noto Sans JP, SC och KR, men vissa paket utelämnar dem: installera Noto Sans CJK (på Linux paketet fonts-noto-cjk) och starta om Inkline.
 
 ## Uppdateringar
 
@@ -32,11 +32,11 @@ Stora häften, affischer och klassuppsättningar tar en stund att rita: ett medd
 
 ## Inställningarna ser fel ut
 
-**Förinställningar → Börja om (standard)** ställer tillbaka alla alternativ. **Redigera → Inställningar…** visar vad nya projekt börjar med.
+**Förinställningar → Börja från början (standardvärden)** ställer tillbaka alla alternativ. **Redigera → Inställningar…** visar vad nya projekt börjar med.
 
 ## Pussel från äldre projekt
 
-Projekt, mallar och inställningar som sparats med Inkline 6.6 eller äldre visar exakt samma pussel som de alltid har gjort. Inkline 7.0 gör kakuro på ett lite annat sätt: efter **Nytt mönster** görs ett äldre projekts kakuro på det nya sättet, med andra startsiffror. Alla andra pussel görs som förut.
+Projekt, mallar och inställningar som sparats med Inkline 6.6 eller äldre visar exakt samma pussel som de alltid har gjort. Inkline 7.0 gör kakuro på ett lite annat sätt, så efter **Nytt motiv** görs ett äldre projekts kakuro på det nya sättet, med andra startsiffror. Alla andra pussel görs som förut.
 
 ## Fortfarande problem?
 
