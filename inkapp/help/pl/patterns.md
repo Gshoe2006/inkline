@@ -2,7 +2,7 @@
 
 Wybierz wzór w sekcji **Twórz**: z galerii, z listy **Wzór** albo przez **Wszystkie wzory…**. Każdy wzór ma **Trudność** i **Grubość linii**; podpowiedź przy Trudności mówi, co ona zmienia. **Wiek** ustawia je tak, żeby pasowały do dziecka. Większość łamigłówek ma stronę z rozwiązaniem (zobacz [Książeczki](booklets-and-worksheet-packs.md) i [Komplety dla klasy](class-sets-and-copies.md)).
 
-**Na arkuszu** umieszcza od dwóch do czterech projektów na jednej stronie; mają wspólną Trudność i opcje.
+**Na arkuszu** umieszcza od dwóch do czterech rysunków na jednej stronie; mają wspólną Trudność i opcje.
 
 ## Kolorowanie i sztuka
 
@@ -57,4 +57,4 @@ Wybierz wzór w sekcji **Twórz**: z galerii, z listy **Wzór** albo przez **Wsz
 - **Kalendarz**: kalendarz miesięczny albo planer tygodniowy, z obrazkiem do pokolorowania (**Obrazek**).
 - **Karty łańcuszkowe**: karty „Mam… Kto ma…?” do gry z całą klasą.
 
-Pod opcjami wzoru: **Narysuj ramkę wokół projektu** oraz **Tekst na stronie**, gdzie są **Tytuł**, linia na imię i **Łatwiejsze czytanie**. **Podaj, jak trudna** wpisuje poziom od „Łatwy” do „Ekspert” przed zasadą łamigłówki liczbowej.
+Pod opcjami wzoru: **Narysuj ramkę wokół rysunku** oraz **Tekst na stronie**, gdzie są **Tytuł**, linia na imię i **Łatwiejsze czytanie**. **Podaj, jak trudna** wpisuje poziom od „Łatwy” do „Ekspert” przed zasadą łamigłówki liczbowej.

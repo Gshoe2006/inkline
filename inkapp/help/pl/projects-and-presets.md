@@ -30,23 +30,23 @@ Zestawy zachowują ustawienia, a nie zdjęcia ani imiona. Wybór dni w pakiecie 
 
 ## Udostępnianie szablonów
 
-Szablon to mały plik, który możesz dać innemu nauczycielowi albo rodzicowi: projekt i strony książeczki, jako punkt wyjścia.
+Szablon to mały plik, który możesz dać innemu nauczycielowi albo rodzicowi: rysunek i strony książeczki, jako punkt wyjścia.
 
 - **Plik → Eksportuj szablon…** zapisuje to, co jest teraz otwarte, jako plik `.inklinetemplate`. Nadaj mu nazwę i, jeśli chcesz, wpisz **Opis (opcjonalnie)**, a potem naciśnij **Eksportuj…**.
 - Żeby udostępnić jeden ze swoich zestawów, wybierz go w grupie **— Zapisane —** i naciśnij **Udostępnij…**.
-- **Plik → Importuj szablon…** otwiera szablon. Inkline mówi, co w nim jest, zanim zastąpi projekt i strony książeczki; zaznacz **Dodaj do Zestawów**, żeby zachować go także tam. **Edycja → Cofnij** to odwraca.
+- **Plik → Importuj szablon…** otwiera szablon. Inkline mówi, co w nim jest, zanim zastąpi rysunek i strony książeczki; zaznacz **Dodaj do Zestawów**, żeby zachować go także tam. **Edycja → Cofnij** to odwraca.
 
 Szablon pomija twoje zdjęcia, imiona z listy klasy, imiona wpisane na stronach z imieniem oraz rozmiar papieru, margines i rozdzielczość: osoba, która go importuje, zachowuje własne. Projekt zachowuje wszystko, więc projekty trzymaj dla siebie, a udostępniaj szablony.
 
 ## Szablony startowe
 
-**Plik → Szablony startowe…** pokazuje szablony dołączone do Inkline, każdy z obrazkiem pierwszej strony i linijką opisu: **Tydzień ortografii**, **Książeczka łamigłówek**, **Kalendarz do kolorowania**, **Logika i szyfry** i inne. Wpisz coś w pole wyszukiwania, żeby znaleźć szablon, i wybierz go, żeby od niego zacząć. Tak jak przy importowaniu szablonu, zastępuje on projekt i strony książeczki; twoje zdjęcia, imiona z listy klasy i papier zostają bez zmian, a **Edycja → Cofnij** to odwraca. Słowa pochodzą z języka, w którym działa Inkline, więc pasują do każdej klasy.
+**Plik → Szablony startowe…** pokazuje szablony dołączone do Inkline, każdy z obrazkiem pierwszej strony i linijką opisu: **Tydzień ortografii**, **Książeczka łamigłówek**, **Kalendarz do kolorowania**, **Logika i szyfry** i inne. Wpisz coś w pole wyszukiwania, żeby znaleźć szablon, i wybierz go, żeby od niego zacząć. Tak jak przy importowaniu szablonu, zastępuje on rysunek i strony książeczki; twoje zdjęcia, imiona z listy klasy i papier zostają bez zmian, a **Edycja → Cofnij** to odwraca. Słowa pochodzą z języka, w którym działa Inkline, więc pasują do każdej klasy.
 
 Pod nimi **Galeria (online)** pokazuje szablony udostępnione przez innych nauczycieli, jeśli się zgodzisz: zobacz [Udostępnione szablony (online)](shared-templates.md).
 
 ## Ustawienia, które zostają
 
-Inkline zapamiętuje twoje ostatnie ustawienia i projekt na następny raz, a **Edycja → Ustawienia…** przechowuje to, od czego zaczynają się nowe projekty: papier, drukarkę, to, co zapisuje Ctrl+E, aktualizacje, język i wygląd.
+Inkline zapamiętuje twoje ostatnie ustawienia i rysunek na następny raz, a **Edycja → Ustawienia…** przechowuje to, od czego zaczynają się nowe projekty: papier, drukarkę, to, co zapisuje Ctrl+E, aktualizacje, język i wygląd.
 
 ## Cofanie
 

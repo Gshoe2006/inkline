@@ -7,18 +7,18 @@
 Wybierz **Drukuj** na pasku po lewej i otwórz **Papier**:
 
 - **Rozmiar**: Letter albo A4. **Orientacja**: pionowo albo poziomo.
-- **Margines**: biały brzeg wokół projektu, od ¼ cala do 1 cala.
+- **Margines**: biały brzeg wokół rysunku, od ¼ cala do 1 cala.
 - **Rozdzielczość**: **150 dpi** jest szybsze; **300 dpi** jest ostrzejsze.
 - **Kremowy papier na ekranie i w plikach PDF (Drukuj nadal używa białego papieru)**: odcień łagodniejszy dla oczu.
 - **Drukuj lub zapisz tylko**: w książeczce albo fotoksiążce wpisz potrzebne strony, np. `3-5, 8, okładka` albo `rozwiązania`. Zostaw puste, żeby użyć wszystkich stron. Nie jest zapamiętywane, więc ponowny wydruk nie skróci niespodziewanie późniejszego.
 
 ![Drukuj: sekcja Papier](img/paper.png)
 
-Te ustawienia dotyczą projektu otwartego teraz. **Edycja → Ustawienia…** ustala papier, od którego zaczynają się nowe projekty; **Użyj dla tego projektu** stosuje go do otwartego teraz projektu.
+Te ustawienia dotyczą rysunku otwartego teraz. **Edycja → Ustawienia…** ustala papier, od którego zaczynają się nowe projekty; **Użyj dla tego rysunku** stosuje go do otwartego teraz rysunku.
 
 ## Krawędzie twojej drukarki
 
-Większość drukarek nie drukuje do samego brzegu papieru. Wybierz swoją drukarkę w oknie **Edycja → Ustawienia… → Drukowanie → Drukarka**: podgląd zakreskowuje wtedy brzeg, do którego nie sięga, a jeśli projekt na niego zachodzi, sekcja **Papier** to mówi i podaje, który **Margines** jest dość szeroki.
+Większość drukarek nie drukuje do samego brzegu papieru. Wybierz swoją drukarkę w oknie **Edycja → Ustawienia… → Drukowanie → Drukarka**: podgląd zakreskowuje wtedy brzeg, do którego nie sięga, a jeśli rysunek na niego zachodzi, sekcja **Papier** to mówi i podaje, który **Margines** jest dość szeroki.
 
 ## Druk dwustronny
 
@@ -35,10 +35,10 @@ Aby wydrukować razem arkusze na cały tydzień, zrób każdy z nich, a potem wy
 
 ## Strona testowa drukarki
 
-**Widok → Strona testowa drukarki** pokazuje stronę z kwadratami i linijkami w prawdziwym rozmiarze, znacznikami marginesów, każdym stylem ditheringu i rozmiarem kropki oraz każdą grubością linii. Wydrukuj ją w skali 100% („Rzeczywisty rozmiar”), a potem sprawdź kwadraty linijką: jeśli mają zły rozmiar, wyłącz w oknie drukowania „Dopasuj do strony” albo „Skalowanie”. Wybierz ją ponownie, żeby wrócić do swojego projektu.
+**Widok → Strona testowa drukarki** pokazuje stronę z kwadratami i linijkami w prawdziwym rozmiarze, znacznikami marginesów, każdym stylem ditheringu i rozmiarem kropki oraz każdą grubością linii. Wydrukuj ją w skali 100% („Rzeczywisty rozmiar”), a potem sprawdź kwadraty linijką: jeśli mają zły rozmiar, wyłącz w oknie drukowania „Dopasuj do strony” albo „Skalowanie”. Wybierz ją ponownie, żeby wrócić do swojego rysunku.
 
 ## Zapisywanie zamiast drukowania
 
-**Edycja → Ustawienia… → Zapisywanie** wybiera, co zapisuje Ctrl+E: PDF, PNG albo SVG. SVG zapisuje wygenerowane projekty jako prawdziwe linie wektorowe do Inkscape, ploterów tnących i wycinarek laserowych.
+**Edycja → Ustawienia… → Zapisywanie** wybiera, co zapisuje Ctrl+E: PDF, PNG albo SVG. SVG zapisuje wygenerowane rysunki jako prawdziwe linie wektorowe do Inkscape, ploterów tnących i wycinarek laserowych.
 
 Zobacz też: [Rozwiązywanie problemów](troubleshooting.md), [Plakaty](posters.md), [Komplety dla klasy i kopie](class-sets-and-copies.md).

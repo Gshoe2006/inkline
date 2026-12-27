@@ -12,14 +12,14 @@ Pasek po lewej wybiera, nad czym pracujesz:
 
 Skróty od Ctrl+1 do Ctrl+5 wybierają je z klawiatury. Każda strona trzyma swoje opcje w sekcjach, które otwierają się na zmianę: otwarcie jednej zamyka pozostałe, więc wszystko mieści się bez przewijania. Mały ? po prawej stronie nagłówka sekcji otwiera ten podręcznik w miejscu, które jej dotyczy.
 
-Pasek narzędzi nad podglądem ma **Zestawy**, **Nowy projekt**, **Więcej projektów…**, zapisywanie jako **PDF**, **PNG** i **SVG** oraz **Drukuj…**. Krótki komunikat pod podglądem mówi, co się właśnie stało.
+Pasek narzędzi nad podglądem ma **Zestawy**, **Nowy rysunek**, **Więcej rysunków…**, zapisywanie jako **PDF**, **PNG** i **SVG** oraz **Drukuj…**. Krótki komunikat pod podglądem mówi, co się właśnie stało.
 
 ## Twoja pierwsza strona
 
 1. Wybierz **Twórz**.
 2. Kliknij obrazek w galerii albo wybierz z listy **Wzór**. **Wszystkie wzory…** pokazuje każdy wzór jako obrazek, według rodzaju, z polem wyszukiwania.
 3. Wybierz **Wiek**. Ustawia **Trudność**, **Grubość linii** i opcje tak, żeby pasowały; każde z nich możesz potem zmienić.
-4. Projekt ci się nie podoba? **Nowy projekt** (Ctrl+N) tworzy inny. **Więcej projektów…** (Ctrl+Shift+M) pokazuje sześć do wyboru.
+4. Rysunek ci się nie podoba? **Nowy rysunek** (Ctrl+N) tworzy inny. **Więcej rysunków…** (Ctrl+Shift+M) pokazuje sześć do wyboru.
 5. Otwórz **Tekst na stronie**, żeby dodać **Tytuł** albo linię na imię.
 6. **Drukuj…** (Ctrl+P) drukuje stronę, a **PDF** (Ctrl+E) ją zapisuje.
 
@@ -31,7 +31,7 @@ Wolisz zacząć od czegoś gotowego? **Plik → Szablony startowe…** ma ksią�
 
 ## Cele nauczania
 
-**Tekst na stronie → Cel nauczania** drukuje małym pismem pod projektem cel, który ćwiczy strona, według programu **Anglia (National Curriculum)** lub **USA (Common Core)**: rok lub klasę i standard oraz cel w opublikowanym brzmieniu, po angielsku. Zmienia się razem ze stroną: działania do 20 to Year 1, do 1000 to Year 3. Wiersz pod listą pokazuje cel strony. Większość łamigłówek i kolorowanek go nie ma.
+**Tekst na stronie → Cel nauczania** drukuje małym pismem pod rysunkiem cel, który ćwiczy strona, według programu **Anglia (National Curriculum)** lub **USA (Common Core)**: rok lub klasę i standard oraz cel w opublikowanym brzmieniu, po angielsku. Zmienia się razem ze stroną: działania do 20 to Year 1, do 1000 to Year 3. Wiersz pod listą pokazuje cel strony. Większość łamigłówek i kolorowanek go nie ma.
 
 Wyszukiwarka w oknie **Wszystkie wzory…** też znajduje cele (po angielsku): spróbuj „year 2 fractions”, „grade 3 time” albo „3.OA”.
 
@@ -41,6 +41,6 @@ Zsuń lub rozsuń palce na podglądzie, użyj Ctrl i kółka myszy albo **Widok 
 
 ## Następnym razem
 
-Inkline otwiera się znowu z twoimi ostatnimi ustawieniami i projektem. **Zestawy → Zacznij od nowa (domyślne)** przywraca wszystko do początku. **Pomoc → Przewodnik po oknie** pokazuje znów przewodnik z pierwszego uruchomienia.
+Inkline otwiera się znowu z twoimi ostatnimi ustawieniami i rysunkiem. **Zestawy → Zacznij od nowa (domyślne)** przywraca wszystko do początku. **Pomoc → Przewodnik po oknie** pokazuje znów przewodnik z pierwszego uruchomienia.
 
 Zobacz też: [Wzory](patterns.md), [Drukowanie](printing.md), [Projekty i zestawy](projects-and-presets.md).

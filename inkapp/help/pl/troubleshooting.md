@@ -1,6 +1,6 @@
 # Rozwiązywanie problemów
 
-## Brzeg projektu jest obcięty
+## Brzeg rysunku jest obcięty
 
 Twoja drukarka nie sięga do samego brzegu papieru. Wybierz ją w **Edycja → Ustawienia… → Drukowanie → Drukarka**: podgląd zakreskowuje brzeg, do którego nie sięga, a **Drukuj → Papier** podaje, który **Margines** jest dość szeroki. Wybierz ten margines.
 
@@ -36,7 +36,7 @@ Duże książeczki, plakaty i komplety dla klasy rysują się chwilę: komunikat
 
 ## Łamigłówki ze starszych projektów
 
-Projekty, szablony i ustawienia zapisane w Inkline 6.6 lub starszym pokazują dokładnie te same łamigłówki co zawsze. Inkline 7.0 tworzy kakuro trochę inaczej: po kliknięciu **Nowy projekt** kakuro ze starszego projektu powstaje w nowy sposób, z innymi cyframi na start. Wszystkie inne łamigłówki powstają tak jak dotąd.
+Projekty, szablony i ustawienia zapisane w Inkline 6.6 lub starszym pokazują dokładnie te same łamigłówki co zawsze. Inkline 7.0 tworzy kakuro trochę inaczej: po kliknięciu **Nowy rysunek** kakuro ze starszego projektu powstaje w nowy sposób, z innymi cyframi na start. Wszystkie inne łamigłówki powstają tak jak dotąd.
 
 ## Nadal nie działa?
 

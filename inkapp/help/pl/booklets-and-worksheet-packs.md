@@ -4,10 +4,10 @@
 
 1. Wybierz wzór w sekcji **Twórz**.
 2. Wybierz **Książeczka** na pasku po lewej i zaznacz **Utwórz książeczkę z wielu stron**.
-3. **Strony z projektami** ustalają liczbę stron. **Coraz trudniej z każdą stroną** stopniowo zwiększa trudność, a **Wymieszaj wszystkie wzory (oprócz stron z imieniem)** daje każdej stronie inny wzór.
+3. **Strony z rysunkami** ustalają liczbę stron. **Coraz trudniej z każdą stroną** stopniowo zwiększa trudność, a **Wymieszaj wszystkie wzory (oprócz stron z imieniem)** daje każdej stronie inny wzór.
 4. Zaznacz według uznania **Okładka**, **Numery stron** i **Strony z rozwiązaniami (łamigłówki, karty pracy i kolorowanie według numerów)**. Tytuł i linia na imię z sekcji **Tekst na stronie** trafiają na okładkę.
 
-Przewracaj strony strzałkami pod opcjami albo klawiszami ← i →. **Nowy projekt dla tej strony** wymienia tylko pokazaną stronę (jej rozwiązanie też), a **Przywróć oryginał** przywraca poprzednią.
+Przewracaj strony strzałkami pod opcjami albo klawiszami ← i →. **Nowy rysunek dla tej strony** wymienia tylko pokazaną stronę (jej rozwiązanie też), a **Przywróć oryginał** przywraca poprzednią.
 
 ## Strona po stronie
 
@@ -15,19 +15,19 @@ Przewracaj strony strzałkami pod opcjami albo klawiszami ← i →. **Nowy proj
 
 ![Książeczka: lista stron, każda z obrazkiem i przyciskami](img/page-list.png)
 
-- **Dodaj stronę** dodaje stronę taką jak ostatnia, z nowym projektem.
+- **Dodaj stronę** dodaje stronę taką jak ostatnia, z nowym rysunkiem.
 - Kliknij stronę dwukrotnie albo zaznacz ją i naciśnij **Zmień tę stronę**, żeby zmienić ją opcjami z sekcji Twórz; **‹ Wróć do listy stron** wraca do listy.
 - Przeciągnij stronę, żeby ją przesunąć. Gdy lista jest aktywna, Alt+↑ i Alt+↓ ją przesuwają, Ctrl+D ją powiela, a Delete ją usuwa.
 - **Dołącz tę stronę do stron z rozwiązaniami**: gdy jest odznaczone, rozwiązanie tej strony jest pomijane.
 - **Edycja → Kopiuj stronę** i **Edycja → Wklej** kopiują strony między książeczkami.
 
-**Wróć do szybkiej książeczki** tworzy strony od nowa według ustawienia Strony z projektami (Cofnij przywraca twoje strony). Grubość linii, ramka, tytuł i papier dotyczą każdej strony.
+**Wróć do szybkiej książeczki** tworzy strony od nowa według ustawienia Strony z rysunkami (Cofnij przywraca twoje strony). Grubość linii, ramka, tytuł i papier dotyczą każdej strony.
 
 ## Tydzień kart pracy
 
 Otwórz **Pakiet kart pracy** na stronie Książeczka. Wybierz **Motyw** albo **Słowa do nauki pisowni** i wpisz słowa z tego tygodnia. Każdy dzień, od poniedziałku do piątku, ma własny arkusz: zmień dowolny z nich albo naciśnij **Zwykłe dni**, żeby wrócić do zwykłych arkuszy motywu. **Utwórz tydzień kart pracy** tworzy książeczkę z pięcioma kartami pracy, z rozwiązaniami, dopasowanymi do wieku wybranego w sekcji Twórz (**Wiek**). Cofnij przywraca to, co było.
 
-**Podgląd…** obok najpierw pokazuje karty, niczego nie zmieniając. **Nowy projekt** rysuje je od nowa z nowymi łamigłówkami, a przycisk na dole tworzy dokładnie pokazane karty. Przy kilku tygodniach każdy tydzień jest pod swoim motywem lub swoimi słowami.
+**Podgląd…** obok najpierw pokazuje karty, niczego nie zmieniając. **Nowy rysunek** rysuje je od nowa z nowymi łamigłówkami, a przycisk na dole tworzy dokładnie pokazane karty. Przy kilku tygodniach każdy tydzień jest pod swoim motywem lub swoimi słowami.
 
 ## Karty pracy na kilka tygodni
 

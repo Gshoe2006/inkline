@@ -4,7 +4,7 @@ Wydrukuj tę samą stronę dla całej klasy, inną łamigłówkę dla każdego d
 
 ## Kopie
 
-Wpisz ich liczbę w polu **Kopie** (do 100). **Nowy projekt na każdej kopii** daje każdej kopii własny projekt, więc sąsiedzi nie mogą od siebie odpisywać; odznacz to, jeśli kopie mają być takie same. Pierwsza kopia to projekt, który widzisz.
+Wpisz ich liczbę w polu **Kopie** (do 100). **Nowy rysunek na każdej kopii** daje każdej kopii własny rysunek, więc sąsiedzi nie mogą od siebie odpisywać; odznacz to, jeśli kopie mają być takie same. Pierwsza kopia to rysunek, który widzisz.
 
 ## Imiona
 
@@ -14,7 +14,7 @@ Wpisz imiona dzieci w polu **Imiona**, oddzielone przecinkami: Inkline robi jedn
 
 **Zapisz imiona jako listę…** zachowuje imiona do ponownego użycia; następnym razem wybierz zapisaną listę z **Zapisane listy…** albo ją usuń przyciskiem **Usuń**.
 
-Przeglądaj kopie strzałkami pod opcjami: podgląd pokazuje projekt i imię każdej kopii.
+Przeglądaj kopie strzałkami pod opcjami: podgląd pokazuje rysunek i imię każdej kopii.
 
 ## Imiona z systemu szkoły
 

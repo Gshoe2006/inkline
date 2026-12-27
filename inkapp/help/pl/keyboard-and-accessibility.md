@@ -5,7 +5,7 @@
 Tab przechodzi od paska po lewej przez opcje do paska narzędzi i podglądu, a aktywny element jest obwiedziony w każdym motywie. **Pomoc → Skróty klawiszowe** wymienia wszystkie skróty. Najczęściej używane:
 
 - Od Ctrl+1 do Ctrl+5: **Twórz**, **Zdjęcie**, **Książeczka**, **Plakat** albo **Drukuj**.
-- Ctrl+N: nowy projekt. Ctrl+Shift+M: więcej projektów do wyboru.
+- Ctrl+N: nowy rysunek. Ctrl+Shift+M: więcej rysunków do wyboru.
 - Ctrl+P: drukuj. Ctrl+E: zapisz PDF. Ctrl+S: zapisz projekt.
 - Ctrl+Z i Ctrl+Shift+Z: cofnij i ponów.
 - ← i →: strony książeczki. Esc: zatrzymaj drukowanie lub zapisywanie.

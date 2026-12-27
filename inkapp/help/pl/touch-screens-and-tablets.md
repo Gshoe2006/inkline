@@ -14,7 +14,7 @@ Na ekranie dotykowym nie ma paska menu: przycisk **Menu** na pasku narzędzi zaw
 
 ## Tablety trzymane poziomo
 
-Szeroki ekran dotykowy zostawia pasek po lewej, daje stronie całą wysokość okna, a opcjom miejsce obok, i pokazuje **Więcej projektów…** na pasku narzędzi, gdy jest miejsce.
+Szeroki ekran dotykowy zostawia pasek po lewej, daje stronie całą wysokość okna, a opcjom miejsce obok, i pokazuje **Więcej rysunków…** na pasku narzędzi, gdy jest miejsce.
 
 ## Gesty
 

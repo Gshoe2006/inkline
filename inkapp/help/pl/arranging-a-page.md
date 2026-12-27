@@ -1,12 +1,12 @@
 # Układanie strony
 
-Umieść projekty, tekst, linie i obrazki dokładnie tam, gdzie chcesz: labirynt obok rysunku „połącz kropki”, a pod nimi polecenie.
+Umieść rysunki, tekst, linie i obrazki dokładnie tam, gdzie chcesz: labirynt obok rysunku „połącz kropki”, a pod nimi polecenie.
 
 ## Zacznij od układu
 
-1. W sekcji **Twórz**, w części **Projekt**, wybierz **Na arkuszu** → **Dowolny**.
-2. Strona zachowuje to, co miała (jeden projekt albo dwa, trzy lub cztery na arkuszu), teraz jako pola, które możesz przesuwać. Tytuł i linia na imię dostają własne pola.
-3. Aby ułożyć ją od nowa, użyj **Zacznij od nowa** i wybierz **Jeden projekt**, **Dwa w pionie**, **Dwa obok**, **Trzy**, **Cztery** lub **Pusta strona**.
+1. W sekcji **Twórz**, w części **Rysunek**, wybierz **Na arkuszu** → **Dowolny**.
+2. Strona zachowuje to, co miała (jeden rysunek albo dwa, trzy lub cztery na arkuszu), teraz jako pola, które możesz przesuwać. Tytuł i linia na imię dostają własne pola.
+3. Aby ułożyć ją od nowa, użyj **Zacznij od nowa** i wybierz **Jeden rysunek**, **Dwa w pionie**, **Dwa obok**, **Trzy**, **Cztery** lub **Pusta strona**.
 
 Inny układ wybrany w **Na arkuszu** wraca do stałego arkusza. **Edycja → Cofnij** przywraca twoje pola.
 
@@ -19,11 +19,11 @@ Inny układ wybrany w **Na arkuszu** wraca do stałego arkusza. **Edycja → Cof
 - Kliknij pole prawym przyciskiem, aby otworzyć jego menu: **Powiel**, **Usuń**, **Przenieś na wierzch** i **Przenieś pod spód** (pola mogą na siebie zachodzić).
 - Każde przeciągnięcie to jeden krok dla **Edycja → Cofnij**.
 
-## Dodawanie projektów, tekstu, linii i obrazków
+## Dodawanie rysunków, tekstu, linii i obrazków
 
-Użyj **Dodaj** w części **Projekt**:
+Użyj **Dodaj** w części **Rysunek**:
 
-- **Projekt…** pokazuje wszystkie wzory jako obrazki. Nowy projekt dostaje opcje widoczne w części **Projekt**.
+- **Rysunek…** pokazuje wszystkie wzory jako obrazki. Nowy rysunek dostaje opcje widoczne w części **Rysunek**.
 - **Pole tekstowe** dodaje pole z twoimi słowami. Wybierz je, wpisz tekst w polu **Tekst** i wybierz **Rozmiar tekstu**, **Wyrównanie** i **Pogrubienie**. Długi tekst zawija się w polu, czcionką strony (działa też **Łatwiejsze czytanie**).
 - **Linia** dodaje kreskę oddzielającą: w poprzek szerokiego pola albo w dół wysokiego.
 - **Tytuł** i linia na imię dodają tytuł strony i jej linię „Imię ______”, jeśli jeszcze ich nie ma. Ich słowa pochodzą z sekcji **Tekst na stronie**.
@@ -32,13 +32,13 @@ Użyj **Dodaj** w części **Projekt**:
 
 Strona mieści najwyżej 12 pól, w tym najwyżej 4 własne obrazki.
 
-## Zmiana jednego projektu
+## Zmiana jednego rysunku
 
-Gdy wybierzesz projekt na podglądzie, opcje w części **Projekt** (wzór, trudność i własne opcje wzoru) zmieniają tylko ten projekt. Informacja na górze części **Projekt** mówi, który projekt zmieniają. **Nowy projekt** tworzy nową wersję każdego projektu na stronie.
+Gdy wybierzesz rysunek na podglądzie, opcje w części **Rysunek** (wzór, trudność i własne opcje wzoru) zmieniają tylko ten rysunek. Informacja na górze części **Rysunek** mówi, który rysunek zmieniają. **Nowy rysunek** tworzy nową wersję każdego rysunku na stronie.
 
 ## Książeczki, rozwiązania i zapisywanie
 
-- W książeczce zrobionej przez **Edytuj strony pojedynczo** otwórz stronę przyciskiem **Zmień tę stronę** i użyj **Ułóż stronę**. **Wróć do stałego układu** znów robi z niej jeden projekt.
+- W książeczce zrobionej przez **Edytuj strony pojedynczo** otwórz stronę przyciskiem **Zmień tę stronę** i użyj **Ułóż stronę**. **Wróć do stałego układu** znów robi z niej jeden rysunek.
 - Strony z rozwiązaniami pokazują rozwiązanie każdej łamigłówki w tym samym polu co na stronie, razem z twoimi tekstami, liniami i obrazkami.
 - Rozmiar i orientację papieru możesz zmienić w każdej chwili: pola zachowują proporcje.
 - Po arabsku i hebrajsku strona układa się od prawej: pola są rysowane w lustrzanym odbiciu, więc tytuł jest po prawej nawet w szablonie zrobionym po angielsku.
