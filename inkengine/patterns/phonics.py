@@ -149,7 +149,7 @@ SOUNDS = {
                 "ż": ["żaba", "żuk", "żyrafa", "jeż", "łyżka", "wieża", "żagiel", "plaża"]}),
     ],
     "sv": [
-        ("start", {"s": ["sol", "sko", "sax", "sked", "säl", "svamp", "sopa", "säng"],
+        ("start", {"s": ["sol", "sko", "sax", "soffa", "säl", "svamp", "sopa", "säng"],
                    "m": ["mus", "mat", "måne", "mjölk", "myra", "mössa", "moln", "mamma"],
                    "b": ["boll", "bil", "bok", "buss", "båt", "banan", "bord", "bi"],
                    "l": ["lampa", "lejon", "lök", "lamm", "lada", "lus", "läpp", "lov"]}),

@@ -624,7 +624,7 @@ THEMES_SV = {
             "Rund, med tomat och ost; tårta: Äts på födelsedagen; morot: Orange grönsak som kaniner gillar; päron: "
             "Frukt som är tjockare nertill; druva: Liten rund frukt i klasar; citron: Gul och mycket sur; honung: "
             "Söt och gjord av bin; ris: Små vita korn; tomat: Röd och rund, i salladen; jordgubbe: Rött bär med frön "
-            "på utsidan; pannkaka: Platt och rund, gjord i stekpannan",
+            "på utsidan; pannkaka: Platt och rund, äts med sylt",
     "space": "sol: Den stjärna som är närmast oss; måne: Lyser på himlen på natten; stjärna: Tindrar i natten; "
              "jorden: Planeten där vi bor; mars: Den röda planeten; raket: Flyger ut i rymden; astronaut: Reser ut i "
              "rymden; komet: Har en lång svans av is och damm; planet: Går runt solen; saturnus: Planet med vackra "
@@ -634,16 +634,16 @@ THEMES_SV = {
     "ocean": "våg: Rullar mot stranden; snäcka: Hittar man på stranden; krabba: Går i sidled och har klor; val: Det "
              "största djuret i havet; haj: En fisk med vassa tänder; korall: Bildar färgglada rev; bläckfisk: Har "
              "åtta armar; delfin: Ett smart havsdjur som hoppar; säl: Ligger gärna på klipporna; sand: Man bygger "
-             "slott av den; sjöstjärna: Ser ut som en stjärna; manet: Genomskinlig och kan bränna; hummer: Röd när "
+             "slott av den; sjöstjärna: Har fem armar och lever på havsbotten; manet: Genomskinlig och kan bränna; hummer: Röd när "
              "den är kokt; ankare: Håller båten på plats; båt: Flyter på vattnet; pärla: Glänser i ett musselskal; "
              "salt: Därför smakar havsvatten illa; mås: Fågel vid havet",
     "weather": "regn: Vatten som faller från molnen; snö: Vita flingor på vintern; vind: Får draken att flyga; moln: "
                "Vitt eller grått, högt uppe på himlen; sol: Gör det varmt och ljust; storm: Mycket hård vind; åska: "
                "Mullret efter blixten; blixt: En skarp ljusglimt vid åska; dimma: Då kan man inte se långt; hagel: "
-               "Små iskulor från himlen; frost: Då fryser vattnet; regnbåge: Färgglad båge på himlen; paraply: "
-               "Håller dig torr när det regnar; halka: Gör vägen hal som is; dagg: Droppar på gräset på morgonen; "
+               "Små iskulor från himlen; frost: Då fryser vattnet; regnbåge: Sju färger på himlen efter en skur; paraply: "
+               "Håller dig torr när det regnar; halka: Då är det lätt att ramla på vägen på vintern; dagg: Droppar på gräset på morgonen; "
                "termometer: Mäter hur varmt det är; orkan: En enorm storm",
-    "sports": "fotboll: Du sparkar bollen i mål; tennis: Slå bollen med en racket över nätet; simning: Det gör man i "
+    "sports": "fotboll: Elva spelare i varje lag sparkar mot mål; tennis: Slå bollen med en racket över nätet; simning: Det gör man i "
               "vattnet; skridsko: Med den glider man på isen; cykling: Trampa på två hjul; hockey: Klubba, puck och "
               "is; judo: En kampsport i vit dräkt; gymnastik: Kullerbyttor och bom; dans: Röra sig till musik; rodd: "
               "Med åror genom vattnet; segling: Vinden driver båten framåt; basket: Kasta bollen genom korgen; golf: "
@@ -651,36 +651,36 @@ THEMES_SV = {
               "med hål; löpning: Springa så fort man kan; domare: Blåser i visselpipan vid ett regelbrott; medalj: "
               "Får man när man vinner",
     "autumn": "höst: Årstiden när löven faller; löv: Faller från träden på hösten; kastanj: Brun och blank, ur ett "
-              "taggigt skal; ekollon: Växer på en ek; svamp: Växer i skogen, man plockar den i en korg; pumpa: Stor "
+              "taggigt skal; ekollon: Litet brunt frö med en liten hatt; svamp: Växer i skogen, man plockar den i en korg; pumpa: Stor "
               "orange frukt; igelkott: Har taggar och letar efter en plats att sova; ekorre: Samlar nötter inför "
               "vintern; regn: Faller mycket ofta på hösten; vind: Blåser bort löven; stövlar: Har man på sig för att "
-              "hoppa i vattenpölar; halsduk: Håller halsen varm; drake: Flyger högt när det blåser; nöt: Har ett "
+              "hoppa i vattenpölar; halsduk: Lindas runt nacken när det blåser kallt; drake: Flyger högt när det blåser; nöt: Har ett "
               "hårt skal; skörd: Då plockas äpplen och säd; dimma: Grått moln nära marken; lingon: Röda bär i "
               "skogen",
     "halloween": "pumpa: Man skär ut ett ansikte i den; häxa: Flyger på en kvast; spöke: Ett vitt lakan med hål; "
                  "kvast: Häxan flyger på den; kittel: Häxan rör om sin trolldryck i den; spindel: Har åtta ben och "
-                 "spinner ett nät; fladdermus: Hänger upp och ner och flyger på natten; ljus: Lyser inne i pumpan; "
+                 "fångar flugor i sitt nät; fladdermus: Hänger upp och ner och flyger på natten; ljus: Lyser inne i pumpan; "
                  "mask: Döljer ansiktet; måne: Lyser i den mörka natten; uggla: Hoar i natten; katt: En svart hör "
                  "ihop med häxan; vampyr: Har långa hörntänder; monster: Läskig varelse från en saga; dräkt: Tar man "
                  "på sig för att klä ut sig; godis: Får man vid dörren; skelett: Alla dina ben tillsammans; slott: "
                  "En gammal byggnad med torn",
     "winter": "snö: Vita flingor från himlen; is: Fruset vatten; pulka: Med den åker man nerför en backe; halsduk: "
-              "Håller halsen varm; mössa: Tar man på sig mot kylan; vante: En handske utan fingrar; snögubbe: Har en "
+              "Stickad och lindas runt nacken i kylan; mössa: Tar man på sig mot kylan; vante: En handske utan fingrar; snögubbe: Har en "
               "morot som näsa; skridskor: Med dem åker man på isen; isbjörn: Vitt djur vid Nordpolen; pingvin: Fågel "
               "som inte flyger men simmar; igloo: Ett hus av snö; istapp: Hänger från taket och droppar; brasa: Elden "
-              "i den öppna spisen; filt: Den kryper man ner under; julgran: Pyntat träd till jul; tomte: Kommer med "
+              "i den öppna spisen; filt: Den kryper man ner under; julgran: Pyntat träd med en stjärna i toppen; tomte: Kommer med "
               "julklappar; kakao: Varm, brun och söt dryck",
     "spring": "vår: Årstiden efter vintern; blomma: Växer och doftar gott; tulpan: Blomma som ser ut som en bägare; "
-              "knopp: Ur den kommer ett blad eller en blomma; fågel: Bygger bo och sjunger; fågelbo: Där lägger "
-              "fågeln sina ägg; ägg: Ur det kläcks en kyckling; kyckling: Liten gul dunboll; lamm: Ungt får; bi: "
+              "knopp: Ur den kommer ett blad eller en blomma; fågel: Bygger bo och sjunger; fågelbo: Byggs av kvistar, "
+              "och där kläcks ungarna; ägg: Ur det kläcks en kyckling; kyckling: Liten gul dunboll; lamm: Ungt får; bi: "
               "Flyger från blomma till blomma; larv: Blir senare en fjäril; fjäril: Har färgglada vingar; regn: "
               "Får växterna att växa; trädgård: Där planterar man blommor; gräs: Grönt och måste klippas; påsk: "
-              "Högtid med målade ägg; frö: Ur det växer en planta; vitsippa: Vit blomma i vårskogen",
+              "Högtid med målade ägg; frö: Ur det växer en planta; vitsippa: En av de första blommorna i skogen på våren",
     "summer": "sommar: Den varmaste årstiden; sol: Lyser starkt på himlen; strand: Sand vid havet; hav: Stort salt "
-              "vatten; sand: Av den bygger man ett slott; glass: Kall och god i en strut; semester: Ingen skola, ut "
-              "och resa; badplats: Där kan man simma och dyka; snäcka: Hittar man på stranden; tält: Man sover i det "
-              "när man campar; picknick: Mat på en filt i gräset; solglasögon: Skyddar ögonen; vattenmelon: Stor "
-              "saftig frukt; jordgubbe: Röd sommarfrukt; grill: På den grillar man korv; båt: Åker på vattnet; "
+              "vatten; sand: Av den bygger man ett slott; glass: Kall och god i en strut; semester: Ledigt från "
+              "jobbet, ut och resa; badplats: Där kan man simma och dyka; snäcka: Hittar man på stranden; tält: Man sover i det "
+              "när man campar; picknick: Mat på en filt i gräset; solglasögon: Skyddar mot starkt ljus på sommaren; vattenmelon: Stor "
+              "saftig frukt; jordgubbe: Röd sommarfrukt; grill: På den steker man korv utomhus; båt: Åker på vattnet; "
               "midsommar: Fest med blommor och dans runt stången",
 }
 # Ukrainian and Russian: Cyrillic, the apostrophe of м'яч left out of the grid (МЯЧ) and Russian ё written as Е, as
