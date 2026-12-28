@@ -42,6 +42,16 @@ class Measuring(RecordingCanvas):
         self.ops.append(("extent", text, left, left + w, y))
 
 
+def _page_font(monkeypatch, family):
+    """Pages drawn in family only, for this test. make_font() caches fonts by size and weight, not by the families
+    (they don't change in a running app), so the cache starts empty too: a font made by an earlier test on the same
+    worker would otherwise keep its families, and a page measured partly in one font and partly in another overflowed
+    (the speed test's layout measures its facts at 100px, then draws them at their real size)."""
+    from inkengine import qt
+    monkeypatch.setattr(qt, "FONT_FAMILIES", [family])
+    monkeypatch.setattr(qt, "_FONTS", {})   # (and the patched fonts don't outlive the test either)
+
+
 def _texts(ctx):
     return [op[1] for op in ctx.ops if op[0] == "text"]
 
@@ -572,11 +582,10 @@ def test_sideways_battleships_use_the_pages_height(family, monkeypatch):
     ships" is now as tall as the page allows (with the title and the name line too), "My ships" beside it no less than
     about half its size, and the fleet under that still fits, in each language and in CI's wider font."""
     from PySide6.QtGui import QFontDatabase
-    from inkengine import qt
     if family:
         if family not in QFontDatabase.families():
             pytest.skip(f"{family} isn't installed")
-        monkeypatch.setattr(qt, "FONT_FAMILIES", [family])
+        _page_font(monkeypatch, family)
     for lang in ("en", "de", "fr"):
         i18n.set_language(lang)
         for paper in ("letter", "a4"):
@@ -669,10 +678,9 @@ def test_each_page_fits_in_wider_fonts(family, monkeypatch):
     """Text is measured in the font the page is drawn in: DejaVu Sans (Linux machines without Inter or Cantarell, as
     CI's) and a wider one still fit."""
     from PySide6.QtGui import QFontDatabase
-    from inkengine import qt
     if family not in QFontDatabase.families():
         pytest.skip(f"{family} isn't installed")
-    monkeypatch.setattr(qt, "FONT_FAMILIES", [family])
+    _page_font(monkeypatch, family)
     for gen, extra in VARIANTS:
         for paper in ("letter", "a4"):
             for orient in ("portrait", "landscape"):
