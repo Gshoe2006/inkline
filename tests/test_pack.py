@@ -53,6 +53,26 @@ def win(tmp_path, monkeypatch):
     w.deleteLater()
 
 
+@pytest.mark.parametrize("lang, first, last", [("en", "Monday", "Friday"), ("de", "Montag", "Freitag"),
+                                               ("ar", "الأحد", "الخميس"), ("he", "ראשון", "חמישי")])
+def test_the_pack_names_the_school_week_of_its_language(lang, first, last, tmp_path, monkeypatch):
+    """Sunday to Thursday where schools keep that week (Arabic, Hebrew), Monday to Friday elsewhere: the sidebar's
+    five days are named so. The sheets themselves are the same five, in the same order."""
+    monkeypatch.setenv("INKLINE_CONFIG_DIR", str(tmp_path))
+    i18n.set_language(lang)
+    try:
+        names = [i18n.tr(d) for d in pack.day_names()]
+        assert len(names) == 5 and names[0] == first and names[-1] == last
+        from inkapp.window import Window
+        w = Window("5.1.0", remember=False)
+        shown = [c.accessibleName() for c in w.sidebar.pack_day_combos]
+        assert shown == names
+        w.close()
+    finally:
+        i18n.set_language("en")
+    assert pack.days_for(Settings(), False) == pack.DAYS   # the sheets don't depend on the language
+
+
 def test_the_pack_hint_and_message_keep_german_nouns_capitalised(tmp_path, monkeypatch):
     monkeypatch.setenv("INKLINE_CONFIG_DIR", str(tmp_path))
     i18n.set_language("de")

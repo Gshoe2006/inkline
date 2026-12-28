@@ -61,6 +61,18 @@ def day_name(gen, spelling):
     return pattern_name(gen, None, {"scramble_kind": "missing" if spelling else "mixed"})
 
 
+# The school week the pack's five days are named for: Sunday to Thursday where schools keep that week (Arabic,
+# Hebrew), Monday to Friday elsewhere. Only the names change: the sheets are the same five, in the same order.
+SUNDAY_WEEK = ("ar", "he")
+
+
+def day_names():
+    """The five school days, as English keys to translate, for the language Inkline is in."""
+    if i18n.LANG in SUNDAY_WEEK:
+        return ("Sunday", "Monday", "Tuesday", "Wednesday", "Thursday")
+    return ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday")
+
+
 def chosen_days(text):
     """The five days typed into pack_days ("maths,trace,..."), or None if they aren't five known sheets."""
     days = [d.strip() for d in (text or "").split(",") if d.strip()]

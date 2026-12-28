@@ -121,13 +121,14 @@ class PackPreview(QDialog):
         s = self.window.state.settings
         self.seeds = [new_seed() for _ in range(term.pages_needed(s, self.weeks))]
         self.made, pages = sheets(s, self.seeds, self.weeks)
-        from .sidebar import DAY_NAMES
+        from inkengine.pack import day_names
+        days = day_names()
         size = thumbs.thumb_size(self.made, PACK_THUMB)
         self.cards, self.groups, self._keys = [], [], {}
         for i, page in enumerate(pages):
             if i % 5 == 0:
                 self.groups.append((week_heading(i // 5 + 1, page) if self.weeks > 1 else None, []))
-            card = SheetCard(tr(DAY_NAMES[i % 5]), tr(pattern_name(page.gen, self.made, page.opts)), size)
+            card = SheetCard(tr(days[i % 5]), tr(pattern_name(page.gen, self.made, page.opts)), size)
             self.groups[-1][1].append(card)
             self.cards.append(card)
             self._keys.setdefault(thumbs.key(self.made, page), []).append(card)
