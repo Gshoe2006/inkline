@@ -63,6 +63,11 @@ def test_spelling_words_are_separated_week_by_week():
     text = "cat, dog, hat; sun moon star;; red, blue"
     assert term.week_lists("cat dog\nsun; red") == [["cat", "dog"], ["sun"], ["red"]]
     assert term.week_lists(text) == [["cat", "dog", "hat"], ["sun", "moon", "star"], ["red", "blue"]]
+    i18n.set_language("zh")
+    try:   # full-width semicolons between weeks, full-width and enumeration commas between words
+        assert term.week_lists("猫，狗；太阳、月亮") == [["猫", "狗"], ["太阳", "月亮"]]
+    finally:
+        i18n.set_language("en")
     out = make(pack_theme="spelling", pack_words=text, pack_weeks=8)
     assert out["pages"] == 15 and out["pack_theme"] == "spelling"
     assert [p["ws_words"] for p in out["page_list"][1::5]] == ["cat, dog, hat", "sun, moon, star", "red, blue"]

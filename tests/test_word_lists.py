@@ -108,6 +108,21 @@ def test_a_fields_words_become_a_list():
         [("because", ""), ("cat", ""), ("dog", ""), ("owl", "Hoots, at night")]
 
 
+def test_a_list_typed_with_full_width_or_arabic_separators():
+    assert wordlists.words_from_text("猫：喵喵叫；狗：汪汪叫") == [("猫", "喵喵叫"), ("狗", "汪汪叫")]
+    assert wordlists.words_from_text("猫：喵喵叫；狗：汪汪叫", "cross_words") == [("猫", "喵喵叫"), ("狗", "汪汪叫")]
+    # a comma (of any width) or a later colon in a clue stays in it; a line of commas without a colon is several words
+    assert wordlists.words_from_text("小明，小红、小华\n猫：喵喵叫，爱抓老鼠：真的") == \
+        [("小明", ""), ("小红", ""), ("小华", ""), ("猫", "喵喵叫，爱抓老鼠：真的")]
+    assert wordlists.words_from_text("小明，小红、小华；小丽", "ws_words") == [("小明", ""), ("小红", ""), ("小华", ""),
+                                                                      ("小丽", "")]
+    assert wordlists.words_from_text("قطة، كلب؛ شمس", "trace_text") == [("قطة", ""), ("كلب", ""), ("شمس", "")]
+    assert wordlists.words_from_text("قطة: حيوان، أليف؛ شمس: نجم", "vocab_words") == [("قطة", "حيوان، أليف"),
+                                                                                     ("شمس", "نجم")]
+    # a word or clue kept in a list has no separator of any width a field would split it at
+    assert wordlists.clean_word("猫，狗：鸟") == "猫 狗 鸟" and wordlists.clean_clue("喵；叫؛x;y") == "喵，叫،x,y"
+
+
 # --- in the window -----------------------------------------------------------------------------------------------
 @pytest.fixture
 def win(tmp_path, monkeypatch):

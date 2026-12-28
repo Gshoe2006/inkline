@@ -16,6 +16,8 @@ import re
 import zipfile
 import xml.etree.ElementTree as ET
 
+from inkengine.listsep import COMMAS, SEMICOLONS
+
 from .classset import MAX_COPIES
 
 FILTER = "Class lists (*.csv *.txt *.tsv *.xlsx *.ods);;All files (*)"
@@ -253,7 +255,7 @@ def column_names(rows, header):
 # --- writing the names ---------------------------------------------------------------------------------------------
 def clean(text):
     """A name as the Names field can hold it: no separators (they'd split it in two), spaces as one."""
-    return " ".join(re.sub(r"[,;\n\r\t]", " ", text or "").split())[:MAX_NAME]
+    return " ".join(re.sub(rf"[{COMMAS}{SEMICOLONS}\n\r\t]", " ", text or "").split())[:MAX_NAME]
 
 
 def _split(given, surname):

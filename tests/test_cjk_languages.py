@@ -74,6 +74,19 @@ def test_every_word_list_is_written_in_the_language(lang):
     assert [len(level) for level in __import__("inkengine.patterns.drawread", fromlist=["x"]).READ_SENTENCES[lang]] == [12] * 3
 
 
+def test_own_crossword_words_typed_with_full_width_colons_and_semicolons():
+    """A teacher's own crossword words, typed on a Chinese or Japanese keyboard: ： between word and clue, ； between
+    entries. A later colon stays in the clue, and ASCII input reads as before."""
+    assert crossword.parse_entries("cat: says miaow; dog: barks") == [("CAT", "says miaow"), ("DOG", "barks")]
+    i18n.set_language("zh")
+    try:
+        want = [("小猫", "喵喵叫"), ("小狗", "汪汪：叫")]
+        assert crossword.parse_entries("小猫：喵喵叫；小狗：汪汪：叫") == want
+        assert crossword.parse_entries("小猫: 喵喵叫; 小狗: 汪汪：叫") == want
+    finally:
+        i18n.set_language("en")
+
+
 def test_sound_sorts_sort_by_what_children_learn_first():
     """Chinese: the pinyin initial of a word's first syllable; Korean: its first consonant, then its 받침."""
     assert phonics.stage_sounds(0, "zh") == list("bpmfdt") and phonics.stage_sounds(0, "ko") == list("ㄱㄴㄷㄹㅁㅂ")

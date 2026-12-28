@@ -13,6 +13,7 @@ import re
 
 from .. import i18n, linebreak, words_ko, words_zh
 from ..i18n import tr
+from ..listsep import SEMICOLONS
 from ..rng import pick
 
 SOURCES = {"sentences": "Inkline's sentences", "custom": "Your own sentences"}
@@ -354,7 +355,7 @@ def count_for(c):
 def own_sentences(settings):
     """Your own sentences, as typed (separated by ; or new lines), up to six."""
     text = getattr(settings, "draw_text", "") or ""
-    return [t.strip() for t in re.split(r"[;\n]+", text) if t.strip()][:MAX_OWN]
+    return [t.strip() for t in re.split(rf"[{SEMICOLONS}\n]+", text) if t.strip()][:MAX_OWN]
 
 
 def note(settings):

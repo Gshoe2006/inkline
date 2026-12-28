@@ -21,6 +21,8 @@ import os
 import re
 from dataclasses import dataclass, field
 
+from inkengine.listsep import COLONS, COMMAS, SEMICOLON_TO_COMMA, SEMICOLONS, partition_colon
+
 from .template import clean_text
 
 EXT = "inklinewords"
@@ -40,8 +42,11 @@ MAX_LISTS = 200
 FIELDS = {"ws_words": "words", "pack_words": "words", "bingo_words": "words", "trace_text": "words",
           "blanks_text": "lines", "cross_words": "clues", "vocab_words": "clues", "memory_words": "clues"}
 # how each setting's own text splits into words, as its pattern reads it
-_SPLIT = {"ws_words": r"[\s,;]+", "pack_words": r"[\s,;]+", "bingo_words": r"[\n,;]+", "trace_text": r"[,;\n]+",
-          "blanks_text": r"[;\n]+", "cross_words": r"[;\n]+", "vocab_words": r"[;\n]+", "memory_words": r"[;\n]+"}
+# (commas and semicolons of any width: ，、، and ；؛ too)
+_WORDS, _LINES = rf"[\s{COMMAS}{SEMICOLONS}]+", rf"[{SEMICOLONS}\n]+"
+_SPLIT = {"ws_words": _WORDS, "pack_words": _WORDS, "bingo_words": rf"[\n{COMMAS}{SEMICOLONS}]+",
+          "trace_text": rf"[{COMMAS}{SEMICOLONS}\n]+", "blanks_text": _LINES, "cross_words": _LINES, "vocab_words": _LINES,
+          "memory_words": _LINES}
 
 
 class WordListError(Exception):
@@ -67,13 +72,15 @@ class WordList:
 
 
 def clean_word(text):
-    """A word as a list keeps it: one line, no separators a field would split it at (, ; :), at most MAX_WORD."""
-    return clean_text(re.sub(r"[,;:]", " ", text or ""), MAX_WORD)
+    """A word as a list keeps it: one line, no separators a field would split it at (, ; : of any width), at most
+    MAX_WORD."""
+    return clean_text(re.sub(rf"[{COMMAS}{SEMICOLONS}{COLONS}]", " ", text or ""), MAX_WORD)
 
 
 def clean_clue(text):
-    """A clue as a list keeps it: one line, no ; (it would end the entry in a field), at most MAX_CLUE."""
-    return clean_text((text or "").replace(";", ","), MAX_CLUE)
+    """A clue as a list keeps it: one line, no ; of any width (it would end the entry in a field: it's a comma), at most
+    MAX_CLUE."""
+    return clean_text((text or "").translate(SEMICOLON_TO_COMMA), MAX_CLUE)
 
 
 def clean_name(text):
@@ -94,15 +101,15 @@ def clean_words(pairs):
 # --- between a list and a field's text ------------------------------------------------------------------------
 def words_from_text(text, key=None):
     """A list's words from text: a field's (as key's pattern splits it), or from the manager's box (one on each line,
-    or separated by ; or commas, each with its clue after a colon)."""
+    or separated by ; or commas, each with its clue after a colon; of any width: 猫：喵喵叫；狗：汪汪叫)."""
     if key in _SPLIT and FIELDS[key] != "clues":
         return clean_words((w, "") for w in re.split(_SPLIT[key], text or ""))
-    parts = re.split(r"[;\n]+", text or "") if key else re.split(r"\n+|;", text or "")
+    parts = re.split(_LINES, text or "") if key else re.split(rf"\n+|[{SEMICOLONS}]", text or "")
     out = []
     for part in parts:
-        word, colon, clue = part.partition(":")
+        word, colon, clue = partition_colon(part)
         if not colon and not key:   # the manager's box: "cat, dog, sun" on a line is three words
-            out += [(w, "") for w in word.split(",")]
+            out += [(w, "") for w in re.split(f"[{COMMAS}]", word)]
         else:
             out.append((word, clue))
     return clean_words(out)

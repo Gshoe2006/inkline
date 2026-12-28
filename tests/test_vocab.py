@@ -53,6 +53,15 @@ def test_your_words_are_read_as_typed():
     assert got == [("Enormous", "very big"), ("fragile", "easily broken"), ("café", "a place")]
 
 
+def test_your_words_typed_with_full_width_or_arabic_separators():
+    assert vocab.parse("猫：喵喵叫；狗：汪汪叫") == [("猫", "喵喵叫"), ("狗", "汪汪叫")]
+    assert vocab.parse("时间：早上：七点") == [("时间", "早上：七点")]   # a later colon stays in the meaning, as typed
+    assert vocab.parse("قطة: حيوان، أليف؛ شمس: نجم") == [("قطة", "حيوان، أليف"), ("شمس", "نجم")]
+    from inkengine.listsep import partition_colon
+    assert partition_colon("a: b: c") == "a: b: c".partition(":") and partition_colon("x") == ("x", "", "")
+    assert partition_colon("猫：喵:叫") == ("猫", "：", "喵:叫") and partition_colon("猫:喵：叫") == ("猫", ":", "喵：叫")
+
+
 def test_a_meaning_given_twice_is_used_once():
     assert vocab.parse("cat: a pet; dog: a pet; fish: swims") == [("cat", "a pet"), ("fish", "swims")]
 

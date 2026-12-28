@@ -16,6 +16,7 @@ import re
 from ..rng import pick
 from .. import i18n, words_ko, words_zh
 from ..i18n import tr
+from ..listsep import COMMAS, SEMICOLONS
 
 THEMES = {
     "animals": "cat dog horse tiger zebra rabbit monkey giraffe lion bear mouse sheep goat duck frog owl eagle panda koala otter camel hippo snake turtle wolf fox",
@@ -528,7 +529,7 @@ def word_pool(rnd, c, theme="animals", own_words=""):
     """The words for one puzzle: your own list if chosen (all of it), else a seeded pick from the theme."""
     lv = level(c)
     if theme == "custom":
-        mine = list(dict.fromkeys(w for w in (clean_word(x) for x in re.split(r"[\s,;]+", own_words)) if len(w) >= 2))
+        mine = list(dict.fromkeys(w for w in (clean_word(x) for x in re.split(rf"[\s{COMMAS}{SEMICOLONS}]+", own_words)) if len(w) >= 2))
         if mine:
             return mine
     themes = THEMES_BY_LANGUAGE.get(i18n.LANG, THEMES)

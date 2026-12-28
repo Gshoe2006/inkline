@@ -46,6 +46,15 @@ def test_every_language_has_a_file_and_samples():
 
 
 @pytest.mark.parametrize("code", TRANSLATED)
+def test_file_dialog_filters_keep_their_patterns_in_ascii_brackets(code):
+    """Qt finds a file dialog's patterns only inside ASCII ( ): "画像（*.png）" lists no files at all."""
+    tr = json.load(open(os.path.join(ROOT, "inkengine", "locale", f"{code}.json"), encoding="utf-8"))
+    for en, text in tr.items():
+        if re.search(r"\(\*", en):
+            assert re.findall(r"\((\*[^)]*)\)", en) == re.findall(r"\((\*[^)]*)\)", text), (code, en, text)
+
+
+@pytest.mark.parametrize("code", TRANSLATED)
 def test_each_file_covers_every_string_with_the_same_placeholders(code):
     import i18n_strings
     es = json.load(open(os.path.join(ROOT, "inkengine", "locale", f"{code}.json"), encoding="utf-8"))

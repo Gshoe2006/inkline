@@ -40,6 +40,15 @@ def test_a_level_after_a_name_is_read_and_written_back():
     assert len(classset.parse_class(", ".join(f"N{i} (4-6)" for i in range(150)))) == classset.MAX_COPIES
 
 
+def test_names_typed_with_full_width_or_arabic_commas_and_semicolons_are_each_a_name():
+    assert classset.parse_names("小明，小红、小华；小丽") == ["小明", "小红", "小华", "小丽"]
+    assert classset.parse_class("小明 (4-6)，小红") == [("小明", "4-6"), ("小红", "")]
+    assert classset.parse_names("أحمد، سارة؛ ليلى") == ["أحمد", "سارة", "ليلى"]
+    assert classset.parse_names(" Ana, Ben ;\nCara,, ") == ["Ana", "Ben", "Cara"]   # ASCII as before
+    from inkapp import class_dialog, roster
+    assert roster.clean("小明，小红") == class_dialog.clean_name("小明，小红") == "小明 小红"   # one name stays one
+
+
 def test_the_pager_and_answers_call_a_level_by_its_age():
     cs = ClassSet(count=3, names=["Ava", "Ben", "Cara"], levels=["4-6", "", "10+"])
     assert [cs.label(i) for i in range(3)] == ["Copy 1 of 3 · Ava · Ages 4–6", "Copy 2 of 3 · Ben",

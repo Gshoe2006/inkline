@@ -15,6 +15,7 @@ from PySide6.QtWidgets import (QStackedWidget, QAbstractItemView, QFrame, QHBoxL
 
 from inkengine import ages, arrange, book, cbn, curriculum, i18n, pack, photo, pictures, term
 from inkengine.i18n import tr
+from inkengine.listsep import COMMAS, SEMICOLONS, partition_colon
 from inkengine.page import DIGITS, PAGE_KEYS, PANELS, SHEETS, Settings, has_answer, pattern_name, sheet_gens, single_page
 from inkengine.patterns import (NAMES, WRITES_NAME, blanks, bonds, bingo, clock, coords, drawread, early, crossword, cryptogram, fractions, ladder, lscwc, memory, phonics, planner,
                                 reward, ruled, maths, maze, money, name, scramble, speed, spelltest, spot, trace, vocab, wordday, words,
@@ -2525,9 +2526,9 @@ def _fit_rows(lst, row_h, most):
 def reading_text(text, kind):
     """The text children will read, from what's typed in a field of that kind (Sidebar._reading_hint)."""
     if kind == "blanks":   # "jump, happy; The [dog] barked.": the sentences, the word in its place
-        return "; ".join(p.replace("[", "").replace("]", "").strip() for p in re.split(r"[;\n]", text) if "[" in p)
+        return "; ".join(p.replace("[", "").replace("]", "").strip() for p in re.split(rf"[{SEMICOLONS}\n]", text) if "[" in p)
     if kind == "clues":    # "cat: Says miaow; sun: Our nearest star": the clues
-        return "; ".join(p.partition(":")[2].strip() for p in re.split(r"[;\n]", text) if ":" in p)
+        return "; ".join(partition_colon(p)[2].strip() for p in re.split(rf"[{SEMICOLONS}\n]", text) if partition_colon(p)[1])
     return text
 
 
@@ -2538,7 +2539,7 @@ def reading_note(text, kind, age):
     text = (text or "").strip()
     if not text:
         return ""
-    words = re.split(r"\s*[,;\n]\s*", text) if kind in ("words", "blanks") else None
+    words = re.split(rf"\s*[{COMMAS}{SEMICOLONS}\n]\s*", text) if kind in ("words", "blanks") else None
     read = reading_text(text, kind)
     parts = []
     if kind != "words":

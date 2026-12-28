@@ -16,6 +16,7 @@ import unicodedata
 
 from .. import i18n, words_ko, words_zh
 from ..i18n import tr
+from ..listsep import COMMAS, SEMICOLONS
 from ..rng import pick
 
 SOURCES = {"sentences": "Inkline's sentences", "custom": "Your words"}
@@ -211,7 +212,7 @@ def parse(text):
     out, plain, seen = [], [], set()
     known = _known()
     templates = PLAIN.get(i18n.LANG, PLAIN["en"])
-    for part in re.split(r"[;\n]+", text or ""):
+    for part in re.split(rf"[{SEMICOLONS}\n]+", text or ""):
         part = clean(part, MAX_SENTENCE)
         if not part:
             continue
@@ -221,7 +222,7 @@ def parse(text):
                 seen.add(got[1].lower())
                 out.append(f"{got[0]}[{got[1]}]{got[2]}")
             continue
-        for w in re.split(r"[\s,，、]+", part):
+        for w in re.split(rf"[\s{COMMAS}]+", part):
             w = w.strip(".!?¿¡:\"'()。、！？「」，；：“”")[:MAX_WORD]
             if not w or not any(ch.isalpha() for ch in w) or w.lower() in seen:
                 continue

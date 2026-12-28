@@ -22,6 +22,7 @@ at the end, and any page can be changed in the page list.
 import re
 
 from . import ages, i18n, pack
+from .listsep import SEMICOLONS
 from .patterns import words
 from .rng import mulberry32
 
@@ -43,7 +44,7 @@ def themes(first, n):
 def week_lists(text):
     """A term's spelling words: a list of words for each week typed, the weeks separated by ";" (or the Arabic or full-width one) or new lines (the
     words in a week as in pack.spelling_list), weeks with no words left out."""
-    out = [pack.spelling_list(part) for part in re.split(r"[;；؛\r\n]+", text or "")]
+    out = [pack.spelling_list(part) for part in re.split(rf"[{SEMICOLONS}\r\n]+", text or "")]
     return [w for w in out if w]
 
 

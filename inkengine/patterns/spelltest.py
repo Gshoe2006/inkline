@@ -18,6 +18,7 @@ import unicodedata
 
 from .. import i18n
 from ..i18n import tr
+from ..listsep import COMMAS, SEMICOLONS
 from ..rng import pick
 from .spelling import difficulty
 from .words import THEMES, THEMES_BY_LANGUAGE, word_pool
@@ -143,7 +144,7 @@ def bee_words(rnd, c, theme="animals", own=""):
     """{"rounds": [[words]], "spare": [words]}: the words as written, easier rounds first."""
     mine = []
     if theme == "custom":
-        for w in re.split(r"[\s,;，、]+", own or ""):
+        for w in re.split(rf"[\s{COMMAS}{SEMICOLONS}]+", own or ""):
             w = _clean(w)
             if w and any(ch.isalpha() for ch in w) and w.lower() not in {m.lower() for m in mine}:
                 mine.append(w)

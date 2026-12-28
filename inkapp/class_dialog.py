@@ -11,6 +11,7 @@ from PySide6.QtWidgets import (QDialog, QGridLayout, QHBoxLayout, QScrollArea, Q
 
 from inkengine import ages
 from inkengine.i18n import tr
+from inkengine.listsep import COMMAS, SEMICOLONS
 
 from . import theme
 from .classset import LEVELS, MAX_COPIES, class_text, parse_class
@@ -34,7 +35,7 @@ def fit_longest(c):
 
 def clean_name(text):
     """A name as the Names field can hold it: no separators (they'd split it in two), spaces as one."""
-    return " ".join(re.sub(r"[,;\n\r\t]", " ", text or "").split())[:MAX_NAME]
+    return " ".join(re.sub(rf"[{COMMAS}{SEMICOLONS}\n\r\t]", " ", text or "").split())[:MAX_NAME]
 
 
 class ClassLevelsDialog(QDialog):
