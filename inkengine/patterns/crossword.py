@@ -16,6 +16,7 @@ import re
 from ..rng import pick
 from .. import i18n, linebreak, words_ko, words_zh
 from ..i18n import tr
+from ..listsep import SEMICOLONS, partition_colon
 
 THEMES = {
     "animals": "cat: Says miaow; dog: Barks and wags its tail; cow: Gives us milk; horse: You can ride it; "
@@ -1013,12 +1014,12 @@ def count_for(c):
 
 
 def parse_entries(text):
-    """[(WORD, clue)] from "word: clue" lines (or ";"-separated), words in capitals, letters only, 2-15 long."""
+    """[(WORD, clue)] from "word: clue" lines (or ";"-separated; full-width ： and ； too), words in capitals, letters only, 2-15 long."""
     out, seen = [], set()
-    for part in re.split(r"[;\n]+", text or ""):
+    for part in re.split(rf"[{SEMICOLONS}\n]+", text or ""):
         if not part.strip():
             continue
-        word, _, clue = part.partition(":")
+        word, _, clue = partition_colon(part)
         word = letters(word)
         if 2 <= len(word) <= MAX_WORD and word not in seen:
             seen.add(word)
