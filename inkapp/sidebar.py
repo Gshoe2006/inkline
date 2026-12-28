@@ -764,13 +764,14 @@ class Sidebar(QFrame):
         self._reading_hint("pack_words", self.pack_words_row, sec, "words")
         # the week's five sheets: the usual ones for the theme, or the teacher's choice (pack_days)
         self.pack_day_combos = []
+        days = pack.day_names()   # Sunday to Thursday in Arabic and Hebrew
         for d in range(5):
             c = combo([(g, NAMES[g]) for g in pack.DAY_CHOICES])
-            c.setAccessibleName(tr(DAY_NAMES[d]))
+            c.setAccessibleName(tr(days[d]))
             c.currentIndexChanged.connect(lambda _i: self._pack_day_chosen())
             self.pack_day_combos.append(c)
         # one under another, the whole width: a worksheet's name ("Fractions and number lines") doesn't fit in half
-        rows = [OptionRow(DAY_NAMES[d], self.pack_day_combos[d]) for d in range(5)]
+        rows = [OptionRow(days[d], self.pack_day_combos[d]) for d in range(5)]
         self.pack_days_reset = button("Usual days", "mini", "The theme's usual sheets for each day")
         self.pack_days_reset.clicked.connect(self._pack_days_usual)
         sec.add(*rows, _tools(self.pack_days_reset))
@@ -2510,7 +2511,6 @@ PATTERN_PANELS = {
     "cross": (("crossword",), "cross_note cross_opts cross_theme cross_words cross_words_hint cross_words_row"),
 }
 _PANEL_OF = {name: key for key, (_gens, names) in PATTERN_PANELS.items() for name in names.split()}
-DAY_NAMES = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday")
 SPELLING_USUAL = pack.SPELLING_DAYS
 
 
