@@ -12,6 +12,7 @@ import re
 
 from .. import i18n
 from ..i18n import tr
+from ..listsep import COMMAS, SEMICOLONS
 from ..rng import pick
 from .words import THEMES, THEMES_BY_LANGUAGE
 
@@ -36,7 +37,7 @@ def sheet_words(rnd, c, theme="animals", own=""):
 def own_words(text):
     """Your own words, as typed (separated by spaces, commas or semicolons), without repeats: all of them."""
     mine = []
-    for w in re.split(r"[\s,;]+", text or ""):
+    for w in re.split(rf"[\s{COMMAS}{SEMICOLONS}]+", text or ""):
         if w and any(ch.isalpha() for ch in w) and w.lower() not in (x.lower() for x in mine):
             mine.append(w)
     return mine

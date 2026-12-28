@@ -20,6 +20,7 @@ import re
 
 from .. import i18n, linebreak, pictures
 from ..i18n import tr
+from ..listsep import COLONS, SEMICOLONS
 from ..rng import pick
 
 KINDS = {"pictures": "Pictures", "words": "Words and pictures", "dots": "Numbers and dots", "custom": "Your own pairs"}
@@ -39,10 +40,10 @@ def grid_for(c, landscape=False, cards=None):
 def own_pairs(text):
     """Your own pairs, as typed: [(left, right)], a word alone making two cards the same; empty bits left out."""
     out = []
-    for part in re.split(r"[;\n]+", text or ""):
+    for part in re.split(rf"[{SEMICOLONS}\n]+", text or ""):
         if not part.strip():
             continue
-        bits = re.split(r"\s*[:=]\s*", part.strip(), maxsplit=1)
+        bits = re.split(rf"\s*[{COLONS}=]\s*", part.strip(), maxsplit=1)
         a = bits[0].strip()
         b = bits[1].strip() if len(bits) > 1 and bits[1].strip() else a
         if a:

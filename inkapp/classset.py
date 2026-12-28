@@ -7,6 +7,7 @@ from dataclasses import dataclass, field, replace
 
 from inkengine import ages
 from inkengine.i18n import tr
+from inkengine.listsep import COMMAS, SEMICOLONS
 from inkengine.page import has_answer
 from inkengine.patterns import WRITES_NAME
 
@@ -106,9 +107,10 @@ def split_level(entry):
 
 
 def parse_class(text, limit=MAX_COPIES):
-    """The children typed for a class set (separated by commas, semicolons or new lines), each with the level after
+    """The children typed for a class set (separated by commas, semicolons or new lines, of
+    any width: 小明，小红、小华), each with the level after
     their name if one is given ("Ava (4-6), Ben, Cara (10+)"): [(name, level or "")], at most limit."""
-    rows = [split_level(n) for n in re.split(r"[,;\n]", text or "") if n.strip()]
+    rows = [split_level(n) for n in re.split(rf"[{COMMAS}{SEMICOLONS}\n]", text or "") if n.strip()]
     rows = [(n, lv) for n, lv in rows if n]
     return rows[:limit] if limit else rows
 

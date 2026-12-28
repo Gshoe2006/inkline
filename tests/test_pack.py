@@ -110,6 +110,20 @@ def test_the_cover_says_worksheets():
     assert book.book_pages(Settings(**{**out, "title": "Week 3"}))[0].title == "Week 3"
 
 
+def test_spelling_words_typed_with_full_width_or_arabic_separators():
+    assert pack.spelling_list("cat, dog;sun\nhat cat") == ["cat", "dog", "sun", "hat"]   # ASCII as before
+    i18n.set_language("zh")
+    try:
+        assert pack.spelling_list("小明，小红、小华；猫") == ["小明", "小红", "小华", "猫"]
+    finally:
+        i18n.set_language("en")
+    i18n.set_language("ar")
+    try:
+        assert pack.spelling_list("قطة، كلب؛ شمس") == ["قطة", "كلب", "شمس"]
+    finally:
+        i18n.set_language("en")
+
+
 def test_a_spelling_week_uses_the_words_every_day():
     out = pack.week(Settings(age="7-9", pack_theme="spelling", pack_words="because, Friend; said\nsaid which"), [1, 2, 3, 4, 5])
     pages = out["page_list"]

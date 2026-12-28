@@ -16,6 +16,7 @@ import re
 
 from .. import i18n
 from ..i18n import tr
+from ..listsep import COMMAS, SEMICOLONS
 from ..rng import mulberry32
 from . import words
 
@@ -72,7 +73,7 @@ def _words(settings):
     theme = getattr(settings, "bingo_theme", "animals") or "animals"
     raw = []
     if theme == "custom":
-        raw = [w.strip() for w in re.split(r"[\n,;]+", getattr(settings, "bingo_words", "") or "") if w.strip()]
+        raw = [w.strip() for w in re.split(rf"[\n{COMMAS}{SEMICOLONS}]+", getattr(settings, "bingo_words", "") or "") if w.strip()]
         if len(raw) <= 1:   # one line of words separated by spaces
             raw = (getattr(settings, "bingo_words", "") or "").split()
     if not raw:

@@ -19,6 +19,7 @@ import unicodedata
 
 from .. import i18n, linebreak
 from ..i18n import tr
+from ..listsep import SEMICOLONS, partition_colon
 from ..rng import pick
 from .crossword import THEME_NAMES, THEMES, THEMES_BY_LANGUAGE, with_pinyin
 from .vocab_words import WORDS
@@ -43,10 +44,11 @@ def clean(text, most):
 
 def parse(text, young=False):
     """[(word, meaning)] from "word: meaning" lines (or ";"-separated), as typed, without repeats; a word with no
-    meaning is left out (there's nothing to match it to), and so is a meaning given twice. A full-width colon works too."""
+    meaning is left out (there's nothing to match it to), and so is a meaning given twice. Full-width colons and
+    semicolons work too (猫：喵喵叫；狗：汪汪叫), and the Arabic semicolon."""
     out, seen = [], set()
-    for part in re.split(r"[;\n]+", text or ""):
-        word, colon, meaning = part.replace("：", ":").partition(":")
+    for part in re.split(rf"[{SEMICOLONS}\n]+", text or ""):
+        word, colon, meaning = partition_colon(part)
         word, meaning = clean(word, MAX_WORD), clean(with_pinyin(meaning, young), MAX_MEANING)
         if colon and word and meaning and any(ch.isalpha() for ch in word) and not {word.lower(), meaning.lower()} & seen:
             seen |= {word.lower(), meaning.lower()}

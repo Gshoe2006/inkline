@@ -18,6 +18,7 @@ for every child, and the answers can go in one teacher's book.
 import re
 
 from . import ages, i18n
+from .listsep import COMMAS, SEMICOLONS, partition_colon
 from .patterns import crossword, scramble, words
 from .rng import mulberry32
 
@@ -40,14 +41,14 @@ def theme_words(theme, n=6):
     """The first few words of a theme's crossword, in the current language, to trace."""
     themes = crossword.THEMES_BY_LANGUAGE.get(i18n.LANG, crossword.THEMES)
     text = themes.get(theme, themes["animals"])
-    return [e.partition(":")[0].strip() for e in text.split(";") if e.strip()][:n]
+    return [partition_colon(e)[0].strip() for e in re.split(f"[{SEMICOLONS}]", text) if e.strip()][:n]
 
 
 def spelling_list(text):
-    """The words of a spelling list, as typed (separated by commas, spaces or new lines), without repeats; words
-    with no letters are left out."""
+    """The words of a spelling list, as typed (separated by commas, semicolons, spaces or new lines; the commas and
+    semicolons of any width: 小明，小红、小华), without repeats; words with no letters are left out."""
     out = []
-    for w in re.split(r"[\s,;]+", text or ""):
+    for w in re.split(rf"[\s{COMMAS}{SEMICOLONS}]+", text or ""):
         w = w.strip()
         if w and words.clean_word(w) and w.lower() not in (x.lower() for x in out):
             out.append(w)

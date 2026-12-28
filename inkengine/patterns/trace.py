@@ -39,6 +39,7 @@ import re
 from ..rng import pick
 from .. import i18n, strokes, vertical
 from ..i18n import tr
+from ..listsep import COMMAS, SEMICOLONS
 
 SOURCES = {"upper": "Capital letters", "lower": "Small letters", "numbers": "Numbers", "words": "Your own words",
            "name": "A name", "strokes": "Stroke order"}
@@ -92,7 +93,7 @@ def rows_for(c):
 
 
 def words_from(text):
-    return [w for w in (x.strip() for x in re.split(r"[,;\n]+", text or "")) if w][:40]
+    return [w for w in (x.strip() for x in re.split(rf"[{COMMAS}{SEMICOLONS}\n]+", text or "")) if w][:40]
 
 
 def lines_to_trace(rnd, c, settings, name=""):

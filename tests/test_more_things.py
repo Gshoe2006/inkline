@@ -149,6 +149,15 @@ def test_look_say_cover_write_check_prints_the_words_as_typed():
     assert any(op[0] == "stroke" and len(op) > 5 for op in ctx.ops)   # the dashed line to fold along
     many = _draw("lscwc", ws_theme="custom", ws_words=" ".join(f"w{k}x" for k in range(30)))[1]["words"]
     assert len(many) == lscwc.MAX_OWN
+    assert lscwc.own_words("小明，小红、小华；猫") == ["小明", "小红", "小华", "猫"]
+    assert lscwc.own_words("قطة، كلب؛ شمس") == ["قطة", "كلب", "شمس"]
+    from inkengine.patterns import trace, words
+    assert trace.words_from("ice cream，红色的车、太阳؛ قطة، كلب") == ["ice cream", "红色的车", "太阳", "قطة", "كلب"]
+    i18n.set_language("zh")
+    try:
+        assert words.word_pool(mulberry32(1), 5, "custom", "小明，小红、小华") == ["小明", "小红", "小华"]
+    finally:
+        i18n.set_language("en")
     assert [len(_draw("lscwc", c)[1]["words"]) for c in (1, 10)] == [6, 12]
 
 
@@ -279,6 +288,7 @@ def test_draw_what_you_read_picks_sentences_for_the_age():
 def test_your_own_sentences_to_draw():
     out = _draw("drawread", draw_source="custom", draw_text="A red car; ; A dog in the rain\nThe sun")[1]
     assert out["sentences"] == ["A red car", "A dog in the rain", "The sun"]
+    assert drawread.own_sentences(Settings(draw_text="一只红色的车；一只狗؛ The sun")) == ["一只红色的车", "一只狗", "The sun"]
     assert drawread.note(Settings(draw_source="custom", draw_text=" ; ")) != ""
     assert _draw("drawread", draw_source="custom", draw_text="")[1]["sentences"]   # nothing typed: Inkline's own
 
@@ -352,6 +362,8 @@ def test_word_cards_use_the_language():
 
 def test_your_own_pairs():
     assert memory.own_pairs("cat: chat; dog = chien\n sun ;;") == [("cat", "chat"), ("dog", "chien"), ("sun", "sun")]
+    assert memory.own_pairs("猫：喵喵叫；狗：汪汪叫") == [("猫", "喵喵叫"), ("狗", "汪汪叫")]
+    assert memory.own_pairs("قطة: chat؛ كلب: chien") == [("قطة", "chat"), ("كلب", "chien")]
     (cols, rows), cards = memory.make_cards(mulberry32(1), 10, Settings(memory_kind="custom", memory_words="a: b; c: d"))
     assert (cols, rows) == (2, 4) and len(cards) == 4   # few pairs: the smallest grid, bigger cards
     ten = "; ".join(f"w{k}: v{k}" for k in range(10))   # your pairs set the grid, whatever the complexity
