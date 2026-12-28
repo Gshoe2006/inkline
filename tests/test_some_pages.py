@@ -21,6 +21,9 @@ def test_reading_a_choice_of_pages():
     assert jobs.parse_pages("3-5, 8, cover", p) == [0, 2, 3, 4, 7]
     assert jobs.parse_pages("5–3; 4", p) == [2, 3, 4]            # en dash, backwards, overlapping
     assert jobs.parse_pages(" Answers ", p) == [11, 12, 13]
+    assert jobs.parse_pages("3-5، 8؛ 1", p) == [0, 2, 3, 4, 7]   # Arabic comma and semicolon
+    assert jobs.parse_pages("3-5，8、1", p) == [0, 2, 3, 4, 7]    # full-width and ideographic commas
+    assert jobs.parse_pages("٣-٥، ٨", p) == [2, 3, 4, 7]          # Eastern Arabic digits
     assert jobs.describe_pages([0, 2, 3, 4, 7], 14) == "pages 1, 3–5 and 8"
     assert jobs.describe_pages([6], 14) == "page 7"
 

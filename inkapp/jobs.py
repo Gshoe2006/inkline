@@ -22,6 +22,7 @@ from inkengine.page import (PANELS, PageSpec, backs_page, draw_page, geometry, h
                             single_page)
 from inkengine.testpage import draw_test_page
 from inkengine.i18n import tr
+from inkengine.listsep import COMMAS, SEMICOLONS
 
 from .classset import (MAX_COPIES, ClassSet, copies_have_answers, copies_vary, copy_labels, copy_seed,  # noqa: F401
                        copy_settings, LEVELS, level_name, level_settings, named_pages, parse_class, parse_names, always_vary,
@@ -98,12 +99,13 @@ ANSWER_WORDS = ("answers", "answer", "answer pages", "respuestas", "soluciones")
 def parse_pages(text, pages):
     """Which pages (0-based, in order) a list like "3-5, 8, cover, answers" picks, counting as the pager does
     (the cover, when there is one, is page 1). Empty text picks every page. Raises ValueError with a message
-    to show when the text doesn't make sense. "cover" and "answers" are understood in every language Inkline has."""
+    to show when the text doesn't make sense. "cover" and "answers" are understood in every language Inkline has, and
+    full-width and Arabic commas and semicolons (3-5، 8) separate as well as "," and ";"."""
     text = (text or "").strip().lower().replace("–", "-").replace("—", "-")
     if not text:
         return list(range(len(pages)))
     n, chosen = len(pages), set()
-    for token in [t.strip() for t in re.split(r"[,;]", text) if t.strip()]:
+    for token in [t.strip() for t in re.split(rf"[{COMMAS}{SEMICOLONS}]", text) if t.strip()]:
         if token in COVER_WORDS or token == tr("cover").lower():
             found = [i for i, p in enumerate(pages) if p.kind in ("cover", "pcover")]
             if not found:
