@@ -19,7 +19,7 @@ La lingua cambia più della finestra:
 Le traduzioni sono state scritte senza la revisione di un madrelingua, quindi le correzioni sono benvenute. **Aiuto → Aiuta a tradurre Inkline…** dice quali lingue devono ancora essere controllate, e **Apri le pagine di revisione** le apre nel tuo browser, alla pagina della tua lingua. In breve:
 
 - Le pagine di revisione elencano ogni testo, elenco di parole e pagina di questa guida accanto all'inglese. Cambia una traduzione direttamente nella sua casella (una pagina di questa guida ne ha una grande, accanto all'inglese) oppure spunta "Fine as it is" (va bene così). Non serve installare niente.
-- Premi "Send my changes" (invia le mie modifiche): GitHub apre una segnalazione "Suggest a better translation" con le tue modifiche già inserite. Serve un account GitHub gratuito.
+- Premi "Send my changes" (invia le mie modifiche): GitHub apre una segnalazione "Suggest a better translation" (suggerisci una traduzione migliore) con le tue modifiche già inserite. Serve un account GitHub gratuito.
 
 Inkline non invia niente da solo: sei tu a scegliere cosa condividere.
 

@@ -23,7 +23,7 @@ Inkline은 인쇄용 흑백 페이지를 만들어요: 색칠 페이지, 퍼즐,
 
 ## 내 방식대로 쓰기
 
-- [터치 화면과 태블릿](touch-screens-and-tablets.md): 더 큰 컨트롤, 휴대폰의 한 줄 화면, 확대.
+- [터치 화면과 태블릿](touch-screens-and-tablets.md): 더 큰 컨트롤, 휴대폰의 한 열 화면, 확대.
 - [키보드와 접근성](keyboard-and-accessibility.md): 단축키, 화면 낭독기, 고대비, 읽기 쉬운 페이지.
 - [언어와 번역](languages-and-translations.md): 언어 고르기, 번역 다듬기 돕기.
 - [문제 해결](troubleshooting.md): 프린터 여백, 글꼴, 업데이트, 그 밖의 문제.

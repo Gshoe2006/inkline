@@ -19,7 +19,7 @@ Språket ändrar mer än fönstret:
 Översättningarna skrevs utan att en person med språket som modersmål kontrollerade dem, så rättelser är mycket välkomna. **Hjälp → Hjälp till att översätta Inkline…** visar vilka språk som fortfarande behöver granskas, och **Öppna granskningssidorna** öppnar dem i webbläsaren, på sidan för ditt språk. I korthet:
 
 - Granskningssidorna listar varje text, ordlista och sida i den här guiden bredvid den engelska. Ändra en översättning direkt i dess ruta (en sida i den här guiden har en stor ruta, bredvid den engelska) eller kryssa i ”Fine as it is” (det är bra så). De kräver inget installerat.
-- Tryck på ”Send my changes” (skicka mina ändringar): GitHub öppnar ett ärende ”Suggest a better translation” med dina ändringar redan ifyllda. Du behöver ett gratis GitHub-konto.
+- Tryck på ”Send my changes” (skicka mina ändringar): GitHub öppnar ett ärende ”Suggest a better translation” (föreslå en bättre översättning) med dina ändringar redan ifyllda. Du behöver ett gratis GitHub-konto.
 
 Inkline skickar inget självt: du väljer vad du delar.
 

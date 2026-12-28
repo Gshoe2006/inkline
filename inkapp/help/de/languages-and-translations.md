@@ -19,7 +19,7 @@ Die Sprache ändert mehr als das Fenster:
 Die Übersetzungen wurden ohne Prüfung durch Muttersprachler geschrieben, deshalb sind Korrekturen sehr willkommen. **Hilfe → Beim Übersetzen von Inkline helfen…** zeigt, welche Sprachen noch geprüft werden müssen, und **Prüfseiten öffnen** öffnet sie im Browser, auf der Seite deiner Sprache. Kurz gesagt:
 
 - Die Prüfseiten listen jeden Text, jede Wortliste und jede Seite dieses Handbuchs neben dem Englischen auf. Ändere eine Übersetzung direkt in ihrem Feld (eine Seite dieses Handbuchs hat ein großes, neben dem Englischen) oder hake „Fine as it is“ (passt so) an. Du musst nichts installieren.
-- Drück auf „Send my changes“ (Änderungen senden): GitHub öffnet ein Issue „Suggest a better translation“, in dem deine Änderungen schon stehen. Du brauchst ein kostenloses GitHub-Konto.
+- Drück auf „Send my changes“ (Änderungen senden): GitHub öffnet ein Issue „Suggest a better translation“ (bessere Übersetzung vorschlagen), in dem deine Änderungen schon stehen. Du brauchst ein kostenloses GitHub-Konto.
 
 Inkline selbst schickt nichts: Du entscheidest, was du teilst.
 
