@@ -290,7 +290,8 @@ def make_font(size, weight=400, family="", easy=False):
     return QFont(font)   # (a copy: callers change theirs)
 
 
-_FONTS = {}
+_FONTS = {}   # by size, weight, first family and language: FONT_FAMILIES is fixed for the process (a test that
+              # changes it empties this too, as tests/test_more_things.py's _page_font does)
 _PRESENT = {}
 
 
