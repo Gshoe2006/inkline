@@ -14,7 +14,7 @@ Inkline 制作用于打印的黑白页面：涂色页、谜题、练习纸、小
 ## 更大的任务
 
 - [小册子和练习包](booklets-and-worksheet-packs.md)：一个 PDF 里的许多页、一周的练习纸、答案页、对折装订书。
-- [班级套装和份数](class-sets-and-copies.md)：每个孩子一份，每份写上名字。
+- [班级份数和多份打印](class-sets-and-copies.md)：每个孩子一份，每份写上名字。
 - [词表](word-lists.md)：把你的词语保存一次，就能用在任何需要词语的页面上。
 - [海报](posters.md)：把设计放大，打印在几张纸上。
 - [打印](printing.md)：纸张、页边距、双面打印和打印机测试页。
