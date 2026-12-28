@@ -6,6 +6,85 @@ To release a new version, add a section headed `## <version>` (the same text as 
 pull request that bumps `VERSION`. When it merges, `.github/workflows/release.yml` builds the packages
 and publishes a GitHub Release with that section as its notes.
 
+## 8.3.5 - 2026-12-28
+
+Better Chinese, Korean and Arabic, and lists you type in any language. As in the last three releases, we checked every word Inkline shows in these languages against the English and fixed the mistakes we found. Your settings and projects are unchanged.
+
+### Fixed
+
+- **Lists typed with full-width or Arabic punctuation now work.** Names, word lists, worksheet-pack spelling words, your own crossword words and the other patterns' own words split only on `,` `;` `:`. So 小明，小红 was read as one name, and 猫：喵喵叫 as no clue at all. They now also accept `，、،` as commas, `；؛` as semicolons and `：` between a word and its clue. **Print or save only** accepts the Arabic comma too: `3-5، 8`. Text typed with ordinary punctuation works exactly as before.
+- **Japanese file dialogs list files again.** Five of them wrote their file patterns in full-width brackets, so they showed no files.
+- **The worksheet pack's days are Sunday to Thursday in Arabic and Hebrew,** the school week in most Arab countries and Israel. The five sheets are the same, in the same order.
+- **One word, one meaning:**
+  - Chinese and Korean each used one word for paper, sheets and the word-scramble sheet option.
+  - Arabic used one word for border and frames, and one for dither and stippling.
+  - Korean used one word for "drawn as" and the Appearance tab.
+- **Wrong meanings, fixed.** For example:
+  - The bingo card's free square said "free of charge" in all three languages.
+  - The certificate's signature and reason lines were mistranslated.
+  - Chinese "trace" meant "describe".
+  - Korean "two, stacked" said "overlapping".
+  - Arabic number phrases were right only for 3 to 10.
+  - Hundreds of crossword clues contained their own answer.
+- **Korean** uses one friendly speech level throughout.
+- **The user guide** in all three languages is up to date with the English. In every language, the guide now names the translation review page's buttons as they appear there, in English.
+
+No native speaker has checked these yet. If you speak one of these languages, **Help → Help translate Inkline** shows each translation beside the English, so you can correct it.
+
+Some Chinese, Korean and Arabic pages come out a little differently: puzzle words, clues and instructions have changed. So Inkengine is now 7.0.0 (**Help → About Inkline**, `inkline --version`). Pages in other languages are drawn exactly as in 8.3.4.
+
+### Upgrading
+
+Nothing changes in what Inkline needs. Your presets, settings, projects, recent files and printer carry over. If you have 5.6 or later, Inkline offers this update itself (**Help → Check for updates…**); otherwise, install it as below.
+
+**Windows**
+Run `inkline-8.3.5-windows-setup.exe`, or unzip `inkline-8.3.5-windows-portable.zip` and run `Inkline\Inkline.exe`.
+
+**macOS**
+Open `inkline-8.3.5-macos.dmg` and drag Inkline to Applications. It isn't signed by Apple yet, so the first time, Control-click Inkline and choose **Open**.
+
+**Debian / Ubuntu / Linux Mint / Pop!_OS / Raspberry Pi OS**
+```sh
+sudo apt install ./inkline_8.3.5-1_amd64.deb     # or _arm64.deb on ARM64
+```
+
+**Fedora / openSUSE**
+```sh
+sudo dnf install ./inkline-8.3.5-1.x86_64.rpm    # or .aarch64.rpm; openSUSE: sudo zypper install --allow-unsigned-rpm …
+```
+
+**Arch / CachyOS / Manjaro**
+```sh
+sudo pacman -U inkline-8.3.5-1-any.pkg.tar.zst
+```
+
+**Snap**
+```sh
+sudo snap install --dangerous ./inkline_8.3.5_amd64.snap   # or _arm64.snap
+```
+
+**Any distro, nothing installed**
+```sh
+chmod +x inkline-8.3.5-x86_64.AppImage && ./inkline-8.3.5-x86_64.AppImage   # or -aarch64.AppImage
+```
+
+**Any other distro**
+```sh
+sh inkline-8.3.5.run            # or --system for every user
+```
+
+**Flatpak**
+```sh
+flatpak install --user inkline-8.3.5.flatpak
+```
+
+**Android** (phones and tablets with Android 9 or later)
+Download `inkline-8.3.5-android-aarch64.apk` on the phone (`-x86_64.apk` for an emulator or a Chromebook with an Intel or AMD processor) and open it. Android asks once to allow installing apps from your browser or file manager.
+
+### Found a problem?
+
+Please open an issue saying what you did, what you expected, and what happened. Include your system (distro, Windows or macOS version), and the printer if it's about printing.
+
 ## 8.3.4 - 2026-12-28
 
 Better Swedish, Russian, Ukrainian and Japanese. As in 8.3.2 and 8.3.3, we checked every word Inkline shows in these languages against the English and fixed the mistakes we found. Your settings and projects are unchanged.
