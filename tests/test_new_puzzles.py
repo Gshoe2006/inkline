@@ -99,6 +99,46 @@ def test_logic_clues_are_sentences_in_each_language(lang):
     assert i18n.tr(logic.INSTRUCTIONS).split()[0] in " ".join(_texts(ctx)) and out["clues"] == len(out["sentences"])
 
 
+def test_a_polish_does_not_clue_uses_the_genitive():
+    i18n.set_language("pl")
+    p = logic.make_puzzle(mulberry32(5), 6)   # pets and colours
+    texts = [logic.sentence(p, clue) for clue in p["clues"]]
+    assert "Antek nie ma rybki." in texts                                     # not "nie ma rybkę"
+    assert "Dziecko, które ubiera się na czerwono, nie ma rybki." in texts
+    assert "Dziecko, które ma rybkę, to nie Kuba." in texts                   # "has" keeps the accusative
+    rybka = next(it for it in logic.WORDS["pl"]["pet"] if it[0] == "rybka")
+    p = {"kinds": ("child", "pet", "fruit"), "items": [[("Ola", "Ola")], [rybka], [("jabłko", "jabłko", "jabłka")]]}
+    assert logic.sentence(p, (False, 0, 0, 1, 0)) == "Ola nie ma rybki."
+    assert logic.sentence(p, (True, 0, 0, 1, 0)) == "Ola ma rybkę."
+    assert logic.sentence(p, (False, 1, 0, 2, 0)) == "Dziecko, które ma rybkę, nie je jabłka."
+    assert logic.sentence(p, (True, 1, 0, 2, 0)) == "Dziecko, które ma rybkę, je jabłko."
+    # every Polish pet and fruit gives its "does not" form; colours (na czerwono) and sports (w tenisa) don't change
+    assert all(len(it) == 3 for k in ("pet", "fruit") for it in logic.WORDS["pl"][k])
+    assert all(len(it) == 2 for k in ("colour", "sport") for it in logic.WORDS["pl"][k])
+
+
+@pytest.mark.parametrize("lang", [lang for lang in LANGS if lang not in ("pl", "uk")])
+def test_other_languages_say_does_not_with_the_same_words(lang):
+    """Only Polish and Ukrainian give a second form: every other language's clues are drawn as before."""
+    i18n.set_language(lang)
+    assert all(len(it) == 2 for k in logic.THINGS for it in logic.WORDS[lang][k])
+    for seed in range(4):
+        p = logic.make_puzzle(mulberry32(seed), 6)
+        for clue in p["clues"]:
+            yes, x, i, y, j = clue
+            who = p["items"][x][i][1] if x == 0 else i18n.tr(logic.WHO_PHRASES[p["kinds"][x]]).format(
+                x=p["items"][x][i][1])
+            said = i18n.tr((logic.SENTENCES if yes else logic.NOT_SENTENCES)[p["kinds"][y]])
+            text = said.format(who=who, x=p["items"][y][j][1])
+            assert logic.sentence(p, clue) == text[:1].upper() + text[1:]
+    if lang == "en":
+        i18n.set_language("en")
+        p = logic.make_puzzle(mulberry32(5), 6)
+        assert [logic.sentence(p, clue) for clue in p["clues"]][2:5] == [
+            "Sam does not have the hamster.", "The child who wears red does not have the fish.",
+            "Ava does not have the fish."]
+
+
 def test_the_logic_answer_ticks_the_grid():
     ctx = RecordingCanvas()
     out = logic.draw(ctx, Box(0, 0, 1200, 1500), mulberry32(5), 5, Settings(), dpi=150, solve=True)
