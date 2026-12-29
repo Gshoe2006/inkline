@@ -44,7 +44,7 @@ def test_every_release_has_all_sixteen_packages():
     assert "sh packaging/rpm/build-rpm.sh ${{ matrix.arch }}" in wf and "{ arch: aarch64, runner: ubuntu-24.04-arm }" in wf and "snapcore/action-build@v1" in wf
     assert "python packaging/windows/build.py" in wf and '"$PY" packaging/macos/build.py --arch ${{ matrix.arch }}' in wf
     needs = ("needs: [check, selftest, run-and-arch, flatpak, deb, appimage, rpm, rpm-opensuse, snap, windows, "
-             "windows-check, macos, macos-check]")
+             "windows-check, macos, macos-check, macos-status]")
     assert wf.count(needs) == 2                                              # the release, and a test build's summary
     for name in ("run-and-arch", "flatpak", "deb-${{ matrix.arch }}", "appimage-${{ matrix.arch }}", "rpm-${{ matrix.arch }}",
                  "snap-${{ matrix.arch }}", "windows", "macos-${{ matrix.arch }}"):
@@ -86,8 +86,10 @@ def test_a_snap_store_outage_doesnt_hold_up_the_release():
     assert "continue-on-error: true" in snap and "fail-fast: false" in snap   # the run passes; one arch doesn't cancel the other
     release = wf[wf.index("\n  release:\n"):wf.index("\n  test-build-done:\n")]
     for job in ("selftest", "run-and-arch", "flatpak", "deb", "appimage", "rpm", "rpm-opensuse", "windows", "windows-check",
-                "macos", "macos-check"):
+                "macos-status"):
         assert f"needs.{job}.result == 'success'" in release, job          # everything else must still pass
+    # the Macs: built and checked, or GitHub had no machine for them (test_stores.py)
+    assert "(needs.macos-status.outputs.macs == 'built' && needs.macos-check.result == 'success')" in release
     assert "!cancelled()" in release and "needs.snap.result == 'failure'" in release
     assert "grep -vc '\\.snap$')\" = \"$WANT\"" in release and "Add the snaps to a release" in release
     later = _read(".github", "workflows", "snap-release.yml")

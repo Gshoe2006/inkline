@@ -3,6 +3,7 @@ import importlib.util
 import io
 import json
 import os
+import sys
 
 import pytest
 
@@ -233,7 +234,34 @@ def test_the_release_goes_out_without_the_macs_only_when_they_got_no_machine():
     flow = open(os.path.join(ROOT, ".github", "workflows", "release.yml"), encoding="utf-8").read()
     job = flow[flow.index("\n  release:\n"):flow.index("\n  test-build-done:")]
     assert "if: >-\n      !cancelled() &&" in job and "if: >-\n      always()" not in job
-    assert "(needs.macos.result == 'success' && needs.macos-check.result == 'success') ||" in job
-    assert "(needs.macos.result == 'cancelled' && needs.macos-check.result == 'skipped')" in job
-    assert "needs.macos.result == 'failure'" not in job
+    # needs.macos.result calls a Mac job that got no machine a failure, so it can't decide (8.3.3 to 8.3.6 all waited)
+    assert "needs.macos.result" not in job
+    assert "needs.macos-status.result == 'success' &&" in job
+    assert "(needs.macos-status.outputs.macs == 'built' && needs.macos-check.result == 'success') ||" in job
+    assert "needs.macos-status.outputs.macs == 'no-machine') &&" in job
+    assert "MACS: ${{ needs.macos-status.outputs.macs }}" in job and 'if [ "$MACS" != built ]' in job
     assert 'rm -f dist/*.dmg' in job and "WANT=11" in job and "No Mac disk images in this release" in job
+    # the run counts as failed then, so Android release and Store manifests are started from here
+    assert "actions: write" in job and "if: needs.macos-status.outputs.macs != 'built'" in job
+    assert "gh workflow run android-release.yml" in job and "gh workflow run stores.yml" in job
+    status = flow[flow.index("\n  macos-status:\n"):flow.index("\n  release:\n")]
+    assert "!cancelled()" in status and "packaging/mac_status.py" in status and "$GITHUB_RUN_ATTEMPT" in status
+    for name in ("android-release.yml", "stores.yml"):
+        assert "workflow_dispatch:" in open(os.path.join(ROOT, ".github", "workflows", name), encoding="utf-8").read()
+
+
+def test_mac_status_tells_no_machine_from_a_broken_build():
+    sys.path.insert(0, os.path.join(ROOT, "packaging"))
+    import mac_status
+    ok = {"name": "macos (intel, macos-15-intel)", "conclusion": "success", "runner_id": 7, "steps": [{"conclusion": "success"}]}
+    # what GitHub's jobs API returned for 8.3.6's universal build, first attempt
+    none = {"name": "macos (universal, macos-15)", "conclusion": "cancelled", "runner_id": 0, "steps": []}
+    broke = {"name": "macos (universal, macos-15)", "conclusion": "failure", "runner_id": 9, "steps": [{"conclusion": "failure"}]}
+    stopped = {"name": "macos (universal, macos-15)", "conclusion": "cancelled", "runner_id": 9, "steps": [{"conclusion": "success"}]}
+    assert mac_status.status([ok, dict(ok, name="macos (universal, macos-15)")]) == "built"
+    assert mac_status.status([ok, none]) == "no-machine"
+    assert mac_status.status([none, dict(none, name="macos (intel, macos-15-intel)")]) == "no-machine"
+    assert mac_status.status([ok, broke]) == "failed"
+    assert mac_status.status([none, broke]) == "failed"
+    assert mac_status.status([ok, stopped]) == "failed"
+    assert mac_status.status([]) == "failed"
