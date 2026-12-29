@@ -50,10 +50,11 @@ def test_every_release_has_all_sixteen_packages():
                  "snap-${{ matrix.arch }}", "windows", "macos-${{ matrix.arch }}"):
         assert f"name: pkg-{name}\n" in wf, name                           # each kept for the release (pkg-*)
     for arch, runner in (("arm64", "ubuntu-24.04-arm"), ("aarch64", "ubuntu-24.04-arm"), ("intel", "macos-15-intel"),
-                         ("universal", "macos-15"), ("arm64", "macos-15")):
+                         ("universal", "macos-15")):
         assert f"{{ arch: {arch}, runner: {runner} }}" in wf, (arch, runner)
-    assert "pattern: pkg-*" in wf and "WANT=14" in wf and 'test "$SNAPS" = 2' in wf   # 14 + 2 snaps
-    assert 'check_selftest.py "selftest/macos-$d" --install-kind macos' in wf and "arm64 intel universal rosetta" in wf
+    assert "{ arch: arm64, runner: macos-15 }" not in wf   # one Apple silicon job (the universal app), not two
+    assert "pattern: pkg-*" in wf and "WANT=13" in wf and 'test "$SNAPS" = 2' in wf   # 13 + 2 snaps
+    assert 'check_selftest.py "selftest/macos-$d" --install-kind macos' in wf and "intel universal rosetta" in wf
     assert "check_selftest.py windows-selftest/portable --install-kind windows-portable" in wf
     assert "check_selftest.py rpm-selftest --install-kind rpm" in wf and "container: opensuse/tumbleweed" in wf
     assert '--install-kind snap' in wf
