@@ -813,12 +813,35 @@ jobs:
             python3 packaging/check_selftest.py "selftest/macos-$d" --install-kind macos
           done
 
+  # Did each Mac build get a machine? needs.macos.result can't tell: a Mac job GitHub gave no machine ("not acquired
+  # by Runner of type hosted") counts as a failure there, exactly like a build that broke, so the no-Mac fallback
+  # below never ran (8.3.3, 8.3.4, 8.3.5 and 8.3.6 all waited for a re-run). The jobs API can tell: such a job ends
+  # "cancelled" with no runner and no steps run.
+  macos-status:
+    needs: [check, macos]
+    if: ${{ !cancelled() && needs.check.outputs.build == 'true' }}
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+    outputs:
+      macs: ${{ steps.status.outputs.macs }}
+    steps:
+      - id: status
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs?per_page=100" \
+            --jq '[.jobs[] | select(.name | startswith("macos ("))]' > macs.json
+          MACS=$(python3 packaging/mac_status.py macs.json)
+          echo "Mac builds: $MACS"
+          echo "macs=$MACS" >> "$GITHUB_OUTPUT"
+
   release:
-    needs: [check, selftest, run-and-arch, flatpak, deb, appimage, rpm, rpm-opensuse, snap, windows, windows-check, macos, macos-check]
+    needs: [check, selftest, run-and-arch, flatpak, deb, appimage, rpm, rpm-opensuse, snap, windows, windows-check, macos, macos-check, macos-status]
     # every job must have passed except the snaps, which may have failed (see the snap job), and the Macs, which may
-    # have been cancelled: GitHub at times has no Mac to give them ("not acquired by Runner of type hosted", 7.2.1's
-    # three tries), and then the release goes out without the Mac disk images. A Mac build that fails still stops it,
-    # and so does cancelling the run (!cancelled(), not always()).
+    # have got no machine: GitHub at times has no Mac to give them ("not acquired by Runner of type hosted"), and then
+    # the release goes out without the Mac disk images (macos-status tells the two apart). A Mac build that fails
+    # still stops it, and so does cancelling the run (!cancelled(), not always()).
     if: >-
       !cancelled() && needs.check.outputs.publish == 'true' &&
       needs.selftest.result == 'success' && needs.run-and-arch.result == 'success' &&
@@ -826,12 +849,14 @@ jobs:
       needs.deb.result == 'success' && needs.appimage.result == 'success' &&
       needs.rpm.result == 'success' && needs.rpm-opensuse.result == 'success' &&
       needs.windows.result == 'success' && needs.windows-check.result == 'success' &&
-      ((needs.macos.result == 'success' && needs.macos-check.result == 'success') ||
-       (needs.macos.result == 'cancelled' && needs.macos-check.result == 'skipped')) &&
+      needs.macos-status.result == 'success' &&
+      ((needs.macos-status.outputs.macs == 'built' && needs.macos-check.result == 'success') ||
+       needs.macos-status.outputs.macs == 'no-machine') &&
       (needs.snap.result == 'success' || needs.snap.result == 'failure')
     runs-on: ubuntu-24.04
     permissions:
       contents: write
+      actions: write   # to start Android release and Store manifests when the Macs got no machine (below)
     steps:
       - uses: actions/checkout@v7
 
@@ -846,12 +871,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           V: ${{ needs.check.outputs.version }}
-          MACS: ${{ needs.macos.result }}
+          MACS: ${{ needs.macos-status.outputs.macs }}
           FLATPAK: ${{ needs.flatpak.result }}
         run: |
           python3 packaging/release_notes.py "$V" > notes.md
           WANT=13   # the packages besides the snaps
-          if [ "$MACS" != success ]; then   # no Mac could be had: none of the Mac disk images (any built went unchecked)
+          if [ "$MACS" != built ]; then   # no Mac could be had: none of the Mac disk images (any built went unchecked)
             rm -f dist/*.dmg
             WANT=11   # the two Mac disk images left out
             { printf '> **No Mac disk images in this release.** GitHub had no Mac to build them on. On a Mac, keep the version you have; the next release will have them.\n\n'; cat notes.md; } > notes.tmp && mv notes.tmp notes.md
@@ -883,8 +908,18 @@ jobs:
           PORTAL_TOKEN: ${{ secrets.PORTAL_TOKEN }}
         run: sh packaging/notify_portal.sh --warn
 
+      # Android release and Store manifests follow a Release run that passed. A Mac job that got no machine leaves this
+      # run "failed" even though the release went out, so start them from here instead.
+      - name: Start the Android release and store manifests
+        if: needs.macos-status.outputs.macs != 'built'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run android-release.yml --repo "$GITHUB_REPOSITORY" --ref main
+          gh workflow run stores.yml --repo "$GITHUB_REPOSITORY" --ref main
+
   test-build-done:
-    needs: [check, selftest, run-and-arch, flatpak, deb, appimage, rpm, rpm-opensuse, snap, windows, windows-check, macos, macos-check]
+    needs: [check, selftest, run-and-arch, flatpak, deb, appimage, rpm, rpm-opensuse, snap, windows, windows-check, macos, macos-check, macos-status]
     if: needs.check.outputs.build == 'true' && needs.check.outputs.publish != 'true'
     runs-on: ubuntu-24.04
     steps:
