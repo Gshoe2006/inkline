@@ -54,7 +54,7 @@ Each [release](https://github.com/Gshoe2006/inkline/releases) has a package for 
 | Windows 10 or 11 (64-bit) | `inkline-<version>-windows-setup.exe` | Run it; no administrator needed |
 | Windows, without installing | `inkline-<version>-windows-portable.zip` | Unzip it anywhere (a USB stick too) and run `Inkline\Inkline.exe` |
 | macOS 14 (Sonoma) or later, any Mac | `inkline-<version>-macos.dmg` | Open it and drag Inkline to Applications |
-| …only Apple silicon, or only Intel (smaller) | `inkline-<version>-macos-arm64.dmg`, `inkline-<version>-macos-intel.dmg` | The same |
+| …only Intel (smaller) | `inkline-<version>-macos-intel.dmg` | The same |
 
 The 64-bit Intel/AMD Linux packages (all but the Flatpak and Snap, which bring their own) need a system from 2021 or later (glibc 2.34: Ubuntu 22.04, Debian 12, Fedora 35, RHEL 9 or newer), as PySide6 6.12 does; the `.deb` and `.rpm` also need the system's Python 3.10 or newer (openSUSE Leap 15's is older). The ARM64 packages need a system from 2024 or later (glibc 2.39: Ubuntu 24.04, Debian 13, Raspberry Pi OS 13 "trixie" or newer), as PySide6's ARM64 build does.
 

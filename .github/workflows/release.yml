@@ -4,11 +4,11 @@
 #   2. selftest the same self-test every pull request runs (selftest.yml)
 #   3. build    the .run installer and the Arch package (in Arch Linux), the .flatpak, the Debian/Ubuntu .deb and
 #               the AppImage (each for x86-64 and ARM64), the Fedora/openSUSE .rpm (x86-64 and ARM64), the .snap (x86-64 and ARM64),
-#               the Windows installer and portable .zip, and the macOS disk images (universal, Apple silicon, Intel)
+#               the Windows installer and portable .zip, and the macOS disk images (universal, Intel)
 #               Each of these but the .run and the Arch package (which use the system's Python) ships the optional
 #               Rust module rust/inkline_fast, built for its processor by packaging/build_fast.py (the Flatpak and
 #               the Snap build it inside their own builders), and its self-test fails without it (INKLINE_EXPECT_FAST)
-#   4. release  tags the commit, publishes "Inkline <version>" with those notes and the sixteen files,
+#   4. release  tags the commit, publishes "Inkline <version>" with those notes and the fifteen files,
 #               then tells the app portal (Gshoe2006/Apps) to show it straight away
 #
 # Nothing is published unless every step passes. To release: in one pull request, bump VERSION and
@@ -16,7 +16,7 @@
 # releases the current VERSION if that hasn't happened yet (for example after fixing a failed build).
 #
 # Tick "Test build only" under Run workflow to do everything but publish: the notes check, the
-# self-test and all sixteen builds, with the packages kept for 7 days under the run's Artifacts.
+# self-test and all fifteen builds, with the packages kept for 7 days under the run's Artifacts.
 # Releases are only ever published from main.
 name: Release
 
@@ -656,10 +656,11 @@ jobs:
     strategy:
       matrix:
         include:
-          - { arch: arm64, runner: macos-15 }          # Apple silicon (M1 and later)
-          - { arch: intel, runner: macos-15-intel }    # Intel Macs
-          # both in one app, from a universal2 Python on Apple silicon: what Inkline's updater installs; its Intel
-          # half is tested there too, under Rosetta
+          - { arch: intel, runner: macos-15-intel }    # Intel Macs (a smaller download)
+          # both in one app, from a universal2 Python on Apple silicon: what Inkline's updater installs, and the
+          # Apple silicon download; its Intel half is tested there too, under Rosetta. (There is no separate
+          # Apple-silicon-only build since 8.3.6: GitHub is often short of Apple silicon Macs, and 8.3.3, 8.3.4 and
+          # 8.3.5 each waited for one. One Apple silicon job instead of two halves the wait.)
           - { arch: universal, runner: macos-15 }
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 60   # notarization usually takes minutes, now and then longer
@@ -808,7 +809,7 @@ jobs:
       - name: Check the files each Inkline.app wrote
         run: |
           sh packaging/apt_install.sh --no-install-recommends poppler-utils
-          for d in arm64 intel universal rosetta; do
+          for d in intel universal rosetta; do
             python3 packaging/check_selftest.py "selftest/macos-$d" --install-kind macos
           done
 
@@ -849,10 +850,10 @@ jobs:
           FLATPAK: ${{ needs.flatpak.result }}
         run: |
           python3 packaging/release_notes.py "$V" > notes.md
-          WANT=14   # the packages besides the snaps
+          WANT=13   # the packages besides the snaps
           if [ "$MACS" != success ]; then   # no Mac could be had: none of the Mac disk images (any built went unchecked)
             rm -f dist/*.dmg
-            WANT=11
+            WANT=11   # the two Mac disk images left out
             { printf '> **No Mac disk images in this release.** GitHub had no Mac to build them on. On a Mac, keep the version you have; the next release will have them.\n\n'; cat notes.md; } > notes.tmp && mv notes.tmp notes.md
             echo "::warning::Published without the Mac disk images: GitHub couldn't give the Mac builds a machine."
           fi
